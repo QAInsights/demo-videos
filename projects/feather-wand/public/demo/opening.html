@@ -1,0 +1,321 @@
+<!doctype html><meta charset="UTF-8">
+<style>
+@font-face { font-family: Bricolage; font-weight: 500; src: url(../fonts/Bricolage500.ttf); }
+@font-face { font-family: Bricolage; font-weight: 600; src: url(../fonts/Bricolage600.ttf); }
+@font-face { font-family: Bricolage; font-weight: 700; src: url(../fonts/Bricolage700.ttf); }
+@font-face { font-family: Bricolage; font-weight: 800; src: url(../fonts/Bricolage800.ttf); }
+@font-face { font-family: Geist; font-weight: 400; src: url(../fonts/Geist400.ttf); }
+@font-face { font-family: Geist; font-weight: 500; src: url(../fonts/Geist500.ttf); }
+@font-face { font-family: Geist; font-weight: 600; src: url(../fonts/Geist600.ttf); }
+@font-face { font-family: Geist; font-weight: 700; src: url(../fonts/Geist700.ttf); }
+@font-face{font-family:Plex;src:url(../fonts/Plex.ttf)}
+*{box-sizing:border-box}
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(135deg,#fffaf873,#fffbff21 68%,#ffffff56),url(../paper.jpg) center/cover;color:#1a1b24;font:400 31px/1.32 Geist;letter-spacing:-.95px}
+body.B{font-family:Instrument;letter-spacing:-.55px;font-weight:500}
+h1,h2,p,figure{margin:0}
+h1{font:600 111px/1.15 Bricolage;letter-spacing:-3px;text-align:center;padding-top:50px;padding-bottom:12px}
+.B h1{font:400 96px/1.35 Young;letter-spacing:-2.5px}
+em{background:linear-gradient(105deg,#0073df,#5041db 56%,#a529b9);background-clip:text;color:transparent;font-style:normal;padding-right:.04em}
+svg{height:1em;width:1em;flex:none;stroke-width:1.8}
+.row{display:flex;align-items:center;gap:16px}
+.push{flex:1}
+.app{position:absolute;top:222px;left:133px;width:1654px;height:781px;background:#fff;border:2px solid #ffffffc9;border-radius:39px;box-shadow:0 42px 100px -31px #25245040,0 6px 24px #4137790b;overflow:hidden;display:grid;grid-template-columns:1040px auto}
+section,aside{position:relative}
+aside{background:linear-gradient(155deg,#fbfbff,#f6f7fb);border-left:2px solid #ededf3;padding:0 32px}
+header{height:99px;border-bottom:2px solid #efeff4;padding:0 40px 0 26px;font-weight:600;font-size:34px;letter-spacing:-1.4px}
+header img{height:79px;margin-right:-16px}
+header .rec{border:1.5px solid #e1e1ea;border-radius:26px;padding:8px 20px;font-size:24px;font-weight:500;letter-spacing:-.65px;gap:10px;margin-right:7px}
+.rec i{width:14px;height:14px;border-radius:50%;background:#f34e51}
+header svg{font-size:29px;color:#585864}
+header .peek{border-radius:12px;background:#f1f1ff;color:#5350d1;height:46px;width:46px;display:grid;place-items:center;margin-left:10px}
+aside header{padding:0 9px;gap:22px;font-size:31px}
+aside header svg{font-size:25px}
+.conversation{padding:29px 43px 0}
+.bubble{margin-left:auto;padding:20px 27px;border-radius:25px 25px 7px 25px;background:#f1f1fc;max-width:866px;font-size:31px;line-height:1.4;width:fit-content}
+.response{margin-top:31px;display:flex;gap:12px;line-height:1.45}
+.response img{width:72px;height:72px;margin:-9px -6px 0 -14px}
+.response b{font-weight:600;white-space:nowrap}
+code{font:500 .9em Plex;letter-spacing:-1px}
+.response code,.bubble code{color:#4641b7}
+.muted{color:#727483;font-size:23px;letter-spacing:-.5px}
+.remain{margin:13px 0 0 64px}
+.draft{position:absolute;bottom:79px;left:39px;right:39px;padding:25px 26px 22px;border-radius:25px;box-shadow:0 5px 23px #3d329008,inset 0 0 0 2px #d8d8ed;letter-spacing:-.75px}
+.draft .placeholder{font-size:29px;color:#838397}
+.controls{margin-top:28px;gap:19px;font-size:30px;color:#525462}
+.toggle{font-size:25px;background:#f1f2f7;padding:5px;gap:0;border-radius:17px;font-weight:550;letter-spacing:-.6px}
+.toggle span{padding:10px 20px;gap:10px;border-radius:13px}
+.toggle .on{background:white;box-shadow:0 3px 9px #2825611e;color:#4945c5}
+.toggle .off{color:#989aaa}
+.go{display:grid;place-items:center;border-radius:50%;background:#22232c;color:white;font-size:27px;width:53px;height:53px}
+footer{position:absolute;bottom:18px;left:51px;right:43px;height:48px;font-size:25px;font-weight:500;letter-spacing:-.52px}
+footer img{width:43px;margin-right:-7px}
+footer svg{font-size:21px}
+.tabs{margin:20px 2px 20px;font-size:23px;gap:31px;letter-spacing:-.4px;color:#717282}
+.tabs b{background:#eaeafe;color:#4943c2;padding:6px 18px;border-radius:12px;font-weight:550}
+.line{font-size:28px;height:54px;font-weight:500;gap:13px}
+.line svg{font-size:26px;color:#585a73}
+.sub{margin-left:32px}
+.branch{position:relative;margin-left:51px;padding:5px 0 0 23px}
+.branch:before{content:'';position:absolute;top:0;left:0;width:2px;bottom:30px;background:#dddfea}
+.branch .line:before{content:'';position:absolute;left:0;width:18px;height:2px;background:#dddfea}
+.method{font:500 20px Plex;background:#e0f6ef;color:#147969;padding:5px 11px;border-radius:10px;letter-spacing:-.52px}
+.get{background:#e5edff;color:#2164bc}
+.extract{margin-left:39px;height:56px;color:#b2461b;background:#ffece1;border-radius:12px;padding-left:17px}
+.extract.good{color:#157852;background:#ddf6e9}
+.branch .extract:before{left:35px;width:20px;height:25px;background:none;border:solid #d8d8e3;border-width:0 0 2px 2px;border-radius:0 0 0 9px;transform:translateY(-10px)}
+.line.extract svg{color:inherit}
+.inspector{position:absolute;bottom:22px;left:45px;right:45px;border-top:2px solid #e4e3ee;padding-top:19px}
+.inspector .row{color:#67697c;font-size:24px;height:48px}
+.inspector b{font-size:26px;font-weight:600}
+.inspector strong{font-weight:500;color:#292931}
+#feather{position:absolute;width:165px;filter:drop-shadow(5px 8px 11px #34337334);transform-origin:26% 89%;pointer-events:none}
+</style>
+<main></main>
+<script>
+const main=document.querySelector('main')
+const logo='<img src="../feather-wand.png">';
+const tree=good=>{
+ const extractor='<div class="row line extract '+(good?'good':'')+'"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-braces"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg> Extract cartId</div>';
+ return `<aside><header class="row">Peek plan <div class="push"></div><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-search"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <circle cx="11" cy="11" r="8" />  <path d="m21 21-4.3-4.3" /></svg> <!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-pin"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M12 17v5" />  <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /></svg> <!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-x"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M18 6 6 18" />  <path d="m6 6 12 12" /></svg></header>
+ <div class="row tabs"><b>All</b> Requests <span>Warnings</span></div>
+ <div class="tree">
+ <div class="row line"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-chevron-down"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="m6 9 6 6 6-6" /></svg> <!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-folder-tree"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z" />  <path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z" />  <path d="M3 5a2 2 0 0 0 2 2h3" />  <path d="M3 3v13a2 2 0 0 0 2 2h3" /></svg> Checkout</div>
+ <div class="row line sub"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-chevron-down"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="m6 9 6 6 6-6" /></svg> <!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-users"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />  <circle cx="9" cy="7" r="4" />  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />  <path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg> Thread Group</div>
+ <div class="branch"><div class="row line"><span class="method">POST</span>Create cart</div>
+ ${good?extractor:''}
+ <div class="row line"><span class="method get">GET</span>View product</div>
+ ${good?'':extractor}
+ <div class="row line"><span class="method">POST</span>Add to cart</div></div></div>
+ <div class="inspector"><b>JSON Extractor</b><div class="row">Variable<div class="push"></div><strong>cartId</strong></div>
+ <div class="row">JSON Path<div class="push"></div><code>$.id</code></div>
+ <div class="row">Parent<div class="push"></div><strong>${good?'Create cart':'View product'}</strong></div></div></aside>`
+}
+const answer=`<div class="bubble">After a JMX edit, <code>cartId</code> comes from View product. Why does checkout return a 404?</div>
+<div class="response">${logo}<div>Your extractor reads <code>$.id</code> from <b>View product</b>. That gives you the product ID. Move the extractor under <b>Create cart</b> to get the cart ID.</div></div>`;
+function panel(title,content,state){
+ const free=state==='free',agent=['review','done','switch','select','draft'].includes(state);
+ return `<h1>${title}</h1><article class="app"><section>
+ <header class="row">${logo}Feather Wand<div class="push"></div><div class="row rec"><i></i> Record</div><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-ellipsis"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <circle cx="12" cy="12" r="1" />  <circle cx="19" cy="12" r="1" />  <circle cx="5" cy="12" r="1" /></svg> <!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-plus"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M5 12h14" />  <path d="M12 5v14" /></svg> <span class="peek"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-panel-right"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <rect width="18" height="18" x="3" y="3" rx="2" />  <path d="M15 3v18" /></svg></span></header>
+ <div class="conversation">${content}</div>
+ <div class="draft"><div class="placeholder">${state==='draft'?'<code>@testplan</code> Fix the cart ID and test with two shoppers.':agent?'Describe a change to your test plan…':'Ask a follow-up…'}</div>
+ <div class="row controls"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-paperclip"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M13.234 20.252 21 12.3" />  <path d="m16 6-8.414 8.586a2 2 0 0 0 0 2.828 2 2 0 0 0 2.828 0l8.414-8.586a4 4 0 0 0 0-5.656 4 4 0 0 0-5.656 0l-8.415 8.585a6 6 0 1 0 8.486 8.486" /></svg> <!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-at-sign"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <circle cx="12" cy="12" r="4" />  <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" /></svg>
+ <div class="row toggle"><span class="row ${agent?'':'on'}"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-message-square"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg> Chat</span><span id="agent" class="row ${agent?'on':free?'off':''}"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-bot"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M12 8V4H8" />  <rect width="16" height="12" x="4" y="8" rx="2" />  <path d="M2 14h2" />  <path d="M20 14h2" />  <path d="M15 13v2" />  <path d="M9 13v2" /></svg> Agent</span></div>
+ ${agent?'<div class="row muted"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-shield-check"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />  <path d="m9 12 2 2 4-4" /></svg> Review <!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-chevron-down"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="m6 9 6 6 6-6" /></svg></div>':'<span class="muted">Read only</span>'}
+ <div class="push"></div><div class="go"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-arrow-up"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="m5 12 7-7 7 7" />  <path d="M12 19V5" /></svg></div></div></div>
+ <footer class="row">${['ask','switch','select'].includes(state)?'<img src="marks/anthropic.svg"> Claude Sonnet':'<img src="marks/deepseek.svg"> DeepSeek Flash'} <!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-chevron-down"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="m6 9 6 6 6-6" /></svg></footer>
+ </section>${tree(state==='done')}</article>`
+}
+function feather(x,y,angle=-9){
+ main.insertAdjacentHTML('beforeend',`<img id="feather" style="left:${x-43}px;top:${y-147}px;transform:rotate(${angle}deg)" src="../feather-wand.png">`)
+}
+function draw(name){
+ document.body.className=name[0];
+ const scene=name.slice(2)
+ if(scene==='Chat'){
+  main.innerHTML=panel('Let’s ask in <em>Chat.</em>',answer,'ask')
+  feather(1820,994,-20)
+ }else extra(scene)
+}
+</script>
+<style>
+.night{background:radial-gradient(ellipse 76% 85% at 6% 128%,#195297,transparent),radial-gradient(ellipse 70% 73% at 91% 119%,#532770,transparent),#10111b;color:white}
+.night em{background-image:linear-gradient(100deg,#75d6ff,#aba3ff,#f4c9fa)}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:1080px}
+.center h1{padding:0 0 18px}
+.problem .intro{margin:3px 0 62px;color:#cccee5;font-size:43px;letter-spacing:-1.3px}
+.diff{border-radius:34px;background:linear-gradient(118deg,#1f2232,#1d1d30);box-shadow:0 27px 80px -31px #0007;border:2px solid #ffffff21;width:1320px;padding:0 58px 40px}
+.dtop{height:105px;border-bottom:2px solid #ffffff19;font-size:33px;margin-bottom:27px}
+.dtop>svg{color:#acb4ff}
+.parsed{font-size:27px;color:#83e8c4}
+.entry{height:76px;color:#f1f1ff;font-size:37px}
+.entry span{width:90px;font:500 24px Plex;color:#8acbff}
+.entry span.post{color:#99efd1}
+.entry code{color:#c3c6df;font-size:30px}
+.bad{margin-left:60px;height:70px;background:#ff9f7317;border-radius:14px;padding:0 24px;color:#ffb78e}
+.bad code{color:#ffc39e}
+.failure{border-top:2px solid #ffffff21;margin-top:30px;padding:32px 0 3px;color:#ffc1a5;font-size:36px}
+.introLogo{width:249px;margin-right:32px;margin-bottom:-13px}
+.install h1{font-size:127px}
+.install p{font-size:44px;color:#e2e1f1;letter-spacing:-1.6px}
+.command{border-radius:28px;background:#ffffff0d;border:2px solid #ffffff2b;padding:42px 62px;font-size:53px;gap:26px;margin-top:82px}
+.command svg{font-size:39px;color:#aaa3fc}
+.command span{color:#84d7ff}
+.menu{position:absolute;bottom:70px;left:39px;border:2px solid #e8e8ef;box-shadow:0 21px 75px #21204b33,0 3px 12px #27266e17;border-radius:24px;background:white;width:562px;padding:18px}
+.choice{height:66px;border-radius:11px;padding:0 18px;font-size:28px}
+.choice img{width:37px}
+.choice.selected{background:#efefff;color:#4540ae}
+.choice svg{color:#5d56c8}
+.choice .muted{font-size:22px}
+.choice.more{border-top:2px solid #f0f0f5;margin-top:10px;padding-top:8px;font-size:26px}
+.choice .seal{transform:scale(1.32)}
+#agent.focus{background:#e3e1ff;color:#4035ba;box-shadow:inset 0 0 0 2px #8880fc}
+.meter{padding:9px 12px 5px;font-size:24px;letter-spacing:-.75px;height:57px;border-bottom:1px solid #eeeef5;gap:13px}
+.meter code{font-size:24px}
+.meter svg{color:#108865;font-size:26px}
+.meter .muted{color:#505161;font-size:24px}
+.proposal{background:#f5f5fc;border-radius:19px;padding:17px 23px;margin-top:19px}
+.proposal .question{font-size:29px;font-weight:550;gap:13px}
+.proposal .question code{font-size:23px;color:#5144b7}
+.actions{margin-top:11px;color:#535460;font-size:26px;gap:24px}
+.actions b{background:#544ad8;color:white;padding:12px 31px;border-radius:13px;font-weight:550}
+.done .meter{height:54px;padding-top:6px}
+.outcome{margin-top:16px}
+.outcome b{font-size:39px;letter-spacing:-1.6px;font-weight:600}
+.tests{gap:39px;margin-top:12px;color:#137354}
+.tests .row{gap:12px;font-size:30px}
+.crowd{display:grid;grid-template-columns:repeat(20,18px);gap:24px;margin-bottom:50px}
+.crowd i{height:18px;border-radius:50%}
+.shoppers h1{font-size:145px;letter-spacing:-6px}
+.shoppers h2{font:600 98px Bricolage;letter-spacing:-3.3px}
+.offer{margin:15px 0 65px;padding:19px 50px 19px 23px;border-radius:28px;box-shadow:0 16px 48px -22px #24175930,0 0 0 2px #ffffffb0;background:#ffffffdc;font-size:34px;letter-spacing:-1.1px}
+.offer img{width:95px;margin-right:-10px}
+.offer span{font-size:29px;color:#46465e;padding-left:35px;border-left:2px solid #d8d8e5;margin-left:25px}
+.providerPage{background:radial-gradient(ellipse at center,#fff 10%,#fffffff2 50%,#ffffff80)}
+.providerPage h1{font-size:100px;margin-bottom:12px}
+.grid{display:flex;gap:53px 0;flex-wrap:wrap;justify-content:center;max-width:1760px}
+figure{width:246px;display:flex;flex-direction:column;align-items:center;gap:21px}
+figure div{display:grid;place-items:center;width:142px;height:142px;border-radius:35px;background:#fff;box-shadow:0 19px 41px -16px #171a4e25,0 0 0 2px #211d4509}
+figure img{width:91px}
+figcaption{font-size:27px;font-weight:500;color:#232332;letter-spacing:-.9px}
+</style>
+<script>
+function extra(scene){
+ if(['Warning','Intro'].includes(scene))document.body.classList.add('night');
+ if(scene==='Warning'){
+   main.innerHTML=`<div class="center warning">
+    <div class="row fileMark"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-file-code-2"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" />  <path d="M14 2v4a2 2 0 0 0 2 2h4" />  <path d="m5 12-3 3 3 3" />  <path d="m9 18 3-3-3-3" /></svg> checkout.jmx</div>
+    <h1>A coding harness can be<br><strong>unreliable</strong> with JMX.</h1>
+    <div class="subline">One misplaced XML element can break the test plan.</div></div>`
+ }
+ if(scene==='Intro'){
+   main.innerHTML=`<div class="center promise">
+   <div class="diagram">
+    <div class="node root"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-folder-tree"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z" />  <path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z" />  <path d="M3 5a2 2 0 0 0 2 2h3" />  <path d="M3 3v13a2 2 0 0 0 2 2h3" /></svg></div>
+    <div class="wires"><i></i><i></i></div>
+    <div class="row children"><div class="node"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-globe"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <circle cx="12" cy="12" r="10" />  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />  <path d="M2 12h20" /></svg></div><div class="node focus"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-braces"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg></div><div class="node"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-shopping-cart"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <circle cx="8" cy="21" r="1" />  <circle cx="19" cy="21" r="1" />  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg></div></div>
+   </div>
+   <h1>What if AI could work<br><em>directly in JMeter?</em></h1></div>`
+ }
+ if(scene==='Agentic'){
+   main.innerHTML=`<div class="center transition"><p>Chat is old school.</p><h1><em>Let’s go agentic.</em></h1></div>`
+ }
+
+ if(['Harness','Install','Shoppers'].includes(scene))document.body.classList.add('night');
+ if(scene==='Harness'){
+  main.innerHTML=`<div class="center problem"><h1>The XML parsed. <em>Checkout failed.</em></h1>
+  <p class="intro">The harness moved the JSON Extractor under View product.</p>
+  <article class="diff"><div class="row dtop"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-file-code-2"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" />  <path d="M14 2v4a2 2 0 0 0 2 2h4" />  <path d="m5 12-3 3 3 3" />  <path d="m9 18 3-3-3-3" /></svg> checkout.jmx<div class="push"></div><div class="row parsed"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-circle-check"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <circle cx="12" cy="12" r="10" />  <path d="m9 12 2 2 4-4" /></svg> XML parsed</div></div>
+  <div class="row entry"><span class="post">POST</span> Create cart<div class="push"></div><code>id = 418</code></div>
+  <div class="row entry"><span>GET</span> View product<div class="push"></div><code>id = 417</code></div>
+  <div class="row entry bad"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-corner-down-right"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <polyline points="15 10 20 15 15 20" />  <path d="M4 4v7a4 4 0 0 0 4 4h12" /></svg> JSON Extractor<div class="push"></div><code>cartId = 417</code></div>
+  <div class="row failure"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-triangle-alert"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />  <path d="M12 9v4" />  <path d="M12 17h.01" /></svg> <code>POST /carts/417/items</code><div class="push"></div>404 · Cart not found</div></article></div>`
+ }
+ if(scene==='Install'){
+  main.innerHTML=`<div class="center install"><img class="introLogo" src="../feather-wand.png"><h1>Feather <em>Wand</em></h1>
+  <p>Agentic performance tasks for Apache JMeter.</p><div class="row command"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-chevron-right"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="m9 18 6-6-6-6" /></svg><code>curl -fsSL <span>https://jmeter.ai/install.sh</span> | sh</code></div><div class="freeIntro"><strong>Feather Wand Free</strong> · Start chatting without an API key.</div></div>`
+ }
+ if(scene==='Provider'){
+  document.body.classList.add('closeup','providerPick')
+  main.innerHTML=panel('Choose your <em>model.</em>',answer,'select')
+  document.querySelector('section').insertAdjacentHTML('beforeend',`<div class="menu">
+   <div class="row choice"><img src="marks/anthropic.svg"> Claude Sonnet<div class="push"></div><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-check"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M20 6 9 17l-5-5" /></svg></div>
+   <div class="row choice selected"><img src="marks/deepseek.svg">DeepSeek Flash</div>
+   <div class="row choice more"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-plus"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M5 12h14" />  <path d="M12 5v14" /></svg> Connect a provider</div></div>`);
+  const picked=document.querySelector('.choice.selected').getBoundingClientRect();
+  feather(picked.right-105,picked.top+58,-12)
+ }
+ if(scene==='Draft'){
+  main.innerHTML=panel('Give Agent a <em>task.</em>',answer,'draft')
+  document.body.classList.add('closeup','typing');
+  const go=document.querySelector('.go').getBoundingClientRect();
+  feather(go.left+44,go.top+44,-12)
+ }
+ if(scene==='Before'||scene==='Switch'){
+  main.innerHTML=panel('Switch to <em>Agent.</em>',answer,scene==='Before'?'ask':'switch')
+  document.body.classList.add('closeup');
+  const button=document.getElementById('agent');
+  
+  const r=button.getBoundingClientRect();
+  if(scene==='Before'){
+    feather(r.right+568,r.bottom+95,-25)
+  }else{
+    feather(r.right-16,r.bottom-23,-7)
+    document.body.classList.add('clicked')
+  }
+ }
+ const tool=(name,detail)=>`<div class="meter row"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-circle-check"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <circle cx="12" cy="12" r="10" />  <path d="m9 12 2 2 4-4" /></svg><code>${name}</code><div class="push"></div><span class="muted">${detail}</span></div>`;
+ if(scene==='Review'){
+  const content=`<div class="bubble"><code>@testplan</code> Fix the cart ID and test with two shoppers.</div>
+  ${tool('get_tree_state','Found Extract cartId under View product')}
+  ${tool('get_element_config','JSON Path · $.id')}
+  <div class="proposal"><div class="row question"><code>move_element</code>Move Extract cartId?</div>
+  <div class="row actions">View product <!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-move-right"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M18 8L22 12L18 16" />  <path d="M2 12H22" /></svg> Create cart <div class="push"></div>Deny <b id="allow">Allow</b></div></div>`
+  main.innerHTML=panel('Review the <em>change.</em>',content,'review');
+  const b=document.getElementById('allow').getBoundingClientRect();
+  feather(b.right-12,b.bottom-13,3)
+ }
+ if(scene==='Done'){
+  main.innerHTML=panel('Two shoppers. <em>Two carts.</em>',`<div class="done"><div class="bubble"><code>@testplan</code> Fix the cart ID and test with two shoppers.</div>
+  ${tool('move_element','Moved Extract cartId under Create cart')}
+  ${tool('run_test','2 shoppers · 6 requests')}
+  ${tool('get_test_results','6 passed · 0 errors')}
+  <div class="outcome"><b>Each shopper has their own cart.</b>
+  <div class="row tests"><div class="row"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-circle-check"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <circle cx="12" cy="12" r="10" />  <path d="m9 12 2 2 4-4" /></svg> <code>/carts/418/items</code></div><div class="row"><!-- @license lucide-static v0.468.0 - ISC --><svg  class="lucide lucide-circle-check"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <circle cx="12" cy="12" r="10" />  <path d="m9 12 2 2 4-4" /></svg> <code>/carts/419/items</code></div></div></div></div>`,'done')
+  feather(1705,623,-7)
+ }
+ if(scene==='Shoppers'){
+  const dots=Array.from({length:100},(_,i)=>'<i style="background:hsl('+(188+5.6*(i%20))+'deg 90% '+(67+2*Math.floor(i/20))+'%)"></i>').join('');
+  main.innerHTML=`<div class="center shoppers"><div class="crowd">${dots}</div><h1>100 shoppers.</h1><h2>Can checkout <em>keep up?</em></h2></div>`
+ }
+ if(scene==='Providers'){
+  const logos=[['marks/openai.svg','OpenAI'],['marks/anthropic.svg','Claude'],['marks/gemini.svg','Gemini'],['marks/deepseek.svg','DeepSeek'],['marks/grok.svg','Grok'],['marks/meta.svg','Meta Muse'],['marks/openrouter.svg','OpenRouter'],['marks/codex.svg','ChatGPT / Codex'],['marks/claudecode.svg','Claude Code'],['marks/opencode.svg','OpenCode'],['marks/ollama.svg','Ollama'],['marks/apple.svg','Apple on-device'],['marks/bedrock.svg','AWS Bedrock']];
+  main.innerHTML=`<div class="center providerPage"><h1>Choose your <em>AI provider.</em></h1><div class="row offer">${logo}<b>Feather Wand Free</b><span>25 chat messages a month · One guided Agent demo · No API key</span></div><div class="grid">${logos.map(([src,name])=>'<figure><div><img src="'+src+'"></div><figcaption>'+name+'</figcaption></figure>').join('')}</div></div>`
+ }
+}
+</script>
+<style>
+.warning h1 {font-size:140px;letter-spacing:-4.5px;line-height:1.04}
+.warning .fileMark {font:500 32px Plex;color:#c1c4dc;margin-bottom:59px}
+.fileMark svg {color:#a29aff;font-size:41px}
+.warning strong {font-weight:700;position:relative;background:linear-gradient(90deg,#ffbd83,#ffa198 45%,#ff8fac);background-clip:text;color:transparent}
+.warning strong:after {content:'';position:absolute;left:-.01em;right:-.02em;bottom:1px;height:11px;border-radius:100% 8% 60% 18%;background:linear-gradient(90deg,#ffba80,#fc8299);transform:rotate(-1deg)}
+.warning .subline {margin-top:65px;font-size:43px;color:#d4d5e5;letter-spacing:-1.35px}
+.promise h1 {font-size:127px;letter-spacing:-4px;line-height:1.03}
+.diagram {position:relative;width:690px;height:378px;margin-bottom:52px}
+.node {width:125px;height:125px;display:grid;place-items:center;color:#cebfff;font-size:62px;background:linear-gradient(145deg,#262740,#1e1e33);border:2px solid #ffffff2b;border-radius:35px}
+.root {margin:0 auto;color:#92caff}
+.children {position:absolute;left:0;bottom:0;width:100%;justify-content:space-between}
+.wires {position:absolute;top:125px;width:100%;height:128px}
+.wires:after {content:'';position:absolute;left:calc(50% - 2px);top:0;width:4px;bottom:0;background:linear-gradient(#82b7ff,#b8a1ff)}
+.wires i {position:absolute;top:50%;left:61px;right:50%;height:50%;border-radius:30px 0 0;border:3px solid #7477a3;border-width:3px 0 0 3px}
+.wires i+i {left:50%;right:61px;transform:scaleX(-1)}
+.node.focus {background:linear-gradient(130deg,#2597ef,#6548e9 66%,#9f43c9);color:white;box-shadow:0 5px 62px #5f68e777}
+.install .freeIntro {margin-top:41px;color:#cbd0e4;font-size:31px}
+.install .freeIntro strong {color:white;font-weight:600}
+.install .command {margin-top:63px}
+.transition {background:radial-gradient(ellipse at center,#fff 13%,#ffffffe3 51%,#fffcff30)}
+.transition p {font:500 79px Geist;letter-spacing:-4px;color:#474957;margin-bottom:10px}
+.transition h1 {font:800 188px/1.2 Bricolage;letter-spacing:-6px}
+.transition em {padding-bottom:.1em}
+.closeup .app {transform:scale(1.54);transform-origin:top left;border:none;display:block}
+.closeup section {height:778px;width:1040px}
+.closeup .conversation {visibility:hidden}
+.closeup .app {top:228px;left:159px;width:1040px;height:375px;clip-path:none;box-shadow:0 39px 99px -31px #23145441}
+.closeup .app header,.closeup aside,.closeup .conversation {display:none}
+.closeup section {height:375px}
+.closeup .app {top:317px}
+.closeup h1 {padding-top:94px}
+.closeup .draft {bottom:93px;box-shadow:0 8px 32px #6666cc14,inset 0 0 0 2px #ada8ff}
+.typing .draft .placeholder {color:#262734}
+.closeup .placeholder code {color:#4f41c3;background:#f3f1ff;padding:5px 9px;border-radius:11px}
+.closeup .controls {margin-top:47px}
+.closeup footer {bottom:27px}
+.closeup .toggle .on {background:#fff;box-shadow:0 3px 12px #4139c42b,0 0 0 2px #9993e5}
+.closeup #feather {width:202px;margin:-31px 0 0 -8px}
+</style>
+
+<style>
+.clicked #agent {position:relative}
+.clicked #agent:after {content:'';position:absolute;right:-19px;bottom:-16px;width:55px;height:55px;border-radius:50%;border:2px solid #7164fd80;box-shadow:0 0 0 6px #7366ee10}
+</style><style>.providerPick .menu{bottom:83px;left:40px;width:564px}.providerPick .choice{height:64px}</style>
+<script src="opening.js"></script>

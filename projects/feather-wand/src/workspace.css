@@ -1,0 +1,202 @@
+.ink {
+  background: linear-gradient(105deg, #066bec, #5242dc 52%, #ab24ac);
+  color: transparent;
+  background-clip: text;
+  padding: 0 0.05em 0.06em;
+}
+.jm {
+  position: absolute;
+  left: 120px;
+  top: 214px;
+  width: 1680px;
+  height: 780px;
+  letter-spacing: -0.5px;
+  font: 29px Inter;
+  color: var(--text);
+  --accent: #485dd6;
+  --text: #182032;
+  --body: white;
+  --field: #fbfcff;
+  --edge: #c9d2e0;
+  --tree: #f4f6fb;
+  --sub: #596679;
+  --green: #148249;
+  --blue: #1276c6;
+  --gold: #b67903;
+  --selection: #dfedff;
+}
+.jm.classic {
+  font-family: Arial;
+  --body: #eee;
+  --tree: white;
+  --field: white;
+  --text: #1d1d1d;
+  --edge: #b1b1b1;
+  --accent: #505050;
+  --selection: #c4d8ed;
+}
+.jm.night {
+  --accent: #8794ff;
+  --text: #e8eaf2;
+  --body: #1b1f28;
+  --tree: #141820;
+  --field: #151921;
+  --edge: #424b5d;
+  --sub: #abb4c8;
+  --green: #7edda8;
+  --gold: #ffce81;
+  --blue: #7abfff;
+  --selection: #1b3955;
+}
+.jm.mint {
+  --accent: #7edda8;
+  --selection: #153c37;
+}
+.jm * {
+  box-sizing: border-box;
+}
+.surface {
+  background: var(--body);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow:
+    0 32px 72px #15244730,
+    0 5px 12px #251d4e0f;
+  position: absolute;
+  inset: 0;
+}
+.row,
+.menu,
+.toolbar,
+.treeItem,
+.field,
+.setting,
+.resultRow {
+  display: flex;
+  align-items: center;
+}
+.menu,
+.toolbar {
+  height: 68px;
+  border-bottom: 1.6px solid var(--edge);
+  padding: 0 26px;
+  gap: 32px;
+}
+.menuTools {
+  display: flex;
+  position: absolute;
+  right: 10px;
+  gap: 0;
+}
+.menuTools > div {
+  width: 64px;
+  display: grid;
+  place-items: center;
+  height: 50px;
+  border-radius: 10px;
+}
+.toolbar {
+  gap: 0;
+  padding-left: 23px;
+}
+.toolbar i {
+  margin: 0 11px;
+}
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+}
+.jm .classic-icon {
+  filter: grayscale(0.3);
+}
+.field {
+  height: 54px;
+  border: 2px solid var(--edge);
+  border-radius: 10px;
+  padding: 0 17px;
+  gap: 13px;
+  background: var(--field);
+}
+.classic .field,
+.classic .box {
+  border-radius: 2px;
+}
+.tree {
+  width: 490px;
+  background: var(--tree);
+  padding-top: 18px;
+  flex-shrink: 0;
+  height: 100%;
+  border-right: 2px solid var(--edge);
+}
+.treeItem {
+  height: 60px;
+  gap: 14px;
+  position: relative;
+  white-space: nowrap;
+}
+.editor {
+  flex: 1;
+  padding: 26px 38px;
+}
+.box {
+  border: 2px solid var(--edge);
+  border-radius: 13px;
+  padding: 29px 24px 18px;
+  position: relative;
+}
+.box .legend {
+  position: absolute;
+  top: -21px;
+  left: 15px;
+  padding: 0 9px;
+  background: var(--body);
+  color: var(--accent);
+  font-weight: 600;
+}
+.dialog {
+  position: absolute;
+  width: 864px;
+  height: 716px;
+  top: 32px;
+  left: 408px;
+  border: 2px solid var(--edge);
+  border-radius: 28px;
+  box-shadow: 0 36px 96px #020615b0;
+  background: var(--body);
+  padding: 25px 38px;
+}
+.setting {
+  height: 65px;
+}
+.setting > span {
+  width: 235px;
+  flex-shrink: 0;
+}
+.setting > .field {
+  flex: 1;
+  justify-content: space-between;
+  height: 50px;
+}
+.results {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 256px;
+  border-top: 2px solid var(--edge);
+  background: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+.resultRow {
+  height: 50px;
+  border-top: 1.5px solid var(--edge);
+  padding: 0 36px;
+}
+.resultRow > span {
+  width: 14%;
+  text-align: center;
+}
+.resultRow > span:first-child {
+  width: 24%;
+  text-align: left;
+}

@@ -1,0 +1,204 @@
+.milestone * {
+  box-sizing: border-box;
+}
+.milestone {
+  font: 500 48px Geist;
+  color: #f8f9ff;
+  letter-spacing: -1.7px;
+}
+.milestone {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.milestone.dark {
+  background:
+    radial-gradient(ellipse 61% 62% at 6% 108%, #123766, transparent),
+    radial-gradient(ellipse 60% 69% at 91% 111%, #42275d, transparent),
+    radial-gradient(ellipse 40% 47% at 52% 40%, #16192d, transparent), #0c0d16;
+}
+.milestone.light {
+  background: white;
+  color: #131526;
+}
+.milestone .brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 600;
+  font-size: 64px;
+  letter-spacing: -3px;
+}
+.milestone .brand img {
+  width: 136px;
+  height: 136px;
+  filter: drop-shadow(0 9px 22px #35229e2b);
+}
+.milestone h1 {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin: 24px 0 68px;
+  font: 700 148px/1.22 Bricolage;
+  letter-spacing: -5px;
+  gap: 34px;
+}
+.milestone b {
+  font-size: 237px;
+  letter-spacing: 0px;
+  padding: 0 12px 0 0;
+  line-height: 1.2;
+  font-weight: 700;
+}
+.milestone b,
+.milestone .site {
+  color: transparent;
+  background-image: linear-gradient(
+    108deg,
+    #62d6ff 3%,
+    #91b7ff 30%,
+    #b5a6ff 61%,
+    #f4b8ee 96%
+  );
+  background-clip: text;
+}
+.milestone .terminal {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 42px 63px;
+  border-radius: 28px;
+  border: 2px solid #ffffff2e;
+  box-shadow: 0 18px 65px #01021624;
+  background: linear-gradient(115deg, #ffffff0e, #ffffff08);
+  font: 500 48px IBMPlexMono;
+  letter-spacing: -1px;
+}
+.milestone .terminal:before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  margin: 0 8px 0 0;
+  border: solid #a7aeff;
+  border-width: 4px 4px 0 0;
+  transform: rotate(45deg);
+}
+.milestone .also {
+  font-weight: 400;
+  color: #c1c6dd;
+  margin-top: 50px;
+  letter-spacing: -1.4px;
+  font-size: 46px;
+}
+.milestone strong {
+  font-weight: 600;
+  color: white;
+}
+.milestone.light b,
+.milestone .site {
+  background-image: linear-gradient(
+    110deg,
+    #0373ec,
+    #4a4de4 43%,
+    #872abe 77%,
+    #b22596
+  );
+}
+.milestone.light h1 {
+  margin: 0 0 18px;
+}
+.milestone.light .brand {
+  font-size: 63px;
+  gap: 4px;
+  letter-spacing: -3px;
+  font-weight: 500;
+}
+.milestone.light .brand img {
+  margin-right: 15px;
+  width: 124px;
+  height: 124px;
+}
+.milestone .site {
+  font-weight: 600;
+  margin-left: 10px;
+}
+.milestone.light .also {
+  color: #494e6e;
+  margin-top: 76px;
+  margin-bottom: 27px;
+}
+.milestone.light strong {
+  color: #17192a;
+}
+.milestone .plugin {
+  width: 1160px;
+  border-radius: 33px;
+  box-shadow:
+    0 18px 57px -20px #3746773d,
+    0 1px 2px #41476a0d;
+  background: #ffffffdd;
+  border: 2px solid #e1e6f2;
+  padding: 0 43px;
+  font-size: 40px;
+  letter-spacing: -1.1px;
+}
+.milestone .field,
+.milestone .entry {
+  display: flex;
+  align-items: center;
+  gap: 29px;
+  height: 117px;
+}
+.milestone .field {
+  border-bottom: 2px solid #e6e9f5;
+  font-size: 39px;
+  font-weight: 400;
+}
+.milestone .field i {
+  width: 31px;
+  height: 31px;
+  border: 4px solid #707793;
+  border-radius: 50%;
+  position: relative;
+  margin: 0 6px 5px 3px;
+}
+.milestone .field i:after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 27px;
+  width: 18px;
+  height: 4px;
+  background: #707793;
+  transform: rotate(45deg);
+  border-radius: 4px;
+}
+.milestone .field span {
+  color: #161721;
+}
+.milestone .field .cursor {
+  border-right: 3px solid #535fe9;
+  line-height: 1.15;
+  padding-right: 4px;
+}
+.milestone .entry i {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 3px solid #abb4cc;
+}
+.milestone .entry.checked i {
+  border-color: #485dd6;
+  background: #485dd6;
+}
+.milestone .entry.checked i:before {
+  content: "";
+  width: 18px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 0 4px 4px;
+  transform: translateY(-2px) rotate(-45deg);
+}
