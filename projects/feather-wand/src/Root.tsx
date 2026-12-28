@@ -5,9 +5,11 @@ import { FeatherOutro } from "./Feather";
 import { FullDemo } from "./FullDemo";
 import { ChatLaunch } from "./ChatLaunch";
 import { MotionStudies } from "./motion-studies/MotionStudies";
+import { MotionLabComposition } from "./motion-lab/MotionLab";
 
 export const RemotionRoot = () => (
   <>
+    <MotionLabComposition />
     <Composition
       id="MotionStudies"
       component={MotionStudies}

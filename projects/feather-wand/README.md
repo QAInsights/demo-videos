@@ -7,6 +7,26 @@ npm ci
 npm run dev
 ```
 
+## MotionLab · 28 seconds
+
+Open **MotionLab** in Studio to compare seven four-second effects at 1920 × 1080, 60 fps. Edit the [shot list](src/motion-lab/MotionLab.tsx) to swap the file cards, logos, timings or before-and-after values. The 48 kHz stereo FLAC combines music and cues for this shot order.
+
+| Start frame | Effect |
+| ---: | --- |
+| 0 | Glide zoom with an ink trail |
+| 240 | Snap zoom with fading dots |
+| 480 | Follow zoom with a light trail |
+| 720 | File fan |
+| 960 | Provider orbit |
+| 1200 | Result cascade |
+| 1440 | Metric flip |
+
+To reuse the camera and trails in another Remotion project, copy [Camera.tsx](src/motion-lab/Camera.tsx) and [motion.ts](src/motion-lab/motion.ts) together. Wrap the content, pointer and `PointerTrail` in one `Zoom`. Pass the same frame-to-position function to the pointer and trail as in [SendStudy](src/motion-lab/SendStudy.tsx).
+
+```sh
+npx remotion render MotionLab out/MotionLab.mp4 --crf=14 --audio-bitrate=320k --image-format=jpeg --jpeg-quality=97
+```
+
 ## MotionStudies · 18.5 seconds
 
 Open **MotionStudies** in Studio for the approved five-shot animation at 1920 × 1080, 60 fps. Edit the overlapping sequences in [MotionStudies.tsx](src/motion-studies/MotionStudies.tsx). The illustrated Chat reply uses [360 measured checkout times](src/motion-studies/timings.json) in milliseconds. All 120 samples above 200 ms were Add to cart requests.
