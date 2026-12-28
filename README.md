@@ -2,6 +2,8 @@
 
 A collection of independent product videos. Each folder in `projects/` owns its source, brand assets, audio, dependencies and rendering instructions.
 
+Track the [reusable video kit](TODO.md) and check [asset sources and licenses](LICENSES.md).
+
 ## Start a project
 
 1. Create `projects/<product-name>/` and copy [BRIEF.md](BRIEF.md) into it. A brief is enough for the first storyboard. Git tracks the folder once it contains a file.
