@@ -120,6 +120,7 @@ const previews: Record<
   {
     component: ComponentType;
     schema: z.ZodObject;
+    defaults?: Record<string, unknown>;
     minFrames?: (props: Record<string, unknown>) => number;
   }
 > = {
@@ -323,10 +324,11 @@ const previews: Record<
     component: (props) => (
       <Stage>
         <BigNumber label="" start={-tokens.duration.slow * 2} />
-        <Callout {...props} point={{ x: 0.5, y: 0.38 }} />
+        <Callout {...props} />
       </Stage>
     ),
     schema: CalloutSchema,
+    defaults: { point: { x: 0.5, y: 0.38 } },
   },
   Caption: {
     component: (props) => (
@@ -434,7 +436,7 @@ function added(schema: z.ZodObject, props: Record<string, unknown>) {
 
 export function Previews() {
   return Object.entries(previews).flatMap(
-    ([id, { component, schema, minFrames }]) => {
+    ([id, { component, schema, defaults, minFrames }]) => {
       const frames = framesOf(id);
       return Object.entries(layouts).map(([layout, size]) => (
         <Composition
@@ -451,7 +453,7 @@ export function Previews() {
               minFrames?.(props) ?? 0,
             ),
           })}
-          defaultProps={schema.parse({})}
+          defaultProps={schema.parse(defaults ?? {})}
         />
       ));
     },
