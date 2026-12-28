@@ -64,6 +64,10 @@ const previews: Record<
       </Stage>
     ),
     schema: EndCardSchema,
+    minFrames: (props) => {
+      const { start, copyAt } = EndCardSchema.parse(props);
+      return start + copyAt + tokens.duration.slow;
+    },
   },
   RiseIn: {
     component: (props) => (
@@ -105,6 +109,15 @@ const previews: Record<
   },
 };
 
+const timing = z.object({
+  start: z.number().default(0),
+  duration: z.number().optional(),
+});
+const end = (props: Record<string, unknown>, frames: number) => {
+  const { start, duration = frames } = timing.parse(props);
+  return start + duration;
+};
+
 export function Previews() {
   return Object.entries(previews).flatMap(
     ([id, { component, schema, minFrames }]) => {
@@ -122,7 +135,11 @@ export function Previews() {
           component={component}
           schema={schema}
           calculateMetadata={({ props }) => ({
-            durationInFrames: Math.max(frames, minFrames?.(props) ?? 0),
+            durationInFrames: Math.max(
+              frames,
+              end(props, frames),
+              minFrames?.(props) ?? 0,
+            ),
           })}
           defaultProps={schema.parse({})}
         />
