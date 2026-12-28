@@ -39,6 +39,57 @@ const rise = (elapsed: number) => {
   return { opacity: amount, translate: "0 " + (1 - amount) * 35 + "px" };
 };
 
+const InstallCommand = ({ elapsed }: { elapsed: number }) => (
+  <div className="terminal" style={rise(elapsed)}>
+    <span>
+      curl -fsSL{" "}
+      <span className="installer-url">https://jmeter.ai/install.sh</span> | sh
+    </span>
+  </div>
+);
+
+const ChatInstallCard = ({
+  tagline,
+  offer,
+}: {
+  tagline: string;
+  offer: string;
+}) => {
+  const t = useSeconds();
+  return (
+    <AbsoluteFill className="milestone dark chat-install">
+      <Img src={staticFile("feather-wand.png")} />
+      <div className="wordmark">
+        Feather <span>Wand</span>
+      </div>
+      <div className="tagline" style={rise(t)}>
+        {tagline}
+      </div>
+      <InstallCommand elapsed={t - 0.17} />
+      <div className="free" style={rise(t - 0.39)}>
+        <strong>Feather Wand Free</strong> · {offer}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const ChatInstall = Interactive.create({
+  Component: ChatInstallCard,
+  layout: "absolute-fill",
+  schema: {
+    tagline: {
+      type: "string",
+      default: "Agentic performance tasks for Apache JMeter.",
+      description: "Product tagline",
+    },
+    offer: {
+      type: "string",
+      default: "Start chatting without an API key.",
+      description: "Feather Wand Free message",
+    },
+  },
+});
+
 const Milestone = ({
   downloads,
   search,
@@ -80,11 +131,7 @@ const Milestone = ({
       >
         <b>{downloads}</b> downloads
       </h1>
-      {!search && (
-        <div className="terminal" style={rise(t - 0.46)}>
-          curl -fsSL https://jmeter.ai/install.sh | sh
-        </div>
-      )}
+      {!search && <InstallCommand elapsed={t - 0.46} />}
       <div className="also" style={rise(t - (search ? 0.24 : 0.65))}>
         Also available in <strong>JMeter Plugins Manager</strong>
       </div>
