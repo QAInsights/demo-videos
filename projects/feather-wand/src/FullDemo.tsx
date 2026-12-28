@@ -11,16 +11,21 @@ import {
 } from "remotion";
 import { DemoInstall } from "./Milestone";
 
-type SceneWindow = Window & { frame: (seconds: number) => void };
+type Feature = { label: string; icon: string; progress: number };
+type SceneWindow = Window & {
+  frame: (seconds: number, feature?: Feature) => void;
+};
 
 // The original launch film uses two independent HTML documents. Keep their
 // CSS and element IDs isolated and drive their animation clocks from Studio.
 export const Storyboard = ({
   page,
   sourceFrame,
+  feature,
 }: {
   page: "opening" | "checkout";
   sourceFrame: number;
+  feature?: Feature;
 }) => {
   const iframe = useRef<HTMLIFrameElement>(null);
   const frame = useCurrentFrame();
@@ -40,7 +45,7 @@ export const Storyboard = ({
       const doc = scene.document;
       await Promise.all(Array.from(doc.fonts, (font) => font.load()));
       if (!pending) return;
-      scene.frame((sourceFrame + frame) / fps);
+      scene.frame((sourceFrame + frame) / fps, feature);
       await Promise.all(Array.from(doc.images, (image) => image.decode()));
       finish();
     };
@@ -66,6 +71,7 @@ export const Storyboard = ({
     fps,
     page,
     sourceFrame,
+    feature,
     delayRender,
     continueRender,
     cancelRender,

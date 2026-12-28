@@ -461,21 +461,32 @@ function drawScene(index, t) {
     const [label, icon] = labels[k],
       frac = (elapsed - cues[k]) / (cues[k + 1] - cues[k]);
     $("symbol").innerHTML = icon;
-    $("singleTitle").innerHTML = "<em>" + label + "</em>";
-    $("singleTitle").style.fontSize =
-      (label.length > 21 ? 104 : label.length > 15 ? 119 : 135) + "px";
-    const a = out(frac * 3.7),
-      e = smooth((frac - 0.86) / 0.14);
-    anim(
-      "singleTitle",
-      0.8 + 0.2 * a - 0.15 * e,
-      0,
-      0.92 + 0.08 * a + 0.024 * frac,
-    );
-    anim("symbol", a, -22 * (1 - a), 0.77 + 0.23 * a);
-    $("oneLine").style.transform = "scaleX(" + (0.34 + 0.66 * a) + ")";
+    drawCard(label, frac);
   }
 }
+
+function drawCard(label, frac, scroll = false) {
+  const title = document.createElement("em");
+  title.textContent = label;
+  $("singleTitle").replaceChildren(title);
+  $("singleTitle").style.fontSize =
+    (label.length > 21 ? 104 : label.length > 15 ? 119 : 135) + "px";
+  const a = out(frac * 3.7);
+  const e = smooth((frac - 0.86) / 0.14);
+  const offset = scroll ? 1 - a - e : 0;
+  anim(
+    "singleTitle",
+    scroll ? 1 - 0.62 * Math.abs(offset) : 0.8 + 0.2 * a - 0.15 * e,
+    offset * 72,
+    0.92 + 0.08 * a + 0.024 * frac,
+  );
+  anim("symbol", a, -22 * (1 - a), 0.77 + 0.23 * a);
+  $("oneLine").style.transform = "scaleX(" + (0.34 + 0.66 * a) + ")";
+}
+
+// The VS Code reel combines the original card symbols with the UI's Lucide icons.
+const cardIcons = document.createElement("template");
+cardIcons.innerHTML = labels.map(([, icon]) => icon).join("");
 
 function logoScene(name, t, duration) {
   show(name, true);
@@ -503,7 +514,7 @@ function logoScene(name, t, duration) {
       );
     });
 }
-function frame(t) {
+function frame(t, feature) {
   // Reset the finale when seeking backwards in Studio.
   airborne.style.visibility = t >= 79.2 ? "visible" : "hidden";
   $("theater").style.opacity = 1;
@@ -523,6 +534,18 @@ function frame(t) {
     ...sceneNames,
   ])
     show(key, false);
+  if (feature) {
+    show("theater", true);
+    show("cards", true);
+    $("theater").classList.remove("night");
+    const selector = ".lucide-" + CSS.escape(feature.icon);
+    const icon =
+      cardIcons.content.querySelector(selector) ??
+      document.querySelector(selector);
+    if (!icon) throw new Error("Unknown card icon: " + feature.icon);
+    $("symbol").replaceChildren(icon.cloneNode(true));
+    return drawCard(feature.label, feature.progress, true);
+  }
   if (t >= 64.5 && t < 68) return logoScene("providers", t - 64.5, 3.5);
   if (t >= 68 && t < 70.5) return logoScene("connections", t - 68, 2.5);
   if (t >= 70.5) t -= 6;

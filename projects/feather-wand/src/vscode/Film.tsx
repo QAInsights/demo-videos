@@ -8,7 +8,8 @@ import {
 } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import { Audio } from "@remotion/media";
-import { drift } from "../../../../shared/motion/src/example/drift";
+import { FeatherLanding } from "../Feather";
+import { progress, visible, useSeconds } from "../motion";
 import { vscode } from "../../../../shared/motion/content/product.json";
 import { phase, settle } from "../motion-lab/motion";
 import {
@@ -25,7 +26,7 @@ import {
 import { Marketplace, Plans, Integrations, Grafana } from "./Setup";
 import { RecordCheckout } from "./RecordCheckout";
 import { Diagnose, Routes, Run } from "./Checkout";
-import { featureFrames, Features, headlineInk } from "./Features";
+import { featureFrames, Features } from "./Features";
 
 const asset = (file: string) => staticFile("vscode/generated/" + file);
 
@@ -37,26 +38,31 @@ function Intro() {
       <Mark
         file={feather}
         x={947}
-        y={236}
-        size={279}
+        y={207}
+        size={244}
         style={{
           rotate: (1 - enter) * -53 + "deg",
           translate: (enter - 1) * 200 + "px " + (enter - 1) * 120 + "px",
           scale: 0.75 + 0.25 * enter,
         }}
       />
-      <Lift from={3}>
-        <Label x={960} y={459} size={135} center font={title}>
-          Feather Wand for VS Code
+      <Lift from={2}>
+        <Label x={960} y={372} size={66} center color={grape}>
+          {vscode.intro}
         </Label>
       </Lift>
-      <Lift from={14}>
-        <Label x={960} y={616} size={56} center>
+      <Lift from={10}>
+        <Label x={960} y={510} size={135} center font={title}>
+          {vscode.title}
+        </Label>
+      </Lift>
+      <Lift from={23}>
+        <Label x={960} y={684} size={56} center>
           A JMeter checkout test keeps failing.
         </Label>
       </Lift>
       <Lift from={33}>
-        <Label x={960} y={779} size={79} color={grape} center font={title}>
+        <Label x={960} y={813} size={79} color={grape} center font={title}>
           Why do both shoppers use cart 42?
         </Label>
       </Lift>
@@ -65,7 +71,7 @@ function Intro() {
 }
 function Downloads() {
   const f = useCurrentFrame();
-  const count = Math.round(vscode.downloadsK * phase(f, 0, 42, settle));
+  const count = Math.round(vscode.downloads * phase(f, 0, 42, settle));
   return (
     <>
       <Label
@@ -74,9 +80,9 @@ function Downloads() {
         size={364}
         font={title}
         center
-        style={{ ...headlineInk, fontVariantNumeric: "tabular-nums" }}
+        style={{ fontVariantNumeric: "tabular-nums" }}
       >
-        {count}K+
+        <span className="ink">{count}</span>
       </Label>
       <Lift from={10}>
         <Label x={960} y={669} size={78} center font={title}>
@@ -103,51 +109,32 @@ function Downloads() {
 }
 
 function Landing() {
-  const f = useCurrentFrame();
-  // The last beat of FeatherDrift lands at 2.85 seconds.
-  const chime = phase(f, 162, 171) * (1 - phase(f, 171, 200));
+  const t = useSeconds();
   return (
-    <>
-      <Mark
-        file={feather}
-        x={944}
-        y={243}
-        size={300}
-        style={{ transformOrigin: "53% 48%", transform: drift(f / 60) }}
-      />
-      <Lift from={6}>
-        <Label x={960} y={433} size={57} center>
-          Feather Wand for VS Code
-        </Label>
-      </Lift>
-      <Lift from={14}>
-        <Label
-          x={960}
-          y={592}
-          size={218}
-          center
-          font={title}
-          style={{ ...headlineInk, scale: 1 + chime * 0.035 }}
-        >
-          {vscode.website}
-        </Label>
-      </Lift>
-      <Lift from={29}>
-        <Label x={960} y={810} size={52} center>
+    <FeatherLanding
+      t={t}
+      brand={vscode.title}
+      website={vscode.website}
+      tilt={visible(t, 0, 2.25)}
+      reveal={progress(t, 2.25, 0.54)}
+      site={progress(t, 2.32, 0.58)}
+    >
+      <Lift from={153}>
+        <Label x={960} y={831} size={48} center>
           {vscode.install}
         </Label>
-        <Label x={960} y={895} size={42} color="#454659" center>
+        <Label x={960} y={910} size={39} color="#454659" center>
           {vscode.also}
         </Label>
       </Lift>
-    </>
+    </FeatherLanding>
   );
 }
 
 const overview = 2700 + featureFrames;
 const downloads = overview + 840;
 const landing = downloads + 180;
-export const checkoutFrames = landing + 300;
+export const checkoutFrames = landing + 315;
 
 const shots = [
   { from: 0, view: <Intro />, name: "Cart 42" },
@@ -166,7 +153,7 @@ const shots = [
     name: "Grafana setup",
     grid: true,
   },
-  { from: downloads, view: <Downloads />, name: "23K+ downloads" },
+  { from: downloads, view: <Downloads />, name: "Plugin downloads" },
   { from: landing, view: <Landing />, name: "JMeter.AI" },
 ];
 

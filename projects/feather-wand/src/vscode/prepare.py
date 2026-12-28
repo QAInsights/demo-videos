@@ -32,18 +32,20 @@ def read(path):
 
 
 words = json.loads((MOTION / 'content/product.json').read_text())['vscode']['features']
-overview = 2700 + len(words) * 30
+feature_frames = 24
+overview = 2700 + len(words) * feature_frames
 grafana = overview + 540
 downloads = grafana + 300
 ending = downloads + 180
 
 # Pull the rhythm back during the diagnosis and open space for the final chime.
-music = read(SOUNDS / 'music_drop_90.wav')[:(ending + 300) * SAMPLES]
+landing = read(PROJECT / 'public/Landing.wav')
+music = read(SOUNDS / 'music_drop_90.wav')[:ending * SAMPLES + len(landing)]
 frames = np.arange(len(music)) / SAMPLES
 gain = np.interp(frames,
     [0, 165, 190, 1410, 1460, 1630, 1680, 2090, 2190, 2380, 2475, 2490, 2660, 2740,
-     overview, ending - 15, ending + 20, ending + 135, ending + 160, ending + 230],
-    [.46, .48, .50, .49, .31, .35, .28, .30, .43, .44, .16, .54, .51, .54, .46, .50, .27, .20, .06, 0])
+     overview, ending - 30, ending, ending + 15],
+    [.46, .48, .50, .49, .31, .35, .28, .30, .43, .44, .16, .54, .51, .54, .46, .50, .28, 0])
 mix = music * gain[:, None]
 
 
@@ -77,10 +79,10 @@ type_text(grafana + 24, 'http://localhost:3000', 2)
 type_text(grafana + 74, '•' * 16, 2)
 for click in [260, 482, 618, 828, 924, 1102, 1293, 1373, 1980, 2191, 2448, grafana - 30]:
     cue(click, 'mouse_crisp_01', .55)
-for change in [180, 540, 750, 1650, 2310, 2700, overview, overview + 300, downloads, ending]:
+for change in [180, 540, 750, 1650, 2310, 2700, overview, overview + 300, downloads]:
     cue(change - 9, 'whoosh_short_01', .24)
-for beat in range(2700, overview, 30):
-    cue(beat + 3, 'ui_tick_02' if beat % 60 == 0 else 'ui_tick_03', .18)
+for index, beat in enumerate(range(2700, overview, feature_frames)):
+    cue(beat + 3, 'ui_tick_02' if index % 2 == 0 else 'ui_tick_03', .16)
 for frame, name, level in [
     (0, 'magic_shimmer', .33), (33, 'ui_response', .35),
     (356, 'ui_pop', .33), (490, 'ui_toggle', .36), (690, 'key_enter', .55),
@@ -99,8 +101,6 @@ for frame, name, level in [
     cue(frame, name + '_01', level)
 cue(2519, 'ui_tick_02', .3, -.65)
 cue(2526, 'ui_tick_03', .3, .65)
-drift = subprocess.check_output(['ffmpeg','-v','error','-i', MOTION / 'public/drift.flac',
-                                 '-ar','48000','-ac','2','-f','f32le','-'])
-landing = np.frombuffer(drift, '<f4').reshape(-1, 2)
-mix[ending*SAMPLES:] += landing * .34
+# Crossfade into the Agent demo's 315-frame descent and chime.
+mix[ending*SAMPLES:] += landing * .63
 wavfile.write(TARGET / 'mix.wav', RATE, np.rint(mix / np.max(abs(mix)) * 30000).astype('<i2'))
