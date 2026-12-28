@@ -319,7 +319,6 @@ function SignOff() {
       <EndCard copyAt={88} sound={false}>
         <LogoReveal size={d.compact ? 130 : 168} start={impactFrame - d.slow} />
       </EndCard>
-      <LandingSound />
     </Frame>
   );
 }
@@ -386,6 +385,10 @@ export function Gallery() {
             </Sequence>
           }
         />
+      </Sequence>
+      {/* Outside the fade, which mounts SignOff too late for the opening swish. */}
+      <Sequence from={cut - d.exit} layout="none">
+        <LandingSound />
       </Sequence>
       <Label />
     </Canvas>
