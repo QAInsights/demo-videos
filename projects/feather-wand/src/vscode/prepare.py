@@ -12,6 +12,9 @@ PROJECT = Path(__file__).resolve().parents[2]
 SHARED = PROJECT.parents[1] / 'shared'
 MOTION = SHARED / 'motion'
 SOUNDS = SHARED / 'audio/v2/renders'
+sys.path.insert(0, str(SHARED))
+from audio.v2.compose import note, place
+
 TARGET = PROJECT / 'public/vscode/generated'
 TARGET.mkdir(exist_ok=True)
 RATE = 48000
@@ -20,7 +23,7 @@ SAMPLES = RATE // 60
 subprocess.run([sys.executable, MOTION / 'scripts/fonts.py'], check=True)
 for font in ['CabinetGrotesk-Extrabold.woff2', 'Switzer-Medium.woff2', 'CommitMono-Regular.otf']:
     shutil.copy(MOTION / 'public/fonts' / font, TARGET)
-if not (SOUNDS / 'music_drop_90.wav').exists():
+if not all((SOUNDS / name).exists() for name in ('music_drop_90.wav', 'music_calm_loop.wav')):
     subprocess.run([sys.executable, SOUNDS.parent / 'compose.py'], check=True)
 
 
@@ -37,15 +40,17 @@ overview = 2700 + len(words) * feature_frames
 grafana = overview + 540
 downloads = grafana + 300
 ending = downloads + 180
+chime = ending + 135
 
-# Pull the rhythm back during the diagnosis and open space for the final chime.
+# Let the card melody take over the beat, then ease out the drums under the feather.
 landing = read(PROJECT / 'public/Landing.wav')
 music = read(SOUNDS / 'music_drop_90.wav')[:ending * SAMPLES + len(landing)]
 frames = np.arange(len(music)) / SAMPLES
 gain = np.interp(frames,
-    [0, 165, 190, 1410, 1460, 1630, 1680, 2090, 2190, 2380, 2475, 2490, 2660, 2740,
-     overview, ending - 30, ending, ending + 15],
-    [.46, .48, .50, .49, .31, .35, .28, .30, .43, .44, .16, .54, .51, .54, .46, .50, .28, 0])
+    [0, 165, 190, 1410, 1460, 1630, 1680, 2090, 2190, 2380, 2475, 2490, 2660, 2700,
+     overview - 18, overview + 12, downloads, ending - 45, ending, chime - 30, chime + 28],
+    [.46, .48, .50, .49, .31, .35, .28, .30, .43, .44, .16, .54, .51, .22,
+     .22, .46, .50, .43, .34, .23, 0])
 mix = music * gain[:, None]
 
 
@@ -79,10 +84,27 @@ type_text(grafana + 24, 'http://localhost:3000', 2)
 type_text(grafana + 74, '•' * 16, 2)
 for click in [260, 482, 618, 828, 924, 1102, 1293, 1373, 1980, 2191, 2448, grafana - 30]:
     cue(click, 'mouse_crisp_01', .55)
-for change in [180, 540, 750, 1650, 2310, 2700, overview, overview + 300, downloads]:
+for change in [180, 540, 750, 1650, 2310, overview + 300, downloads]:
     cue(change - 9, 'whoosh_short_01', .24)
+
+# Two four-note phrases at the scroll's 150 BPM, using the score's bell and bass.
+melody = [293.66, 369.99, 440, 587.33, 493.88, 329.63, 440, 554.37]
+cue(2700 - 22, 'whoosh_reverse_01', .40, -.3)
 for index, beat in enumerate(range(2700, overview, feature_frames)):
-    cue(beat + 3, 'ui_tick_02' if index % 2 == 0 else 'ui_tick_03', .16)
+    pitch = melody[index % len(melody)]
+    at = (beat + 2) / 60
+    pan = .36 * np.sin(index * np.pi / 2)
+    bell = note(pitch, 1.6, attack=.012, decay=.21, brightness=.14)
+    place(mix, bell, at, .088, pan)
+    place(mix, bell, at + .2, .022, -pan)
+    if index % 2 == 0:
+        place(mix, note(73.42, .8, decay=.12), at, .14)
+    if index % 4:
+        cue(beat - 4, 'whoosh_short_01', .22, -pan)
+    else:
+        cue(beat - 10, 'whoosh_soft_01', .34, pan)
+cue(overview - 12, 'whoosh_medium_01', .35)
+cue(overview, 'magic_glass_01', .085)
 for frame, name, level in [
     (0, 'magic_shimmer', .33), (33, 'ui_response', .35),
     (356, 'ui_pop', .33), (490, 'ui_toggle', .36), (690, 'key_enter', .55),
@@ -101,6 +123,14 @@ for frame, name, level in [
     cue(frame, name + '_01', level)
 cue(2519, 'ui_tick_02', .3, -.65)
 cue(2526, 'ui_tick_03', .3, .65)
-# Crossfade into the Agent demo's 315-frame descent and chime.
-mix[ending*SAMPLES:] += landing * .63
+# Let the quieter arrangement resolve to D major on the feather's downbeat.
+calm = read(SOUNDS / 'music_calm_loop.wav')
+resolution = calm[12*RATE:]
+fade = np.interp(np.arange(len(resolution)) / RATE, [0, .012, .12, 1, 2.7], [0, .18, .25, .21, 0])
+place(mix, resolution * fade[:, None], chime / 60)
+cue(chime - 180, 'ambience_pad_01', .32)
+landing_gain = np.interp(frames[ending*SAMPLES:],
+                         [ending, ending + 75, chime - 6, chime, chime + 60],
+                         [0, .31, .35, .21, .29])
+mix[ending*SAMPLES:] += landing * landing_gain[:, None]
 wavfile.write(TARGET / 'mix.wav', RATE, np.rint(mix / np.max(abs(mix)) * 30000).astype('<i2'))
