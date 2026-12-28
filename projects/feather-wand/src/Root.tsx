@@ -13,7 +13,7 @@ export const RemotionRoot = () => (
       width={1920}
       height={1080}
       fps={60}
-      durationInFrames={2685}
+      durationInFrames={2115}
     />
     <Composition
       id="EnhancedUI"

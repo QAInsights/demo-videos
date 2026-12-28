@@ -85,7 +85,7 @@ const chatHeader = `
     <div class="ch-id">
       ${ic("sidebar", "mut")}
       <img class="ch-mark" src="${logo}">
-      <div class="ch-title"><b>Feather Wand</b><span>JMeter Agent · v4.2.0</span></div>
+      <div class="ch-title"><b>Feather Wand</b><span>JMeter Agent</span></div>
     </div>
     <div class="ch-actions">
       <span class="rec"><i></i>Record</span>
@@ -99,7 +99,7 @@ const useCases = [
   ["globe", "Build a load test from a URL", "Generate a ready-to-run plan from any endpoint"],
   ["workflow", "Record a browser flow", "Capture a real user journey into HTTP samplers"],
   ["circlecheck", "Review my plan", "Find bottlenecks, missing assertions, and issues"],
-  ["chart", "Design a workload", "Calculate threads, ramp-up, and pacing for an SLA"],
+  ["chart", "Design a workload", "Calculate threads, ramp-up and pacing"],
 ];
 const welcome = `
   <div class="welcome">
@@ -112,15 +112,27 @@ const welcome = `
     </div>
   </div>`;
 
-const composer = ({ text = "", placeholder = "Ask about your test plan…", model = "Claude Sonnet", mk = "anthropic", typing = false } = {}) => `
+const escapeText = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const fileChip = `<span class="file-chip">${ic("clip")}checkout.jtl · 40.5 KB · smart</span>`;
+const composer = ({
+  text = "",
+  placeholder = "Ask about your test plan…",
+  model = "GPT Terra",
+  mk = "openai",
+  effort = "High",
+  typing = false,
+  attached = false,
+} = {}) => `
   <div class="composer ${typing ? "typing" : ""}">
-    <div class="c-input">${text ? `<span class="c-text">${text}</span><span class="caret"></span>` : `<span class="c-ph">${placeholder}</span>`}</div>
+    ${attached ? fileChip : ""}
+    <div class="c-input">${text ? `<span class="c-text">${escapeText(text)}</span><span class="caret"></span>` : `<span class="c-ph">${placeholder}</span>`}</div>
     <div class="c-controls">
       ${ic("clip", "mut")}${ic("at", "mut")}
       <span class="seg"><span class="on">${ic("chat")}Chat</span><span class="off">${ic("bot")}Agent</span></span>
       <span class="ro">Read only</span>
       <span class="push"></span>
       <span class="model">${mark(mk)}${model}${ic("chev")}</span>
+      <span class="model effort">Thinking ${effort}${ic("chev")}</span>
       <span class="send">${ic("up")}</span>
     </div>
   </div>`;
@@ -145,7 +157,7 @@ const jmeterTree = `
 const scenes = [];
 
 scenes.push({
-  title: "Cold open", time: "0:00 - 0:03", beat: "Launch",
+  title: "Cold open", time: "0:00 - 0:02", beat: "Launch",
   motion: "The quill, wordmark and tagline are fixed from frame one. The Chat mode pill fades in on the chime.",
   html: `
   <div class="stage night">
@@ -160,7 +172,7 @@ scenes.push({
 });
 
 scenes.push({
-  title: "Open Chat", time: "0:03 - 0:06.4", beat: "Launch",
+  title: "Open Chat", time: "0:02 - 0:03.8", beat: "Launch",
   motion: "The feather enters from the lower right and taps the wand in JMeter. Chat slides in from the right.",
   html: `
   <div class="stage light">
@@ -171,7 +183,7 @@ scenes.push({
       <div class="chat">
         ${chatHeader}
         <div class="ch-body">${welcome}</div>
-        ${composer({ model: "GPT-5.1", mk: "openai" })}
+        ${composer({ model: "Claude Sonnet", mk: "anthropic", effort: "Medium" })}
       </div>
     </div>
     <img class="feather" src="${logo}" style="left:642px;top:150px;transform:rotate(-14deg)">
@@ -179,8 +191,8 @@ scenes.push({
 });
 
 scenes.push({
-  title: "Pick a model", time: "0:06.4 - 0:09.5", beat: "Model",
-  motion: "The camera closes in on the composer. The feather opens the model picker and selects Claude Sonnet.",
+  title: "Pick a model", time: "0:03.8 - 0:05.45", beat: "Model",
+  motion: "The camera closes in on the composer. The feather opens the model picker and selects GPT Terra.",
   html: `
   <div class="stage light">
     <img class="paper" src="${paper}">
@@ -189,13 +201,13 @@ scenes.push({
       <div class="chat wide">
         ${chatHeader}
         <div class="ch-body dim">${welcome}</div>
-        ${composer({ model: "Claude Sonnet" })}
+        ${composer({ effort: "Medium" })}
         <div class="picker">
           <div class="pk-search">${ic("search")}<span>Search models and providers</span></div>
           <div class="pk-sec">Pinned</div>
-          <div class="pk-row sel">${ic("star", "pin fill")} ${mark("anthropic")}<div class="pk-name"><b>Claude Sonnet</b><span>Anthropic · tools</span></div>${ic("check", "grn")}</div>
+          <div class="pk-row sel">${ic("star", "pin fill")} ${mark("openai")}<div class="pk-name"><b>GPT Terra</b><span>OpenAI · tools</span></div>${ic("check", "grn")}</div>
           <div class="pk-sec">Recent</div>
-          <div class="pk-row">${ic("star", "pin")} ${mark("openai")}<div class="pk-name"><b>GPT-5.1</b><span>OpenAI · tools</span></div></div>
+          <div class="pk-row">${ic("star", "pin")} ${mark("anthropic")}<div class="pk-name"><b>Claude Sonnet</b><span>Anthropic · tools</span></div></div>
           <div class="pk-row">${ic("star", "pin")} ${mark("gemini")}<div class="pk-name"><b>Gemini Pro</b><span>Google · tools</span></div></div>
           <div class="pk-sec">Featured</div>
           <div class="pk-row">${ic("star", "pin")} ${mark("deepseek")}<div class="pk-name"><b>DeepSeek</b><span>DeepSeek · tools</span></div></div>
@@ -203,12 +215,35 @@ scenes.push({
         </div>
       </div>
     </div>
-    <img class="feather" src="${logo}" style="left:760px;top:560px;transform:rotate(-10deg)">
+    <img class="feather" src="${logo}" style="left:740px;top:310px;transform:rotate(-10deg)">
   </div>`,
 });
 
 scenes.push({
-  title: "Ask in plain English", time: "0:09.5 - 0:13.4", beat: "Prompt",
+  title: "Set thinking effort", time: "0:05.45 - 0:06.98", beat: "Thinking",
+  motion: "The feather opens Thinking Medium and chooses High.",
+  html: `
+  <div class="stage light">
+    <img class="paper" src="${paper}">
+    ${head("Set your", "thinking effort.")}
+    <div class="app zoom">
+      <div class="chat wide">
+        ${chatHeader}
+        <div class="ch-body dim">${welcome}</div>
+        ${composer()}
+        <div class="effort-menu">
+          <b>Thinking effort</b>
+          <div><i></i>Low</div><div><i></i>Medium</div>
+          <div class="selected"><i></i>High${ic("check")}</div>
+        </div>
+      </div>
+    </div>
+    <img class="feather" src="${logo}" style="left:1418px;top:756px;transform:rotate(-10deg)">
+  </div>`,
+});
+
+scenes.push({
+  title: "Ask in plain English", time: "0:06.98 - 0:09.05", beat: "Prompt",
   motion: "The prompt appears one character per keystroke. The feather taps Send and the prompt moves into the transcript.",
   html: `
   <div class="stage light">
@@ -226,18 +261,17 @@ scenes.push({
 });
 
 scenes.push({
-  title: "A ready-to-run snippet", time: "0:13.4 - 0:21", beat: "Output",
+  title: "A ready-to-run snippet", time: "0:09.05 - 0:12.3", beat: "Output",
   motion: "Chat streams a Groovy JSR223 PreProcessor, followed by three suggested questions.",
   html: `
   <div class="stage light">
     <img class="paper" src="${paper}">
-    ${head("Ask in English.", "Get Groovy.")}
-    <div class="app">
-      ${jmeterTree}
-      <div class="chat">
+    ${head("Get", "Groovy.")}
+    <div class="app zoom">
+      <div class="chat wide">
         ${chatHeader}
         <div class="ch-body talk">
-          <div class="bubble">${cues.prompt.text}</div>
+          <div class="bubble">${escapeText(cues.prompt.text)}</div>
           <div class="resp">
             <img src="${logo}">
             <div class="resp-b">
@@ -263,7 +297,57 @@ vars.put(<span class="s">"signature"</span>, mac.doFinal(body).encodeHex().toStr
 });
 
 scenes.push({
-  title: "Make it yours", time: "0:21 - 0:27.5", beat: "Settings",
+  title: "Attach JMeter results", time: "0:12.3 - 0:15.2", beat: "Attachment",
+  motion: "The feather drops checkout.jtl into Chat. A smart attachment chip appears above the follow-up prompt.",
+  html: `
+  <div class="stage light">
+    <img class="paper" src="${paper}">
+    ${head("Attach your", "JMeter results.")}
+    <div class="app zoom">
+      <div class="chat wide">
+        ${chatHeader}
+        <div class="ch-body talk dim"><div class="bubble">${escapeText(cues.prompt.text)}</div></div>
+        ${composer({ text: cues.followUp.text, typing: true, attached: true })}
+      </div>
+    </div>
+  </div>`,
+});
+
+scenes.push({
+  title: "Spot the slowest request", time: "0:15.2 - 0:19", beat: "Results",
+  motion: "Chat highlights Add to cart in the per-request breakdown of 360 samples.",
+  html: `
+  <div class="stage light">
+    <img class="paper" src="${paper}">
+    ${head("Spot the", "slowest request.")}
+    <div class="app zoom">
+      <div class="chat wide">
+        ${chatHeader}
+        <div class="ch-body talk">
+          <div class="bubble results-question">${fileChip}${escapeText(cues.followUp.text)}</div>
+          <div class="resp">
+            <img src="${logo}">
+            <div class="resp-b run-summary">
+              <p><b>Add to cart</b> was slowest. It averaged <b>218 ms</b> across 120 samples.</p>
+              <table>
+                <thead><tr><th>Request</th><th>Average</th><th>Max</th><th>Errors</th></tr></thead>
+                <tbody>
+                  <tr><td>Add to cart</td><td>218 ms</td><td>232 ms</td><td>0</td></tr>
+                  <tr><td>View product</td><td>45 ms</td><td>55 ms</td><td>0</td></tr>
+                  <tr><td>Create cart</td><td>26 ms</td><td>46 ms</td><td>0</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        ${composer({ placeholder: "Ask a follow-up…" })}
+      </div>
+    </div>
+  </div>`,
+});
+
+scenes.push({
+  title: "Make it yours", time: "0:19 - 0:22.5", beat: "Settings",
   motion: "The feather enables Response chime. The settings list scrolls to Spend limits and Privacy.",
   html: `
   <div class="stage light">
@@ -294,7 +378,7 @@ scenes.push({
 });
 
 scenes.push({
-  title: "Plug in your stack", time: "0:27.5 - 0:33.5", beat: "Connectors",
+  title: "Plug in your stack", time: "0:22.5 - 0:26.5", beat: "Connectors",
   motion: "The Grafana Cloud URL and masked token appear. Test connection starts the local MCP server.",
   html: `
   <div class="stage light">
@@ -315,9 +399,9 @@ scenes.push({
           <label>Command or URL</label>
           <div class="field mono">uvx mcp-grafana</div>
           <label>Grafana URL</label>
-          <div class="field mono">${cues.url.text}</div>
+          <div class="field mono">${escapeText(cues.url.text)}</div>
           <label>Service account token</label>
-          <div class="field mono">${cues.token.text}</div>
+          <div class="field mono">${escapeText(cues.token.text)}</div>
           <div class="cn-foot">
             <div class="cn-test">${ic("circlecheck", "grn")}Server started</div>
             <span class="push"></span><span class="cta">Test connection</span>
@@ -329,7 +413,7 @@ scenes.push({
 });
 
 scenes.push({
-  title: "Choose your provider", time: "0:33.5 - 0:39.5", beat: "Providers",
+  title: "Choose your provider", time: "0:26.5 - 0:30", beat: "Providers",
   motion: "Feather Wand Free appears above two fixed rows of provider logos. The rows fade in together with their labels.",
   html: `
   <div class="stage light provider">
@@ -349,7 +433,7 @@ scenes.push({
 });
 
 scenes.push({
-  title: "Landing", time: "0:39.5 - 0:44.75", beat: "Outro",
+  title: "Landing", time: "0:30 - 0:35.25", beat: "Outro",
   motion: "The feather drifts down and lands on the chime. Feather Wand and JMeter.AI appear below it.",
   html: `
   <div class="stage light landing">
@@ -476,6 +560,7 @@ code{font:500 .9em Plex;color:#4641b7}
 .model .mark{font-size:30px}
 .model .ic{font-size:22px;color:#9aa0b4}
 .send{width:52px;height:52px;border-radius:50%;background:#22232c;color:#fff;display:grid;place-items:center;font-size:27px}
+${readFileSync(join(root, "src/chatControls.css"), "utf8")}
 /* transcript */
 .ch-body.talk{display:flex;flex-direction:column;gap:14px;padding:20px 36px}
 .bubble{align-self:flex-end;max-width:820px;background:#f1f1fc;border-radius:24px 24px 7px 24px;padding:12px 22px;font-size:26px;line-height:1.4}
@@ -593,15 +678,13 @@ const body = `
   </div>
   <div class="meta-line">
     <span class="tag"><b>1920×1080</b> · 60 fps</span>
-    <span class="tag">Runtime <b>0:44.75</b></span>
+    <span class="tag">Runtime <b>0:35.25</b></span>
     <span class="tag">Tone <b>big, bold, Apple-like</b></span>
     <span class="tag">Score <b>Touch</b> + landing chime</span>
     <span class="tag">Type <b>Bricolage</b> / Geist / Plex</span>
   </div>
   <div class="flow">
-    <span><i>1</i>Launch</span><span><i>2</i>Open Chat</span><span><i>3</i>Pick model</span>
-    <span><i>4</i>Prompt</span><span><i>5</i>Output</span><span><i>6</i>Settings</span>
-    <span><i>7</i>Connectors</span><span><i>8</i>Providers</span><span><i>9</i>Landing</span>
+    ${scenes.map((scene, index) => `<span><i>${index + 1}</i>${scene.title}</span>`).join("")}
   </div>
   ${scenes.map((s, i) => `
   <section class="scene">
@@ -612,7 +695,7 @@ const body = `
       <span class="scene-beat">${s.beat}</span>
     </div>
     <p class="scene-note">${s.motion}</p>
-    <div class="frame">${s.html}</div>
+    <div class="frame cl">${s.html}</div>
   </section>`).join("")}
   <div class="foot">
     Each frame represents a scene from ChatLaunch at 1920×1080, scaled to fit.

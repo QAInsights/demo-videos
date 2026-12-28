@@ -13,6 +13,7 @@ import { FeatherOutro, Pointer, type Gesture } from "./Feather";
 import { progress, useSeconds, visible } from "./motion";
 import cues from "./chatCues.json";
 import "./chatlaunch.css";
+import "./chatControls.css";
 
 // ---- icons (Lucide-style strokes, matching the approved storyboard) --------
 const P: Record<string, ReactNode> = {
@@ -272,8 +273,8 @@ const Dip = ({
       background: "#fff",
       pointerEvents: "none",
       opacity:
-        (start ? 1 - progress(t, 0, 0.28) : 0) +
-        (end ? progress(t, dur - 0.28, 0.28) : 0),
+        (start ? 1 - progress(t, 0, 0.16) : 0) +
+        (end ? progress(t, dur - 0.16, 0.16) : 0),
     }}
   />
 );
@@ -408,7 +409,7 @@ const ChatHeader = () => (
       <Img className="ch-mark" src={staticFile("feather-wand.png")} />
       <div className="ch-title">
         <b>Feather Wand</b>
-        <span>JMeter Agent · v4.2.0</span>
+        <span>JMeter Agent</span>
       </div>
     </div>
     <div className="ch-actions">
@@ -429,7 +430,7 @@ const useCases: [string, string, string][] = [
   ["globe", "Build a load test from a URL", "Generate a ready-to-run plan from any endpoint"],
   ["workflow", "Record a browser flow", "Capture a real user journey into HTTP samplers"],
   ["circlecheck", "Review my plan", "Find bottlenecks, missing assertions, and issues"],
-  ["chart", "Design a workload", "Calculate threads, ramp-up, and pacing for an SLA"],
+  ["chart", "Design a workload", "Calculate threads, ramp-up and pacing"],
 ];
 const Welcome = ({ t }: { t: number }) => (
   <div className="welcome">
@@ -464,41 +465,65 @@ type TypingCue = typeof cues.prompt;
 
 function typedText(cue: TypingCue, frame: number) {
   const next = cue.frames.findIndex((key) => key > frame);
-  return next < 0 ? cue.text : cue.text.slice(0, next);
+  return next < 0 ? cue.text : cue.text.slice(0, cue.offsets[next]);
 }
 
 const TypingSound = ({ cue }: { cue: TypingCue }) => (
-  <Sfx file={cue.file} at={cue.frames[0] / cues.fps} volume={0.76} />
+  <Sfx file={cue.file} at={cue.frames[0] / cues.fps} volume={0.8} />
+);
+
+const FileChip = ({ pending = false }: { pending?: boolean }) => (
+  <span className="file-chip">
+    <Ic n="clip" />
+    checkout.jtl · 40.5 KB · smart
+    {pending && <Ic n="x" />}
+  </span>
+);
+
+const EffortMenu = ({ high, k }: { high: boolean; k: number }) => (
+  <div className="effort-menu" style={{ opacity: k, translate: "0 " + (1 - k) * 12 + "px" }}>
+    <b>Thinking effort</b>
+    {["Low", "Medium", "High"].map((level) => {
+      const active = level === (high ? "High" : "Medium");
+      return (
+        <div className={active ? "selected" : ""} key={level}>
+          <i />
+          {level}
+          {active && <Ic n="check" />}
+        </div>
+      );
+    })}
+  </div>
 );
 
 const Composer = ({
-  t,
   text,
   sendPress,
-  modelPress = 0,
-  modelName = "Claude Sonnet",
-  modelMark = "anthropic",
-  placeholder = "Ask about your test plan…",
+  modelPress,
+  terra,
+  high,
+  attached,
+  followUp,
 }: {
-  t: number;
   text: string;
-  sendPress: number; // 0..1 press animation
-  modelPress?: number;
-  modelName?: string;
-  modelMark?: string;
-  placeholder?: string;
+  sendPress: number;
+  modelPress: number;
+  terra: boolean;
+  high: boolean;
+  attached: boolean;
+  followUp: boolean;
 }) => {
-  const blink = Math.floor(t * 2.5) % 2 === 0;
   return (
     <div className={"composer " + (text ? "typing" : "")}>
+      {attached && <FileChip pending />}
       <div className="c-input">
         {text ? (
           <>
             <span className="c-text">{text}</span>
-            <span className="caret" style={{ opacity: blink ? 1 : 0 }} />
+            <span className="caret" />
           </>
         ) : (
-          <span className="c-ph">{placeholder}</span>
+          <span className="c-ph">{followUp ? "Ask a follow-up…" : "Ask about your test plan…"}</span>
         )}
       </div>
       <div className="c-controls">
@@ -520,8 +545,12 @@ const Composer = ({
           className="model"
           style={{ scale: 1 - 0.1 * Math.sin(Math.PI * modelPress) }}
         >
-          <Mark n={modelMark} />
-          {modelName}
+          <Mark n={terra ? "openai" : "anthropic"} />
+          {terra ? "GPT Terra" : "Claude Sonnet"}
+          <Ic n="chev" />
+        </span>
+        <span className="model effort">
+          Thinking {high ? "High" : "Medium"}
           <Ic n="chev" />
         </span>
         <span
@@ -563,20 +592,20 @@ const ModelPicker = ({
       style={{ scale: 1 - 0.025 * Math.sin(Math.PI * selectPulse) }}
     >
       <Ic n="star" cls="pin fill" />
-      <Mark n="anthropic" />
+      <Mark n="openai" />
       <div className="pk-name">
-        <b>Claude Sonnet</b>
-        <span>Anthropic · tools</span>
+        <b>GPT Terra</b>
+        <span>OpenAI · tools</span>
       </div>
       {checked && <Ic n="check" cls="grn" />}
     </div>
     <div className="pk-sec">Recent</div>
     <div className={"pk-row " + (!checked ? "sel" : "")}>
       <Ic n="star" cls="pin" />
-      <Mark n="openai" />
+      <Mark n="anthropic" />
       <div className="pk-name">
-        <b>GPT-5.1</b>
-        <span>OpenAI · tools</span>
+        <b>Claude Sonnet</b>
+        <span>Anthropic · tools</span>
       </div>
       {!checked && <Ic n="check" cls="grn" />}
     </div>
@@ -634,11 +663,15 @@ const chips = ["Add the secret variable", "Sign only POST calls", "Explain the M
 const Transcript = ({ t }: { t: number }) => {
   // t is seconds since the user message was sent.
   const bubble = progress(t, 0, 0.35);
-  const think = visible(t, 0.28, 1.15, 0.22);
-  const prose = progress(t, 1.15, 0.42);
+  const think = visible(t, 0.1, 0.58, 0.14);
+  const prose = progress(t, 0.58, 0.2);
   const glow = 0.5 + 0.5 * Math.sin(t * 2.8);
+  const dim = progress(t, 3.18, 0.28);
   return (
-    <div className="ch-body talk">
+    <div
+      className="ch-body talk"
+      style={{ opacity: 1 - 0.76 * dim, filter: `blur(${3 * dim}px)` }}
+    >
       <div
         className="bubble"
         style={{ opacity: bubble, translate: "0 " + (1 - bubble) * 20 + "px" }}
@@ -677,7 +710,7 @@ const Transcript = ({ t }: { t: number }) => {
               </div>
               <pre>
                 {codeLines.map((l, i) => {
-                  const k = progress(t, 1.55 + i * 0.22, 0.28);
+                  const k = progress(t, 0.74 + i * 0.095, 0.17);
                   return (
                     <div
                       key={i}
@@ -691,7 +724,7 @@ const Transcript = ({ t }: { t: number }) => {
             </div>
             <div className="chips">
               {chips.map((c, i) => {
-                const k = progress(t, 3.55 + i * 0.12, 0.3);
+                const k = progress(t, 1.48 + i * 0.07, 0.18);
                 return (
                   <span
                     key={c}
@@ -709,7 +742,39 @@ const Transcript = ({ t }: { t: number }) => {
   );
 };
 
-// ---- scene 1: cold open (3.0s = 180 frames) -------------------------------
+// The smart digest of the 360-sample checkout run includes per-label means and maxima.
+const ResultsReply = ({ t }: { t: number }) => (
+  <div className="ch-body talk">
+    <div className="bubble results-question" style={{ opacity: progress(t, 0, 0.16) }}>
+      <FileChip />
+      {cues.followUp.text}
+    </div>
+    <div className="resp" style={{ opacity: progress(t, 0.28, 0.18) }}>
+      <Img src={staticFile("feather-wand.png")} />
+      <div className="resp-b run-summary">
+        <p><b>Add to cart</b> was slowest. It averaged <b>218 ms</b> across 120 samples.</p>
+        <table>
+          <thead>
+            <tr><th>Request</th><th>Average</th><th>Max</th><th>Errors</th></tr>
+          </thead>
+          <tbody>
+            <tr style={{ opacity: progress(t, 0.5, 0.15) }}>
+              <td>Add to cart</td><td>218 ms</td><td>232 ms</td><td>0</td>
+            </tr>
+            <tr style={{ opacity: progress(t, 0.62, 0.15) }}>
+              <td>View product</td><td>45 ms</td><td>55 ms</td><td>0</td>
+            </tr>
+            <tr style={{ opacity: progress(t, 0.74, 0.15) }}>
+              <td>Create cart</td><td>26 ms</td><td>46 ms</td><td>0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+);
+
+// ---- cold open -----------------------------------------------------------
 const ColdOpen = () => {
   const t = useSeconds();
   return (
@@ -725,103 +790,132 @@ const ColdOpen = () => {
           </div>
         </div>
       </div>
-      <Dip t={t} dur={3} start={false} />
+      <Dip t={t} dur={2} start={false} />
     </AbsoluteFill>
   );
 };
 
-// ---- scenes 2-5: the continuous product segment (18.0s = 1080 frames) -----
-// 1. Tap the Feather Wand icon in JMeter's menu bar -> launches the Chat panel
-// 2. Tap the model pill -> opens ModelPicker -> tap Claude Sonnet -> selects it
-// 3. Type prompt -> tap Send -> streams Groovy JSR223 reply
+// ---- chat, reasoning controls and two read-only examples ------------------
 const productGestures: Gesture[] = [
-  { start: 0.38, source: [1860, 1090], target: [643, 222], tap: 1.25, bend: -90, leave: 1.65 },
-  { start: 3.85, source: [1860, 1090], target: [1432, 961], tap: 4.45, bend: 45, leave: 4.75 },
-  { start: 4.75, source: [1432, 961], target: [760, 421], tap: 5.55, bend: -55, leave: 6.08 },
-  { start: 9.65, source: [1860, 1090], target: [1556, 961], tap: 10.25, bend: 35, leave: 10.65 },
+  { start: 0.13, source: [1860, 1080], target: [643, 222], tap: 0.75, bend: -90, leave: 1.08 },
+  { start: 1.78, source: [1860, 1090], target: [1115, 961], tap: 2.25, bend: 45, leave: 2.5 },
+  { start: 2.5, source: [1115, 961], target: [740, 421], tap: 3, bend: -55, leave: 3.27 },
+  { start: 3.27, source: [740, 421], target: [1381, 961], tap: 3.8, bend: 70, leave: 4.04 },
+  { start: 4.04, source: [1381, 961], target: [1418, 878], tap: 4.5, bend: 32, leave: 4.85 },
+  { start: 6.48, source: [1860, 1090], target: [1556, 961], tap: 6.95, bend: 35, leave: 7.25 },
+  {
+    start: 10.4,
+    source: [1910, 570],
+    target: [665, 870],
+    tap: 11.1,
+    bend: -45,
+    leave: 11.42,
+    dragging: <span className="drag-file"><Ic n="chart" />checkout.jtl</span>,
+  },
+  { start: 12.65, source: [1860, 1090], target: [1556, 961], tap: 13.1, bend: 35, leave: 13.4 },
 ];
-const [wand, model, select, send] = productGestures;
-const sentAt = send.tap + 0.15;
+const [wand, model, select, effort, chooseHigh, send, drop, ask] = productGestures;
+const sentAt = send.tap + 0.1;
+const askedAt = ask.tap + 0.1;
 
 const ProductStage = () => {
   const t = useSeconds();
   const frame = useCurrentFrame();
   const wandPress = progress(t, wand.tap - 0.06, 0.23);
-  const fwOpen = progress(t, wand.tap, 0.55);
-  const closeup = progress(t, 3.4, 0.55);
+  const fwOpen = progress(t, wand.tap, 0.36);
+  const closeup = progress(t, 1.65, 0.42);
   const treeW = 560 * (1 - closeup);
   const appW = 1680 - 320 * closeup;
   const appLeft = 120 + 160 * closeup;
 
   const modelPress = progress(t, model.tap - 0.06, 0.23);
-  const pickerK = visible(t, model.tap, 6.5, 0.26);
+  const pickerK = visible(t, model.tap, 3.43, 0.17);
   const checked = t >= select.tap;
   const selectPulse = progress(t, select.tap - 0.06, 0.23);
-  const text = typedText(cues.prompt, frame);
-  const sendPress = progress(t, send.tap - 0.06, 0.23);
+  const effortK = visible(t, effort.tap, 4.88, 0.16);
+  const high = t >= chooseHigh.tap;
   const showTranscript = t >= sentAt;
-  const welcomeDim = 1 - 0.68 * progress(t, model.tap, 0.26);
-  const welcomeK = 1 - progress(t, send.tap, 0.15);
-  const slideIn = progress(t, 0.08, 0.45);
+  const showResults = t >= askedAt;
+  const attached = t >= drop.tap && !showResults;
+  const text = typedText(showTranscript ? cues.followUp : cues.prompt, frame);
+  const sendPress = progress(t, (showTranscript ? ask : send).tap - 0.06, 0.23);
+  const welcomeDim = 1 - 0.68 * progress(t, model.tap, 0.18);
+  const welcomeK = 1 - progress(t, send.tap, 0.1);
+  const slideIn = progress(t, 0.02, 0.28);
+  const focus = visible(t, 4.8, sentAt + 0.16, 0.25) + visible(t, 10.25, askedAt + 0.18, 0.26);
 
   return (
     <AbsoluteFill className="cl">
       <div className="stage light">
         <Img className="paper" src={staticFile("paper.jpg")} />
-        <Headline lead="Open" accent="Chat." k={visible(t, 0.15, 3.4, 0.24)} />
-        <Headline lead="Pick your" accent="model." k={visible(t, 3.4, 6.5, 0.24)} />
-        <Headline lead="Ask in" accent="plain English." k={visible(t, 6.5, sentAt, 0.24)} />
-        <Headline lead="Ask in English." accent="Get Groovy." k={visible(t, sentAt, 18.0, 0.24)} />
-        <div
-          className="app"
-          style={{
-            left: appLeft,
-            width: appW,
-            gridTemplateColumns: treeW + "px 1fr",
-            opacity: slideIn,
-            translate: (1 - slideIn) * 90 + "px 0",
-          }}
-        >
-          <div style={{ overflow: "hidden", opacity: Math.max(0, 1 - closeup * 1.35) }}>
-            <JMeterTree wandActive={t >= wand.tap} wandPress={wandPress} />
-          </div>
-          <div className="right-slot">
-            <div style={{ opacity: 1 - fwOpen * 0.6 }}>
-              <JMeterEditor />
+        <Headline lead="Open" accent="Chat." k={visible(t, 0.04, 1.8, 0.16)} />
+        <Headline lead="Pick your" accent="model." k={visible(t, 1.8, 3.45, 0.16)} />
+        <Headline lead="Set your" accent="thinking effort." k={visible(t, 3.45, 4.98, 0.16)} />
+        <Headline lead="Ask in" accent="plain English." k={visible(t, 4.98, sentAt, 0.16)} />
+        <Headline lead="Get" accent="Groovy." k={visible(t, sentAt, 10.3, 0.16)} />
+        <Headline lead="Attach your" accent="JMeter results." k={visible(t, 10.3, askedAt, 0.16)} />
+        <Headline lead="Spot the" accent="slowest request." k={visible(t, askedAt, 17, 0.16)} />
+        <AbsoluteFill style={{
+          scale: 1 + focus * 0.23,
+          transformOrigin: "960px 1020px",
+          maskImage: focus > 0
+            ? "linear-gradient(transparent " + (340 * focus) + "px, black " + (470 * focus) + "px)"
+            : undefined,
+        }}>
+          <div
+            className="app"
+            style={{
+              left: appLeft,
+              width: appW,
+              gridTemplateColumns: treeW + "px 1fr",
+              opacity: slideIn,
+              translate: (1 - slideIn) * 90 + "px 0",
+            }}
+          >
+            <div style={{ overflow: "hidden", opacity: Math.max(0, 1 - closeup * 1.35) }}>
+              <JMeterTree wandActive={t >= wand.tap} wandPress={wandPress} />
             </div>
-            {fwOpen > 0 && (
-              <div
-                className="chat"
-                style={{
-                  transform: "translateX(" + (1 - fwOpen) * 100 + "%)",
-                  opacity: Math.min(1, fwOpen * 1.6),
-                }}
-              >
-                <ChatHeader />
-                {showTranscript ? (
-                  <Transcript t={t - sentAt} />
-                ) : (
-                  <div className="ch-body" style={{ opacity: welcomeK * welcomeDim }}>
-                    <Welcome t={Math.max(0, t - wand.tap - 0.1)} />
-                  </div>
-                )}
-                <Composer
-                  t={t}
-                  text={showTranscript ? "" : text}
-                  sendPress={sendPress}
-                  modelPress={modelPress}
-                  modelName={checked ? "Claude Sonnet" : "GPT-5.1"}
-                  modelMark={checked ? "anthropic" : "openai"}
-                  placeholder={showTranscript ? "Ask a follow-up…" : "Ask about your test plan…"}
-                />
-                {pickerK > 0 && (
-                  <ModelPicker k={pickerK} checked={checked} selectPulse={selectPulse} />
-                )}
+            <div className="right-slot">
+              <div style={{ opacity: 1 - fwOpen * 0.6 }}>
+                <JMeterEditor />
               </div>
-            )}
+              {fwOpen > 0 && (
+                <div
+                  className="chat"
+                  style={{
+                    transform: "translateX(" + (1 - fwOpen) * 100 + "%)",
+                    opacity: Math.min(1, fwOpen * 1.6),
+                  }}
+                >
+                  <ChatHeader />
+                  {showResults ? (
+                    <ResultsReply t={t - askedAt} />
+                  ) : showTranscript ? (
+                    <Transcript t={t - sentAt} />
+                  ) : (
+                    <div className="ch-body" style={{ opacity: welcomeK * welcomeDim, filter: "blur(" + 2 * focus + "px)" }}>
+                      <Welcome t={Math.max(0, t - wand.tap) * 1.5} />
+                    </div>
+                  )}
+                  <Composer
+                    text={showResults ? "" : text}
+                    sendPress={sendPress}
+                    modelPress={modelPress}
+                    terra={checked}
+                    high={high}
+                    attached={attached}
+                    followUp={showTranscript}
+                  />
+                  {effortK > 0 && <EffortMenu high={high} k={effortK} />}
+                  {pickerK > 0 && (
+                    <ModelPicker k={pickerK} checked={checked} selectPulse={selectPulse} />
+                  )}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-        <Pointer gestures={productGestures} />
+          <Pointer gestures={productGestures} />
+        </AbsoluteFill>
       </div>
       {productGestures.map(({ tap }) => (
         <Sfx key={tap} file="tap.wav" at={tap} volume={0.87} />
@@ -829,12 +923,14 @@ const ProductStage = () => {
       <Sfx file="launch.wav" at={wand.tap} volume={0.57} />
       <TypingSound cue={cues.prompt} />
       <Sfx file="send.wav" at={sentAt} volume={0.64} />
-      <Dip t={t} dur={18} />
+      <TypingSound cue={cues.followUp} />
+      <Sfx file="send.wav" at={askedAt} volume={0.64} />
+      <Dip t={t} dur={17} />
     </AbsoluteFill>
   );
 };
 
-// ---- scene 6: rolling settings (6.5s = 390 frames) ------------------------
+// ---- scene 6: settings ------------------------
 const settingsRows: {
   ic: string;
   title: string;
@@ -853,7 +949,7 @@ const settingsRows: {
 ];
 
 const settingsGestures: Gesture[] = [
-  { start: 0.55, source: [1920, 1020], target: [1317, 806], tap: 1.35, bend: -50, leave: 1.85 },
+  { start: 0.24, source: [1920, 1020], target: [1317, 806], tap: 0.75, bend: -50, leave: 1.07 },
 ];
 
 const SettingsScene = () => {
@@ -862,7 +958,7 @@ const SettingsScene = () => {
   const toggleAt = settingsGestures[0].tap;
   const chimeK = progress(t, toggleAt, 0.16);
   const chimePulse = Math.sin(Math.PI * progress(t, toggleAt, 0.45));
-  const scrollAt = 1.95;
+  const scrollAt = 1.15;
   const elapsed = (useCurrentFrame() - scrollAt * cues.fps) / cues.scrollFrames;
   const rollK = (1 - Math.cos(Math.PI * Math.max(0, Math.min(1, elapsed)))) / 2;
   const scroll = rollK * 605;
@@ -975,14 +1071,14 @@ const SettingsScene = () => {
       <Sfx file="toggle.wav" at={toggleAt} volume={0.78} />
       <Sfx file="chime.wav" at={toggleAt + 5 / cues.fps} volume={0.72} />
       <Sfx file="scroll.wav" at={scrollAt} volume={0.7} />
-      <Dip t={t} dur={6.5} />
+      <Dip t={t} dur={3.5} />
     </AbsoluteFill>
   );
 };
 
-// ---- scene 7: connectors (6.0s = 360 frames) ------------------------------
+// ---- scene 7: connectors ------------------------------
 const connectorsGestures: Gesture[] = [
-  { start: 2.95, source: [1900, 998], target: [1406, 827], tap: 3.45, bend: 40, leave: 4.05 },
+  { start: 2.03, source: [1900, 998], target: [1406, 827], tap: 2.45, bend: 40, leave: 2.76 },
 ];
 const ConnectorsScene = () => {
   const t = useSeconds();
@@ -990,7 +1086,7 @@ const ConnectorsScene = () => {
   const frame = useCurrentFrame();
   const testAt = connectorsGestures[0].tap;
   const testPress = progress(t, testAt - 0.06, 0.23);
-  const startedAt = testAt + 0.6;
+  const startedAt = testAt + 0.35;
   const started = progress(t, startedAt, 0.22);
   return (
     <AbsoluteFill className="cl">
@@ -1079,12 +1175,12 @@ const ConnectorsScene = () => {
       <TypingSound cue={cues.token} />
       <Sfx file="tap.wav" at={testAt} volume={0.87} />
       <Sfx file="success.wav" at={startedAt} volume={0.58} />
-      <Dip t={t} dur={6} />
+      <Dip t={t} dur={4} />
     </AbsoluteFill>
   );
 };
 
-// ---- scene 8: provider wall (6.0s = 360 frames) ---------------------------
+// ---- scene 8: provider wall ---------------------------
 const providers: [string, string][] = [
   ["openai", "OpenAI"],
   ["anthropic", "Claude"],
@@ -1115,7 +1211,7 @@ const ProvidersScene = () => {
         </div>
         <div className="prov-grid">
           {providers.map(([mark, name], i) => (
-            <figure key={mark} style={{ opacity: progress(t, i < 7 ? 0.65 : 0.95, 0.36) }}>
+            <figure key={mark} style={{ opacity: progress(t, i < 7 ? 0.4 : 0.58, 0.25) }}>
               <div className="tile">
                 <Mark n={mark} />
               </div>
@@ -1124,40 +1220,40 @@ const ProvidersScene = () => {
           ))}
         </div>
       </div>
-      <Dip t={t} dur={6} />
+      <Dip t={t} dur={3.5} />
     </AbsoluteFill>
   );
 };
 
-// ---- root (44.75s = 2685 frames at 60 fps) --------------------------------
+// ---- root (35.25s = 2115 frames at 60 fps) --------------------------------
 const ChatLaunchFilm = () => {
   return (
     <AbsoluteFill className="cl">
       <Track name="Scenes">
-        <Sequence name="Cold open" durationInFrames={180}>
+        <Sequence name="Cold open" durationInFrames={120}>
           <ColdOpen />
         </Sequence>
-        <Sequence name="Chat, model, prompt and output" from={180} durationInFrames={1080}>
+        <Sequence name="Chat, thinking effort, Groovy and results" from={120} durationInFrames={1020}>
           <ProductStage />
         </Sequence>
-        <Sequence name="Settings" from={1260} durationInFrames={390}>
+        <Sequence name="Settings" from={1140} durationInFrames={210}>
           <SettingsScene />
         </Sequence>
-        <Sequence name="Connectors" from={1650} durationInFrames={360}>
+        <Sequence name="Connectors" from={1350} durationInFrames={240}>
           <ConnectorsScene />
         </Sequence>
-        <Sequence name="Providers" from={2010} durationInFrames={360}>
+        <Sequence name="Providers" from={1590} durationInFrames={210}>
           <ProvidersScene />
         </Sequence>
-        <Sequence name="Feather landing" from={2370} durationInFrames={315}>
+        <Sequence name="Feather landing" from={1800} durationInFrames={315}>
           <FeatherOutro brand="Feather Wand" website="JMeter.AI" />
         </Sequence>
       </Track>
-      {/* Music ends cleanly at 39.5s (frame 2370) so FeatherOutro's Landing.wav plays without clash */}
+      {/* Music ends cleanly at 30s (frame 1800) so FeatherOutro's Landing.wav plays without clash */}
       <Audio
         name="Touch · Chat"
         src={staticFile("TouchChat.wav")}
-        durationInFrames={2370}
+        durationInFrames={1800}
         volume={0.46}
       />
     </AbsoluteFill>

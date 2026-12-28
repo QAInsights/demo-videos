@@ -513,6 +513,7 @@
   color: #838397;
 }
 .cl .c-text {
+  white-space: pre;
   color: #262734;
 }
 .cl .caret {
@@ -520,7 +521,7 @@
   height: 34px;
   background: #535fe9;
   margin-left: 2px;
-  align-self: center;
+  margin-top: 4px;
 }
 .cl .c-controls {
   display: flex;

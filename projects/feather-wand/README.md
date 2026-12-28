@@ -36,20 +36,23 @@ npx remotion render FullDemo out/Full-Demo.mp4 --crf=14 --audio-bitrate=256k
 npx remotion render EnhancedUI out/Enhanced-UI.mp4 --crf=14 --audio-bitrate=256k
 ```
 
-## ChatLaunch · 44.75 seconds
+## ChatLaunch · 35.25 seconds
 
-Open **ChatLaunch** in Studio for the 44.75-second chat-mode launch film. It pairs a dedicated 39.5-second Touch arrangement in `TouchChat.wav` with frame-accurate UI sound effects in `public/sfx/` (tuned to D major to match `Landing.wav`), fading out cleanly before the 5.25-second Feather landing.
+Open **ChatLaunch** in Studio. The film uses a 30-second Touch arrangement in `TouchChat.wav`, frame-aligned effects in `public/sfx/` and a 5.25-second feather landing with its own audio.
 
-| Frames at 60 fps | Content |
+| Frames at 60 fps | Scene |
 | --- | --- |
-| 0–179 | Fixed Feather Wand logo and title, then Chat mode pill |
-| 180–1259 | Tap the wand to launch Feather Wand, pick Claude Sonnet, type prompt, Groovy reply with code card and follow-up chips |
-| 1260–1649 | Settings: toggle Response chime (with click + chime SFX) and smooth roll to Privacy |
-| 1650–2009 | Grafana Cloud URL, masked token and Test connection starting the local MCP server |
-| 2010–2369 | Two stationary rows of providers and the Feather Wand Free offer |
-| 2370–2684 | Feather landing with `Landing.wav` chime |
+| 0–119 | Fixed Feather Wand logo and title, then Chat mode pill |
+| 120–542 | Open Chat, switch from Claude Sonnet to GPT Terra, choose Thinking High and send a request |
+| 543–737 | Groovy JSR223 PreProcessor and follow-up suggestions |
+| 738–911 | Drop checkout.jtl into the composer and ask which request was slowest |
+| 912–1139 | Compare average and maximum elapsed times and errors by request |
+| 1140–1349 | Enable Response chime and scroll to Privacy |
+| 1350–1589 | Grafana Cloud URL, masked token and Test connection starting the local MCP server |
+| 1590–1799 | Two stationary rows of providers and the Feather Wand Free offer |
+| 1800–2114 | Feather landing with `Landing.wav` chime |
 
-The feather pointer taps the wand tile, the model pill, the Claude Sonnet row, the send button, the chime toggle and Test connection. Gesture targets in src/ChatLaunch.tsx use 1920 × 1080 stage coordinates; re-check them against a still if you move the window or restyle the chat.
+The model menu and Chat replies are animated examples. The attachment uses the smart summary of the same 360-sample mock-shop run as Last run. It gives per-request averages and maxima and an overall p95. Gesture targets in src/ChatLaunch.tsx use 1920 × 1080 stage coordinates before the camera zoom.
 
 ```sh
 npx remotion render ChatLaunch out/Chat-Launch.mp4 --crf=14 --audio-bitrate=256k

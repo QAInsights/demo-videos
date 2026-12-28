@@ -1,0 +1,124 @@
+/* Reasoning menu and file drop */
+.cl .effort {
+  justify-content: center;
+  width: 258px;
+  padding: 6px 0;
+  border-radius: 12px;
+  background: #f1f1fc;
+  color: #4641b7;
+}
+.cl .effort-menu {
+  position: absolute;
+  bottom: 114px;
+  right: 113px;
+  width: 316px;
+  border: 2px solid #e6e6f2;
+  border-radius: 20px;
+  padding: 12px;
+  background: white;
+  box-shadow: 0 20px 60px #211d4526;
+  font-size: 26px;
+  font-weight: 500;
+}
+.cl .effort-menu b {
+  display: block;
+  font-size: 22px;
+  padding: 12px 16px;
+  color: var(--sub);
+}
+.cl .effort-menu > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+  padding: 0 16px;
+  border-radius: 12px;
+}
+.cl .effort-menu i {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #bcc2d4;
+  border-radius: 50%;
+}
+.cl .effort-menu .selected {
+  color: var(--accent);
+  background: #f0efff;
+}
+.cl .effort-menu .selected i {
+  border: 6px solid var(--accent);
+}
+.cl .effort-menu .ic {
+  margin-left: auto;
+}
+.cl .drag-file, .cl .file-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: #3737a3;
+  border: 2px solid #d7d9f7;
+  background: #f6f6ff;
+  padding: 9px 16px;
+  border-radius: 14px;
+  font-size: 24px;
+  font-weight: 500;
+}
+.cl .drag-file {
+  background: white;
+  box-shadow: 0 8px 26px #2912a226;
+}
+.cl .composer .file-chip {
+  margin-bottom: 16px;
+}
+.cl .results-question {
+  display: grid;
+  gap: 10px;
+}
+.cl .run-summary {
+  width: 100%;
+}
+.cl .run-summary table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 27px;
+  font-variant-numeric: tabular-nums;
+}
+.cl .run-summary :is(td, th) {
+  padding: 13px 24px;
+  text-align: right;
+  border-bottom: 2px solid var(--edge);
+}
+.cl .run-summary th {
+  color: var(--sub);
+  font-size: 24px;
+}
+.cl .run-summary :is(td, th):first-child {
+  text-align: left;
+}
+.cl .run-summary tbody tr:first-child {
+  background: #f0efff;
+  color: #4339ab;
+  font-weight: 600;
+}
+
+/* Keep the controls on one line while the JMeter tree is still visible. */
+.cl .chat {
+  container-type: inline-size;
+}
+@container (width < 1240px) {
+  .cl .c-controls {
+    gap: 9px;
+  }
+  .cl .seg span {
+    padding-inline: 10px;
+  }
+  .cl .model {
+    gap: 7px;
+    font-size: 22px;
+  }
+  .cl .effort {
+    width: 224px;
+  }
+  .cl .uc {
+    padding-block: 12px;
+  }
+}

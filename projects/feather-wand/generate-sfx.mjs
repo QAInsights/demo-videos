@@ -206,7 +206,7 @@ function flick(buffer, start, pitch, gain, rand) {
 }
 
 // Wheel detents are evenly spaced in distance along the cosine scroll.
-const scrollFrames = 192;
+const scrollFrames = 99;
 {
   const rand = mulberry32(707);
   const scroll = new Float32Array(scrollFrames * samplesPerFrame);
@@ -217,35 +217,66 @@ const scrollFrames = 192;
   writeWav("scroll.wav", lowpass(scroll, 3600));
 }
 
-// Generate the text reveal and the sound from the same key-down frames.
-// Leave a little more space after words, keeping the final key on its mark.
+// A laptop key has a soft case resonance, a short contact and a lighter release.
+// Use a different pitch and stereo position for each strike.
+function keyStroke(left, right, start, gain, rand) {
+  const pitch = 0.8 + rand() * 0.45;
+  const pan = (rand() - 0.5) * 0.32;
+  const release = 0.027 + rand() * 0.019;
+  for (let i = 0; i < SR * 0.08; i++) {
+    const t = i / SR;
+    const phase = 2 * Math.PI * t * pitch;
+    const body = 0.32 * Math.sin(370 * phase) + 0.15 * Math.sin(715 * phase);
+    const contact = (2 * rand() - 1) * Math.exp(-t * 315);
+    const lift = t > release ? (rand() - 0.5) * Math.exp((release - t) * 370) : 0;
+    const sample = gain * Math.min(1, t / 0.0007) *
+      (body * Math.exp(-t * 108) + contact + lift * 0.58);
+    left[start + i] += sample * (1 - pan);
+    right[start + i] += sample * (1 + pan);
+  }
+}
+
+const segmenter = new Intl.Segmenter("en", { granularity: "grapheme" });
 function typing(name, text, firstFrame, lastFrame, seed) {
   const rand = mulberry32(seed);
-  const weights = [0];
-  for (const char of text.slice(0, -1)) {
-    weights.push(weights.at(-1) + (char === " " ? 1.9 : 0.65 + rand() * 0.7));
-  }
+  const characters = Array.from(segmenter.segment(text));
   const span = lastFrame - firstFrame;
-  const frames = weights.map((weight) => firstFrame + Math.round(span * weight / weights.at(-1)));
-  const keys = new Float32Array((span + 5) * samplesPerFrame);
-  for (const frame of frames) {
-    const start = (frame - firstFrame) * samplesPerFrame;
-    const pitch = 0.74 + rand() * 0.46;
-    const level = 0.31 + rand() * 0.17;
-    flick(keys, start, pitch, level, rand);
-    flick(keys, start + 1200, pitch * 1.37, level * 0.22, rand);
+  if (characters.length < 1 || span < characters.length - 1) {
+    throw new Error(name + " needs at least one frame per character");
   }
+
+  // Reserve one frame per character, then distribute the rest into short
+  // bursts. Word breaks take longer, and start the next burst with an accent.
+  let weight = 0;
+  const weights = characters.map(({ segment }) => {
+    const at = weight;
+    weight += /[ ./-]/.test(segment) ? 3.5 : 0.18 + rand() ** 2 * 2.3;
+    return at;
+  });
+  const extra = span - characters.length + 1;
+  const frames = weights.map((w, i) =>
+    firstFrame + i + Math.round(extra * w / (weights.at(-1) || 1)),
+  );
+  const offsets = characters.map(({ index }) => index);
+  const left = new Float32Array((span + 5) * samplesPerFrame);
+  const right = new Float32Array(left.length);
+  frames.forEach((frame, i) => {
+    const accent = i === 0 || frame - frames[i - 1] >= 5;
+    const gain = (accent ? 0.72 : 0.35) + rand() * 0.21;
+    keyStroke(left, right, (frame - firstFrame) * samplesPerFrame, gain, rand);
+  });
   const file = "typing-" + name + ".wav";
-  writeWav(file, keys);
-  return { text, frames, file };
+  writeWav(file, lowpass(left, 4200), lowpass(right, 4200));
+  return { text, frames, offsets, file };
 }
 
 const cues = {
   fps,
   scrollFrames,
-  prompt: typing("prompt", "Sign a JMeter request body with HMAC-SHA256 in Groovy.", 410, 574, 801),
-  url: typing("url", "https://myinstance.grafana.net", 33, 119, 802),
-  token: typing("token", "•".repeat(18), 130, 177, 803),
+  prompt: typing("prompt", "Sign a JMeter request with HMAC-SHA256.", 301, 389, 801),
+  followUp: typing("results", "Which request was slowest?", 685, 757, 804),
+  url: typing("url", "https://myinstance.grafana.net", 23, 83, 802),
+  token: typing("token", "•".repeat(12), 92, 119, 803),
 };
 writeFileSync(new URL("./src/chatCues.json", import.meta.url), JSON.stringify(cues, null, 2) + "\n");
 
