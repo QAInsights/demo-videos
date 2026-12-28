@@ -316,11 +316,18 @@ function Assemble() {
 }
 function SignOff() {
   const d = useDesign();
+  const impactFrame = 79; // First chime in the feather landing recording.
   return (
     <Frame>
       <EndCard
         name="Feather Wand"
-        logo={<LogoReveal src={feather} size={d.compact ? 130 : 168} />}
+        logo={
+          <LogoReveal
+            src={feather}
+            size={d.compact ? 130 : 168}
+            start={impactFrame - d.slow}
+          />
+        }
         command="curl -fsSL https://jmeter.ai/install.sh | sh"
         url="JMeter.AI"
         copyAt={88}
