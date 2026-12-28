@@ -690,7 +690,7 @@
           "x": 100,
           "y": -140
         },
-        "about": "Label position from the point in px. Negative x puts it on the left."
+        "about": "Label position from the point in px. Negative x puts it on the left. Switches side when it would not fit."
       },
       "start": {
         "type": "number",

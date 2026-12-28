@@ -256,7 +256,7 @@ Use when: Naming one part of a visible UI. Avoid when: More than two labels are 
 | --- | --- | --- | --- |
 | `label` | `string` | `$product.numbers.peak.label` | Label text. |
 | `point` | `{ x: number; y: number }` | `[object Object]` | Detail to name, as fractions of the frame, 0 to 1. |
-| `offset` | `{ x: number; y: number }` | `[object Object]` | Label position from the point in px. Negative x puts it on the left. |
+| `offset` | `{ x: number; y: number }` | `[object Object]` | Label position from the point in px. Negative x puts it on the left. Switches side when it would not fit. |
 | `start` | `number` | `0` | Local frame when it begins. |
 
 ### FeatureGrid

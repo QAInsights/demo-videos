@@ -24,7 +24,6 @@ export function Callout(props: CalloutProps) {
   const { accent } = useTone();
   if (!fonts) return null;
   const { callout, duration } = tokens;
-  const side = offset.x < 0 ? -1 : 1;
   const t = progress(frame, duration.normal);
   const fontSize = tokens.text.label[shape];
   const lead = callout.elbow + callout.gap;
@@ -33,13 +32,17 @@ export function Callout(props: CalloutProps) {
     fontFamily: fonts.text,
     fontSize,
   }).width;
-  // Pull the label in when it would cross the safe area.
-  const edge = side > 0 ? safe.x + safe.width : width - safe.x;
-  const anchor = side > 0 ? width * point.x : width * (1 - point.x);
-  const reach = Math.max(
-    0,
-    Math.min(Math.abs(offset.x), edge - anchor - lead - labelWidth),
-  );
+  const spare = (side: number) =>
+    (side > 0
+      ? safe.x + safe.width - width * point.x
+      : width * point.x - safe.x) -
+    lead -
+    labelWidth;
+  // Near an edge, use the other side. Otherwise pull the label into the safe area.
+  const wanted = offset.x < 0 ? -1 : 1;
+  const flip = spare(wanted) < 0 && spare(-wanted) > spare(wanted);
+  const side = flip ? -wanted : wanted;
+  const reach = Math.max(0, Math.min(Math.abs(offset.x), spare(side)));
   const x = side * reach;
   return (
     <div
