@@ -1,7 +1,8 @@
 import { fitTextOnNLines } from "@remotion/layout-utils";
-import { spring, useCurrentFrame } from "remotion";
+import { useCurrentFrame } from "remotion";
 import { z } from "zod";
 import { useLayout, useTone } from "../../kit/layout";
+import { enter } from "../../kit/motion";
 import { product } from "../../kit/product";
 import { tokens } from "../../tokens";
 import { useFonts, type FontSet } from "../../tokens/fonts";
@@ -73,12 +74,7 @@ function Title({
         <div key={l}>
           {split(line).map((word, w) => {
             const i = index++;
-            const t = spring({
-              frame: frame - i * tokens.stagger,
-              fps: tokens.fps,
-              config: tokens.spring.smooth,
-              durationInFrames: tokens.duration.slow,
-            });
+            const t = enter(frame - i * tokens.stagger, tokens.duration.slow);
             return (
               <span key={i}>
                 {w > 0 && " "}

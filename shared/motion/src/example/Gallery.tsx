@@ -5,7 +5,6 @@ import { Canvas, Safe, useDesign, useLocal } from "../design";
 import {
   BigNumber,
   ChapterCard,
-  EndCard,
   GradientSweep,
   KineticSwap,
   LogoReveal,
@@ -18,26 +17,22 @@ import {
   OutputStream,
   TerminalWindow,
 } from "../terminal";
+import { LightWave } from "../components/effects/LightWave";
+import { EndCard } from "../components/text/EndCard";
+import { LiftOut } from "../components/transitions/LiftOut";
+import { RiseIn } from "../components/transitions/RiseIn";
+import { ScaleBlurIn } from "../components/transitions/ScaleBlurIn";
 import { HeroTitle } from "../components/text/HeroTitle";
 import { TypedCommand } from "../components/product/TypedCommand";
 import { BeforeAfter, Callout, FeatureGrid, FlowDiagram } from "../explain";
 import {
   CircleWipe,
   FadeThroughBlack,
-  LiftOut,
   Morph,
-  RiseIn,
-  ScaleBlurIn,
   WhipPan,
   ZoomThrough,
 } from "../moves";
-import {
-  Aurora,
-  DepthPop,
-  EnterWave,
-  ParticleAssemble,
-  Shimmer,
-} from "../magic";
+import { Aurora, DepthPop, ParticleAssemble, Shimmer } from "../magic";
 import { Music } from "../Music";
 import { feather, LandingSound } from "./Teaser";
 import points from "./feather.json";
@@ -136,7 +131,7 @@ function Press() {
   };
   return (
     <>
-      <EnterWave
+      <LightWave
         start={82}
         before={
           <Frame>
@@ -328,17 +323,17 @@ function SignOff() {
     <Frame>
       <EndCard
         name="Feather Wand"
-        logo={
-          <LogoReveal
-            src={feather}
-            size={d.compact ? 130 : 168}
-            start={impactFrame - d.slow}
-          />
-        }
         command="curl -fsSL https://jmeter.ai/install.sh | sh"
         url="JMeter.AI"
         copyAt={88}
-      />
+        sound={false}
+      >
+        <LogoReveal
+          src={feather}
+          size={d.compact ? 130 : 168}
+          start={impactFrame - d.slow}
+        />
+      </EndCard>
       <LandingSound />
     </Frame>
   );

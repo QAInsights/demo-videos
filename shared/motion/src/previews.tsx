@@ -8,6 +8,14 @@ import {
   TypedCommandSchema,
   typedCommandTimeline,
 } from "./components/product/TypedCommand";
+import { LightWave, LightWaveSchema } from "./components/effects/LightWave";
+import { EndCard, EndCardSchema } from "./components/text/EndCard";
+import { LiftOut, LiftOutSchema } from "./components/transitions/LiftOut";
+import { RiseIn, RiseInSchema } from "./components/transitions/RiseIn";
+import {
+  ScaleBlurIn,
+  ScaleBlurInSchema,
+} from "./components/transitions/ScaleBlurIn";
 import { HeroTitle, HeroTitleSchema } from "./components/text/HeroTitle";
 import { tokens } from "./tokens";
 
@@ -16,6 +24,8 @@ const layouts = {
   Square: { width: 1080, height: 1080 },
   Tall: { width: 1080, height: 1920 },
 };
+
+const settled = <HeroTitle start={-tokens.duration.slow * 2} />;
 
 const previews: Record<
   string,
@@ -26,11 +36,7 @@ const previews: Record<
   }
 > = {
   Stage: {
-    component: (props) => (
-      <Stage {...props}>
-        <HeroTitle start={-tokens.duration.slow * 2} />
-      </Stage>
-    ),
+    component: (props) => <Stage {...props}>{settled}</Stage>,
     schema: StageSchema,
   },
   HeroTitle: {
@@ -50,6 +56,52 @@ const previews: Record<
     schema: TypedCommandSchema,
     minFrames: (props) =>
       typedCommandTimeline(props).enterAt + tokens.duration.slow,
+  },
+  EndCard: {
+    component: (props) => (
+      <Stage>
+        <EndCard {...props} />
+      </Stage>
+    ),
+    schema: EndCardSchema,
+  },
+  RiseIn: {
+    component: (props) => (
+      <Stage>
+        <RiseIn {...props}>{settled}</RiseIn>
+      </Stage>
+    ),
+    schema: RiseInSchema,
+  },
+  LiftOut: {
+    component: (props) => (
+      <Stage>
+        <LiftOut {...props}>{settled}</LiftOut>
+      </Stage>
+    ),
+    schema: LiftOutSchema,
+  },
+  ScaleBlurIn: {
+    component: (props) => (
+      <Stage>
+        <ScaleBlurIn {...props}>{settled}</ScaleBlurIn>
+      </Stage>
+    ),
+    schema: ScaleBlurInSchema,
+  },
+  LightWave: {
+    component: (props) => (
+      <LightWave
+        {...props}
+        before={<Stage tone="light">{settled}</Stage>}
+        after={
+          <Stage>
+            <EndCard start={-tokens.duration.slow * 2} sound={false} />
+          </Stage>
+        }
+      />
+    ),
+    schema: LightWaveSchema,
   },
 };
 

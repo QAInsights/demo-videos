@@ -210,17 +210,69 @@
   {
     "id": "EndCard",
     "kind": "component",
-    "path": "shared/motion/src/brand.tsx",
+    "path": "shared/motion/src/components/text/EndCard.tsx",
     "summary": "Closing card with logo, name, URL and a copyable command.",
     "tags": ["text", "outro", "cta", "install", "url", "ending"],
     "use_when": "The last shot of a video.",
     "avoid_when": "The viewer still needs to see a result.",
-    "props": {},
-    "duration_frames": null,
-    "pairs_with": ["LogoReveal"],
-    "preview": null,
+    "props": {
+      "name": {
+        "type": "string",
+        "default": "$product.name",
+        "about": "Product name."
+      },
+      "url": {
+        "type": "string",
+        "default": "$product.url",
+        "about": "Address, painted in the accent gradient."
+      },
+      "command": {
+        "type": "string",
+        "default": "$product.commands.install",
+        "about": "Install command. Empty hides it."
+      },
+      "tagline": {
+        "type": "string",
+        "default": "",
+        "about": "Optional line under the name."
+      },
+      "logo": {
+        "type": "string",
+        "default": "$product.logo",
+        "about": "Image path in public. Empty hides it. Children replace it."
+      },
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when the card enters."
+      },
+      "copyAt": {
+        "type": "number",
+        "default": 90,
+        "about": "Frames after start when the copy icon becomes a check."
+      },
+      "sound": {
+        "type": "boolean",
+        "default": true,
+        "about": "Play the copy sound."
+      },
+      "volume": {
+        "type": "number",
+        "default": 0.35,
+        "about": "Copy sound volume from 0 to 1."
+      }
+    },
+    "duration_frames": 150,
+    "pairs_with": [
+      "Stage",
+      "LightWave",
+      "LogoReveal",
+      "ui_copy_01",
+      "brand_signature_01"
+    ],
+    "preview": "shared/motion/previews/EndCard.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "TerminalWindow",
@@ -412,47 +464,100 @@
   {
     "id": "RiseIn",
     "kind": "transition",
-    "path": "shared/motion/src/moves.tsx",
-    "summary": "Content rises and fades in.",
+    "path": "shared/motion/src/components/transitions/RiseIn.tsx",
+    "summary": "Children rise and fade in.",
     "tags": ["enter", "fade", "up", "basic"],
     "use_when": "Default entry for small elements.",
     "avoid_when": "Using HeroTitle, which has its own entry.",
-    "props": {},
-    "duration_frames": null,
-    "pairs_with": ["LiftOut"],
-    "preview": null,
+    "props": {
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "duration": {
+        "type": "number",
+        "default": 24,
+        "about": "Frames until settled."
+      },
+      "distance": {
+        "type": "number",
+        "default": 64,
+        "about": "Pixels to rise."
+      }
+    },
+    "duration_frames": 24,
+    "pairs_with": ["LiftOut", "ui_pop_01"],
+    "preview": "shared/motion/previews/RiseIn.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "LiftOut",
     "kind": "transition",
-    "path": "shared/motion/src/moves.tsx",
-    "summary": "Content lifts and fades out about 30% faster than it entered.",
+    "path": "shared/motion/src/components/transitions/LiftOut.tsx",
+    "summary": "Children lift and fade out, about 30% faster than they entered.",
     "tags": ["exit", "fade", "up", "basic"],
     "use_when": "Default exit.",
     "avoid_when": "The next shot continues from the same object. Use Morph.",
-    "props": {},
-    "duration_frames": null,
+    "props": {
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "duration": {
+        "type": "number",
+        "default": 17,
+        "about": "Frames until gone. About 30% shorter than RiseIn."
+      },
+      "distance": {
+        "type": "number",
+        "default": 64,
+        "about": "Pixels to lift."
+      }
+    },
+    "duration_frames": 17,
     "pairs_with": ["RiseIn"],
-    "preview": null,
+    "preview": "shared/motion/previews/LiftOut.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "ScaleBlurIn",
     "kind": "transition",
-    "path": "shared/motion/src/moves.tsx",
-    "summary": "Content scales up out of a blur.",
+    "path": "shared/motion/src/components/transitions/ScaleBlurIn.tsx",
+    "summary": "Children scale up out of a blur.",
     "tags": ["enter", "scale", "blur", "window"],
     "use_when": "Bringing in a window or card.",
     "avoid_when": "Animating small text.",
-    "props": {},
-    "duration_frames": null,
+    "props": {
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "duration": {
+        "type": "number",
+        "default": 24,
+        "about": "Frames until settled."
+      },
+      "from": {
+        "type": "number",
+        "default": 0.86,
+        "about": "Starting scale."
+      },
+      "blur": {
+        "type": "number",
+        "default": 15,
+        "about": "Starting blur in px."
+      }
+    },
+    "duration_frames": 24,
     "pairs_with": ["TerminalWindow", "whoosh_soft_01"],
-    "preview": null,
+    "preview": "shared/motion/previews/ScaleBlurIn.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "ZoomThrough",
@@ -532,17 +637,48 @@
   {
     "id": "LightWave",
     "kind": "effect",
-    "path": "shared/motion/src/magic.tsx",
-    "summary": "Ripple of light crosses the frame and reveals the next state. Exported as EnterWave today.",
-    "tags": ["magic", "wave", "ripple", "light", "reveal", "enterwave"],
-    "use_when": "Enter is pressed and something changes.",
+    "path": "shared/motion/src/components/effects/LightWave.tsx",
+    "summary": "A beam of light crosses the frame and reveals the next scene. Pass a full Stage as before and as after.",
+    "tags": [
+      "magic",
+      "wave",
+      "ripple",
+      "light",
+      "beam",
+      "reveal",
+      "scene change"
+    ],
+    "use_when": "Enter is pressed and the result appears, or one scene becomes another.",
     "avoid_when": "Two other effects are already in the video.",
-    "props": {},
-    "duration_frames": null,
-    "pairs_with": ["Keycap", "TypedCommand"],
-    "preview": null,
+    "props": {
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "duration": {
+        "type": "number",
+        "default": 45,
+        "about": "Frames for the beam to cross."
+      },
+      "tilt": {
+        "type": "number",
+        "default": 12,
+        "about": "Beam angle in degrees, 0 to 40."
+      }
+    },
+    "duration_frames": 45,
+    "pairs_with": [
+      "Stage",
+      "TypedCommand",
+      "EndCard",
+      "Keycap",
+      "magic_shimmer_01",
+      "whoosh_wide_01"
+    ],
+    "preview": "shared/motion/previews/LightWave.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "ShimmerReveal",
@@ -757,7 +893,7 @@
   {
     "id": "whoosh_soft_01",
     "kind": "sound",
-    "path": "shared/audio/v1/S1-soft-swoosh.wav",
+    "path": "shared/motion/public/sfx/whoosh_soft_01.wav",
     "summary": "Soft airy whoosh.",
     "tags": ["whoosh", "swoosh", "air", "soft"],
     "use_when": "Text or a window enters.",
@@ -765,14 +901,14 @@
     "props": {},
     "duration_frames": 24,
     "pairs_with": [],
-    "preview": "shared/audio/v1/S1-soft-swoosh.wav",
+    "preview": "shared/motion/public/sfx/whoosh_soft_01.wav",
     "license": "Original synthesis (repo-owned)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "whoosh_wide_01",
     "kind": "sound",
-    "path": "shared/audio/v1/S2-wide-swoosh.wav",
+    "path": "shared/motion/public/sfx/whoosh_wide_01.wav",
     "summary": "Medium whoosh with a wide stereo spread.",
     "tags": ["whoosh", "swoosh", "air", "medium"],
     "use_when": "A full scene moves.",
@@ -780,14 +916,14 @@
     "props": {},
     "duration_frames": 33,
     "pairs_with": [],
-    "preview": "shared/audio/v1/S2-wide-swoosh.wav",
+    "preview": "shared/motion/public/sfx/whoosh_wide_01.wav",
     "license": "Original synthesis (repo-owned)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "whoosh_hard_01",
     "kind": "sound",
-    "path": "shared/audio/v1/S3-hard-swoosh.wav",
+    "path": "shared/motion/public/sfx/whoosh_hard_01.wav",
     "summary": "Sharp fast whoosh.",
     "tags": ["whoosh", "swoosh", "fast", "whip"],
     "use_when": "A whip pan.",
@@ -795,14 +931,14 @@
     "props": {},
     "duration_frames": 21,
     "pairs_with": [],
-    "preview": "shared/audio/v1/S3-hard-swoosh.wav",
+    "preview": "shared/motion/public/sfx/whoosh_hard_01.wav",
     "license": "Original synthesis (repo-owned)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "whoosh_reverse_01",
     "kind": "sound",
-    "path": "shared/audio/v1/S4-reverse-swoosh.wav",
+    "path": "shared/motion/public/sfx/whoosh_reverse_01.wav",
     "summary": "Whoosh that builds backwards into a cut.",
     "tags": ["whoosh", "swoosh", "reverse", "build"],
     "use_when": "Leading into a cut.",
@@ -810,14 +946,14 @@
     "props": {},
     "duration_frames": 30,
     "pairs_with": [],
-    "preview": "shared/audio/v1/S4-reverse-swoosh.wav",
+    "preview": "shared/motion/public/sfx/whoosh_reverse_01.wav",
     "license": "Original synthesis (repo-owned)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "whoosh_short_01",
     "kind": "sound",
-    "path": "shared/audio/v1/S5-short-swish.wav",
+    "path": "shared/motion/public/sfx/whoosh_short_01.wav",
     "summary": "Very short swish.",
     "tags": ["whoosh", "swish", "short", "quick"],
     "use_when": "A quick wipe or small slide.",
@@ -825,14 +961,14 @@
     "props": {},
     "duration_frames": 12,
     "pairs_with": [],
-    "preview": "shared/audio/v1/S5-short-swish.wav",
+    "preview": "shared/motion/public/sfx/whoosh_short_01.wav",
     "license": "Original synthesis (repo-owned)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "ui_pop_01",
     "kind": "sound",
-    "path": "shared/audio/v1/P3-air-pocket.wav",
+    "path": "shared/motion/public/sfx/ui_pop_01.wav",
     "summary": "Small airy pop.",
     "tags": ["ui", "pop", "open"],
     "use_when": "A small element appears.",
@@ -840,14 +976,14 @@
     "props": {},
     "duration_frames": 14,
     "pairs_with": [],
-    "preview": "shared/audio/v1/P3-air-pocket.wav",
+    "preview": "shared/motion/public/sfx/ui_pop_01.wav",
     "license": "Original synthesis (repo-owned)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "ui_response_01",
     "kind": "sound",
-    "path": "shared/audio/v1/R2-warm-pluck.wav",
+    "path": "shared/motion/public/sfx/ui_response_01.wav",
     "summary": "Warm pluck for a finished response.",
     "tags": ["ui", "response", "done", "pluck"],
     "use_when": "A result is ready.",
@@ -855,14 +991,14 @@
     "props": {},
     "duration_frames": 27,
     "pairs_with": [],
-    "preview": "shared/audio/v1/R2-warm-pluck.wav",
+    "preview": "shared/motion/public/sfx/ui_response_01.wav",
     "license": "Original synthesis (repo-owned)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "ui_copy_01",
     "kind": "sound",
-    "path": "shared/audio/v2/cues/ui_copy_01.wav",
+    "path": "shared/motion/public/sfx/ui_copy_01.wav",
     "summary": "Copy confirmation.",
     "tags": ["ui", "copy", "confirm", "clipboard"],
     "use_when": "A command is copied.",
@@ -870,14 +1006,14 @@
     "props": {},
     "duration_frames": 80,
     "pairs_with": [],
-    "preview": "shared/audio/v2/cues/ui_copy_01.wav",
+    "preview": "shared/motion/public/sfx/ui_copy_01.wav",
     "license": "Original synthesis (repo-owned)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "mouse_soft_01",
     "kind": "sound",
-    "path": "shared/audio/v2/cues/mouse_soft_01.wav",
+    "path": "shared/motion/public/sfx/mouse_soft_01.wav",
     "summary": "Soft mouse click.",
     "tags": ["mouse", "click", "ui"],
     "use_when": "The cursor clicks.",
@@ -885,14 +1021,14 @@
     "props": {},
     "duration_frames": 10,
     "pairs_with": [],
-    "preview": "shared/audio/v2/cues/mouse_soft_01.wav",
+    "preview": "shared/motion/public/sfx/mouse_soft_01.wav",
     "license": "Original synthesis (repo-owned)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "build_short_01",
     "kind": "sound",
-    "path": "shared/audio/v2/cues/build_short_01.wav",
+    "path": "shared/motion/public/sfx/build_short_01.wav",
     "summary": "Short riser.",
     "tags": ["riser", "build", "tension"],
     "use_when": "Building into a reveal.",
@@ -900,14 +1036,14 @@
     "props": {},
     "duration_frames": 33,
     "pairs_with": [],
-    "preview": "shared/audio/v2/cues/build_short_01.wav",
+    "preview": "shared/motion/public/sfx/build_short_01.wav",
     "license": "Original synthesis (repo-owned)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "impact_thud_01",
     "kind": "sound",
-    "path": "shared/audio/v2/cues/impact_thud_01.wav",
+    "path": "shared/motion/public/sfx/impact_thud_01.wav",
     "summary": "Soft low thud.",
     "tags": ["impact", "hit", "thud", "low"],
     "use_when": "Something heavy lands.",
@@ -915,14 +1051,14 @@
     "props": {},
     "duration_frames": 26,
     "pairs_with": [],
-    "preview": "shared/audio/v2/cues/impact_thud_01.wav",
+    "preview": "shared/motion/public/sfx/impact_thud_01.wav",
     "license": "Original synthesis (repo-owned)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "magic_shimmer_01",
     "kind": "sound",
-    "path": "shared/audio/v2/cues/magic_shimmer_01.wav",
+    "path": "shared/motion/public/sfx/magic_shimmer_01.wav",
     "summary": "Bright shimmer.",
     "tags": ["shimmer", "sparkle", "magic"],
     "use_when": "Light crosses a card.",
@@ -930,14 +1066,14 @@
     "props": {},
     "duration_frames": 80,
     "pairs_with": [],
-    "preview": "shared/audio/v2/cues/magic_shimmer_01.wav",
+    "preview": "shared/motion/public/sfx/magic_shimmer_01.wav",
     "license": "Original synthesis (repo-owned)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "brand_signature_01",
     "kind": "sound",
-    "path": "shared/audio/v2/cues/brand_signature_01.wav",
+    "path": "shared/motion/public/sfx/brand_signature_01.wav",
     "summary": "Short sonic logo.",
     "tags": ["sonic logo", "brand", "chime", "ending"],
     "use_when": "The final logo lands.",
@@ -945,9 +1081,9 @@
     "props": {},
     "duration_frames": 108,
     "pairs_with": [],
-    "preview": "shared/audio/v2/cues/brand_signature_01.wav",
+    "preview": "shared/motion/public/sfx/brand_signature_01.wav",
     "license": "Original synthesis (repo-owned)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "typing_burst_01",
@@ -967,7 +1103,7 @@
   {
     "id": "success_chime_01",
     "kind": "sound",
-    "path": "shared/audio/v1/D2-open-fifth.wav",
+    "path": "shared/motion/public/sfx/success_chime_01.wav",
     "summary": "Two-note success chime.",
     "tags": ["success", "chime", "done", "complete"],
     "use_when": "A task succeeds.",
@@ -975,14 +1111,14 @@
     "props": {},
     "duration_frames": 51,
     "pairs_with": [],
-    "preview": "shared/audio/v1/D2-open-fifth.wav",
+    "preview": "shared/motion/public/sfx/success_chime_01.wav",
     "license": "Original synthesis (repo-owned)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "ui_tick_01",
     "kind": "sound",
-    "path": "shared/audio/v1/01-tap.wav",
+    "path": "shared/motion/public/sfx/ui_tick_01.wav",
     "summary": "Small dry tap.",
     "tags": ["ui", "tick", "tap", "small"],
     "use_when": "A counter steps or an item is selected.",
@@ -990,9 +1126,9 @@
     "props": {},
     "duration_frames": 6,
     "pairs_with": [],
-    "preview": "shared/audio/v1/01-tap.wav",
+    "preview": "shared/motion/public/sfx/ui_tick_01.wav",
     "license": "Original synthesis (repo-owned)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "BrowserWindow",

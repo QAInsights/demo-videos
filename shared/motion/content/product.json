@@ -1,7 +1,8 @@
 {
   "name": "Feather Wand",
   "tagline": "Agentic performance tasks for Apache JMeter.",
-  "url": "jmeter.ai",
+  "url": "JMeter.AI",
+  "logo": "generated/logo.png",
   "commands": {
     "install": "curl -fsSL https://jmeter.ai/install.sh | sh"
   },

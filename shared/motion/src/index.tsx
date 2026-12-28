@@ -4,6 +4,7 @@ import { TypeCard } from "./example/TypeCard";
 import { EndCardStudy, HeroLoop, Teaser } from "./example/Teaser";
 import { tokens } from "./tokens";
 import { Previews } from "./previews";
+import { KitDemo, kitDemoFrames } from "./example/KitDemo";
 import { Gallery, galleryFrames } from "./example/Gallery";
 const layouts = [
   { name: "Wide", width: 1920, height: 1080 },
@@ -14,6 +15,14 @@ function Root() {
   return (
     <>
       <Previews />
+      <Composition
+        id="KitDemo"
+        component={KitDemo}
+        width={1920}
+        height={1080}
+        fps={tokens.fps}
+        durationInFrames={kitDemoFrames}
+      />
       <Composition
         id="EndCardStudy"
         width={1920}

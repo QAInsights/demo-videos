@@ -13,14 +13,19 @@ const entries = JSON.parse(readFileSync("../../catalog.json", "utf8")).filter(
     kind !== "sound" && status === "ready" && (!ids.length || ids.includes(id)),
 );
 if (!entries.length) throw new Error("No ready visual asset matches " + ids);
+await import("./assets.mjs");
 mkdirSync("out/stills", { recursive: true });
 mkdirSync("previews", { recursive: true });
 const serveUrl = await bundle({
   entryPoint: fileURLToPath(new URL("../src/index.tsx", import.meta.url)),
 });
 try {
-  for (const { id, duration_frames } of entries) {
-    const frame = frameArg ? Number(frameArg) : duration_frames - 1;
+  for (const { id, kind, duration_frames } of entries) {
+    const frame = frameArg
+      ? Number(frameArg)
+      : kind === "component"
+        ? duration_frames - 1
+        : Math.floor(duration_frames / 2);
     for (const layout of ["Wide", "Square", "Tall"]) {
       const composition = await selectComposition({
         serveUrl,

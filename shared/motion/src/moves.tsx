@@ -2,46 +2,8 @@ import type { ReactNode } from "react";
 import { AbsoluteFill } from "remotion";
 import { CameraMotionBlur } from "@remotion/motion-blur";
 import type { TransitionPresentationComponentProps } from "@remotion/transitions";
-import { phase, pop, useDesign, useLocal } from "./design";
+import { phase, useDesign, useLocal } from "./design";
 import type { Point } from "./terminal";
-
-type Entry = { children: ReactNode; start?: number };
-export function RiseIn({ children, start = 0 }: Entry) {
-  const { d, f } = useLocal(start);
-  const t = pop(f, d.normal);
-  return (
-    <div style={{ opacity: t, translate: "0 " + 64 * (1 - t) + "px" }}>
-      {children}
-    </div>
-  );
-}
-export function LiftOut({ children, start = 0 }: Entry) {
-  const { d, f } = useLocal(start);
-  const t = phase(f, 0, d.exit);
-  return (
-    <div style={{ opacity: 1 - t, translate: "0 " + -64 * t + "px" }}>
-      {children}
-    </div>
-  );
-}
-export function ScaleBlurIn({ children, start = 0 }: Entry) {
-  const { d, f } = useLocal(start);
-  const t = pop(f, d.normal);
-  return (
-    <div
-      style={{
-        width: "100%",
-        display: "grid",
-        justifyItems: "center",
-        opacity: t,
-        scale: 0.86 + 0.14 * t,
-        filter: "blur(" + 15 * (1 - t) + "px)",
-      }}
-    >
-      {children}
-    </div>
-  );
-}
 
 export type Change = { before: ReactNode; after: ReactNode; start: number };
 export function ZoomThrough({ before, after, start }: Change) {
