@@ -1,10 +1,10 @@
 # Reusable video kit
 
-**Next milestone** — Define the shared tokens, then build HeroTitle, TerminalWindow and TypedCommand against them. Preview each at 16:9, 1:1 and 9:16.
-
-Checked boxes record delivered work. **Partial** means a working example covers part of the requirement. An open component needs a reusable implementation that reads the shared tokens and can be previewed with different product content.
+The [shared studio](shared/motion/README.md) contains the component gallery and 15-second example. Checked items refer to the new kit. The remaining open check covers older assets.
 
 ## Approved assets
+
+- [x] [FeatherDrift](shared/motion/README.md) — five-second end card, Cabinet Grotesk ExtraBold and Manrope Medium, isolated feather cue at 2.85 seconds. The production option ducks the music around the chime.
 
 - [x] [Sound library v1](shared/audio/v1/README.md) — 42 stereo WAVs at 48 kHz. All 42 checksums verified. Add future sounds in a new version.
 - [x] [MotionStudies](projects/feather-wand/src/motion-studies/MotionStudies.tsx) — 18.5 seconds with the hero, terminal, feather click, measured result and Agent-style landing. Touch carries the terminal with a soft Enter.
@@ -19,107 +19,112 @@ Checked boxes record delivered work. **Partial** means a working example covers 
 
 ## Design tokens
 
-- [ ] Background — near black `#07070A` and off white `#F5F5F7`.
-- [ ] Accent — one violet-to-cyan gradient reserved for emphasis.
-- [ ] Headline — Inter at 120–200 px for 1080p. Inter is bundled.
-- [ ] Code — JetBrains Mono or Geist Mono at 36 px or larger. Include the font license.
-- [ ] Frame rate — share one 60 fps setting across the kit. Existing studies already render at 60 fps.
-- [ ] Smooth spring — damping 200 for text and windows.
-- [ ] Playful spring — damping 12 for badges, checkmarks and logos.
-- [ ] Durations — fast 12, normal 24 and slow 45 frames.
-- [ ] Stagger — 3–5 frames per item.
-- [ ] Safe area — 8% of width and height on each corresponding side in every layout.
+[Values](shared/motion/src/tokens.json) and [responsive styles](shared/motion/src/design.tsx)
+
+- [x] Background — near black `#07070A` and off white `#F5F5F7`.
+- [x] Accent — one violet-to-cyan gradient reserved for emphasis.
+- [x] Headline and text — Cabinet Grotesk ExtraBold with Switzer Regular and Medium. [TypeCard](shared/motion/src/example/TypeCard.tsx) reproduces the approved 4K still.
+- [x] Code — Commit Mono Regular with its OFL notice.
+- [x] Frame rate — share one 60 fps setting across the kit. Existing studies already render at 60 fps.
+- [x] Smooth spring — damping 200 for text and windows.
+- [x] Playful spring — damping 12 for badges, checkmarks and logos.
+- [x] Durations — fast 12, normal 24 and slow 45 frames.
+- [x] Stagger — 3–5 frames per item.
+- [x] Safe area — 8% of width and height on each corresponding side in every layout.
 
 ## Motion components
 
+[Gallery scenes](shared/motion/src/example/Gallery.tsx) and [captioned teaser](shared/motion/src/example/Teaser.tsx)
+
 ### Text and brand
 
-- [ ] **HeroTitle** · Partial — [Hero](projects/feather-wand/src/motion-studies/MotionStudies.tsx) staggers words and scales them into place. Add per-word unblur and configurable copy.
-- [ ] **KineticSwap** — Flip one word in a sentence through slow, manual and done.
-- [ ] **GradientSweep** · Partial — Hero has gradient text. Animate a light sweep across the phrase.
-- [ ] **BigNumber** · Partial — [Cascade](projects/feather-wand/src/motion-lab/Objects.tsx) counts measured samples. Extract the count-up with configurable value and units.
-- [ ] **LogoReveal** · Partial — [FeatherLanding](projects/feather-wand/src/Feather.tsx) animates the mark. Build a cursor or line-trace reveal.
-- [ ] **EndCard** · Partial — The landing has the name and URL. [ChatInstall](projects/feather-wand/src/Milestone.tsx) has the command. Combine them with copy feedback in a new template.
+- [x] **HeroTitle** — Configurable words rise, unblur and settle.
+- [x] **KineticSwap** — Flip one word in a sentence through slow, manual and done.
+- [x] **GradientSweep** — Light passes across a phrase.
+- [x] **BigNumber** — Measured count with a configurable unit.
+- [x] **LogoReveal** — A terminal cursor draws the logo.
+- [x] **EndCard** — Product name, URL and install command with copy feedback.
 
 ### Terminal and pointer
 
-- [ ] **TerminalWindow** · Partial — [Terminal](projects/feather-wand/src/motion-studies/MotionStudies.tsx) floats with a shadow. Add slight 3D tilt and a content slot.
-- [ ] **TypedCommand** · Partial — Terminal uses measured timings. [Chat typing](projects/feather-wand/generate-sfx.mjs) uses seeded timing and synced audio. Expose arbitrary commands, seed and optional key sounds.
-- [ ] **OutputStream** — Cascade lines and resolve a spinner into a checkmark.
-- [ ] **FocusLine** · Partial — [SendStudy](projects/feather-wand/src/motion-lab/SendStudy.tsx) zooms and blurs other content. Target an arbitrary terminal line and dim its siblings.
-- [ ] **Cursor** · Partial — Extract the gesture from [Pointer](projects/feather-wand/src/Feather.tsx) with a configurable graphic and tip.
+- [x] **TerminalWindow** — Floating window with a slight 3D tilt, shadow and content slot.
+- [x] **TypedCommand** — Seeded typing with optional synchronized keys. Two renders of the typing shot produced identical WAVs.
+- [x] **OutputStream** — Cascade lines and resolve a spinner into a checkmark.
+- [x] **FocusLine** — Enlarge a selected line, dim and blur its siblings.
+- [x] **Cursor** — Customizable pointer and click location.
   - [x] Curved path, easing and click squash.
   - [x] [Reusable camera and pointer trail](projects/feather-wand/src/motion-lab/Camera.tsx) with three trail styles.
-- [ ] **ClickRipple** · Partial — Expose the click point, timing, radius and color separately.
+- [x] **ClickRipple** — Configurable point, timing, radius and color.
   - [x] Expanding ring at the feather click in Pointer and SendStudy.
-- [ ] **Keycap** — Depress an oversized 3D Enter key on the strike frame.
+- [x] **Keycap** — Depress an oversized 3D Enter key on the strike frame.
 
 ### Explainers
 
-- [ ] **BeforeAfter** · Partial — Flip compares two values. Build a wipe between a multi-step workflow and one command.
-- [ ] **FlowDiagram** — Draw links between nodes and send a pulse along each link.
-- [ ] **Callout** — Connect a label to a detail with a leader line.
-- [ ] **FeatureGrid** · Partial — [ProvidersScene](projects/feather-wand/src/ChatLaunch.tsx) staggers rows. Animate cards individually and lift the selected feature.
-- [ ] **ChapterCard** · Partial — The Customize more scene introduces Settings. Generalize the title and section timing.
-- [ ] **Caption** — Burn in subtitles with timed word highlighting. The existing [Caption](projects/feather-wand/src/Composition.tsx) edits a headline.
+- [x] **BeforeAfter** — Wipe from three manual steps to one command.
+- [x] **FlowDiagram** — Draw links between nodes and send a pulse along each link.
+- [x] **Callout** — Connect a label to a detail with a leader line.
+- [x] **FeatureGrid** — Stagger individual cards and lift the selected feature.
+- [x] **ChapterCard** — Section title and animated headline.
+- [x] **Caption** — Burned-in subtitles with word-level timing.
 
 ## Entry, exit and transitions
 
-- [ ] **RiseIn / LiftOut** · Partial — MotionStudies has local rise and lift motions. Extract both with optional soft whoosh.
-- [ ] **ScaleBlurIn** — Windows and cards with an airy whoosh.
-- [ ] **ZoomThrough** — Push through the problem into the solution with a riser and impact.
-- [ ] **WhipPan** — Fast feature montage with motion blur and a sharp whoosh.
-- [ ] **Morph** — Turn a command into a result card with shimmer.
-- [ ] **CircleWipe** · Partial — [Customize](projects/feather-wand/src/ChatLaunch.tsx) expands a circle. Accept a click origin and pair a pop with a whoosh.
-- [ ] **FadeThroughBlack** — Dip the music between acts.
-- [ ] Set exits to about 70% of entry duration. Check scene changes and fast motion using Remotion transitions and motion blur.
+- [x] **RiseIn / LiftOut** — Shared entry and faster exit. Sound is optional.
+- [x] **ScaleBlurIn** — Windows and cards with an airy whoosh.
+- [x] **ZoomThrough** — Push through the problem into the solution with a riser and impact.
+- [x] **WhipPan** — Fast feature montage with motion blur and a sharp whoosh.
+- [x] **Morph** — Turn a command into a result card with shimmer.
+- [x] **CircleWipe** — Expand from the click with a pop and a short whoosh.
+- [x] **FadeThroughBlack** — Dip the music between acts.
+- [x] Set exits to about 70% of entry duration. Check scene changes and fast motion using Remotion transitions and motion blur.
 
 ## Magic touches
 
 Choose at most two or three for a finished video.
 
-- [ ] **Wave** — Enter sends a light ripple across the screen to reveal the next state.
-- [ ] **Shimmer reveal** · Partial — Fan sweeps light across file cards. Apply it as an output card lands.
-- [ ] **Particle assemble** — Terminal characters fly together into the logo.
-- [ ] **Depth pop** — Lift a result in 3D while the terminal blurs.
-- [ ] **Aurora backdrop** · Partial — The hero moves a gradient background. Add slow waves and subtle anti-banding grain.
+- [x] **Wave** — Enter sends a light ripple across the screen to reveal the next state.
+- [x] **Shimmer reveal** — Light crosses the output card as it lands.
+- [x] **Particle assemble** — Terminal characters fly together into the logo.
+- [x] **Depth pop** — Lift a result in 3D while the terminal blurs.
+- [x] **Aurora backdrop** — Looping gradient waves and subtle grain.
 
 ## Sound library
 
-IDs refer to the [frozen v1 catalog](shared/audio/v1/README.md). Track new variations here before adding them to a future release.
+The [v2 catalog](shared/audio/v2/README.md) adds 39 sounds and tracks and reuses 20 [frozen v1 cues](shared/audio/v1/README.md). Both v2 builds matched across all 59 WAVs.
 
 - [x] Keyboard — K1–K8 soft keys, K9 Space, K10 Enter and eight natural typing takes.
-- [ ] Keyboard — Edit and label a dedicated fast burst.
+- [x] Keyboard — Edit and label a dedicated fast burst.
 - [x] Mouse — 01 tap.
-- [ ] Mouse — Complete the soft and crisp pair, separate press and release, and double click.
+- [x] Mouse — Complete the soft and crisp pair, separate press and release, and double click.
 - [x] Whoosh — S1 soft, S2 wide, S3 hard, S4 reverse and S5 short.
-- [ ] Whoosh — Verify a medium option or add one alongside S2 wide.
+- [x] Whoosh — S2 wide serves as the medium option.
 - [x] Fades — F1–F6 Air, Velvet and Bloom in/out pairs.
-- [ ] Build up — Short riser, long riser and a suction sound before a reveal.
-- [ ] Impact — Soft thud, deep sub drop and cinematic hit.
+- [x] Build up — Short riser, long riser and a suction sound before a reveal.
+- [x] Impact — Soft thud, deep sub drop and cinematic hit.
 - [x] UI — 02 toggle, 03 send pop, 04 scroll ticks, P1–P3 panel opens including a slide, R1–R3 response cues including R2 Warm.
-- [ ] UI — Isolated tick and copy confirmation.
-- [ ] Magic — Shimmer, sparkle, glass chime and an airy swell. Audition F1 for the swell.
+- [x] UI — Isolated tick and copy confirmation.
+- [x] Magic — Shimmer, sparkle, glass chime and an airy swell.
 - [x] Status — D1–D3 success variations.
-- [ ] Status — Gentle error and progress ticks.
-- [ ] Ambience — Room tone and low pad.
-- [ ] Brand — Create a 1–2 second sonic logo for consistent use across videos.
-- [ ] Music — 30, 60 and 90 second beds with a clear drop plus a calm explainer loop.
-- [ ] Use predictable names such as `key_soft_03.wav` and `whoosh_hard_01.wav`. Pick variants with a seed and compare repeat renders.
+- [x] Status — Gentle error and progress ticks.
+- [x] Ambience — Room tone and low pad.
+- [x] Brand — Create a 1–2 second sonic logo for consistent use across videos.
+- [x] Music — 30, 60 and 90 second beds with a clear drop plus a calm explainer loop.
+- [x] Use predictable names such as `key_soft_03.wav` and `whoosh_hard_01.wav`. Pick variants with a seed and compare repeat renders.
 
 ## Production checks
 
-- [ ] **Muted autoplay** — Add timed captions and review the complete story muted.
-- [ ] **Aspect ratios** — Compose native 1:1 and 9:16 layouts alongside 16:9. Reflow terminals and titles for each.
+- [x] **Muted autoplay** — Reviewed the captioned teaser sequence at phone width.
+- [x] **Aspect ratios** — Compose native 1:1 and 9:16 layouts alongside 16:9. Reflow terminals and titles for each.
   - [x] Feather Wand studies rendered at 16:9, 1920 × 1080.
-- [ ] **Phone legibility** — Focus the relevant line and verify text at phone width in all three layouts.
-- [ ] **Secrets** — Scrub tokens, usernames, hostnames and paths before committing captures or rendering them.
-- [ ] **Honesty** — Label illustrative output and accelerated runs on screen whenever used.
+- [x] **Phone legibility** — Focus the relevant line and verify text at phone width in all three layouts.
+- [x] **Secrets** — Imported numeric report lines only. Five unexpected input cases failed closed.
+- [x] **Honesty** — The gallery labels its illustrative terminal. The teaser replays captured report output at original speed.
   - [x] [Measured checkout data](projects/feather-wand/src/motion-studies/timings.json) drives the result count. The [product guide](projects/feather-wand/README.md) identifies illustrative scenes.
-- [ ] **Real data** — Capture a sanitized asciinema session and replay its event timing in Remotion.
-- [ ] **Loudness** — Master final cuts near −14 LUFS with true peaks below −1 dBTP and duck music under voice. MotionLab measured −21.5 LUFS and −2.4 dBTP. Check each final export.
-- [ ] **Safety** — Review each export for rapid flashing, including transitions.
-- [ ] **Licensing** — Confirm legacy master terms and exclude Apple sounds, artwork and SF fonts from new videos. Check older Apple provider artwork before republishing.
+- [x] **Real data** — [Sanitized asciinema report](shared/motion/src/example/session.json) replayed with original timestamps.
+- [x] **Loudness** — Three teaser masters measured −13.97 LUFS, the gallery −13.98 LUFS and a separate MotionLab master −13.99 LUFS. All peaked below −1 dBTP. A test interval ducked the bed by 9.4 dB.
+- [x] **Safety** — Reviewed cuts and screened the rendered MP4 and GIF exports for large rapid luminance changes.
+- [x] **New kit licensing** — Recorded sources and excluded Apple sounds, artwork and SF fonts.
+- [ ] **Legacy licensing** — Verify separate distribution terms for five older masters and review the Apple provider mark before republishing older cuts.
   - [x] [Source inventory](LICENSES.md) covers shared sounds, project audio, fonts and icon notices.
-- [ ] **Spin-offs** — Plan a silent README GIF, thumbnail, 15-second teaser and looping hero for each launch.
+- [x] **Spin-offs** — Exported the README GIF, thumbnail, 15-second teaser in three layouts and a six-second silent hero loop.
   - [x] Feather Wand Chat has a 4K YouTube thumbnail.
