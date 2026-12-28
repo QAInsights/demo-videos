@@ -94,20 +94,28 @@ function addBell(buf, offsetSec, freq, durSec, gain) {
   }
 }
 
-// 1. tap.wav — crisp tactile pointer click (60ms)
+// A dry key downstroke with a quieter release, using Touch's quill resonances.
+const fps = 60;
+const samplesPerFrame = SR / fps;
+function flick(buffer, start, pitch, gain, rand) {
+  const partials = [[734, 0.51], [1730, 0.34], [2760, 0.33], [4170, 0.28], [7230, 0.18]];
+  for (let i = 0; i < 0.04 * SR; i++) {
+    const t = i / SR;
+    let sample = (rand() * 2 - 1) * 0.53 * Math.exp(-334 * t);
+    for (const [frequency, weight] of partials) {
+      sample += weight * Math.sin(2 * Math.PI * frequency * pitch * t) *
+        Math.exp(-(170 + 0.053 * frequency) * t);
+    }
+    buffer[start + i] += sample * Math.min(1, t / 0.00032) * gain;
+  }
+}
+
 {
   const rand = mulberry32(101);
-  const n = Math.floor(0.08 * SR);
-  const s = new Float32Array(n);
-  for (let i = 0; i < n; i++) {
-    const t = i / SR;
-    const body =
-      Math.sin(2 * Math.PI * (920 + 600 * Math.exp(-t * 180)) * t) *
-      Math.exp(-t * 110);
-    const click = (rand() * 2 - 1) * Math.exp(-t * 320) * 0.35;
-    s[i] = (body * 0.55 + click) * Math.min(1, t / 0.0015);
-  }
-  writeWav("tap.wav", lowpass(s, 6500));
+  const tap = new Float32Array(0.1 * SR);
+  flick(tap, 0, 1, 0.62, rand);
+  flick(tap, Math.round(0.052 * SR), 1.42, 0.26, rand);
+  writeWav("tap.wav", tap);
 }
 
 // 2. launch.wav — airy feather-wand open whoosh + warm D5/A5 sparkle (480ms)
@@ -197,54 +205,48 @@ function addBell(buf, offsetSec, freq, durSec, gain) {
   writeWav("success.wav", L, R);
 }
 
-// 7. scroll.wav — soft satin wheel-roll ticks synced to Settings 3.2s ease-in-out scroll
+// Wheel detents are evenly spaced in distance along the cosine scroll.
+const scrollFrames = 192;
 {
   const rand = mulberry32(707);
-  const dur = 3.25;
-  const n = Math.floor(dur * SR);
-  const s = new Float32Array(n);
-  // Subtle filtered air glide + 11 soft detent ticks following ease-in-out density
-  const ticks = [0.22, 0.45, 0.72, 1.0, 1.28, 1.56, 1.84, 2.12, 2.42, 2.72, 2.98];
-  for (const at of ticks) {
-    const start = Math.floor(at * SR);
-    const freq = 520 + (at / dur) * 180;
-    for (let i = 0; i < Math.floor(0.025 * SR) && start + i < n; i++) {
-      const t = i / SR;
-      const env = Math.min(1, t / 0.0015) * Math.exp(-t * 210);
-      s[start + i] +=
-        (Math.sin(2 * Math.PI * freq * t) * 0.2 +
-          (rand() * 2 - 1) * 0.12 * Math.exp(-t * 380)) *
-        env;
-    }
+  const scroll = new Float32Array(scrollFrames * samplesPerFrame);
+  for (let i = 1; i < 15; i++) {
+    const fraction = Math.acos(1 - (2 * i) / 15) / Math.PI;
+    flick(scroll, Math.round(fraction * scroll.length), 0.8 + rand() * 0.2, 0.25, rand);
   }
-  writeWav("scroll.wav", lowpass(s, 3600));
+  writeWav("scroll.wav", lowpass(scroll, 3600));
 }
 
-// 8. Typing cadence generator (soft modern laptop keystrokes)
-function makeTyping(name, durSec, count, seed) {
+// Generate the text reveal and the sound from the same key-down frames.
+// Leave a little more space after words, keeping the final key on its mark.
+function typing(name, text, firstFrame, lastFrame, seed) {
   const rand = mulberry32(seed);
-  const n = Math.floor((durSec + 0.08) * SR);
-  const s = new Float32Array(n);
-  for (let k = 0; k < count; k++) {
-    const base = (k / count) * durSec;
-    const jitter = (rand() - 0.5) * (durSec / count) * 0.45;
-    const at = Math.max(0.01, Math.min(durSec - 0.02, base + jitter));
-    const start = Math.floor(at * SR);
-    const pitch = 720 + rand() * 320;
-    const amp = 0.18 + rand() * 0.12;
-    for (let i = 0; i < Math.floor(0.028 * SR) && start + i < n; i++) {
-      const t = i / SR;
-      const env = Math.min(1, t / 0.001) * Math.exp(-t * 220);
-      const body = Math.sin(2 * Math.PI * pitch * t) * 0.5;
-      const tap = (rand() * 2 - 1) * Math.exp(-t * 420) * 0.65;
-      s[start + i] += (body + tap) * env * amp;
-    }
+  const weights = [0];
+  for (const char of text.slice(0, -1)) {
+    weights.push(weights.at(-1) + (char === " " ? 1.9 : 0.65 + rand() * 0.7));
   }
-  writeWav(name, lowpass(s, 5200));
+  const span = lastFrame - firstFrame;
+  const frames = weights.map((weight) => firstFrame + Math.round(span * weight / weights.at(-1)));
+  const keys = new Float32Array((span + 5) * samplesPerFrame);
+  for (const frame of frames) {
+    const start = (frame - firstFrame) * samplesPerFrame;
+    const pitch = 0.74 + rand() * 0.46;
+    const level = 0.31 + rand() * 0.17;
+    flick(keys, start, pitch, level, rand);
+    flick(keys, start + 1200, pitch * 1.37, level * 0.22, rand);
+  }
+  const file = "typing-" + name + ".wav";
+  writeWav(file, keys);
+  return { text, frames, file };
 }
 
-makeTyping("typing-prompt.wav", 2.55, 28, 801);
-makeTyping("typing-url.wav", 1.05, 13, 802);
-makeTyping("typing-token.wav", 0.78, 10, 803);
+const cues = {
+  fps,
+  scrollFrames,
+  prompt: typing("prompt", "Sign a JMeter request body with HMAC-SHA256 in Groovy.", 410, 574, 801),
+  url: typing("url", "https://myinstance.grafana.net", 33, 119, 802),
+  token: typing("token", "•".repeat(18), 130, 177, 803),
+};
+writeFileSync(new URL("./src/chatCues.json", import.meta.url), JSON.stringify(cues, null, 2) + "\n");
 
 console.log("Generated SFX in", OUT);

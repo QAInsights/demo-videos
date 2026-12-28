@@ -38,26 +38,26 @@ npx remotion render EnhancedUI out/Enhanced-UI.mp4 --crf=14 --audio-bitrate=256k
 
 ## ChatLaunch · 44.75 seconds
 
-Open **ChatLaunch** in Studio for the 44.75-second chat-mode launch film. It pairs the first 39.5 seconds of `TouchFull.wav` with frame-accurate UI sound effects in `public/sfx/` (tuned to D major to match `Landing.wav`), fading out cleanly before the 5.25-second Feather landing.
+Open **ChatLaunch** in Studio for the 44.75-second chat-mode launch film. It pairs a dedicated 39.5-second Touch arrangement in `TouchChat.wav` with frame-accurate UI sound effects in `public/sfx/` (tuned to D major to match `Landing.wav`), fading out cleanly before the 5.25-second Feather landing.
 
 | Frames at 60 fps | Content |
 | --- | --- |
-| 0–179 | Cold open: quill drop, wordmark and Chat mode pill |
-| 180–1259 | Tap the wand to launch Feather Wand, pick Claude Sonnet, type prompt, Groovy reply with code card, follow-up chips and response chime |
+| 0–179 | Fixed Feather Wand logo and title, then Chat mode pill |
+| 180–1259 | Tap the wand to launch Feather Wand, pick Claude Sonnet, type prompt, Groovy reply with code card and follow-up chips |
 | 1260–1649 | Settings: toggle Response chime (with click + chime SFX) and smooth roll to Privacy |
-| 1650–2009 | Connectors: Grafana URL, token, Save click and Connected confirmation |
-| 2010–2369 | Provider wall and the Feather Wand Free offer |
+| 1650–2009 | Grafana Cloud URL, masked token and Test connection starting the local MCP server |
+| 2010–2369 | Two stationary rows of providers and the Feather Wand Free offer |
 | 2370–2684 | Feather landing with `Landing.wav` chime |
 
-The feather pointer taps the wand tile, the model pill, the Claude Sonnet row, the send button, the chime toggle and Save. Gesture targets in src/ChatLaunch.tsx use 1920 × 1080 stage coordinates; re-check them against a still if you move the window or restyle the chat.
+The feather pointer taps the wand tile, the model pill, the Claude Sonnet row, the send button, the chime toggle and Test connection. Gesture targets in src/ChatLaunch.tsx use 1920 × 1080 stage coordinates; re-check them against a still if you move the window or restyle the chat.
 
 ```sh
 npx remotion render ChatLaunch out/Chat-Launch.mp4 --crf=14 --audio-bitrate=256k
 ```
 
-- `node generate-sfx.mjs` regenerates the synthesized 48 kHz stereo UI sound effects in `public/sfx/`.
+- Edit the typing text and scene-local frame range in `generate-sfx.mjs`, then run `node generate-sfx.mjs`. Commit the regenerated `src/chatCues.json` and 48 kHz stereo effects in `public/sfx/` together. Both use the same key-down frames.
 - `node storyboard.mjs` regenerates the scene-by-scene review mockup at out/Chat-Storyboard.html with all assets inlined.
-- `node music-analysis.mjs` prints the per-second energy, tempo and beat grid of public/TouchFull.wav used to time the cuts.
+- `node music-analysis.mjs` prints the per-second energy, tempo and beat grid of public/TouchChat.wav.
 
 ## Reuse the scenes
 

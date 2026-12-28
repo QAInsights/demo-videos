@@ -1050,7 +1050,8 @@
   background: #fbfcff;
 }
 .cl .field.mono {
-  font: 500 25px IBMPlexMono;
+  min-height: 66px;
+  font: 500 25px/34px IBMPlexMono;
 }
 .cl .cn-test {
   display: flex;
@@ -1059,7 +1060,6 @@
   color: var(--grn);
   font-size: 25px;
   font-weight: 600;
-  margin-top: 22px;
 }
 .cl .cn-test .ic {
   font-size: 30px;
@@ -1070,11 +1070,16 @@
   gap: 16px;
   margin-top: 26px;
 }
+.cl .cn-foot .cta {
+  min-width: 264px;
+  text-align: center;
+}
 /* providers */
 .cl .provider .headline {
   top: 60px;
 }
 .cl .offer {
+  width: max-content;
   position: absolute;
   top: 210px;
   left: 50%;
@@ -1105,14 +1110,14 @@
 }
 .cl .prov-grid {
   position: absolute;
-  top: 340px;
+  top: 418px;
   left: 50%;
   transform: translateX(-50%);
-  width: 1640px;
+  width: 1652px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 40px 0;
+  gap: 70px 0;
 }
 .cl .prov-grid figure {
   width: 236px;

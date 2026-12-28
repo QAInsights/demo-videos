@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = dirname(fileURLToPath(import.meta.url));
+const cues = JSON.parse(readFileSync(join(root, "src/chatCues.json"), "utf8"));
 const pub = join(root, "public");
 const b64 = (p, mime) =>
   `data:${mime};base64,${readFileSync(p).toString("base64")}`;
@@ -144,33 +145,33 @@ const jmeterTree = `
 const scenes = [];
 
 scenes.push({
-  title: "Cold open", time: "0:00 - 0:06", beat: "Launch",
-  motion: "Night gradient. The quill springs down and settles with a soft bounce; the wordmark and tagline rise. A small 'Chat mode' pill fades in. Beat, then a white wipe into the product.",
+  title: "Cold open", time: "0:00 - 0:03", beat: "Launch",
+  motion: "The quill, wordmark and tagline are fixed from frame one. The Chat mode pill fades in on the chime.",
   html: `
   <div class="stage night">
     <div class="glow g1"></div><div class="glow g2"></div>
     <div class="open">
       <img class="open-logo" src="${logo}">
       <div class="open-name">Feather ${ink("Wand")}</div>
-      <div class="open-tag">AI Agent for Apache JMeter</div>
+      <div class="open-tag">Agentic performance tasks for Apache JMeter.</div>
       <div class="open-pill">${ic("chat")}Chat mode</div>
     </div>
   </div>`,
 });
 
 scenes.push({
-  title: "Open Chat", time: "0:06 - 0:14", beat: "Launch",
-  motion: "Camera dives into the JMeter window. The feather pointer arcs to the wand button and taps; the Chat panel slides in from the right revealing the Welcome card and the 2x2 use-case grid. Headline: 'Tap the wand. Start chatting.'",
+  title: "Open Chat", time: "0:03 - 0:06.4", beat: "Launch",
+  motion: "The feather enters from the lower right and taps the wand in JMeter. Chat slides in from the right.",
   html: `
   <div class="stage light">
     <img class="paper" src="${paper}">
-    ${head("Tap the wand.", "Start chatting.")}
+    ${head("Open", "Chat.")}
     <div class="app">
       ${jmeterTree}
       <div class="chat">
         ${chatHeader}
         <div class="ch-body">${welcome}</div>
-        ${composer({})}
+        ${composer({ model: "GPT-5.1", mk: "openai" })}
       </div>
     </div>
     <img class="feather" src="${logo}" style="left:642px;top:150px;transform:rotate(-14deg)">
@@ -178,8 +179,8 @@ scenes.push({
 });
 
 scenes.push({
-  title: "Pick a model", time: "0:14 - 0:22", beat: "Model",
-  motion: "Camera pushes to the composer footer. Tap the model button; the picker springs up: search field, pinned/recent/featured rows with brand marks and a metadata line, star pins, and a 'Connect a provider…' footer. The feather selects Claude Sonnet; a check lands and the popup folds away.",
+  title: "Pick a model", time: "0:06.4 - 0:09.5", beat: "Model",
+  motion: "The camera closes in on the composer. The feather opens the model picker and selects Claude Sonnet.",
   html: `
   <div class="stage light">
     <img class="paper" src="${paper}">
@@ -192,12 +193,12 @@ scenes.push({
         <div class="picker">
           <div class="pk-search">${ic("search")}<span>Search models and providers</span></div>
           <div class="pk-sec">Pinned</div>
-          <div class="pk-row sel">${ic("star", "pin fill")} ${mark("anthropic")}<div class="pk-name"><b>Claude Sonnet</b><span>Anthropic · 1M context · tools</span></div>${ic("check", "grn")}</div>
+          <div class="pk-row sel">${ic("star", "pin fill")} ${mark("anthropic")}<div class="pk-name"><b>Claude Sonnet</b><span>Anthropic · tools</span></div>${ic("check", "grn")}</div>
           <div class="pk-sec">Recent</div>
-          <div class="pk-row">${ic("star", "pin")} ${mark("openai")}<div class="pk-name"><b>GPT Terra</b><span>OpenAI · 1M context · tools</span></div></div>
-          <div class="pk-row">${ic("star", "pin")} ${mark("gemini")}<div class="pk-name"><b>Neon</b><span>Google · 1M context · tools</span></div></div>
+          <div class="pk-row">${ic("star", "pin")} ${mark("openai")}<div class="pk-name"><b>GPT-5.1</b><span>OpenAI · tools</span></div></div>
+          <div class="pk-row">${ic("star", "pin")} ${mark("gemini")}<div class="pk-name"><b>Gemini Pro</b><span>Google · tools</span></div></div>
           <div class="pk-sec">Featured</div>
-          <div class="pk-row">${ic("star", "pin")} ${mark("deepseek")}<div class="pk-name"><b>DeepSeek</b><span>DeepSeek · 1M context · tools</span></div></div>
+          <div class="pk-row">${ic("star", "pin")} ${mark("deepseek")}<div class="pk-name"><b>DeepSeek</b><span>DeepSeek · tools</span></div></div>
           <div class="pk-foot">${ic("plug")}Connect a provider…</div>
         </div>
       </div>
@@ -207,8 +208,8 @@ scenes.push({
 });
 
 scenes.push({
-  title: "Ask in plain English", time: "0:22 - 0:32", beat: "Prompt",
-  motion: "Close on the composer. The prompt types in character by character with a blinking caret; the Chat segment stays lit and 'Read only' shows. The feather taps the round send button; it presses and the user bubble lifts into the transcript.",
+  title: "Ask in plain English", time: "0:09.5 - 0:13.4", beat: "Prompt",
+  motion: "The prompt appears one character per keystroke. The feather taps Send and the prompt moves into the transcript.",
   html: `
   <div class="stage light">
     <img class="paper" src="${paper}">
@@ -217,7 +218,7 @@ scenes.push({
       <div class="chat wide">
         ${chatHeader}
         <div class="ch-body dim">${welcome}</div>
-        ${composer({ text: "Write a Groovy JSR223 pre-processor that signs each request with an HMAC-SHA256 header.", typing: true })}
+        ${composer({ text: cues.prompt.text, typing: true })}
       </div>
     </div>
     <img class="feather" src="${logo}" style="left:1500px;top:820px;transform:rotate(-8deg)">
@@ -225,8 +226,8 @@ scenes.push({
 });
 
 scenes.push({
-  title: "A ready-to-run snippet", time: "0:32 - 0:46", beat: "Output",
-  motion: "Chat answers, it does not edit the plan. The reply streams in: a thinking row, markdown prose, then a syntax-highlighted Groovy code card with a Copy button, then follow-up chips. Camera eases into the code block. Headline: 'Ask in English. Get Groovy.'",
+  title: "A ready-to-run snippet", time: "0:13.4 - 0:21", beat: "Output",
+  motion: "Chat streams a Groovy JSR223 PreProcessor, followed by three suggested questions.",
   html: `
   <div class="stage light">
     <img class="paper" src="${paper}">
@@ -236,20 +237,20 @@ scenes.push({
       <div class="chat">
         ${chatHeader}
         <div class="ch-body talk">
-          <div class="bubble">Write a Groovy JSR223 pre-processor that signs each request with an HMAC-SHA256 header.</div>
+          <div class="bubble">${cues.prompt.text}</div>
           <div class="resp">
             <img src="${logo}">
             <div class="resp-b">
-              <p>Add this as a <code>JSR223 PreProcessor</code> under your Thread Group. It signs each request body with <b>HMAC-SHA256</b> and adds an <code>X-Signature</code> header.</p>
+              <p>Use <code>\${body}</code> as the UTF-8 request body and set <code>apiSecret</code>. In HTTP Header Manager, set <code>X-Signature</code> to <code>\${signature}</code>.</p>
               <div class="code">
                 <div class="code-top"><span>JSR223 PreProcessor · Groovy</span><span class="copy">${ic("copy")}Copy</span></div>
 <pre><span class="t">import</span> javax.crypto.Mac
 <span class="t">import</span> javax.crypto.spec.SecretKeySpec
-
+<span class="t">def</span> key = vars.get(<span class="s">"apiSecret"</span>).getBytes(<span class="s">"UTF-8"</span>)
 <span class="t">def</span> mac = <span class="a">Mac</span>.getInstance(<span class="s">"HmacSHA256"</span>)
-mac.init(<span class="t">new</span> <span class="a">SecretKeySpec</span>(vars.get(<span class="s">"apiSecret"</span>).bytes, <span class="s">"HmacSHA256"</span>))
-<span class="t">def</span> sig = mac.doFinal(vars.get(<span class="s">"body"</span>).bytes).encodeHex().toString()
-sampler.getHeaderManager().add(<span class="t">new</span> <span class="a">Header</span>(<span class="s">"X-Signature"</span>, sig))</pre>
+mac.init(<span class="t">new</span> <span class="a">SecretKeySpec</span>(key, mac.algorithm))
+<span class="t">def</span> body = vars.get(<span class="s">"body"</span>).getBytes(<span class="s">"UTF-8"</span>)
+vars.put(<span class="s">"signature"</span>, mac.doFinal(body).encodeHex().toString())</pre>
               </div>
               <div class="chips"><span>Add the secret variable</span><span>Sign only POST calls</span><span>Explain the Mac API</span></div>
             </div>
@@ -262,8 +263,8 @@ sampler.getHeaderManager().add(<span class="t">new</span> <span class="a">Header
 });
 
 scenes.push({
-  title: "Make it yours", time: "0:46 - 0:58", beat: "Settings",
-  motion: "Settings springs up centered and the list rolls: it scrolls smoothly through Enhanced UI, Stream responses, Default agent mode, Restore last chat on open, Response chime, Suggest next message, Reduce motion, Message delivery and Quick replies, then the Spend limits and Privacy groups. The feather flips a toggle and picks an accent. Headline: 'Make it yours.'",
+  title: "Make it yours", time: "0:21 - 0:27.5", beat: "Settings",
+  motion: "The feather enables Response chime. The settings list scrolls to Spend limits and Privacy.",
   html: `
   <div class="stage light">
     <img class="paper" src="${paper}">
@@ -293,8 +294,8 @@ scenes.push({
 });
 
 scenes.push({
-  title: "Plug in your stack", time: "0:58 - 1:08", beat: "Connectors",
-  motion: "Connectors window opens: list on the left (Grafana, GitHub, Slack, Jira, Add custom server), settings on the right. The feather selects Grafana; the URL and token fields fill, 'Test connection' turns green. Headline: 'Plug in your stack.'",
+  title: "Plug in your stack", time: "0:27.5 - 0:33.5", beat: "Connectors",
+  motion: "The Grafana Cloud URL and masked token appear. Test connection starts the local MCP server.",
   html: `
   <div class="stage light">
     <img class="paper" src="${paper}">
@@ -311,27 +312,30 @@ scenes.push({
         </div>
         <div class="cn-detail">
           <div class="cn-title">${mark("grafana")}<b>Grafana</b></div>
+          <label>Command or URL</label>
+          <div class="field mono">uvx mcp-grafana</div>
           <label>Grafana URL</label>
-          <div class="field mono">https://grafana.shop.example</div>
+          <div class="field mono">${cues.url.text}</div>
           <label>Service account token</label>
-          <div class="field mono">glsa_••••••••••••••••</div>
-          <div class="cn-test">${ic("circlecheck", "grn")}Connected · 12 tools</div>
-          <div class="cn-foot"><span class="ghost">Remove</span><span class="push"></span><span class="ghost">Close</span><span class="cta">Save</span></div>
+          <div class="field mono">${cues.token.text}</div>
+          <div class="cn-foot">
+            <div class="cn-test">${ic("circlecheck", "grn")}Server started</div>
+            <span class="push"></span><span class="cta">Test connection</span>
+          </div>
         </div>
       </div>
     </div>
-    <img class="feather" src="${logo}" style="left:560px;top:430px;transform:rotate(-12deg)">
   </div>`,
 });
 
 scenes.push({
-  title: "Bring any model", time: "1:08 - 1:18", beat: "Providers",
-  motion: "Full-frame provider wall. Tiles pop in staggered with their brand marks; the 'Feather Wand Free' offer pill slides up (25 messages a month, no key). Headline: 'Bring any model.' Camera drifts slowly across the grid.",
+  title: "Choose your provider", time: "0:33.5 - 0:39.5", beat: "Providers",
+  motion: "Feather Wand Free appears above two fixed rows of provider logos. The rows fade in together with their labels.",
   html: `
   <div class="stage light provider">
     <img class="paper" src="${paper}">
-    ${head("Bring any", "model.")}
-    <div class="offer"><img src="${logo}"><b>Feather Wand Free</b><span>25 chat messages a month · No API key</span></div>
+    ${head("Choose your", "provider.")}
+    <div class="offer"><img src="${logo}"><b>Feather Wand Free</b><span>25 chats a month · 1 guided Agent demo · No API key</span></div>
     <div class="prov-grid">
       ${[
         ["openai", "OpenAI"], ["anthropic", "Claude"], ["gemini", "Gemini"],
@@ -345,15 +349,14 @@ scenes.push({
 });
 
 scenes.push({
-  title: "Landing", time: "1:18 - 1:24", beat: "Outro",
-  motion: "The quill drops and settles; 'Feather Wand' and the gradient 'JMeter.AI' wordmark rise. The landing chime plays. A small line teases 'Chat today. Agent next.' Fade out.",
+  title: "Landing", time: "0:39.5 - 0:44.75", beat: "Outro",
+  motion: "The feather drifts down and lands on the chime. Feather Wand and JMeter.AI appear below it.",
   html: `
   <div class="stage light landing">
     <img class="paper" src="${paper}">
     <img class="land-logo" src="${logo}">
     <div class="land-name">Feather Wand</div>
     <div class="land-site ink">JMeter.AI</div>
-    <div class="land-tease">Chat today. Agent next.</div>
   </div>`,
 });
 
@@ -553,17 +556,17 @@ code{font:500 .9em Plex;color:#4641b7}
 .cn-title .mark{font-size:46px}
 .cn-detail label{font-size:23px;color:var(--sub);margin:14px 0 7px}
 .field{border:2px solid var(--edge);border-radius:12px;padding:14px 18px;font-size:26px;background:#fbfcff}
-.field.mono{font:500 25px Plex}
+.field.mono{font:500 25px/34px Plex}
 .cn-test{display:flex;align-items:center;gap:12px;color:var(--grn);font-size:25px;font-weight:600;margin-top:22px}
 .cn-test .ic{font-size:30px}
 .cn-foot{display:flex;align-items:center;gap:16px;margin-top:26px}
 /* providers */
 .provider .headline{top:60px}
-.offer{position:absolute;top:210px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;background:#ffffffdc;border:2px solid #ffffffb0;border-radius:24px;padding:18px 40px 18px 24px;box-shadow:0 16px 48px -22px #24175930;font-size:30px;z-index:5}
+.offer{width:max-content;position:absolute;top:210px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;background:#ffffffdc;border:2px solid #ffffffb0;border-radius:24px;padding:18px 40px 18px 24px;box-shadow:0 16px 48px -22px #24175930;font-size:30px;z-index:5}
 .offer img{width:74px}
 .offer b{font-weight:600}
 .offer span{font-size:25px;color:#46465e;border-left:2px solid #d8d8e5;padding-left:24px;margin-left:6px}
-.prov-grid{position:absolute;top:340px;left:50%;transform:translateX(-50%);width:1640px;display:flex;flex-wrap:wrap;justify-content:center;gap:40px 0}
+.prov-grid{position:absolute;top:418px;left:50%;transform:translateX(-50%);width:1652px;display:flex;flex-wrap:wrap;justify-content:center;gap:70px 0}
 .prov-grid figure{width:236px;margin:0;display:flex;flex-direction:column;align-items:center;gap:18px}
 .tile{width:132px;height:132px;border-radius:32px;background:#fff;display:grid;place-items:center;box-shadow:0 19px 41px -16px #171a4e25,0 0 0 2px #211d4509}
 .tile .mark{font-size:82px}
@@ -590,7 +593,7 @@ const body = `
   </div>
   <div class="meta-line">
     <span class="tag"><b>1920×1080</b> · 60 fps</span>
-    <span class="tag">Runtime <b>~1:24</b></span>
+    <span class="tag">Runtime <b>0:44.75</b></span>
     <span class="tag">Tone <b>big, bold, Apple-like</b></span>
     <span class="tag">Score <b>Touch</b> + landing chime</span>
     <span class="tag">Type <b>Bricolage</b> / Geist / Plex</span>
@@ -612,12 +615,8 @@ const body = `
     <div class="frame">${s.html}</div>
   </section>`).join("")}
   <div class="foot">
-    <b>How to read this:</b> each frame is a key moment of the film at full 1920×1080, scaled to fit.
-    The notes describe the motion between frames. UI labels, the Welcome use-case grid, the model picker,
-    Settings rows, Connectors (Grafana / GitHub / Slack / Jira / custom MCP) and the provider wall match the
-    current jmeter-ai source. Chat mode is read-only; the output is a copy-ready Groovy snippet, not an agent edit.
-    <br><b>Next:</b> on approval I build this as a Remotion composition (ChatLaunch) with the feather pointer,
-    camera moves, streaming text and the Touch soundtrack, then render the MP4.
+    Each frame represents a scene from ChatLaunch at 1920×1080, scaled to fit.
+    The Chat reply is read-only. The Grafana example illustrates the local MCP server startup.
   </div>
 </div>
 <script>

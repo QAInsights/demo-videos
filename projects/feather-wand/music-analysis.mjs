@@ -1,8 +1,8 @@
-// Analyze TouchFull.wav: per-second energy, onset envelope, tempo, beat grid.
+// Analyze TouchChat.wav: per-second energy, onset envelope, tempo, beat grid.
 // Run: node music-analysis.mjs
 import { readFileSync } from "node:fs";
 
-const buf = readFileSync(new URL("./public/TouchFull.wav", import.meta.url));
+const buf = readFileSync(new URL("./public/TouchChat.wav", import.meta.url));
 // RIFF header
 let off = 12;
 let fmt = null;
