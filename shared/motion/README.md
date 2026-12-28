@@ -8,7 +8,7 @@ python3 scripts/fonts.py
 npm run dev
 ```
 
-The Python step gets [Cabinet Grotesk ExtraBold](https://www.fontshare.com/fonts/cabinet-grotesk) and [Switzer Regular and Medium](https://www.fontshare.com/fonts/switzer) directly from Fontshare under the [ITF Free Font License](https://www.fontshare.com/licenses). It also gets Commit Mono from its GitHub repository under the OFL. All files land in the gitignored `public/fonts/` and are checked against locked checksums. Kit components stop the render with a clear error if they are missing. Keep that directory and local browser bundles private. Without local fonts the gallery and teaser fall back to Funnel Display and Martian Mono.
+The Python step gets [Cabinet Grotesk ExtraBold](https://www.fontshare.com/fonts/cabinet-grotesk) and [Switzer Regular and Medium](https://www.fontshare.com/fonts/switzer) directly from Fontshare under the [ITF Free Font License](https://www.fontshare.com/licenses). It also gets Commit Mono from its GitHub repository under the OFL. All files land in the gitignored `public/fonts/` and are checked against locked checksums. Shots built on Stage stop with a clear error if they are missing. Keep that directory and local browser bundles private. Without local fonts the gallery and teaser fall back to Funnel Display and Martian Mono.
 
 **TypeCard** shows the locked combination of Cabinet Grotesk ExtraBold for headlines, Switzer Regular for body text, Switzer Medium for the download line and Commit Mono Regular for commands. Export with `npx remotion still TypeCard out/type.png --scale=2` after staging the assets.
 

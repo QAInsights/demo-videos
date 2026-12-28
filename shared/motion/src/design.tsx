@@ -11,6 +11,7 @@ import {
 } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import { tokens as kit } from "./tokens";
+import { FontContext, kitFonts, type FontSet } from "./tokens/fonts";
 
 const tokens = {
   ...kit.color,
@@ -30,12 +31,21 @@ const bundled = {
   expanded: ["zalando-sans-expanded", "fragment-mono"],
   schibsted: ["schibsted-grotesk", "azeret-mono"],
 } as const;
-for (const family of Object.values(bundled).flat()) {
-  void loadFont({
-    family,
-    url: staticFile("legacy-fonts/" + family + ".woff2"),
-  });
-}
+const bundledFonts = Promise.all(
+  Object.values(bundled)
+    .flat()
+    .map((family) =>
+      loadFont({
+        family,
+        url: staticFile("legacy-fonts/" + family + ".woff2"),
+      }),
+    ),
+);
+const bundledSet = ([headline, code]: readonly [string, string]): FontSet => ({
+  headline,
+  code,
+  load: () => bundledFonts,
+});
 const localFonts = [
   "CabinetGrotesk-Extrabold",
   "Switzer-Regular",
@@ -57,6 +67,12 @@ export const pairs = {
   cabinet: ["CabinetGrotesk-Extrabold", "Commit Mono"],
 } as const;
 export type Pair = keyof typeof pairs;
+const fontSets: Record<Pair, FontSet> = {
+  funnel: bundledSet(bundled.funnel),
+  expanded: bundledSet(bundled.expanded),
+  schibsted: bundledSet(bundled.schibsted),
+  cabinet: kitFonts,
+};
 const ready = localFonts.every((name) =>
   available.has("fonts/" + name + ".woff2"),
 );
@@ -132,20 +148,22 @@ export function Canvas({
   }
   return (
     <Typography.Provider value={pair}>
-      <AbsoluteFill
-        style={{
-          background: tokens.night,
-          color: tokens.paper,
-          fontFamily: bodyFont(pair),
-          fontSize: 48,
-          lineHeight: 1.12,
-          fontWeight: 400,
-          overflow: "hidden",
-          fontSynthesis: "none",
-        }}
-      >
-        {children}
-      </AbsoluteFill>
+      <FontContext.Provider key={pair} value={fontSets[pair]}>
+        <AbsoluteFill
+          style={{
+            background: tokens.night,
+            color: tokens.paper,
+            fontFamily: bodyFont(pair),
+            fontSize: 48,
+            lineHeight: 1.12,
+            fontWeight: 400,
+            overflow: "hidden",
+            fontSynthesis: "none",
+          }}
+        >
+          {children}
+        </AbsoluteFill>
+      </FontContext.Provider>
     </Typography.Provider>
   );
 }

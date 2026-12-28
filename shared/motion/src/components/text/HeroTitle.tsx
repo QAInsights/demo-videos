@@ -4,7 +4,7 @@ import { z } from "zod";
 import { useLayout, useTone } from "../../kit/layout";
 import { product } from "../../kit/product";
 import { tokens } from "../../tokens";
-import { useFonts } from "../../tokens/fonts";
+import { useFonts, type FontSet } from "../../tokens/fonts";
 
 export const HeroTitleSchema = z.object({
   text: z.string().min(1).default(product.tagline),
@@ -27,7 +27,8 @@ function highlighted(words: string[], phrase = "") {
 }
 
 export function HeroTitle(props: HeroTitleProps) {
-  return useFonts() ? <Title {...HeroTitleSchema.parse(props)} /> : null;
+  const fonts = useFonts();
+  return fonts && <Title {...HeroTitleSchema.parse(props)} fonts={fonts} />;
 }
 
 function Title({
@@ -36,11 +37,12 @@ function Title({
   start,
   size,
   align,
-}: z.output<typeof HeroTitleSchema>) {
+  fonts,
+}: z.output<typeof HeroTitleSchema> & { fonts: FontSet }) {
   const frame = useCurrentFrame() - start;
   const { shape, safe } = useLayout();
   const { gradient } = useTone();
-  const { type, font } = tokens;
+  const { type } = tokens;
   const words = split(text);
   const isHighlighted = highlighted(words, highlight);
   const { fontSize, lines } = size
@@ -49,7 +51,7 @@ function Title({
         text: words.join(" "),
         maxLines: type.headlineLines[shape],
         maxBoxWidth: safe.width,
-        fontFamily: font.headline,
+        fontFamily: fonts.headline,
         letterSpacing: type.headlineTracking,
         maxFontSize: type.headlineSize[shape],
       });
@@ -57,7 +59,7 @@ function Title({
   return (
     <div
       style={{
-        fontFamily: font.headline,
+        fontFamily: fonts.headline,
         fontSize,
         fontWeight: 400,
         letterSpacing: type.headlineTracking,

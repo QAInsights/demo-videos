@@ -55,7 +55,7 @@ export function TypedCommand(props: TypedCommandProps) {
   const frame = useCurrentFrame();
   const { shape, safe } = useLayout();
   const { accent } = useTone();
-  const ready = useFonts();
+  const fonts = useFonts();
   const { strikes, enterAt } = typedCommandTimeline(p);
   const typed = strikes.filter(({ at }) => frame >= at);
   const rest = strikes.slice(typed.length);
@@ -69,12 +69,12 @@ export function TypedCommand(props: TypedCommandProps) {
   const text = (from: typeof strikes) => from.map((s) => s.letter).join("");
   return (
     <>
-      {ready && (
+      {fonts && (
         <div
           style={{
             display: "flex",
             gap: `${tokens.type.codeAdvance}em`,
-            fontFamily: tokens.font.code,
+            fontFamily: fonts.code,
             fontSize:
               p.size ?? fitSize(`${p.prompt} ${p.command}`, shape, safe.width),
             lineHeight: tokens.type.codeLeading,
