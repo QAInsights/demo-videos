@@ -62,7 +62,7 @@ export const tokens = {
     },
   },
   wave: {
-    halo: { width: 0.5, blur: 0.12, opacity: 0.75 },
+    halo: { width: 0.24, blur: 0.08, opacity: 0.4 },
     beam: { width: 0.09, blur: 0.03 },
     core: { width: 0.014, blur: 0.006 },
   },
