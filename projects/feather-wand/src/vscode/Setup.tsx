@@ -184,11 +184,12 @@ export function Marketplace() {
 
 export function Plans() {
   const f = useCurrentFrame();
-  const existing = f >= 198;
+  const checkoutTap = 250;
+  const checkoutOpen = f >= checkoutTap;
   return (
     <>
       <Head>
-        {existing
+        {f >= 198
           ? "Or open the failing checkout plan."
           : "Create a new JMX test plan."}
       </Head>
@@ -196,7 +197,7 @@ export function Plans() {
         <Bar
           width={1478}
           name={
-            existing
+            checkoutOpen
               ? "checkout.jmx"
               : f >= 147
                 ? "test-plan.jmx"
@@ -213,7 +214,7 @@ export function Plans() {
                 ...at(49, 234 + i * 100),
                 width: 514,
                 height: 88,
-                background: (existing ? i === 0 : i === 1)
+                background: (checkoutOpen ? i === 0 : i === 1)
                   ? "#20456a"
                   : "transparent",
               }}
@@ -232,11 +233,11 @@ export function Plans() {
             borderLeft: "2px solid " + line,
           }}
         />
-        <Lift from={existing ? 250 : 155}>
+        <Lift from={155}>
           <Label x={698} y={170} size={34} color={grey}>
             Test plan
           </Label>
-          {existing ? (
+          {checkoutOpen ? (
             ["Shoppers", "Create cart", "View product", "Add to cart"].map(
               (label, i) => (
                 <Label key={label} x={i ? 776 : 698} y={263 + 86 * i} size={40}>
@@ -308,7 +309,7 @@ export function Plans() {
       <Click start={26} tap={82} end={105} x={1309} y={587} />
       <Click
         start={206}
-        tap={250}
+        tap={checkoutTap}
         end={290}
         x={704}
         y={574}
