@@ -41,6 +41,8 @@ The shared kit bundles Commit Mono in OTF with its [OFL notice](shared/motion/pu
 
 ## Artwork
 
+VSCodeCheckout uses Microsoft's [Visual Studio Code icon](https://code.visualstudio.com/assets/branding/code-stable.png) to identify the editor. See the [brand guidelines](https://code.visualstudio.com/brand). The Grafana settings capture renders the [Feather Wand connector component](https://github.com/QAInsights/vscode-feather-wand/blob/main/src/webview/components/settings/ConnectorsSettings.tsx) with sample configuration data.
+
 The Feather Wand example uses the project's [feather](projects/feather-wand/public/feather-wand.png) and a 25 × 25 sample of its alpha mask for particle positions. Replace both for another brand.
 
 The existing icon credits cover [Phosphor](projects/feather-wand/public/icons/LICENSE.txt), [Lucide and Feather](projects/feather-wand/public/demo/Lucide-LICENSE.txt) and [provider and connector marks](projects/feather-wand/public/demo/marks/NOTICE.md). The older ChatLaunch and FullDemo provider lists include the Apple on-device mark from Lobe Icons. Exclude Apple artwork, system sounds and SF fonts from new kit assets. Use product-owned marks or licensed alternatives.

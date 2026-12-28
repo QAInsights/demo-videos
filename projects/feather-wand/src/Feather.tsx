@@ -5,8 +5,10 @@ import {
   Interactive,
   interpolate,
   staticFile,
+  useVideoConfig,
 } from "remotion";
 import { progress, useSeconds, visible } from "./motion";
+import { PointerTrail } from "./motion-lab/Camera";
 
 export type Gesture = {
   start: number;
@@ -103,17 +105,26 @@ const workspaceGestures: Gesture[] = [
 ];
 export const Pointer = ({
   gestures = workspaceGestures,
+  trail = false,
 }: {
   gestures?: Gesture[];
+  trail?: boolean;
 }) => {
   const t = useSeconds();
+  const { fps } = useVideoConfig();
   const index = gestures.findIndex((g) => t >= g.start && t < g.leave);
   if (index < 0) return null;
   const { start, source, target, tap, leave, bend, hover } = gestures[index];
-  const k = progress(t, start, tap - start - 0.038);
-  const arc = Math.sin(Math.PI * k);
-  const x = source[0] + (target[0] - source[0]) * k + bend * arc;
-  const y = source[1] + (target[1] - source[1]) * k - 61 * arc;
+  const position = (time: number) => {
+    const k = progress(time, start, tap - start - 0.038);
+    const arc = Math.sin(Math.PI * k);
+    return {
+      x: source[0] + (target[0] - source[0]) * k + bend * arc,
+      y: source[1] + (target[1] - source[1]) * k - 61 * arc,
+      arc,
+    };
+  };
+  const { x, y, arc } = position(t);
   const ring = hover ? 1 : progress(t, tap, 0.36);
   const angle = -14 + arc * Math.sign(bend) * 19;
   const press = hover
@@ -127,6 +138,13 @@ export const Pointer = ({
       : 1 - progress(t, leave - 0.14, 0.14);
   return (
     <AbsoluteFill style={{ opacity: fadeIn * fadeOut, zIndex: 9 }}>
+      {trail && (
+        <PointerTrail
+          style="light"
+          frames={12}
+          position={(frame) => position(frame / fps)}
+        />
+      )}
       <div
         style={{
           position: "absolute",
