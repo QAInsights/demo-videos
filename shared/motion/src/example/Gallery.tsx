@@ -39,7 +39,7 @@ import {
   Shimmer,
 } from "../magic";
 import { Music } from "../Music";
-import { feather } from "./Teaser";
+import { feather, LandingSound } from "./Teaser";
 import points from "./feather.json";
 import timings from "../../../../projects/feather-wand/src/motion-studies/timings.json";
 
@@ -325,8 +325,7 @@ function SignOff() {
         url="JMeter.AI"
         copyAt={88}
       />
-      <Cue file="brand_signature_01" at={32} />
-      <Cue file="ui_copy_01" at={88} />
+      <LandingSound />
     </Frame>
   );
 }
@@ -370,7 +369,9 @@ export function Gallery() {
   const cut = 9 * clip;
   return (
     <Canvas>
-      <Music dips={[[cut - 15, cut + 14]]} />
+      <Sequence durationInFrames={cut - d.exit} layout="none">
+        <Music />
+      </Sequence>
       <Cue file="whoosh_soft_01" at={2 * clip} volume={0.24} />
       {shots.slice(0, -2).map(([name, Shot], i) => (
         <Sequence

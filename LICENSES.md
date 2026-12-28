@@ -2,6 +2,8 @@
 
 ## Sounds and music
 
+The new [isolated feather cue](shared/motion/public/feather-landing.flac) is original synthesis for Feather Wand, re-rendered from the Agent score's swish, drop, foot and bell functions. Three filtered noise sweeps follow the descent. The landing combines a soft impact with three sine chimes at frame 79 and two 86 ms offsets. This cue uses no backing track or sampled instruments.
+
 The [v2 catalog](shared/audio/v2/README.md) maps the 59 WAVs to the original [synthesis and arrangement](shared/audio/v2/compose.py) and CC0 keyboard recordings. The new gallery and teasers use the v2 preview cues, the synthesized 30-second bed and the selected v1 files in [assets.mjs](shared/motion/scripts/assets.mjs). The [reference checksums](shared/audio/v2/SHA256SUMS) cover the WAV masters.
 
 The older Touch scoring tools reference [VCSL](https://github.com/sgossner/VCSL/blob/master/LICENSE) and [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE). Both sample libraries use CC0. Verification of each legacy master and its separate distribution terms is still open.
@@ -19,6 +21,8 @@ The older Touch scoring tools reference [VCSL](https://github.com/sgossner/VCSL/
 All bundled font families use the SIL Open Font License 1.1. Include the corresponding copyright and license text when distributing font files.
 
 The shared kit bundles Latin WOFF2 files from Fontsource 5.3.1 with [individual OFL notices](shared/motion/public/fonts). Headlines use weight 700 and code uses 400.
+
+- **EndCardStudy** — [Syne Bold](https://fontsource.org/fonts/syne) and [Manrope Medium](https://fontsource.org/fonts/manrope), selected from [Typewolf's free list](https://www.typewolf.com/google-fonts)
 
 - **Default A** — [Funnel Display](https://fontsource.org/fonts/funnel-display) and [Martian Mono](https://fontsource.org/fonts/martian-mono)
 - **B** — [Zalando Sans Expanded](https://fontsource.org/fonts/zalando-sans-expanded) and [Fragment Mono](https://fontsource.org/fonts/fragment-mono)

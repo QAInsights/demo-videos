@@ -1,4 +1,12 @@
-import { AbsoluteFill, Img, interpolate, Sequence, staticFile } from "remotion";
+import {
+  AbsoluteFill,
+  Audio,
+  Img,
+  interpolate,
+  Sequence,
+  staticFile,
+} from "remotion";
+import { loadFont } from "@remotion/fonts";
 import { Music } from "../Music";
 import { Canvas, phase, Safe, useLocal, type Pair } from "../design";
 import tokens from "../tokens.json";
@@ -114,7 +122,15 @@ function Result() {
   );
 }
 
-function Landing() {
+for (const family of ["syne", "manrope"]) {
+  void loadFont({ family, url: staticFile("fonts/" + family + ".woff2") });
+}
+
+export function LandingSound() {
+  return <Audio src={staticFile("feather-landing.flac")} volume={0.48} />;
+}
+
+function Landing({ typeStudy = false }: { typeStudy?: boolean }) {
   const { d, f } = useLocal();
   const times = [0, 0.3, 0.68, 1.09, 1.52, 1.95, 2.25, 2.37, 2.66];
   const move = (values: number[]) =>
@@ -129,8 +145,10 @@ function Landing() {
         flexDirection: "column",
         alignItems: "center",
         textAlign: "center",
+        fontFamily: typeStudy ? "manrope" : d.display,
       }}
     >
+      <LandingSound />
       <Img
         src={feather}
         style={{
@@ -144,11 +162,19 @@ function Landing() {
         }}
       />
       <RiseIn start={48}>
-        <div style={{ fontSize: 54 }}>Feather Wand</div>
         <div
           style={{
-            fontSize: d.titleSize,
-            letterSpacing: "-.035em",
+            fontSize: typeStudy ? 44 : 54,
+            letterSpacing: typeStudy ? ".035em" : undefined,
+          }}
+        >
+          Feather Wand
+        </div>
+        <div
+          style={{
+            fontSize: typeStudy ? 164 : d.titleSize,
+            fontFamily: typeStudy ? "syne" : d.display,
+            letterSpacing: typeStudy ? "-.045em" : "-.035em",
             marginBlock: 14,
           }}
         >
@@ -159,6 +185,16 @@ function Landing() {
         </div>
       </RiseIn>
     </div>
+  );
+}
+
+export function EndCardStudy() {
+  return (
+    <Canvas>
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+        <Landing typeStudy />
+      </AbsoluteFill>
+    </Canvas>
   );
 }
 
@@ -186,10 +222,11 @@ export function Teaser({
 }) {
   return (
     <Canvas pair={pair}>
-      <Music />
+      <Sequence durationInFrames={675} layout="none">
+        <Music />
+      </Sequence>
       <Cue file="key_enter_01" at={278} volume={0.25} />
       <Cue file="ui_response_01" at={480} />
-      <Cue file="brand_signature_01" at={772} volume={0.35} />
       <Sequence name="Question" durationInFrames={180}>
         <Aurora />
         <Safe>

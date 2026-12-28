@@ -1,5 +1,5 @@
 import { Composition, registerRoot } from "remotion";
-import { HeroLoop, Teaser } from "./example/Teaser";
+import { EndCardStudy, HeroLoop, Teaser } from "./example/Teaser";
 import tokens from "./tokens.json";
 import { Gallery, galleryFrames } from "./example/Gallery";
 const layouts = [
@@ -10,6 +10,14 @@ const layouts = [
 function Root() {
   return (
     <>
+      <Composition
+        id="EndCardStudy"
+        width={1920}
+        height={1080}
+        fps={tokens.fps}
+        component={EndCardStudy}
+        durationInFrames={225}
+      />
       {layouts.map(({ name, width, height }) => (
         <Composition
           key={"gallery" + name}

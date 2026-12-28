@@ -24,6 +24,8 @@ Choose **Gallery-Wide**, **Gallery-Square** or **Gallery-Tall** for the 30-secon
 
 **Teaser-Wide**, **Teaser-Square** and **Teaser-Tall** show the captioned 15-second story. **HeroLoop** is a silent six-second loop. Source typography and timing are in [design](src/design.tsx) and [tokens](src/tokens.json). Set the Canvas pair to `funnel`, `expanded` or `schibsted`. The teaser defaults to Funnel Display and Martian Mono.
 
+**EndCardStudy** previews the Feather Wand landing in Syne Bold and Manrope Medium. The gallery and teaser fade the music before their end cards. The isolated feather sound follows the descent and lands at frame 79 of the 225-frame study.
+
 ## Use with another product
 
 Keep your brief, measurements and logo in `projects/<product>/`. Add a scene in this studio under `src/<product>/` and register it in [the root](src/index.tsx). Import product data as JSON and add a copy step for the product logo in [asset staging](scripts/assets.mjs). Each npm command stages only the files needed by the examples. To use a separate Remotion project, copy the non-example source modules, fonts with licenses and the matching dependencies. Stage the selected sound files under `public/generated/`.
