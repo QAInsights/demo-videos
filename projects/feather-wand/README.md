@@ -7,6 +7,19 @@ npm ci
 npm run dev
 ```
 
+## VSCodeCheckout · 90 seconds
+
+The [timeline](src/vscode/Film.tsx) starts with Marketplace installation and creation of checkout.jmx. [Recording](src/vscode/RecordCheckout.tsx) shows the AI browser capturing three requests. [Checkout](src/vscode/Checkout.tsx) follows the replay through Chat, Agent review and the smoke test. From 45 to 71 seconds, [Features](src/vscode/Features.tsx) introduces twelve features across test data, editing, execution and the broader Feather Wand ecosystem. [Setup](src/vscode/Setup.tsx) reuses the product-wide provider and connector slides from [FullDemo](public/demo/checkout.html) at 64.5–70.5 seconds on its local clock, adding 1.5 seconds to each grid. AWS Bedrock is a JMeter plugin option. Clicking the Grafana tile opens the illustrated VS Code settings. The cart IDs and HTTP results come from a two-thread JMeter 5.6.3 run against a local shop. The download count refers to the plugin JARs on [GitHub Releases](https://github.com/QAInsights/jmeter-ai/releases).
+
+Run the first command before opening **VSCodeCheckout** in Studio. It fetches the [Fontshare fonts](../../LICENSES.md#fonts), builds the [v2 sounds](../../shared/audio/v2) and mixes the cues at 48 kHz. Use NumPy 2.2.6, SciPy 1.15.3 and FFmpeg. Render the picture at 1080p60 and master from the original stereo PCM mix.
+
+```sh
+python3 src/vscode/prepare.py
+npx remotion render VSCodeCheckout out/cart42-video.mp4 --muted --crf=16 --concurrency=5 --x264-preset=fast
+ffmpeg -i out/cart42-video.mp4 -i public/vscode/generated/mix.wav -map 0:v -map 1:a -c copy out/cart42.mov
+python3 ../../shared/motion/scripts/master.py out/cart42.mov out/Feather-Wand-for-VS-Code.mp4
+```
+
 ## MotionLab · 28 seconds
 
 Open **MotionLab** in Studio to compare seven four-second effects at 1920 × 1080, 60 fps. Edit the [shot list](src/motion-lab/MotionLab.tsx) to swap the file cards, logos, timings or before-and-after values. The 48 kHz stereo FLAC combines music and cues for this shot order.
