@@ -110,14 +110,14 @@ function PlanTree({ move, emphasis }: { move: number; emphasis: number }) {
 
 export function Diagnose() {
   const f = useCurrentFrame();
-  const agent = f >= 360;
-  const move = phase(f, 601, 661);
-  const review = agent && f >= 431;
+  const agent = f >= 330;
+  const move = phase(f, 545, 597);
+  const review = agent && f >= 401;
   const emphasize = Math.sin(phase(f, 151, 215) * Math.PI);
   return (
     <>
       <Head key={String(agent)}>
-        {agent ? "Let Agent propose the fix." : "Ask Chat why it failed."}
+        {agent ? "Review the fix with Agent." : "Ask Chat why it failed."}
       </Head>
       <div style={{ ...card, ...at(150, 260), width: 1620, height: 706 }}>
         <Bar width={1620} name="checkout.jmx" />
@@ -139,7 +139,7 @@ export function Diagnose() {
           {agent ? (
             <Typed
               text="Move the extractor under Create cart."
-              from={365}
+              from={335}
               every={1.5}
             />
           ) : (
@@ -168,7 +168,7 @@ export function Diagnose() {
                 The extractor saves it as the cart ID.
               </Label>
             </Lift>
-            <Lift from={211}>
+            <Lift from={193}>
               <Label x={55} y={584} color={mint} size={48}>
                 Get the cart ID from Create cart.
               </Label>
@@ -176,7 +176,7 @@ export function Diagnose() {
           </>
         )}
         {review && (
-          <Lift from={431}>
+          <Lift from={401}>
             <div
               style={{
                 ...at(42, 267),
@@ -244,7 +244,7 @@ export function Diagnose() {
                       padding: "16px 31px",
                       borderRadius: 9,
                       background: "#166bc1",
-                      scale: 1 - 0.045 * Math.sin(Math.PI * phase(f, 591, 606)),
+                      scale: 1 - 0.045 * Math.sin(Math.PI * phase(f, 535, 550)),
                     }}
                   >
                     Accept selected (1)
@@ -256,18 +256,18 @@ export function Diagnose() {
         )}
       </div>
       <Click
-        start={298}
-        tap={360}
-        end={376}
+        start={268}
+        tap={330}
+        end={346}
         x={285}
         y={438}
         source={[119, 909]}
         bend={-54}
       />
       <Click
-        start={523}
-        tap={597}
-        end={622}
+        start={473}
+        tap={541}
+        end={566}
         x={1037}
         y={863}
         source={[1659, 1001]}
@@ -286,7 +286,7 @@ export function Routes({ fixed = false }: { fixed?: boolean }) {
   return (
     <>
       <Head size={112} y={150}>
-        {fixed ? "Two shoppers. Two carts." : "Two shoppers. Two 404s."}
+        {fixed ? "Two shoppers. Two carts." : "Replay with two shoppers."}
       </Head>
       <div style={{ ...at(145, 304), ...card, width: 1630, height: 476 }}>
         {[0, 1].map((i) => {
@@ -362,75 +362,9 @@ export function Routes({ fixed = false }: { fixed?: boolean }) {
         >
           {fixed
             ? "6 requests passed. Zero errors."
-            : "Why are both requests using cart 42?"}
+            : "Both use cart 42. Both get a 404."}
         </Label>
       </Lift>
-    </>
-  );
-}
-
-export function Compare() {
-  const f = useCurrentFrame();
-  return (
-    <>
-      <Head y={151}>One move changes the ID.</Head>
-      {["View product", "Create cart"].map((label, i) => {
-        const id = i ? carts[0] : "42";
-        const color = i ? green : red;
-        const slide = phase(f, 49 + i * 29, 88 + i * 29);
-        return (
-          <Lift key={label} from={5 + 24 * i}>
-            <div style={{ ...at(155 + i * 851, 300), width: 760, height: 591 }}>
-              <Label x={0} y={62} size={76} font={title} color={color}>
-                {label}
-              </Label>
-              <div
-                style={{
-                  ...at(0, 142),
-                  height: 2,
-                  width: 740,
-                  background: "#151a3150",
-                }}
-              />
-              <Label x={0} y={235} size={49} font={mono}>
-                {'{ "id": '}
-                <span style={{ color }}>{id}</span>
-                {" }"}
-              </Label>
-              <div
-                style={{
-                  ...at(19, 301),
-                  height: 64,
-                  width: 45,
-                  borderLeft: "3px solid " + color,
-                  borderBottom: "3px solid " + color,
-                }}
-              />
-              <Label x={96} y={366} size={45}>
-                Extract cartId
-              </Label>
-              <Label x={0} y={516} size={50} font={mono}>
-                /carts/<span style={{ opacity: 0 }}>{id}</span>/items
-              </Label>
-              <Label
-                x={235 - 25 * slide + Math.sin(Math.PI * slide) * 186}
-                y={235 + 281 * slide}
-                font={mono}
-                size={50}
-                color={color}
-                style={{
-                  opacity: phase(f, 49 + i * 29, 57 + i * 29),
-                  background: "#fcfcff",
-                  borderRadius: 8,
-                  scale: 1 + 0.13 * Math.sin(slide * Math.PI),
-                }}
-              >
-                {id}
-              </Label>
-            </div>
-          </Lift>
-        );
-      })}
     </>
   );
 }
@@ -439,7 +373,7 @@ export function Run() {
   const f = useCurrentFrame();
   return (
     <>
-      <Head>Run it from VS Code.</Head>
+      <Head>Run a smoke test in VS Code.</Head>
       <div style={{ ...card, ...at(176, 268), width: 1568, height: 680 }}>
         <Bar width={1568} name="checkout.jmx" />
         {[
@@ -453,7 +387,7 @@ export function Run() {
           <Label
             key={text}
             x={78}
-            y={158 + i * 82 + 46 * phase(f, 58, 106)}
+            y={158 + i * 82 + 46 * phase(f, 28, 76)}
             size={37}
             font={mono}
             color={i >= 2 ? mint : blue}
@@ -462,7 +396,7 @@ export function Run() {
             <span style={{ whiteSpace: "pre" }}>{text}</span>
           </Label>
         ))}
-        <Lift from={62} dy={-42}>
+        <Lift from={32} dy={-42}>
           <div
             style={{
               ...at(74, 99),
@@ -488,9 +422,9 @@ export function Run() {
               }}
             >
               &gt;
-              <Typed text="smoke" from={79} every={5} />
+              <Typed text="smoke" from={45} every={4} />
             </Label>
-            <Lift from={104}>
+            <Lift from={65}>
               <Label
                 x={23}
                 y={164}
@@ -510,13 +444,13 @@ export function Run() {
         <div
           style={{
             ...at(0, 671),
-            width: 1568 * phase(f, 179, 239),
+            width: 1568 * phase(f, 138, 179),
             height: 8,
             background: mint,
           }}
         />
       </div>
-      <Click start={120} tap={179} end={209} x={1495} y={554} />
+      <Click start={87} tap={138} end={168} x={1495} y={554} />
     </>
   );
 }

@@ -22,7 +22,8 @@ import {
   title,
 } from "./Stage";
 import { Marketplace, Plans, Providers, Connectors } from "./Setup";
-import { Compare, Diagnose, Routes, Run } from "./Checkout";
+import { RecordCheckout } from "./RecordCheckout";
+import { Diagnose, Routes, Run } from "./Checkout";
 
 const asset = (file: string) => staticFile("vscode/generated/" + file);
 
@@ -127,14 +128,14 @@ function Landing() {
 const shots = [
   { from: 0, view: <Intro />, name: "Cart 42" },
   { from: 240, view: <Marketplace />, name: "Marketplace", grid: true },
-  { from: 660, view: <Plans />, name: "Create or open a plan", grid: true },
-  { from: 1020, view: <Providers />, name: "AI providers", grid: true },
-  { from: 1230, view: <Connectors />, name: "Grafana", grid: true },
-  { from: 1470, view: <Routes />, name: "Failed requests" },
-  { from: 1680, view: <Diagnose />, name: "Chat and Agent" },
-  { from: 2400, view: <Compare />, name: "Response to request" },
-  { from: 2640, view: <Run />, name: "Smoke test" },
-  { from: 2880, view: <Routes fixed />, name: "Independent carts" },
+  { from: 660, view: <Plans />, name: "Create checkout.jmx", grid: true },
+  { from: 870, view: <Providers />, name: "AI providers", grid: true },
+  { from: 1080, view: <Connectors />, name: "Grafana", grid: true },
+  { from: 1440, view: <RecordCheckout />, name: "Record checkout", grid: true },
+  { from: 1890, view: <Routes />, name: "Failed requests" },
+  { from: 2070, view: <Diagnose />, name: "Chat and Agent" },
+  { from: 2730, view: <Run />, name: "Smoke test" },
+  { from: 2910, view: <Routes fixed />, name: "Independent carts" },
   { from: 3120, view: <Downloads />, name: "Downloads" },
   { from: 3300, view: <Landing />, name: "Feather landing" },
 ];

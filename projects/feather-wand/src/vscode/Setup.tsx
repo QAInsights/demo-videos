@@ -1,5 +1,4 @@
 import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
-import { Zoom } from "../motion-lab/Camera";
 import { phase } from "../motion-lab/motion";
 import {
   at,
@@ -184,83 +183,53 @@ export function Marketplace() {
 
 export function Plans() {
   const f = useCurrentFrame();
-  const checkoutTap = 250;
-  const checkoutOpen = f >= checkoutTap;
+  const naming = f >= 85;
   return (
     <>
-      <Head>
-        {f >= 198
-          ? "Or open the failing checkout plan."
-          : "Create a new JMX test plan."}
-      </Head>
+      <Head>Create a new JMX test plan.</Head>
       <div style={{ ...card, ...at(221, 284), width: 1478, height: 615 }}>
         <Bar
           width={1478}
-          name={
-            checkoutOpen
-              ? "checkout.jmx"
-              : f >= 147
-                ? "test-plan.jmx"
-                : "Visual Studio Code"
-          }
+          name={f >= 154 ? "checkout.jmx" : "Visual Studio Code"}
         />
-        <Label x={72} y={158} size={31} color={grey}>
-          EXPLORER
-        </Label>
-        {["checkout.jmx", "test-plan.jmx"].map((file, i) => (
-          <Lift key={file} from={i ? 155 : 0}>
-            <div
-              style={{
-                ...at(49, 234 + i * 100),
-                width: 514,
-                height: 88,
-                background: (checkoutOpen ? i === 0 : i === 1)
-                  ? "#20456a"
-                  : "transparent",
-              }}
-            >
-              <Mark file={feather} x={55} y={44} size={65} />
-              <Label x={109} y={44} size={42}>
-                {file}
-              </Label>
-            </div>
-          </Lift>
-        ))}
-        <div
-          style={{
-            ...at(610, 86),
-            height: 530,
-            borderLeft: "2px solid " + line,
-          }}
-        />
-        <Lift from={155}>
-          <Label x={698} y={170} size={34} color={grey}>
-            Test plan
+        <Lift from={154}>
+          <Label x={72} y={158} size={31} color={grey}>
+            EXPLORER
           </Label>
-          {checkoutOpen ? (
-            ["Shoppers", "Create cart", "View product", "Add to cart"].map(
-              (label, i) => (
-                <Label key={label} x={i ? 776 : 698} y={263 + 86 * i} size={40}>
-                  <span style={{ color: i ? blue : mint }}>
-                    {["⌄", "POST", "GET", "POST"][i]}&emsp;
-                  </span>
-                  {label}
-                </Label>
-              ),
-            )
-          ) : (
-            <Label x={698} y={275} size={48}>
-              Test Plan
-            </Label>
-          )}
-        </Lift>
-        <AbsoluteFill style={{ opacity: 1 - phase(f, 147, 162) }}>
           <div
             style={{
-              ...at(92, 122),
+              ...at(49, 234),
+              width: 514,
+              height: 88,
+              background: "#20456a",
+            }}
+          >
+            <Mark file={feather} x={55} y={44} size={65} />
+            <Label x={109} y={44} size={42}>
+              checkout.jmx
+            </Label>
+          </div>
+          <div
+            style={{
+              ...at(610, 86),
+              height: 530,
+              borderLeft: "2px solid " + line,
+            }}
+          />
+          <Mark file={feather} x={1044} y={254} size={190} />
+          <Label x={1044} y={409} size={51} center>
+            Feather Wand
+          </Label>
+          <Label x={1044} y={488} size={37} center color={grey}>
+            checkout.jmx
+          </Label>
+        </Lift>
+        <AbsoluteFill style={{ opacity: 1 - phase(f, 150, 165) }}>
+          <div
+            style={{
+              ...at(92, 154),
               width: 1290,
-              height: 247,
-              padding: 24,
+              height: 254,
               borderRadius: 19,
               background: "#292c34",
               boxShadow: "0 14px 37px #0006",
@@ -269,8 +238,8 @@ export function Plans() {
           >
             <Label
               x={28}
-              y={65}
-              size={41}
+              y={naming ? 165 : 68}
+              size={44}
               style={{
                 width: 1230,
                 padding: 21,
@@ -279,26 +248,26 @@ export function Plans() {
                 borderRadius: 8,
               }}
             >
-              {f < 89 ? (
+              {naming ? (
                 <>
-                  &gt;
-                  <Typed from={4} every={2} text="new jmeter" />
+                  <Typed text="checkout" from={92} every={4} />
+                  .jmx
                 </>
               ) : (
                 <>
-                  {" "}
-                  <span style={{ background: "#28598c" }}>test-plan</span>.jmx
+                  &gt;
+                  <Typed text="new jmeter" from={4} every={2} />
                 </>
               )}
             </Label>
             <Label
               x={29}
-              y={178}
+              y={naming ? 53 : 183}
               size={42}
               style={{
                 width: 1230,
                 padding: 20,
-                background: f < 89 ? "#17548e" : "transparent",
+                background: naming ? "transparent" : "#17548e",
               }}
             >
               Feather Wand: New JMeter Test Plan
@@ -306,16 +275,7 @@ export function Plans() {
           </div>
         </AbsoluteFill>
       </div>
-      <Click start={26} tap={82} end={105} x={1309} y={587} />
-      <Click
-        start={206}
-        tap={checkoutTap}
-        end={290}
-        x={704}
-        y={574}
-        source={[1080, 996]}
-        bend={-105}
-      />
+      <Click start={23} tap={78} end={98} x={1309} y={622} />
     </>
   );
 }
@@ -383,49 +343,89 @@ export function Providers() {
     </>
   );
 }
+// Keep the connector list beside the credentials and actions. Both regions
+// use the same scale from the extension's 2868 x 1560 settings capture.
 export function Connectors() {
   const f = useCurrentFrame();
-  const crop = 109 * phase(f, 74, 115) * (1 - phase(f, 200, 236));
+  const capture = staticFile("vscode/grafana.png");
+  const address = "http://localhost:3000";
+  const field = (y: number, start: number, end: number, text: string) => (
+    <div
+      style={{
+        ...at(626, y),
+        width: 1034,
+        height: 62,
+        background: "#1c1d20",
+        border: "2px solid " + (f < end ? blue : line),
+        borderRadius: 7,
+        opacity: phase(f, start - 6, start),
+      }}
+    >
+      <Label x={20} y={29} size={29} font={mono}>
+        <Typed from={start} every={2} text={text} />
+      </Label>
+    </div>
+  );
   return (
     <>
-      <Head y={104} size={88}>
-        Need server logs? Connect Grafana.
+      <Head y={106} size={94}>
+        Connect Grafana for server logs.
       </Head>
       <div
         style={{
-          ...at(234, 211),
-          width: 1452,
-          height: 790,
+          ...at(110, 213),
           ...card,
-          clipPath: `inset(${crop * 0.14}px ${crop}px 0 round 26px)`,
+          width: 1700,
+          height: 784,
+          background: "#1e1f22",
         }}
       >
-        <Zoom
-          scale={1.6}
-          focus={() => ({ x: 1205, y: 643 })}
-          enter={[74, 115]}
-          leave={[200, 236]}
+        <Bar width={1700} name="Settings  ›  Connectors" />
+        <div
+          style={{ ...at(0, 86), width: 591, height: 630, overflow: "hidden" }}
         >
-          <Img src={staticFile("vscode/grafana.png")} style={{ width: 1452 }} />
-          <div
-            style={{
-              ...at(690, 319),
-              width: 726,
-              height: 214,
-              opacity: phase(f, 97, 122) * (1 - phase(f, 169, 194)),
-              borderRadius: 10,
-              border: "3px solid " + blue,
-            }}
-          />
-        </Zoom>
+          <Img src={capture} style={{ ...at(-437, -230), width: 2170 }} />
+        </div>
+        <div
+          style={{
+            ...at(591, 86),
+            width: 1109,
+            height: 698,
+            overflow: "hidden",
+          }}
+        >
+          <Img src={capture} style={{ ...at(-1028, -490), width: 2170 }} />
+        </div>
+        {field(154, 94, 151, address)}
+        {field(298, 156, 207, "••••••••••••••••")}
+        <div
+          style={{
+            ...at(610, 482),
+            width: 1069,
+            height: 98,
+            borderRadius: 12,
+            border: "3px solid " + blue,
+            opacity: phase(f, 194, 211) * (1 - phase(f, 254, 272)),
+          }}
+        />
+        <div
+          style={{
+            ...at(1270, 686),
+            width: 405,
+            height: 80,
+            borderRadius: 12,
+            border: "3px solid " + blue,
+            opacity: phase(f, 240, 259),
+          }}
+        />
       </div>
       <Click
-        start={18}
-        tap={59}
-        end={83}
-        x={744}
-        y={432}
-        source={[170, 747]}
+        start={12}
+        tap={56}
+        end={88}
+        x={602}
+        y={380}
+        source={[88, 805]}
         hover
       />
     </>

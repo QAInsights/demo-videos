@@ -35,7 +35,7 @@ def read(path):
 music = read(SOUNDS / 'music_drop_60.wav')
 frames = np.arange(len(music)) / SAMPLES
 gain = np.interp(frames,
-    [0, 225, 250, 1430, 1460, 1670, 1720, 2200, 2280, 2790, 2865, 2880, 3080, 3285, 3320, 3435, 3460, 3598],
+    [0, 225, 250, 1830, 1880, 2050, 2100, 2510, 2610, 2800, 2895, 2910, 3080, 3285, 3320, 3435, 3460, 3598],
     [.46, .48, .50, .49, .31, .35, .28, .30, .43, .44, .16, .54, .51, .50, .27, .20, .06, 0])
 mix = music * gain[:, None]
 
@@ -48,34 +48,45 @@ def cue(frame, name, volume, pan=0):
 
 
 def type_text(frame, text, spacing):
+    # Group fast bursts so the tails of the keyboard samples do not pile up.
+    last_tap = -10
     for index, char in enumerate(text):
+        tap = frame + int(np.ceil(index * spacing))
+        if tap - last_tap < 4:
+            continue
         name = 'key_space_01' if char == ' ' else 'key_soft_0' + str(1 + index % 8)
-        cue(frame + int(np.ceil(index * spacing)), name, .15)
+        cue(tap, name, .12)
+        last_tap = tap
 
 
 type_text(391, 'Feather Wand', 4)
 type_text(664, 'new jmeter', 2)
-type_text(1689, 'Why does Add to cart return 404?', 2)
-type_text(2045, 'Move the extractor under Create cart.', 1.5)
-type_text(2719, 'smoke', 5)
-for click in [320, 600, 742, 910, 1109, 2040, 2277, 2819]:
+type_text(752, 'checkout', 4)
+type_text(1174, 'http://localhost:3000', 2)
+type_text(1236, '•' * 16, 2)
+type_text(1536, 'Open product 42 and add it to the cart.', 1.4)
+type_text(2079, 'Why does Add to cart return 404?', 2)
+type_text(2405, 'Move the extractor under Create cart.', 1.5)
+type_text(2775, 'smoke', 4)
+for click in [320, 600, 738, 959, 1485, 1527, 1639, 1747, 1810, 2400, 2611, 2868]:
     cue(click, 'mouse_crisp_01', .55)
-for change in [240, 660, 1020, 1230, 1680, 2400, 2640, 3120]:
+for change in [240, 660, 870, 1080, 1440, 2070, 2730, 3120]:
     cue(change - 9, 'whoosh_short_01', .24)
 for frame, name, level in [
     (0, 'magic_shimmer', .33), (65, 'ui_response', .35),
-    (450, 'ui_pop', .33), (611, 'ui_toggle', .36), (807, 'key_enter', .55),
-    (1304, 'ui_slide', .30), (1458, 'build_short', .25),
-    (1528, 'status_error', .36), (1773, 'ui_response', .45),
-    (2111, 'ui_pop', .32), (2281, 'whoosh_soft', .30),
-    (2341, 'magic_glass', .32), (2488, 'ui_tick', .25),
-    (2517, 'ui_tick', .25), (2744, 'ui_slide', .31),
-    (2847, 'build_short', .38), (2880, 'impact_thud', .41),
-    (2938, 'status_success', .54), (3188, 'brand_signature', .34),
+    (450, 'ui_pop', .33), (611, 'ui_toggle', .36), (810, 'key_enter', .55),
+    (1274, 'ui_tick', .24), (1320, 'ui_tick', .24),
+    (1657, 'ui_pop', .24), (1694, 'ui_pop', .24), (1754, 'ui_response', .3),
+    (1878, 'build_short', .25), (1948, 'status_error', .36),
+    (2163, 'ui_response', .45), (2471, 'ui_pop', .32),
+    (2615, 'whoosh_soft', .30), (2667, 'magic_glass', .32),
+    (2795, 'ui_slide', .31), (2877, 'build_short', .38),
+    (2910, 'impact_thud', .41), (2968, 'status_success', .54),
+    (3188, 'brand_signature', .34),
 ]:
     cue(frame, name + '_01', level)
-cue(2909, 'ui_tick_02', .3, -.65)
-cue(2916, 'ui_tick_03', .3, .65)
+cue(2939, 'ui_tick_02', .3, -.65)
+cue(2946, 'ui_tick_03', .3, .65)
 drift = subprocess.check_output(['ffmpeg','-v','error','-i', MOTION / 'public/drift.flac',
                                  '-ar','48000','-ac','2','-f','f32le','-'])
 landing = np.frombuffer(drift, '<f4').reshape(-1, 2)
