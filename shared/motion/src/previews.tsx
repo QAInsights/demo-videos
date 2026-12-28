@@ -6,6 +6,7 @@ import { Stage, StageSchema } from "./components/layout/Stage";
 import {
   TypedCommand,
   TypedCommandSchema,
+  typedCommandTimeline,
 } from "./components/product/TypedCommand";
 import { HeroTitle, HeroTitleSchema } from "./components/text/HeroTitle";
 import { tokens } from "./tokens";
@@ -18,7 +19,11 @@ const layouts = {
 
 const previews: Record<
   string,
-  { component: ComponentType; schema: z.ZodObject }
+  {
+    component: ComponentType;
+    schema: z.ZodObject;
+    minFrames?: (props: Record<string, unknown>) => number;
+  }
 > = {
   Stage: {
     component: (props) => (
@@ -43,26 +48,33 @@ const previews: Record<
       </Stage>
     ),
     schema: TypedCommandSchema,
+    minFrames: (props) =>
+      typedCommandTimeline(props).enterAt + tokens.duration.slow,
   },
 };
 
 export function Previews() {
-  return Object.entries(previews).flatMap(([id, { component, schema }]) => {
-    const entry = catalog.find((item) => item.id === id);
-    if (!entry?.duration_frames)
-      throw new Error(`${id} needs duration_frames in catalog.json`);
-    const frames = entry.duration_frames;
-    return Object.entries(layouts).map(([layout, size]) => (
-      <Composition
-        key={id + layout}
-        id={`${id}-${layout}`}
-        {...size}
-        fps={tokens.fps}
-        durationInFrames={frames}
-        component={component}
-        schema={schema}
-        defaultProps={schema.parse({})}
-      />
-    ));
-  });
+  return Object.entries(previews).flatMap(
+    ([id, { component, schema, minFrames }]) => {
+      const entry = catalog.find((item) => item.id === id);
+      if (!entry?.duration_frames)
+        throw new Error(`${id} needs duration_frames in catalog.json`);
+      const frames = entry.duration_frames;
+      return Object.entries(layouts).map(([layout, size]) => (
+        <Composition
+          key={id + layout}
+          id={`${id}-${layout}`}
+          {...size}
+          fps={tokens.fps}
+          durationInFrames={frames}
+          component={component}
+          schema={schema}
+          calculateMetadata={({ props }) => ({
+            durationInFrames: Math.max(frames, minFrames?.(props) ?? 0),
+          })}
+          defaultProps={schema.parse({})}
+        />
+      ));
+    },
+  );
 }
