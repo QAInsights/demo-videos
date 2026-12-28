@@ -4,9 +4,18 @@ import { DemoInstall } from "./Milestone";
 import { FeatherOutro } from "./Feather";
 import { FullDemo } from "./FullDemo";
 import { ChatLaunch } from "./ChatLaunch";
+import { MotionStudies } from "./motion-studies/MotionStudies";
 
 export const RemotionRoot = () => (
   <>
+    <Composition
+      id="MotionStudies"
+      component={MotionStudies}
+      width={1920}
+      height={1080}
+      fps={60}
+      durationInFrames={1110}
+    />
     <Composition
       id="ChatLaunch"
       component={ChatLaunch}
