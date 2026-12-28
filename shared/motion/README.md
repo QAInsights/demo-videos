@@ -8,7 +8,9 @@ python3 scripts/cabinet.py
 npm run dev
 ```
 
-The Python step is only for the two **FeatherDrift** compositions. Each editor gets Cabinet Grotesk ExtraBold directly from [Fontshare](https://www.fontshare.com/fonts/cabinet-grotesk) under the [ITF Free Font License](https://www.fontshare.com/licenses). The script checks the font against the approved version and saves it locally in the ignored generated directory. Keep that directory and local browser bundles private when sharing the kit.
+The Python step gets [Cabinet Grotesk ExtraBold](https://www.fontshare.com/fonts/cabinet-grotesk) and [Switzer Regular and Medium](https://www.fontshare.com/fonts/switzer) directly from Fontshare under the [ITF Free Font License](https://www.fontshare.com/licenses). It verifies the approved font checksums. Keep the generated directory and local browser bundles private. Without local fonts the gallery and teaser fall back to Funnel Display and Martian Mono.
+
+**TypeCard** shows the locked combination of Cabinet Grotesk ExtraBold for headlines, Switzer Regular for body text, Switzer Medium for the download line and Commit Mono Regular for commands. Export with `npx remotion still TypeCard out/type.png --scale=2` after staging the assets.
 
 **FeatherDrift** is the approved five-second, 1080p60 end card with isolated sound. The feather [drifts and rolls](src/example/drift.ts) until the chime at frame 171 (2.85 s). **FeatherDrift-Production** uses the same picture with music ducked 9.6 dB around the chime. Each composition uses a single stereo mix. To reproduce the approved render with FFmpeg and Python 3, run the following commands. Substitute `FeatherDrift-Production` for the music version.
 
@@ -32,7 +34,7 @@ Choose **Gallery-Wide**, **Gallery-Square** or **Gallery-Tall** for the 30-secon
 | 24 s | Particle assembly and fade through black |
 | 27 s | Cursor reveal and install card |
 
-**Teaser-Wide**, **Teaser-Square** and **Teaser-Tall** show the captioned 15-second story. **HeroLoop** is a silent six-second loop. Source typography and timing are in [design](src/design.tsx) and [tokens](src/tokens.json). Set the Canvas pair to `funnel`, `expanded` or `schibsted`. The teaser defaults to Funnel Display and Martian Mono.
+**Teaser-Wide**, **Teaser-Square** and **Teaser-Tall** show the captioned 15-second story. **HeroLoop** is a silent six-second loop. Source typography and timing are in [design](src/design.tsx) and [tokens](src/tokens.json). Canvas defaults to `cabinet` after setup. Select `funnel`, `expanded` or `schibsted` for the earlier pairings.
 
 **EndCardStudy** previews the Feather Wand landing in Syne Bold and Manrope Medium. The gallery and teaser fade the music before their end cards. The isolated feather sound follows the descent and lands at frame 79 of the 225-frame study.
 

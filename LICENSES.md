@@ -20,15 +20,15 @@ The older Touch scoring tools reference [VCSL](https://github.com/sgossner/VCSL/
 
 ## Fonts
 
-**FeatherDrift** uses [Cabinet Grotesk ExtraBold](https://www.fontshare.com/fonts/cabinet-grotesk) from Indian Type Foundry and Manrope Medium. The [ITF Free Font License](https://www.fontshare.com/licenses) v2 permits commercial video output. Each external editor must get their own copy of Cabinet Grotesk directly from Fontshare. The [local setup script](shared/motion/scripts/cabinet.py) downloads the original font into an ignored directory for that editor. Exclude the font and built site from redistributed source archives.
+**TypeCard and the default studio preset** use [Cabinet Grotesk ExtraBold](https://www.fontshare.com/fonts/cabinet-grotesk), [Switzer Regular and Medium](https://www.fontshare.com/fonts/switzer) and [Commit Mono 1.43 Regular](https://github.com/eigilnikolajsen/commit-mono/tree/main/src/fonts/fontlab). FeatherDrift pairs Cabinet Grotesk with Manrope Medium. The [ITF Free Font License](https://www.fontshare.com/licenses) v2 permits commercial video output. Each external editor gets Cabinet Grotesk and Switzer directly from Fontshare via the [local setup script](shared/motion/scripts/cabinet.py). Exclude the generated directory and built site from redistributed source archives.
 
 All bundled font families use the SIL Open Font License 1.1. Include the corresponding copyright and license text when distributing font files.
 
-The shared kit bundles Latin WOFF2 files from Fontsource 5.3.1 with [individual OFL notices](shared/motion/public/fonts). Headlines use weight 700 and code uses 400.
+The shared kit bundles Commit Mono in OTF with its [OFL notice](shared/motion/public/fonts/CommitMono-OFL.txt) and Latin WOFF2 files from Fontsource 5.3.1 with [individual OFL notices](shared/motion/public/fonts).
 
 - **EndCardStudy** — [Syne Bold](https://fontsource.org/fonts/syne) and [Manrope Medium](https://fontsource.org/fonts/manrope), selected from [Typewolf's free list](https://www.typewolf.com/google-fonts)
 
-- **Default A** — [Funnel Display](https://fontsource.org/fonts/funnel-display) and [Martian Mono](https://fontsource.org/fonts/martian-mono)
+- **A** — [Funnel Display](https://fontsource.org/fonts/funnel-display) and [Martian Mono](https://fontsource.org/fonts/martian-mono)
 - **B** — [Zalando Sans Expanded](https://fontsource.org/fonts/zalando-sans-expanded) and [Fragment Mono](https://fontsource.org/fonts/fragment-mono)
 - **C** — [Schibsted Grotesk](https://fontsource.org/fonts/schibsted-grotesk) and [Azeret Mono](https://fontsource.org/fonts/azeret-mono)
 

@@ -58,6 +58,7 @@ export function KineticSwap({
     <div
       style={{
         fontSize: d.titleSize,
+        fontFamily: d.display,
         letterSpacing: "-.05em",
         textAlign: "center",
       }}
@@ -134,6 +135,7 @@ export function BigNumber({
     <div
       style={{
         fontSize: d.titleSize * 1.65,
+        fontFamily: d.display,
         fontVariantNumeric: "tabular-nums",
         letterSpacing: "-.065em",
         whiteSpace: "nowrap",
@@ -221,7 +223,13 @@ export function EndCard({
       }}
     >
       {logo}
-      <div style={{ fontSize: d.compact ? 80 : 112, letterSpacing: "-.045em" }}>
+      <div
+        style={{
+          fontFamily: d.display,
+          fontSize: d.compact ? 80 : 112,
+          letterSpacing: "-.045em",
+        }}
+      >
         {name}
       </div>
       {command && (
@@ -276,7 +284,9 @@ export function EndCard({
           </svg>
         </div>
       )}
-      <div style={{ fontSize: 64, color: d.cyan }}>{url}</div>
+      <div style={{ fontFamily: d.display, fontSize: 64, color: d.cyan }}>
+        {url}
+      </div>
       {subtitle && (
         <div style={{ fontSize: 42, textWrap: "balance" }}>{subtitle}</div>
       )}

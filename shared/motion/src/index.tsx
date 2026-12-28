@@ -1,4 +1,6 @@
-import { Composition, registerRoot } from "remotion";
+import { Composition, Still, registerRoot } from "remotion";
+import { defaultPair } from "./design";
+import { TypeCard } from "./example/TypeCard";
 import { EndCardStudy, HeroLoop, Teaser } from "./example/Teaser";
 import tokens from "./tokens.json";
 import { Gallery, galleryFrames } from "./example/Gallery";
@@ -10,6 +12,16 @@ const layouts = [
 function Root() {
   return (
     <>
+      <Composition
+        id="EndCardStudy"
+        width={1920}
+        height={1080}
+        fps={tokens.fps}
+        component={EndCardStudy}
+        durationInFrames={225}
+        defaultProps={{}}
+      />
+      <Still id="TypeCard" width={1920} height={1080} component={TypeCard} />
       {["FeatherDrift", "FeatherDrift-Production"].map((id) => (
         <Composition
           key={id}
@@ -24,15 +36,6 @@ function Root() {
           }}
         />
       ))}
-      <Composition
-        id="EndCardStudy"
-        width={1920}
-        height={1080}
-        fps={tokens.fps}
-        component={EndCardStudy}
-        durationInFrames={225}
-        defaultProps={{}}
-      />
       {layouts.map(({ name, width, height }) => (
         <Composition
           key={"gallery" + name}
@@ -53,7 +56,7 @@ function Root() {
           fps={tokens.fps}
           component={Teaser}
           durationInFrames={900}
-          defaultProps={{ headline: "All green?", pair: "funnel" as const }}
+          defaultProps={{ headline: "All green?", pair: defaultPair }}
         />
       ))}
       <Composition

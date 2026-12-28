@@ -23,8 +23,8 @@ The [shared studio](shared/motion/README.md) contains the component gallery and 
 
 - [x] Background — near black `#07070A` and off white `#F5F5F7`.
 - [x] Accent — one violet-to-cyan gradient reserved for emphasis.
-- [x] Headline — selected pairing A uses Funnel Display at 132–156 px for the default titles.
-- [x] Code — Martian Mono at 36–42 px with OFL notices.
+- [x] Headline and text — Cabinet Grotesk ExtraBold with Switzer Regular and Medium. [TypeCard](shared/motion/src/example/TypeCard.tsx) reproduces the approved 4K still.
+- [x] Code — Commit Mono Regular with its OFL notice.
 - [x] Frame rate — share one 60 fps setting across the kit. Existing studies already render at 60 fps.
 - [x] Smooth spring — damping 200 for text and windows.
 - [x] Playful spring — damping 12 for badges, checkmarks and logos.

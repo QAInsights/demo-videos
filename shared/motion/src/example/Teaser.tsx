@@ -1,7 +1,6 @@
 import {
   AbsoluteFill,
   Audio,
-  getStaticFiles,
   Img,
   interpolate,
   Sequence,
@@ -10,7 +9,15 @@ import {
 import { loadFont } from "@remotion/fonts";
 import { drift } from "./drift";
 import { Music } from "../Music";
-import { Canvas, phase, Safe, useLocal, type Pair } from "../design";
+import {
+  Canvas,
+  defaultPair,
+  hasCabinet,
+  phase,
+  Safe,
+  useLocal,
+  type Pair,
+} from "../design";
 import tokens from "../tokens.json";
 import { BigNumber, HeroTitle } from "../brand";
 import { Cue, FocusLine, TerminalWindow, TypedCommand } from "../terminal";
@@ -128,13 +135,6 @@ for (const family of ["syne", "manrope"]) {
   void loadFont({ family, url: staticFile("fonts/" + family + ".woff2") });
 }
 
-const cabinet = "CabinetGrotesk-Extrabold";
-const fontPath = "generated/" + cabinet + ".woff2";
-const hasCabinet = getStaticFiles().some((file) => file.name === fontPath);
-if (hasCabinet) {
-  void loadFont({ family: cabinet, url: staticFile(fontPath) });
-}
-
 export function LandingSound() {
   return <Audio src={staticFile("feather-landing.flac")} volume={0.48} />;
 }
@@ -184,7 +184,7 @@ function Landing({
         flexDirection: "column",
         alignItems: "center",
         textAlign: "center",
-        fontFamily: typeStudy ? "manrope" : d.display,
+        fontFamily: typeStudy ? "manrope" : d.body,
       }}
     >
       {driftMix ? (
@@ -219,7 +219,7 @@ function Landing({
         <div
           style={{
             fontSize: typeStudy ? 164 : d.titleSize,
-            fontFamily: driftMix ? cabinet : display,
+            fontFamily: driftMix ? "CabinetGrotesk-Extrabold" : display,
             letterSpacing: driftMix
               ? "-.025em"
               : typeStudy
@@ -271,7 +271,7 @@ export function HeroLoop() {
 }
 
 export function Teaser({
-  pair = "funnel",
+  pair = defaultPair,
   headline = "All green?",
 }: {
   pair?: Pair;
