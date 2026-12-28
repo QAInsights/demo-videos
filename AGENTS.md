@@ -1,0 +1,52 @@
+# Working with the video kit
+
+## Find an asset first
+
+Search the catalog before you create anything. You should not need to read source files.
+
+```sh
+node scripts/find.mjs whoosh              # any words
+node scripts/find.mjs --kind transition   # component, transition, effect, sound
+node scripts/find.mjs --tag terminal --ready
+```
+
+`CATALOG.md` has the props, defaults and a preview of every ready asset. `catalog.json` also has `use_when`, `avoid_when` and `pairs_with`.
+
+- `ready` assets follow every rule below. Use them as they are.
+- `placeholder` assets do not. If one fits, upgrade it. Do not build a second one.
+- A `null` path means nothing is built yet.
+
+## Use it
+
+Work in `shared/motion` with Node 24. Run `npm ci` and `python3 scripts/fonts.py` once.
+
+```tsx
+<Stage tone="dark">
+  <HeroTitle text="One idea per shot." highlight="One idea" />
+</Stage>
+```
+
+- Every visual asset runs with no props. Its file exports `Name` and `NameSchema`.
+- Play a sound with `<Sfx id="key_enter_01" at={40} />` from `src/kit/Sfx`. It plays files in `public/sfx`.
+- `typedCommandTimeline(props)` returns the frame of each key and of Enter, so you can cue what comes next.
+
+## Add or change an asset
+
+1. Reuse an asset, or extend one with a prop. Create a new one only if the search finds nothing close.
+2. Put visuals in `src/components/<group>/Name.tsx` and sounds in `public/sfx/category_variant_NN.wav`.
+3. Register it in `catalog.json`. Add visuals to `src/previews.tsx`. Log sounds in `LICENSES.md`.
+4. Render it with `node scripts/stills.mjs Name`, and mid-animation with `--frame=16`. Look at all three formats in `out/stills`.
+5. From the repo root, run `node scripts/generate.mjs`, then `node scripts/validate.mjs`. In `shared/motion`, run `npm run lint`.
+
+## Rules
+
+- Product names, copy, commands, numbers and URLs live only in `shared/motion/content/product.json`.
+- Colors, fonts, spacing, springs and durations live only in `shared/motion/src/tokens/`.
+- Every prop has a type and a default (or is optional) in a Zod schema.
+- 60 fps. Animate from `useCurrentFrame`. No CSS animations or transitions.
+- Use `random(seed)` from Remotion, never `Math.random()`.
+- Everything works in 16:9, 1:1 and 9:16, inside the 8% safe area.
+- Exits run at `exitRatio` (0.7) of the entry duration.
+- Sounds come from `@remotion/sfx` or CC0 sources. If you cannot get one legitimately, register it as a placeholder and tell the user.
+- No Apple sounds, artwork or fonts.
+- Master final mixes with `python3 scripts/master.py in.mp4 out.mp4` to about -14 LUFS with a true peak under -1 dBTP.

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Audio, random, Sequence, staticFile } from "remotion";
+import { Audio, Sequence, staticFile } from "remotion";
 import { phase, pop, useLocal } from "./design";
 
 export function TerminalWindow({
@@ -60,16 +60,6 @@ export function TerminalWindow({
   );
 }
 
-export function variant(choices: string[], seed: string) {
-  return choices[Math.floor(random(seed) * choices.length)];
-}
-export function strikes(text: string, seed: string) {
-  let at = 0;
-  return Array.from(text, (c, i) => {
-    at += 2 + Math.floor(random(seed + "time" + i) * 4) + (c === " " ? 4 : 0);
-    return at;
-  });
-}
 export function Cue({
   file,
   at,
@@ -85,48 +75,6 @@ export function Cue({
     </Sequence>
   );
 }
-export function TypedCommand({
-  command,
-  seed = "take",
-  start = 0,
-  sound = false,
-}: {
-  command: string;
-  seed?: string;
-  start?: number;
-  sound?: boolean;
-}) {
-  const { f, d } = useLocal(start);
-  const times = strikes(command, seed);
-  const letters = Array.from(command);
-  const keys = Array.from({ length: 8 }, (_, i) => "key_soft_0" + (i + 1));
-  return (
-    <div style={{ whiteSpace: "pre-wrap", fontFamily: d.mono }}>
-      <span style={{ color: d.cyan }}>$ </span>
-      {letters.slice(0, times.filter((t) => f >= t).length).join("")}
-      <span
-        style={{
-          borderRight: "6px solid " + d.cyan,
-          opacity: 0.7 + 0.3 * Math.cos((f / d.fps) * 2 * Math.PI),
-        }}
-      />
-      {sound &&
-        times.map((time, i) => (
-          <Cue
-            key={i}
-            at={start + time}
-            file={
-              letters[i] === " "
-                ? "key_space_01"
-                : variant(keys, seed + "key" + i)
-            }
-            volume={0.16}
-          />
-        ))}
-    </div>
-  );
-}
-
 export function FocusLine({
   lines,
   index,

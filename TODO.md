@@ -19,7 +19,7 @@ The [shared studio](shared/motion/README.md) contains the component gallery and 
 
 ## Design tokens
 
-[Values](shared/motion/src/tokens.json) and [responsive styles](shared/motion/src/design.tsx)
+[Values](shared/motion/src/tokens/index.ts) and [responsive styles](shared/motion/src/design.tsx)
 
 - [x] Background — near black `#07070A` and off white `#F5F5F7`.
 - [x] Accent — one violet-to-cyan gradient reserved for emphasis.

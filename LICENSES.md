@@ -1,5 +1,45 @@
 # Product video asset sources
 
+## Catalog sounds
+
+`node scripts/validate.mjs` fails if a sound file in [the catalog](CATALOG.md) is missing from these tables.
+
+**CC0 1.0.** All come from [Keyboard Soundpack 1 by Unicae Games](https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes), edited as described in the [v1 catalog](shared/audio/v1/README.md).
+
+| Id | Source |
+| --- | --- |
+| `key_soft_01` | [K1](shared/audio/v1/K1-soft-key-1.wav) |
+| `key_soft_02` | [K2](shared/audio/v1/K2-soft-key-2.wav) |
+| `key_soft_03` | [K3](shared/audio/v1/K3-soft-key-3.wav) |
+| `key_soft_04` | [K4](shared/audio/v1/K4-soft-key-4.wav) |
+| `key_soft_05` | [K5](shared/audio/v1/K5-soft-key-5.wav) |
+| `key_soft_06` | [K6](shared/audio/v1/K6-soft-key-6.wav) |
+| `key_soft_07` | [K7](shared/audio/v1/K7-soft-key-7.wav) |
+| `key_soft_08` | [K8](shared/audio/v1/K8-soft-key-8.wav) |
+| `key_space_01` | [K9](shared/audio/v1/K9-space.wav), a designed variation |
+| `key_enter_01` | [K10](shared/audio/v1/K10-enter.wav), a designed variation |
+| `typing_burst_01` | [N2](shared/audio/v1/N2-Cherry-KC-1000.wav), Human Typing 006 |
+
+**Original synthesis for this repository.** No external samples. No CC0 grant has been made, so these stay placeholders until the owner decides.
+
+| Id | Source |
+| --- | --- |
+| `whoosh_soft_01` | [S1-soft-swoosh.wav](shared/audio/v1/S1-soft-swoosh.wav) |
+| `whoosh_wide_01` | [S2-wide-swoosh.wav](shared/audio/v1/S2-wide-swoosh.wav) |
+| `whoosh_hard_01` | [S3-hard-swoosh.wav](shared/audio/v1/S3-hard-swoosh.wav) |
+| `whoosh_reverse_01` | [S4-reverse-swoosh.wav](shared/audio/v1/S4-reverse-swoosh.wav) |
+| `whoosh_short_01` | [S5-short-swish.wav](shared/audio/v1/S5-short-swish.wav) |
+| `ui_pop_01` | [P3-air-pocket.wav](shared/audio/v1/P3-air-pocket.wav) |
+| `ui_response_01` | [R2-warm-pluck.wav](shared/audio/v1/R2-warm-pluck.wav) |
+| `ui_copy_01` | [ui_copy_01.wav](shared/audio/v2/cues/ui_copy_01.wav) |
+| `mouse_soft_01` | [mouse_soft_01.wav](shared/audio/v2/cues/mouse_soft_01.wav) |
+| `build_short_01` | [build_short_01.wav](shared/audio/v2/cues/build_short_01.wav) |
+| `impact_thud_01` | [impact_thud_01.wav](shared/audio/v2/cues/impact_thud_01.wav) |
+| `magic_shimmer_01` | [magic_shimmer_01.wav](shared/audio/v2/cues/magic_shimmer_01.wav) |
+| `brand_signature_01` | [brand_signature_01.wav](shared/audio/v2/cues/brand_signature_01.wav) |
+| `success_chime_01` | [D2-open-fifth.wav](shared/audio/v1/D2-open-fifth.wav) |
+| `ui_tick_01` | [01-tap.wav](shared/audio/v1/01-tap.wav) |
+
 ## Sounds and music
 
 [FeatherDrift](shared/motion/public/drift.flac) uses re-timed synthesized swishes, a soft impact and chimes at 2.85 s. The [production mix](shared/motion/public/drift-production.flac) adds seconds 10–15 from the original v2 `music_calm_loop`. Music falls to 33% level from 2.53–2.80 s, holds through 3.64 s, recovers by 4.14 s and fades out by 4.97 s.
@@ -20,11 +60,11 @@ The older Touch scoring tools reference [VCSL](https://github.com/sgossner/VCSL/
 
 ## Fonts
 
-**TypeCard and the default studio preset** use [Cabinet Grotesk ExtraBold](https://www.fontshare.com/fonts/cabinet-grotesk), [Switzer Regular and Medium](https://www.fontshare.com/fonts/switzer) and [Commit Mono 1.43 Regular](https://github.com/eigilnikolajsen/commit-mono/tree/main/src/fonts/fontlab). FeatherDrift pairs Cabinet Grotesk with Manrope Medium. The [ITF Free Font License](https://www.fontshare.com/licenses) v2 permits commercial video output. Each external editor gets Cabinet Grotesk and Switzer directly from Fontshare via the [local setup script](shared/motion/scripts/cabinet.py). Exclude the generated directory and built site from redistributed source archives.
+**TypeCard and the default studio preset** use [Cabinet Grotesk ExtraBold](https://www.fontshare.com/fonts/cabinet-grotesk), [Switzer Regular and Medium](https://www.fontshare.com/fonts/switzer) and [Commit Mono 1.43 Regular](https://github.com/eigilnikolajsen/commit-mono/tree/main/src/fonts/fontlab). FeatherDrift pairs Cabinet Grotesk with Manrope Medium. The [ITF Free Font License](https://www.fontshare.com/licenses) v2 permits commercial video output. Each external editor gets Cabinet Grotesk and Switzer directly from Fontshare via the [local setup script](shared/motion/scripts/fonts.py). Exclude the public/fonts directory and built site from redistributed source archives.
 
 All bundled font families use the SIL Open Font License 1.1. Include the corresponding copyright and license text when distributing font files.
 
-The shared kit bundles Commit Mono in OTF with its [OFL notice](shared/motion/public/fonts/CommitMono-OFL.txt) and Latin WOFF2 files from Fontsource 5.3.1 with [individual OFL notices](shared/motion/public/fonts).
+The setup script also downloads Commit Mono, which uses the SIL Open Font License 1.1. The older presets bundle Latin WOFF2 files from Fontsource 5.3.1 with [individual OFL notices](shared/motion/public/legacy-fonts).
 
 - **EndCardStudy** — [Syne Bold](https://fontsource.org/fonts/syne) and [Manrope Medium](https://fontsource.org/fonts/manrope), selected from [Typewolf's free list](https://www.typewolf.com/google-fonts)
 

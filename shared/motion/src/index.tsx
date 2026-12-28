@@ -2,7 +2,8 @@ import { Composition, Still, registerRoot } from "remotion";
 import { defaultPair } from "./design";
 import { TypeCard } from "./example/TypeCard";
 import { EndCardStudy, HeroLoop, Teaser } from "./example/Teaser";
-import tokens from "./tokens.json";
+import { tokens } from "./tokens";
+import { Previews } from "./previews";
 import { Gallery, galleryFrames } from "./example/Gallery";
 const layouts = [
   { name: "Wide", width: 1920, height: 1080 },
@@ -12,6 +13,7 @@ const layouts = [
 function Root() {
   return (
     <>
+      <Previews />
       <Composition
         id="EndCardStudy"
         width={1920}

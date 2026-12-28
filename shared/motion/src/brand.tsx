@@ -1,48 +1,7 @@
 import { type ReactNode } from "react";
 import { Img } from "remotion";
+import { HeroTitle } from "./components/text/HeroTitle";
 import { phase, pop, useDesign, useLocal } from "./design";
-
-export function HeroTitle({
-  text,
-  start = 0,
-  size,
-}: {
-  text: string;
-  start?: number;
-  size?: number;
-}) {
-  const { d, f } = useLocal(start);
-  return (
-    <div
-      style={{
-        fontFamily: d.display,
-        textAlign: "center",
-        fontSize: size ?? d.titleSize,
-        letterSpacing: "-.055em",
-        lineHeight: 1.02,
-        textWrap: "balance",
-      }}
-    >
-      {text.split(" ").map((word, i) => {
-        const t = pop(f - i * d.stagger, d.slow);
-        return (
-          <span
-            key={i}
-            style={{
-              display: "inline-block",
-              marginInline: ".095em",
-              opacity: t,
-              translate: "0 " + (1 - t) * 0.55 + "em",
-              filter: "blur(" + (1 - t) * 14 + "px)",
-            }}
-          >
-            {word}
-          </span>
-        );
-      })}
-    </div>
-  );
-}
 
 export function KineticSwap({
   prefix,
@@ -314,7 +273,7 @@ export function ChapterCard({
       >
         {label}
       </div>
-      <HeroTitle text={title} />
+      <HeroTitle text={title} size={d.titleSize} />
     </div>
   );
 }
