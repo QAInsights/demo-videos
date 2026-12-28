@@ -21,9 +21,10 @@ import {
   Stage,
   title,
 } from "./Stage";
-import { Marketplace, Plans, Connectors } from "./Setup";
+import { Marketplace, Plans, Integrations, Grafana } from "./Setup";
 import { RecordCheckout } from "./RecordCheckout";
 import { Diagnose, Routes, Run } from "./Checkout";
+import { chapters, Features } from "./Features";
 
 const asset = (file: string) => staticFile("vscode/generated/" + file);
 
@@ -125,6 +126,10 @@ function Landing() {
   );
 }
 
+const overview = 2700 + chapters.length * 390;
+const landing = overview + 840;
+export const checkoutFrames = landing + 300;
+
 const shots = [
   { from: 0, view: <Intro />, name: "Cart 42" },
   { from: 180, view: <Marketplace />, name: "Marketplace", grid: true },
@@ -134,13 +139,20 @@ const shots = [
   { from: 1650, view: <Diagnose />, name: "Chat and Agent" },
   { from: 2310, view: <Run />, name: "Smoke test" },
   { from: 2490, view: <Routes fixed />, name: "Independent carts" },
+  ...chapters.map((chapter, index) => ({
+    from: 2700 + index * 390,
+    view: <Features chapter={chapter} />,
+    name: chapter.lead + " " + chapter.focus,
+    grid: false,
+  })),
+  { from: overview, view: <Integrations />, name: "Providers and connectors" },
   {
-    from: 2700,
-    view: <Connectors />,
-    name: "Providers and connectors",
+    from: overview + 540,
+    view: <Grafana />,
+    name: "Grafana setup",
     grid: true,
   },
-  { from: 3300, view: <Landing />, name: "Downloads and installation" },
+  { from: landing, view: <Landing />, name: "Downloads and installation" },
 ];
 
 export function VSCodeCheckout() {
@@ -154,7 +166,8 @@ export function VSCodeCheckout() {
       void loadFont({ family, url: asset(file) });
     }
   }, []);
-  const fade = phase(frame, 155, 195) * (1 - phase(frame, 3276, 3334));
+  const fade =
+    phase(frame, 155, 195) * (1 - phase(frame, landing - 24, landing + 34));
   return (
     <AbsoluteFill
       style={{
@@ -173,7 +186,7 @@ export function VSCodeCheckout() {
         }}
       />
       {shots.map(({ from, name, view, grid }, i) => {
-        const duration = (shots[i + 1]?.from ?? 3600) - from;
+        const duration = (shots[i + 1]?.from ?? checkoutFrames) - from;
         return (
           <Sequence
             key={name}

@@ -195,7 +195,7 @@ const P: Record<string, ReactNode> = {
     </>
   ),
 };
-const Ic = ({ n, cls = "" }: { n: string; cls?: string }) => (
+export const Ic = ({ n, cls = "" }: { n: string; cls?: string }) => (
   <svg
     className={"ic " + cls}
     viewBox="0 0 24 24"

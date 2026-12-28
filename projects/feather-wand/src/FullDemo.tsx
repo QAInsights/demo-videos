@@ -15,7 +15,7 @@ type SceneWindow = Window & { frame: (seconds: number) => void };
 
 // The original launch film uses two independent HTML documents. Keep their
 // CSS and element IDs isolated and drive their animation clocks from Studio.
-const Storyboard = ({
+export const Storyboard = ({
   page,
   sourceFrame,
 }: {

@@ -6,7 +6,7 @@ import { FullDemo } from "./FullDemo";
 import { ChatLaunch } from "./ChatLaunch";
 import { MotionStudies } from "./motion-studies/MotionStudies";
 import { MotionLabComposition } from "./motion-lab/MotionLab";
-import { VSCodeCheckout } from "./vscode/Film";
+import { VSCodeCheckout, checkoutFrames } from "./vscode/Film";
 
 export const RemotionRoot = () => (
   <>
@@ -17,7 +17,7 @@ export const RemotionRoot = () => (
       width={1920}
       height={1080}
       fps={60}
-      durationInFrames={3600}
+      durationInFrames={checkoutFrames}
     />
     <Composition
       id="MotionStudies"

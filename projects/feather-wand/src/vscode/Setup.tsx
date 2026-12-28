@@ -1,4 +1,5 @@
 import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
+import { Storyboard } from "../FullDemo";
 import { phase } from "../motion-lab/motion";
 import {
   at,
@@ -14,7 +15,6 @@ import {
   blue,
   grey,
   line,
-  mint,
   mono,
   title,
   grape,
@@ -279,65 +279,41 @@ export function Plans() {
     </>
   );
 }
-const providers = [
-  [feather, "Feather Wand Free"],
-  ["anthropic", "Anthropic Claude"],
-  ["openai", "OpenAI"],
-  ["gemini", "Google Gemini"],
-  ["deepseek", "DeepSeek"],
-  ["grok", "Grok"],
-  ["meta", "Meta"],
-  ["openrouter", "OpenRouter"],
-  ["opencode", "OpenCode"],
-  ["codex", "Codex"],
-  ["claudecode", "Claude Code"],
-  ["ollama", "Ollama"],
-  ["apple", "Apple On-Device"],
-];
 
-function Providers() {
+export function Integrations() {
+  const f = useCurrentFrame();
+  // Add a 90-frame reading hold to each grid while preserving the original entrances and exits.
+  const held =
+    Math.min(90, Math.max(0, f - 100)) + Math.min(90, Math.max(0, f - 370));
   return (
     <>
-      {providers.map(([icon, label], i) => {
-        const row = Math.ceil(i / 2);
-        const x = i > 0 && i % 2 === 0 ? 1170 : 642;
-        const y = 139 + row * 98;
-        const invert = [
-          "openai",
-          "grok",
-          "openrouter",
-          "opencode",
-          "ollama",
-          "apple",
-        ].includes(icon);
-        return (
-          <Lift key={label} from={row * 4} dy={22}>
-            <Mark
-              file={i ? "demo/marks/" + icon + ".svg" : feather}
-              x={x + 35}
-              y={y}
-              size={i ? 52 : 82}
-              style={{ filter: invert ? "invert(1)" : "none" }}
-            />
-            <Label x={x + 93} y={y} size={41}>
-              {label}
-            </Label>
-            {i === 0 && (
-              <Label x={1263} y={y} size={31} color={mint}>
-                Chat · No key needed
-              </Label>
-            )}
-          </Lift>
-        );
-      })}
+      <Storyboard page="checkout" sourceFrame={3870 - held} />
+      <Label
+        x={1575}
+        y={949}
+        size={23}
+        center
+        color={grape}
+        style={{ opacity: phase(f, 60, 76) * (1 - phase(f, 282, 294)) }}
+      >
+        JMeter plugin
+      </Label>
+      <Click
+        start={443}
+        tap={510}
+        end={536}
+        x={350}
+        y={623}
+        source={[108, 992]}
+        bend={-70}
+      />
     </>
   );
 }
 
-const grafanaTap = 285;
-
-function GrafanaSettings() {
-  const f = useCurrentFrame() - grafanaTap;
+export function Grafana() {
+  const f = useCurrentFrame();
+  const capture = staticFile("vscode/grafana.png");
   const field = (y: number, start: number, text: string) => (
     <div
       style={{
@@ -345,68 +321,21 @@ function GrafanaSettings() {
         width: 1034,
         height: 62,
         background: "#1c1d20",
-        border: "2px solid " + (f < start + 51 ? blue : line),
+        border: "2px solid " + (f < start + 45 ? blue : line),
         borderRadius: 7,
         opacity: phase(f, start - 6, start),
       }}
     >
       <Label x={20} y={29} size={29} font={mono}>
-        <Typed from={grafanaTap + start} every={2} text={text} />
+        <Typed from={start} every={2} text={text} />
       </Label>
     </div>
   );
   return (
-    <Lift from={grafanaTap + 8} duration={30} dx={70} dy={0}>
-      <div
-        style={{ ...at(591, 86), width: 1109, height: 698, overflow: "hidden" }}
-      >
-        <Img
-          src={staticFile("vscode/grafana.png")}
-          style={{ ...at(-1028, -490), width: 2170 }}
-        />
-      </div>
-      {field(154, 53, "http://localhost:3000")}
-      {field(298, 113, "••••••••••••••••")}
-      <div
-        style={{
-          ...at(610, 482),
-          width: 1069,
-          height: 98,
-          borderRadius: 12,
-          border: "3px solid " + blue,
-          opacity: phase(f, 156, 175) * (1 - phase(f, 215, 235)),
-        }}
-      />
-      <div
-        style={{
-          ...at(1270, 686),
-          width: 405,
-          height: 80,
-          borderRadius: 12,
-          border: "3px solid " + blue,
-          opacity: phase(f, 221, 242),
-        }}
-      />
-    </Lift>
-  );
-}
-
-export function Connectors() {
-  const f = useCurrentFrame();
-  const open = f >= grafanaTap;
-  const leave = phase(f, grafanaTap, grafanaTap + 16);
-  return (
     <>
-      <AbsoluteFill style={{ opacity: 1 - leave }}>
-        <Head y={106} size={94}>
-          Choose your AI and connectors.
-        </Head>
-      </AbsoluteFill>
-      <Lift from={grafanaTap + 9}>
-        <Label x={960} y={106} font={title} size={94} center>
-          Connect Grafana for server logs.
-        </Label>
-      </Lift>
+      <Head y={106} size={94}>
+        Connect Grafana for server logs.
+      </Head>
       <div
         style={{
           ...at(110, 213),
@@ -416,77 +345,45 @@ export function Connectors() {
           background: "#1e1f22",
         }}
       >
-        <Bar
-          width={1700}
-          name={
-            open
-              ? "Settings  ›  Connectors"
-              : "Settings  ›  Connectors and AI providers"
-          }
-        />
-        {!open && (
-          <div
-            style={{
-              ...at(590, 86),
-              height: 698,
-              borderLeft: "2px solid " + line,
-            }}
-          />
-        )}
+        <Bar width={1700} name="Settings  ›  Connectors" />
         <div
           style={{ ...at(0, 86), width: 591, height: 630, overflow: "hidden" }}
         >
-          <Img
-            src={staticFile("vscode/grafana.png")}
-            style={{ ...at(-437, -230), width: 2170 }}
-          />
-          {!open && (
-            <div
-              style={{
-                ...at(25, 20),
-                width: 556,
-                height: 130,
-                background: "#1e1f22",
-              }}
-            >
-              <Mark file="demo/marks/grafana.svg" x={62} y={64} size={50} />
-              <Label x={107} y={45} size={30}>
-                Grafana
-              </Label>
-              <Label x={107} y={82} size={28} color="#a2adbb">
-                Metrics, logs and dashboards
-              </Label>
-            </div>
-          )}
+          <Img src={capture} style={{ ...at(-437, -230), width: 2170 }} />
         </div>
         <div
           style={{
-            ...at(38, 111),
-            width: 540,
-            height: 118,
-            borderRadius: 11,
+            ...at(591, 86),
+            width: 1109,
+            height: 698,
+            overflow: "hidden",
+          }}
+        >
+          <Img src={capture} style={{ ...at(-1028, -490), width: 2170 }} />
+        </div>
+        {field(154, 24, "http://localhost:3000")}
+        {field(298, 74, "••••••••••••••••")}
+        <div
+          style={{
+            ...at(610, 482),
+            width: 1069,
+            height: 98,
+            borderRadius: 12,
             border: "3px solid " + blue,
-            opacity:
-              phase(f, grafanaTap, grafanaTap + 6) *
-              (1 - phase(f, grafanaTap + 45, grafanaTap + 72)),
+            opacity: phase(f, 110, 125) * (1 - phase(f, 160, 176)),
           }}
         />
-        <AbsoluteFill
-          style={{ opacity: 1 - leave, translate: -36 * leave + "px 0" }}
-        >
-          <Providers />
-        </AbsoluteFill>
-        <GrafanaSettings />
+        <div
+          style={{
+            ...at(1270, 686),
+            width: 405,
+            height: 80,
+            borderRadius: 12,
+            border: "3px solid " + blue,
+            opacity: phase(f, 163, 178),
+          }}
+        />
       </div>
-      <Click
-        start={214}
-        tap={grafanaTap}
-        end={grafanaTap + 40}
-        x={337}
-        y={369}
-        source={[80, 860]}
-        bend={-68}
-      />
     </>
   );
 }

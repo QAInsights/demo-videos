@@ -7,9 +7,9 @@ npm ci
 npm run dev
 ```
 
-## VSCodeCheckout · 60 seconds
+## VSCodeCheckout · 90 seconds
 
-The [timeline](src/vscode/Film.tsx) starts with Marketplace installation and creation of checkout.jmx. [Recording](src/vscode/RecordCheckout.tsx) shows the AI browser capturing three requests. [Checkout](src/vscode/Checkout.tsx) follows the replay through Chat, Agent review and the smoke test. [Setup](src/vscode/Setup.tsx) also contains the post-test overview of all 13 AI providers and the connectors, followed by Grafana configuration. The cart IDs and HTTP results come from a two-thread JMeter 5.6.3 run against a local shop. The download count refers to the plugin JARs on [GitHub Releases](https://github.com/QAInsights/jmeter-ai/releases).
+The [timeline](src/vscode/Film.tsx) starts with Marketplace installation and creation of checkout.jmx. [Recording](src/vscode/RecordCheckout.tsx) shows the AI browser capturing three requests. [Checkout](src/vscode/Checkout.tsx) follows the replay through Chat, Agent review and the smoke test. From 45 to 71 seconds, [Features](src/vscode/Features.tsx) introduces twelve features across test data, editing, execution and the broader Feather Wand ecosystem. [Setup](src/vscode/Setup.tsx) reuses the product-wide provider and connector slides from [FullDemo](public/demo/checkout.html) at 64.5–70.5 seconds on its local clock, adding 1.5 seconds to each grid. AWS Bedrock is a JMeter plugin option. Clicking the Grafana tile opens the illustrated VS Code settings. The cart IDs and HTTP results come from a two-thread JMeter 5.6.3 run against a local shop. The download count refers to the plugin JARs on [GitHub Releases](https://github.com/QAInsights/jmeter-ai/releases).
 
 Run the first command before opening **VSCodeCheckout** in Studio. It fetches the [Fontshare fonts](../../LICENSES.md#fonts), builds the [v2 sounds](../../shared/audio/v2) and mixes the cues at 48 kHz. Use NumPy 2.2.6, SciPy 1.15.3 and FFmpeg. Render the picture at 1080p60 and master from the original stereo PCM mix.
 
