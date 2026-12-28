@@ -274,7 +274,7 @@ const cues = {
   fps,
   scrollFrames,
   prompt: typing("prompt", "96 ms average. Did every request stay under 200 ms?", 98, 201, 801),
-  followUp: typing("results", "Which request went over 200 ms?", 188, 258, 804),
+  followUp: typing("results", "Which request went over 200 ms?", 192, 258, 804),
   why: typing("why", "What’s slowing it down?", 4, 51, 805),
   rerun: typing("rerun", "And now?", 59, 88, 806),
 };

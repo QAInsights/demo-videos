@@ -640,3 +640,193 @@
 .cl .rerun-chat .last-answer .chatline {
   font-size: 36px;
 }
+
+/* Paperclip menu and results chooser. Coordinates match the feather tip. */
+.cl .clip-highlight {
+  position: absolute;
+  left: 282px;
+  top: 906px;
+  width: 70px;
+  height: 70px;
+  border-radius: 18px;
+  background: #6355ff21;
+  border: 3px solid #7666f0;
+}
+.cl .attach-menu {
+  position: absolute;
+  left: 280px;
+  top: 639px;
+  width: 440px;
+  border: 2px solid #e5e5ee;
+  border-radius: 26px;
+  padding: 13px;
+  background: white;
+  box-shadow: 0 30px 74px -14px #1d1c5140;
+  font: 500 32px Geist;
+  letter-spacing: -0.9px;
+}
+.cl .attach-menu div {
+  padding: 0 26px;
+  line-height: 74px;
+}
+.cl .browse,
+.cl .file-entry.picked {
+  background: #efeeff;
+  color: #4433ad;
+  border-radius: 14px;
+}
+.cl .file-shade {
+  background: #19143e45;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+  backdrop-filter: blur(8px);
+}
+.cl .file-chooser {
+  width: 1080px;
+  height: 570px;
+  background: white;
+  border-radius: 34px;
+  box-shadow: 0 40px 100px #22164436;
+  padding: 0 44px;
+  font-size: 37px;
+  letter-spacing: -0.8px;
+}
+.cl .file-chooser > div {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.cl .picker-path {
+  height: 140px;
+  font-weight: 600;
+  font-size: 42px;
+}
+.cl .picker-path .ic,
+.cl .file-entry .ic {
+  color: #554ad2;
+}
+.cl .picker-path span {
+  color: #b3b4c6;
+}
+.cl .file-header {
+  height: 88px;
+  border-top: 2px solid #eeeef5;
+  color: #737994;
+  font-size: 30px;
+  padding-inline: 24px;
+}
+.cl .file-entry {
+  height: 96px;
+  padding-inline: 24px;
+  font-weight: 500;
+}
+.cl .file-entry span,
+.cl .file-header span {
+  margin-left: auto;
+  font-size: 30px;
+}
+.cl .file-chooser .file-buttons {
+  border-top: 2px solid #eeeef5;
+  justify-content: flex-end;
+  height: 150px;
+  gap: 48px;
+  font-size: 32px;
+}
+.cl .file-buttons b {
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 76px;
+  border-radius: 18px;
+  background: #4b43cd;
+  color: white;
+  font-weight: 600;
+}
+.cl .rail > div {
+  position: relative;
+  overflow: hidden;
+}
+.cl .rail i {
+  position: absolute;
+  inset: 0;
+  background: #fb8b4a;
+}
+.cl .delta {
+  color: #ae4e25;
+  display: inline-block;
+  font-weight: 600;
+}
+.cl .results .helper {
+  transform-origin: 0 50%;
+}
+.cl .results .helper b:first-child {
+  border-radius: 6px;
+}
+.cl .results .clip {
+  height: 755px;
+}
+.cl .results .first-turn + div .chatline {
+  font-size: 38px;
+}
+
+.cl .compare {
+  margin: 8px 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  font: 700 92px Bricolage;
+  color: #b3b8ce;
+  letter-spacing: -3px;
+}
+.cl .compare b {
+  color: #ae4e25;
+}
+.cl .compare strong {
+  color: #008364;
+}
+.cl .hero-switch {
+  position: absolute;
+  top: 290px;
+  left: 778px;
+  width: 364px;
+  height: 196px;
+  border-radius: 100px;
+  background: #2b344e;
+  box-shadow: inset 0 0 0 3px #ffffff26;
+}
+.cl .switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(110deg, #52dfc3, #5076ff 56%, #a45ff5);
+  box-shadow: 0 4px 85px #6049ed7a;
+}
+.cl .thumb {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 172px;
+  height: 172px;
+  border-radius: 50%;
+  background: white;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 7px 22px #13164236;
+}
+.cl .thumb img {
+  width: 144px;
+}
+.cl .custom-heading {
+  position: absolute;
+  top: 547px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 38px;
+  overflow: hidden;
+  font: 700 166px/1.2 Bricolage;
+  letter-spacing: -8px;
+}

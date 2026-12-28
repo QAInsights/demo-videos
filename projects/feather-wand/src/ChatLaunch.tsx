@@ -331,11 +331,12 @@ const delayedSamples = new Set([
   301, 304, 306, 309, 311, 314, 317, 319, 323, 326, 329, 330, 333, 336, 339,
   342, 345, 346, 349, 352, 355, 356, 359,
 ]);
-const Grid = ({ run }: { run: Run }) => {
-  const t = useSeconds();
+const Grid = ({ run, elapsed }: { run: Run; elapsed?: number }) => {
+  const time = useSeconds();
+  const t = elapsed ?? time;
   const decision = run === "limit";
   const rerun = run === "rerun";
-  const reveal = progress(t, 0.22, 0.34);
+  const reveal = progress(t, decision ? 0.65 : 0.22, 0.34);
   const accent = {
     opacity: reveal,
     translate: "0 " + (1 - reveal) * 22 + "px",
@@ -401,21 +402,31 @@ const Grid = ({ run }: { run: Run }) => {
           )}
         </p>
       </div>
-      <div className="matrix">
+      <div
+        className="matrix"
+        style={{ scale: 0.96 + progress(t, 0, 1.2) * 0.04 }}
+      >
         <div className="dots">
           {Array.from({ length: 360 }, (_, index) => {
-            const wave = progress(t, 0.08 + index / 1100, 0.2);
+            const wave = progress(
+              t,
+              0.06 + index / (decision ? 385 : 630),
+              0.23,
+            );
             const change = delayedSamples.has(index) && run !== "initial";
             const miss = change && (decision ? wave > 0.35 : wave < 0.35);
             const pulse = change ? 0.48 * Math.sin(Math.PI * wave) : 0;
+            const enter =
+              run === "initial" ? progress(t, index / 800, 0.24) : 1;
             return (
               <i
                 key={index}
                 className={miss ? "miss" : ""}
                 style={{
+                  opacity: 0.28 + 0.72 * enter,
                   transform:
                     "scale(" +
-                    (1 + pulse) +
+                    (0.45 + 0.55 * enter + pulse) +
                     ") rotate(" +
                     (miss ? 45 : 0) +
                     "deg)",
@@ -909,17 +920,110 @@ const attachmentDrop = (
   ),
 });
 const resultsActions: Gesture[] = [
-  attachmentDrop("checkout.jtl", 2.38, 182 / cues.fps),
+  {
+    start: 0.76,
+    source: [-90, 980],
+    target: [317, 941],
+    tap: 1.35,
+    bend: -35,
+    leave: 1.54,
+  },
+  {
+    start: 1.54,
+    source: [317, 941],
+    target: [573, 691],
+    tap: 2,
+    bend: 18,
+    leave: 2.12,
+  },
+  {
+    start: 2.12,
+    source: [573, 691],
+    target: [878, 540],
+    tap: 2.55,
+    bend: -20,
+    leave: 2.68,
+  },
+  {
+    start: 2.68,
+    source: [878, 540],
+    target: [1361, 751],
+    tap: 3.05,
+    bend: 39,
+    leave: 3.33,
+  },
   {
     start: 4.12,
     source: [1910, 1090],
     target: [1592, 941],
-    tap: 4.67,
+    tap: 4.65,
     bend: -25,
     leave: 4.98,
   },
 ];
-const [drop, sendResults] = resultsActions;
+const [paperclip, browse, pickFile, openFile, sendResults] = resultsActions;
+
+const AttachMenu = ({ t }: { t: number }) => {
+  const focus = visible(t, 0.9, browse.tap + 0.12, 0.16);
+  const menu = visible(t, paperclip.tap, browse.tap + 0.14, 0.12);
+  const chooser = visible(t, browse.tap, openFile.tap + 0.16, 0.14);
+  const picked = t >= pickFile.tap;
+  return (
+    <>
+      <div
+        className="clip-highlight"
+        style={{
+          opacity: focus,
+          scale: 1 - 0.18 * Math.sin(Math.PI * press(t, paperclip)),
+        }}
+      />
+      {menu > 0 && (
+        <div
+          className="attach-menu"
+          style={{ opacity: menu, translate: "0 " + (1 - menu) * 16 + "px" }}
+        >
+          <div className="browse">Attach file…</div>
+          <div>Attach jmeter.log</div>
+          <div>Attach recent results…</div>
+        </div>
+      )}
+      {chooser > 0 && (
+        <AbsoluteFill className="file-shade" style={{ opacity: chooser }}>
+          <div
+            className="file-chooser"
+            style={{ scale: 0.95 + 0.05 * chooser }}
+          >
+            <div className="picker-path">
+              <Ic n="folder" />
+              Checkout <span>›</span> Results
+            </div>
+            <div className="file-header">
+              Name<span>Size</span>
+            </div>
+            <div className={"file-entry" + (picked ? " picked" : "")}>
+              <Ic n="chart" />
+              checkout.jtl<span>40.5 KB</span>
+            </div>
+            <div className="file-entry">
+              <Ic n="braces" />
+              jmeter.log<span>12 KB</span>
+            </div>
+            <div className="file-buttons">
+              Cancel
+              <b
+                style={{
+                  scale: 1 - 0.1 * Math.sin(Math.PI * press(t, openFile)),
+                }}
+              >
+                Open
+              </b>
+            </div>
+          </div>
+        </AbsoluteFill>
+      )}
+    </>
+  );
+};
 const requests: [string, number][] = [
   ["Add to cart", 232],
   ["View product", 55],
@@ -927,19 +1031,23 @@ const requests: [string, number][] = [
 ];
 const Bars = ({ t }: { t: number }) => (
   <div className="bars">
-    {requests.map(([name, ms], i) => (
-      <div className={i === 0 ? "bar first" : "bar"} key={name}>
-        <span className="title">{name}</span>
-        <div className="rail">
-          <div
-            style={{
-              width: ((100 * ms) / 250) * progress(t, i * 0.09, 0.48) + "%",
-            }}
-          />
+    {requests.map(([name, ms], i) => {
+      const fill = progress(t, i * 0.09, i === 0 ? 1.15 : 0.56);
+      const over = ms * fill > 200;
+      return (
+        <div className={i === 0 ? "bar first" : "bar"} key={name}>
+          <span className="title">{name}</span>
+          <div className="rail">
+            <div style={{ width: (100 * ms * fill) / 250 + "%" }}>
+              {over && <i style={{ left: (100 * 200) / (ms * fill) + "%" }} />}
+            </div>
+          </div>
+          <span className="num" style={{ opacity: progress(fill, 0.76, 0.24) }}>
+            {ms} ms
+          </span>
         </div>
-        <span className="num">{ms} ms</span>
-      </div>
-    ))}
+      );
+    })}
     <div className="target">
       <span>200 ms limit</span>
     </div>
@@ -950,26 +1058,37 @@ const Results = () => {
   const text = typedText(cues.followUp, useCurrentFrame());
   const sent = sendResults.tap + 0.12;
   const scroll = progress(t, sent, 0.4);
-  const files = progress(t, drop.tap, 0.2);
-  const attached = t >= drop.tap;
+  const files = progress(t, openFile.tap, 0.2);
+  const attached = t >= openFile.tap;
+  const focusChart = progress(t, 5.72, 0.68);
+  const over = progress(t, 5.94, 0.28);
+  const tip = progress(t, 6.48, 0.35);
+  const exit = progress(t, 8.23, 0.27);
   return (
     <LightStage>
       <Headline
         lead="What can an average"
         accent="hide?"
-        k={visible(t, 0, 2.45, 0.2)}
+        k={visible(t, 0, 1.42, 0.16)}
       />
       <Headline
-        lead="Drop in the"
-        accent="test results."
-        k={visible(t, 2.45, sent, 0.2)}
+        lead="Attach the"
+        accent="results."
+        k={visible(t, 1.42, sent, 0.17)}
       />
       <Headline
-        lead="Over the limit?"
-        accent="Add to cart."
-        k={progress(t, sent, 0.3)}
+        lead="Over the"
+        accent="limit?"
+        k={visible(t, sent, 5.96, 0.2)}
       />
-      <div className="chat-window results">
+      <div
+        className="chat-window results"
+        style={{
+          scale: 1 + focusChart * 0.26 + 0.032 * progress(t, 6.45, 1.8),
+          translate: "0 " + -focusChart * 273 + "px",
+          transformOrigin: "50% 74%",
+        }}
+      >
         <ChatHeader />
         <div className="clip">
           <div style={{ translate: "0 " + -scroll * 120 + "px" }}>
@@ -978,8 +1097,10 @@ const Results = () => {
             </div>
             <Reveal k={progress(t, 0.26, 0.32)}>
               <Reply>
-                An average can hide slow requests. Attach your{" "}
-                <b>JTL results</b>.
+                An average can hide slow requests.{" "}
+                <span style={{ opacity: progress(t, 0.72, 0.22) }}>
+                  Attach your <b>JTL results</b>.
+                </span>
               </Reply>
             </Reveal>
             <Reveal k={scroll}>
@@ -987,15 +1108,34 @@ const Results = () => {
             </Reveal>
             <Reveal k={progress(t, sent + 0.33, 0.3)}>
               <Reply>
-                <b>Add to cart</b> peaked at <b>232 ms</b>, 32 ms over the
-                limit.
+                <b>Add to cart</b> peaked at <b>232 ms</b>.{" "}
+                <span
+                  className="delta"
+                  style={{ opacity: over, translate: (1 - over) * 25 + "px 0" }}
+                >
+                  32 ms over the limit.
+                </span>
               </Reply>
               <Bars t={t - sent - 0.41} />
               <div
                 className="helper"
-                style={{ opacity: progress(t, sent + 1, 0.28) }}
+                style={{
+                  opacity: tip,
+                  translate: "0 " + (1 - tip) * 20 + "px",
+                }}
               >
-                Add a <b>200 ms Duration Assertion</b> under <b>Add to cart</b>.
+                Add a{" "}
+                <b
+                  style={{
+                    background:
+                      "linear-gradient(90deg, #ece9ff " +
+                      progress(t, 6.9, 0.58) * 100 +
+                      "%, transparent 0)",
+                  }}
+                >
+                  200 ms Duration Assertion
+                </b>{" "}
+                under <b>Add to cart</b>.
               </div>
             </Reveal>
           </div>
@@ -1019,7 +1159,18 @@ const Results = () => {
           </div>
         )}
       </div>
+      <AttachMenu t={t} />
       <Pointer gestures={resultsActions} />
+      {exit > 0 && (
+        <AbsoluteFill
+          style={{
+            zIndex: 10,
+            clipPath: "inset(" + 100 * (1 - exit) + "% 0 0)",
+          }}
+        >
+          <Grid run="limit" elapsed={0} />
+        </AbsoluteFill>
+      )}
       <Taps gestures={resultsActions} />
       <TypingSound cue={cues.followUp} />
       <Sfx file="send.wav" at={sent} />
@@ -1065,10 +1216,15 @@ const snippet = (
     <Handler />
   </div>
 );
+const solution = (
+  <>
+    Set the delay to <b>0</b> and rerun with the 200 ms assertion.
+  </>
+);
 const diagnosis = (
   <>
     The mock shop makes <b>Add to cart</b> wait <b>216 ms</b>.<br />
-    Set the delay to <b>0</b> and rerun with the 200 ms assertion.
+    {solution}
   </>
 );
 const Diagnose = () => {
@@ -1077,15 +1233,19 @@ const Diagnose = () => {
   const sent = sendWhy.tap + 0.1;
   const pasted = t >= 3.13;
   const codeSent = sendCode.tap + 0.12;
+  const zoom = progress(t, codeSent + 0.58, 0.68);
   const scroll = progress(t, codeSent, 0.36);
   return (
     <LightStage>
       <Headline
         lead="What’s slowing down"
         accent="checkout?"
-        k={progress(t, 0, 0.25)}
+        k={visible(t, 0, codeSent + 0.76, 0.25)}
       />
-      <div className="chat-window diagnose">
+      <div
+        className="chat-window diagnose"
+        style={{ scale: 1 + zoom * 0.25, translate: "0 " + -zoom * 103 + "px" }}
+      >
         <ChatHeader />
         <div className="clip">
           <div style={{ translate: "0 " + -scroll * 182 + "px" }}>
@@ -1106,7 +1266,12 @@ const Diagnose = () => {
               <Bubble>Mock shop · POST /carts/418/items{snippet}</Bubble>
             </Reveal>
             <Reveal k={progress(t, codeSent + 0.33, 0.32)}>
-              <Reply>{diagnosis}</Reply>
+              <Reply>
+                The mock shop makes <b>Add to cart</b> wait <b>216 ms</b>.<br />
+                <span style={{ opacity: progress(t, codeSent + 1.32, 0.25) }}>
+                  {solution}
+                </span>
+              </Reply>
             </Reveal>
           </div>
         </div>
@@ -1190,6 +1355,8 @@ const Rerun = () => {
   const text = typedText(cues.rerun, useCurrentFrame());
   const sent = sendAgain.tap + 0.12;
   const scroll = progress(t, sent, 0.36);
+  const compare = progress(t, sent + 0.83, 0.55);
+  const arrow = progress(t, sent + 1.11, 0.66);
   return (
     <LightStage>
       <Headline
@@ -1210,12 +1377,41 @@ const Rerun = () => {
             <Reveal k={progress(t, sent + 0.31, 0.34)}>
               <Reply>
                 All <b>360 requests</b> finished under <b>200 ms</b>.<br />
-                Add to cart peaked at <b>10 ms</b>.
+                <span style={{ opacity: progress(t, sent + 0.65, 0.25) }}>
+                  Add to cart peaked at <b>10 ms</b>.
+                </span>
               </Reply>
             </Reveal>
+            <div className="compare" style={{ opacity: compare }}>
+              <b>232 ms</b>
+              <svg
+                width="300"
+                height="74"
+                viewBox="0 0 300 74"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{ clipPath: "inset(0 " + (1 - arrow) * 100 + "% 0 0)" }}
+              >
+                <path d="M6 37H294 M264 7L294 37L264 67" />
+              </svg>
+              <strong
+                style={{
+                  opacity: progress(arrow, 0.6, 0.4),
+                  translate: (1 - arrow) * 64 + "px 0",
+                }}
+              >
+                10 ms
+              </strong>
+            </div>
           </div>
         </div>
-        <div className="compose-area">
+        <div
+          className="compose-area"
+          style={{ translate: "0 " + compare * 265 + "px" }}
+        >
           <Composer
             text={t < sent ? text : ""}
             attached={t >= dropAgain.tap && t < sent ? "rerun.jtl" : undefined}
@@ -1228,6 +1424,49 @@ const Rerun = () => {
       <TypingSound cue={cues.rerun} />
       <Sfx file="send.wav" at={sent} />
     </LightStage>
+  );
+};
+
+// The large switch carries the motion from the passing grid into Settings.
+const Customize = () => {
+  const t = useSeconds();
+  const enter = progress(t, 0, 0.32);
+  const on = progress(t, 0.4, 0.3);
+  const expand = progress(t, 1.25, 0.25);
+  const slide = on * 168;
+  return (
+    <div className="stage black customize">
+      <div
+        className="hero-switch"
+        style={{ opacity: enter, scale: 0.6 + 0.4 * enter }}
+      >
+        <div className="switch-track" style={{ opacity: on }} />
+        <div className="thumb" style={{ translate: slide + "px 0" }}>
+          <Img src={staticFile("feather-wand.png")} />
+        </div>
+      </div>
+      <div
+        className="custom-heading"
+        style={{ translate: (1 - on) * 218 + "px 0" }}
+      >
+        <span style={{ translate: "0 " + (1 - enter) * 200 + "px" }}>
+          Customize
+        </span>
+        <span
+          className="mint"
+          style={{ translate: "0 " + (1 - on) * 200 + "px" }}
+        >
+          more.
+        </span>
+      </div>
+      <AbsoluteFill
+        style={{
+          background: "white",
+          clipPath: "circle(" + expand * 1360 + "px at 1044px 388px)",
+        }}
+      />
+      <Sfx file="toggle.wav" at={0.4} volume={0.8} />
+    </div>
   );
 };
 
@@ -1352,7 +1591,12 @@ const SettingsScene = () => {
     <AbsoluteFill className="cl">
       <div className="stage light">
         <Img className="paper" src={staticFile("paper.jpg")} />
-        <Headline lead="Make it" accent="yours." k={progress(t, 0.12, 0.38)} />
+        <Headline
+          lead="Hear every"
+          accent="reply."
+          k={visible(t, 0.08, 1.7, 0.23)}
+        />
+        <Headline lead="Set your" accent="limits." k={progress(t, 1.7, 0.26)} />
         <div
           className="dlg settings"
           style={{ opacity: inK, scale: 0.94 + 0.06 * inK }}
@@ -1510,7 +1754,7 @@ const ProvidersScene = () => {
           ))}
         </div>
       </div>
-      <Dip t={t} dur={3.5} />
+      <Dip t={t} dur={3} />
     </AbsoluteFill>
   );
 };
@@ -1547,34 +1791,37 @@ const ChatLaunchFilm = () => (
       <Sequence name="And now?" from={1830} durationInFrames={300}>
         <Rerun />
       </Sequence>
-      <Sequence name="All 360 passed" from={2130} durationInFrames={150}>
+      <Sequence name="All 360 passed" from={2130} durationInFrames={120}>
         <Grid run="rerun" />
       </Sequence>
-      <Sequence name="Settings" from={2280} durationInFrames={210}>
+      <Sequence name="Customize more" from={2250} durationInFrames={90}>
+        <Customize />
+      </Sequence>
+      <Sequence name="Settings" from={2340} durationInFrames={210}>
         <SettingsScene />
       </Sequence>
-      <Sequence name="Providers" from={2490} durationInFrames={210}>
+      <Sequence name="Providers" from={2550} durationInFrames={180}>
         <ProvidersScene />
       </Sequence>
       <PluginSearch
         name="Downloads and Plugins Manager"
         downloads="23,000"
-        from={2700}
+        from={2730}
         durationInFrames={240}
       />
       <FeatherOutro
         name="Feather landing"
         brand="Feather Wand"
         website="JMeter.AI"
-        from={2940}
+        from={2970}
         durationInFrames={315}
       />
     </Track>
     <Audio
       name="Touch · Chat"
       src={staticFile("TouchChat.wav")}
-      durationInFrames={2700}
-      volume={0.46}
+      durationInFrames={2730}
+      volume={0.58}
     />
   </AbsoluteFill>
 );
