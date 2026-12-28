@@ -166,6 +166,40 @@ export const Pointer = ({
 
 const Landing = ({ brand, website }: { brand: string; website: string }) => {
   const t = useSeconds();
+  return (
+    <FeatherLanding
+      t={t}
+      brand={brand}
+      website={website}
+      tilt={visible(t, 0, 2.25)}
+      reveal={progress(t, 2.25, 0.54)}
+      site={progress(t, 2.32, 0.58)}
+    >
+      <Audio name="Landing chime" src={staticFile("Landing.wav")} />
+    </FeatherLanding>
+  );
+};
+
+// Both cuts use the same feather path, with separate clocks for the text and sound.
+export const FeatherLanding = ({
+  t,
+  brand,
+  website,
+  tilt,
+  reveal,
+  site,
+  opacity = 1,
+  children,
+}: {
+  t: number;
+  brand: string;
+  website: React.ReactNode;
+  tilt: number;
+  reveal: number;
+  site: number;
+  opacity?: number;
+  children: React.ReactNode;
+}) => {
   const stop = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
   const times = [0, 0.3, 0.68, 1.09, 1.52, 1.95, 2.25, 2.37, 2.66];
   const x = interpolate(t, times, [124, -39, -204, -15, 163, 59, 0, -3, 0], {
@@ -182,12 +216,11 @@ const Landing = ({ brand, website }: { brand: string; website: string }) => {
     ...stop,
     easing: (u) => u * u * (3 - 2 * u),
   });
-  const reveal = progress(t, 2.25, 0.54);
-  const site = progress(t, 2.32, 0.58);
   return (
     <AbsoluteFill
       style={{
         background: "#fff",
+        opacity,
         fontFamily: "Geist",
         alignItems: "center",
         color: "#161721",
@@ -213,7 +246,7 @@ const Landing = ({ brand, website }: { brand: string; website: string }) => {
           rotate: rotate + "deg",
           transform:
             "perspective(940px) rotate3d(-.54,.84,0," +
-            Math.sin(t * 8) * 24 * visible(t, 0, 2.25) +
+            Math.sin(t * 8) * 24 * tilt +
             "deg)",
           filter: "drop-shadow(0 12px 19px #4026ae24)",
         }}
@@ -245,7 +278,7 @@ const Landing = ({ brand, website }: { brand: string; website: string }) => {
       >
         {website}
       </div>
-      <Audio name="Landing chime" src={staticFile("Landing.wav")} />
+      {children}
     </AbsoluteFill>
   );
 };

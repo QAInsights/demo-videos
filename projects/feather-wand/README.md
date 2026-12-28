@@ -7,6 +7,27 @@ npm ci
 npm run dev
 ```
 
+## MotionStudies · 18.5 seconds
+
+Open **MotionStudies** in Studio for the approved five-shot animation at 1920 × 1080, 60 fps. Edit the overlapping sequences in [MotionStudies.tsx](src/motion-studies/MotionStudies.tsx). The illustrated Chat reply uses [360 measured checkout times](src/motion-studies/timings.json) in milliseconds. All 120 samples above 200 ms were Add to cart requests.
+
+| Shot | Start frame | Sound |
+| --- | ---: | --- |
+| Title | 0 | Clean Touch intro and F3 |
+| Terminal | 164 | Soft K10 Enter at 449 |
+| Chat | 452 | Attachment at 495, tap at 645, Send at 657 |
+| Result | 665 | R2 Warm response at 709 |
+| End card | 895 | Feather lands on the chime at 979 |
+
+Render the picture and mux the approved 48 kHz stereo mix with FFmpeg to keep both streams at exactly 18.5 seconds.
+
+```sh
+npx remotion render MotionStudies out/motion-visual.mp4 --muted --crf=14 --concurrency=5 --image-format=jpeg --jpeg-quality=97
+ffmpeg -i out/motion-visual.mp4 -i public/motion-studies/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -movflags +faststart out/MotionStudies-final.mp4
+```
+
+Studio plays the checked-in mix. To change cue timing or levels, edit [mix.py](src/motion-studies/mix.py) and run `python3 src/motion-studies/mix.py` with NumPy installed. This rebuilds the mix from the local intro, Touch, Landing and [shared v1 clips](../../shared/audio/v1). The approved WAV has SHA-256 `2c0c92dc727f539370fe774b92169fa06d6a254b3adfb4c20148db2820ca5a4c`.
+
 ## FullDemo · 1:42.75
 
 Open **FullDemo** in Studio. This timeline combines the original HTML and JavaScript animation with the Remotion install card and the complete Touch soundtrack.
