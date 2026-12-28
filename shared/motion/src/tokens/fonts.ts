@@ -12,6 +12,7 @@ const files: Record<string, string> = {
 
 export type FontSet = {
   headline: string;
+  text: string;
   code: string;
   load: () => Promise<unknown>;
 };
@@ -34,6 +35,7 @@ function loadKitFonts() {
 
 export const kitFonts: FontSet = {
   headline: tokens.font.headline,
+  text: tokens.font.text,
   code: tokens.font.code,
   load: loadKitFonts,
 };

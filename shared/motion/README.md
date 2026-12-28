@@ -42,9 +42,9 @@ Choose **Gallery-Wide**, **Gallery-Square** or **Gallery-Tall** for the 30-secon
 
 ## Use with another product
 
-Keep your brief, measurements and logo in `projects/<product>/`. Add a scene in this studio under `src/<product>/` and register it in [the root](src/index.tsx). Import product data as JSON and add a copy step for the product logo in [asset staging](scripts/assets.mjs). Each npm command stages only the files needed by the examples. To use a separate Remotion project, copy the non-example source modules, fonts with licenses and the matching dependencies. Stage the selected sound files under `public/generated/`.
+Keep your brief, measurements and logo in `projects/<product>/`. Add a scene in this studio under `src/<product>/` and register it in [the root](src/index.tsx). Import product data as JSON and add a copy step for the product logo in [asset staging](scripts/assets.mjs). Each npm command stages only the files needed by the examples.
 
-Wrap scenes in Canvas and Safe. Use [brand](src/brand.tsx), [terminal](src/terminal.tsx), [explainers](src/explain.tsx) and [moves](src/moves.tsx) with local Sequence frames. The [effects](src/magic.tsx) gallery demonstrates five options. Pick two or three per finished cut. Particle positions are normalized x and y pairs from an evenly sampled logo mask. The examples use 106 points. TypedCommand plays individual taps by default. Set a stable `seed`, or `sound={false}` to mute it. The teaser uses music and Enter. Pass a narration URL as `voice` to [Music](src/Music.tsx) and set `dips` to the spoken frame ranges, for example `[[60,145]]`. Omitting ranges ducks the full narration cut.
+Build new scenes from [the catalog](../../CATALOG.md), starting with Stage. [AGENTS.md](../../AGENTS.md) has the usage rules. Pick two or three magic effects per finished cut. ParticleAssemble samples the logo shape for you. Pass a narration URL as `voice` to [Music](src/kit/Music.tsx) and set `dips` to the spoken frame ranges, for example `[[60,145]]`. Omitting ranges ducks the full narration cut.
 
 ## Update real output
 

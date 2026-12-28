@@ -18,7 +18,8 @@
 | `key_soft_08` | [K8](shared/audio/v1/K8-soft-key-8.wav) |
 | `key_space_01` | [K9](shared/audio/v1/K9-space.wav), a designed variation |
 | `key_enter_01` | [K10](shared/audio/v1/K10-enter.wav), a designed variation |
-| `typing_burst_01` | [N2](shared/audio/v1/N2-Cherry-KC-1000.wav), Human Typing 006 |
+| `ui_slide_01` | [P1](shared/audio/v1/P1-felt-slide.wav), a key recording with a synthesized slide |
+| `typing_burst_01` | [N2](shared/audio/v1/N2-Cherry-KC-1000.wav), 1.1 seconds of Human Typing 006 |
 
 **Original synthesis for this repository.** No external samples. The repository owns these and has approved them for kit videos. No CC0 grant has been made, so do not redistribute them as free sounds.
 
@@ -39,6 +40,19 @@
 | `brand_signature_01` | [brand_signature_01.wav](shared/audio/v2/cues/brand_signature_01.wav) |
 | `success_chime_01` | [D2-open-fifth.wav](shared/audio/v1/D2-open-fifth.wav) |
 | `ui_tick_01` | [01-tap.wav](shared/audio/v1/01-tap.wav) |
+| `ui_toggle_01` | [02-toggle.wav](shared/audio/v1/02-toggle.wav) |
+| `mouse_crisp_01` | mouse_crisp_01 in [compose.py](shared/audio/v2/compose.py) |
+| `mouse_double_01` | mouse_double_01 in [compose.py](shared/audio/v2/compose.py) |
+| `build_long_01` | build_long_01 in [compose.py](shared/audio/v2/compose.py) |
+| `build_suction_01` | build_suction_01 in [compose.py](shared/audio/v2/compose.py) |
+| `impact_hit_01` | impact_hit_01 in [compose.py](shared/audio/v2/compose.py) |
+| `impact_sub_01` | impact_sub_01 in [compose.py](shared/audio/v2/compose.py) |
+| `magic_sparkle_01` | magic_sparkle_01 in [compose.py](shared/audio/v2/compose.py) |
+| `error_soft_01` | status_error_01 in [compose.py](shared/audio/v2/compose.py) |
+| `ambience_room_01` | ambience_room_01 in [compose.py](shared/audio/v2/compose.py) |
+| `ambience_pad_01` | ambience_pad_01 in [compose.py](shared/audio/v2/compose.py) |
+| `music_calm_01` | music_calm_loop in [compose.py](shared/audio/v2/compose.py) |
+| `music_drop_01` | music_drop_30 in [compose.py](shared/audio/v2/compose.py) |
 
 ## Sounds and music
 
@@ -46,7 +60,7 @@
 
 The new [isolated feather cue](shared/motion/public/feather-landing.flac) is original synthesis for Feather Wand, re-rendered from the Agent score's swish, drop, foot and bell functions. Three filtered noise sweeps follow the descent. The landing combines a soft impact with three sine chimes at frame 79 and two 86 ms offsets. This cue uses no backing track or sampled instruments.
 
-The [v2 catalog](shared/audio/v2/README.md) maps the 59 WAVs to the original [synthesis and arrangement](shared/audio/v2/compose.py) and CC0 keyboard recordings. The new gallery and teasers use the v2 preview cues, the synthesized 30-second bed and the selected v1 files in [assets.mjs](shared/motion/scripts/assets.mjs). The [reference checksums](shared/audio/v2/SHA256SUMS) cover the WAV masters.
+The [v2 catalog](shared/audio/v2/README.md) maps the 59 WAVs to the original [synthesis and arrangement](shared/audio/v2/compose.py) and CC0 keyboard recordings. The gallery and teasers use the catalog sounds listed above. The [reference checksums](shared/audio/v2/SHA256SUMS) cover the WAV masters.
 
 The older Touch scoring tools reference [VCSL](https://github.com/sgossner/VCSL/blob/master/LICENSE) and [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE). Both sample libraries use CC0. Verification of each legacy master and its separate distribution terms is still open.
 

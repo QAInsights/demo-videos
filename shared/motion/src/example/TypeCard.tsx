@@ -1,4 +1,5 @@
 import { AbsoluteFill, Img, staticFile } from "remotion";
+import product from "../../content/product.json";
 import { Canvas, useDesign } from "../design";
 
 export function TypeCard() {
@@ -34,7 +35,7 @@ function InstallCard() {
           marginTop: 2,
         }}
       >
-        Feather Wand
+        {product.name}
       </div>
       <div
         style={{
@@ -46,7 +47,7 @@ function InstallCard() {
           color: "#ccccd7",
         }}
       >
-        Agentic performance tasks for Apache JMeter.
+        {product.tagline}
       </div>
       <div
         style={{
@@ -64,7 +65,7 @@ function InstallCard() {
         }}
       >
         <span style={{ color: "#b89eff" }}>$</span>
-        <span>curl -fsSL https://jmeter.ai/install.sh | sh</span>
+        <span>{product.commands.install}</span>
         <div
           style={{
             marginLeft: 24,
@@ -109,7 +110,7 @@ function InstallCard() {
         JMeter<span style={{ marginRight: ".055em" }}>.</span>AI
       </div>
       <div style={{ fontSize: 36, color: "#b2b2c2", marginTop: 12 }}>
-        Also download from JMeter Plugins Manager
+        {product.download}
       </div>
     </AbsoluteFill>
   );

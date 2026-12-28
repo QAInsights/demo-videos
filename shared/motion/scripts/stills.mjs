@@ -14,6 +14,15 @@ const entries = JSON.parse(readFileSync("../../catalog.json", "utf8")).filter(
 );
 if (!entries.length) throw new Error("No ready visual asset matches " + ids);
 await import("./assets.mjs");
+// Components show their last frame and the rest show the middle, except these.
+const frames = {
+  AuroraBackdrop: 60,
+  BeforeAfter: 68,
+  ClickRipple: 5,
+  DepthPop: 23,
+  FadeThroughBlack: 30,
+  GradientSweep: 22,
+};
 mkdirSync("out/stills", { recursive: true });
 mkdirSync("previews", { recursive: true });
 const serveUrl = await bundle({
@@ -23,9 +32,10 @@ try {
   for (const { id, kind, duration_frames } of entries) {
     const frame = frameArg
       ? Number(frameArg)
-      : kind === "component"
-        ? duration_frames - 1
-        : Math.floor(duration_frames / 2);
+      : (frames[id] ??
+        (kind === "component"
+          ? duration_frames - 1
+          : Math.floor(duration_frames / 2)));
     for (const layout of ["Wide", "Square", "Tall"]) {
       const composition = await selectComposition({
         serveUrl,
