@@ -1,22 +1,30 @@
 import type { ReactNode } from "react";
 import { AbsoluteFill, Sequence } from "remotion";
-import { TransitionSeries, linearTiming } from "@remotion/transitions";
+import product from "../../content/product.json";
 import { Canvas, Safe, useDesign, useLocal } from "../design";
-import {
-  BigNumber,
-  ChapterCard,
-  GradientSweep,
-  KineticSwap,
-  LogoReveal,
-} from "../brand";
-import {
-  ClickRipple,
-  Cue,
-  Cursor,
-  Keycap,
-  OutputStream,
-  TerminalWindow,
-} from "../terminal";
+import { BigNumber } from "../components/text/BigNumber";
+import { GradientSweep } from "../components/text/GradientSweep";
+import { KineticSwap } from "../components/text/KineticSwap";
+import { LogoReveal } from "../components/text/LogoReveal";
+import { ClickRipple } from "../components/product/ClickRipple";
+import { Cursor } from "../components/product/Cursor";
+import { Keycap } from "../components/product/Keycap";
+import { OutputStream } from "../components/product/OutputStream";
+import { TerminalWindow } from "../components/product/TerminalWindow";
+import { BeforeAfter } from "../components/explain/BeforeAfter";
+import { Callout } from "../components/explain/Callout";
+import { ChapterCard } from "../components/explain/ChapterCard";
+import { FeatureGrid } from "../components/explain/FeatureGrid";
+import { FlowDiagram } from "../components/explain/FlowDiagram";
+import { CircleWipe } from "../components/transitions/CircleWipe";
+import { FadeThroughBlack } from "../components/transitions/FadeThroughBlack";
+import { Morph } from "../components/transitions/Morph";
+import { WhipPan } from "../components/transitions/WhipPan";
+import { ZoomThrough } from "../components/transitions/ZoomThrough";
+import { AuroraBackdrop } from "../components/effects/AuroraBackdrop";
+import { DepthPop } from "../components/effects/DepthPop";
+import { ParticleAssemble } from "../components/effects/ParticleAssemble";
+import { ShimmerReveal } from "../components/effects/ShimmerReveal";
 import { LightWave } from "../components/effects/LightWave";
 import { EndCard } from "../components/text/EndCard";
 import { LiftOut } from "../components/transitions/LiftOut";
@@ -24,23 +32,15 @@ import { RiseIn } from "../components/transitions/RiseIn";
 import { ScaleBlurIn } from "../components/transitions/ScaleBlurIn";
 import { HeroTitle } from "../components/text/HeroTitle";
 import { TypedCommand } from "../components/product/TypedCommand";
-import { BeforeAfter, Callout, FeatureGrid, FlowDiagram } from "../explain";
-import {
-  CircleWipe,
-  FadeThroughBlack,
-  Morph,
-  WhipPan,
-  ZoomThrough,
-} from "../moves";
-import { Aurora, DepthPop, ParticleAssemble, Shimmer } from "../magic";
-import { Music } from "../Music";
-import { feather, LandingSound } from "./Teaser";
-import points from "./feather.json";
+import { Music } from "../kit/Music";
+import { ToneContext } from "../kit/layout";
+import { Sfx } from "../kit/Sfx";
+import { LandingSound } from "./Teaser";
 import timings from "../../../../projects/feather-wand/src/motion-studies/timings.json";
 
 const peak = Math.max(...timings);
 const count = timings.filter((ms) => ms > 200).length;
-const command = "node report.mjs";
+const command = product.commands.report;
 const lines = [
   timings.length + " requests",
   "Max " + peak + " ms",
@@ -57,29 +57,31 @@ function Frame({
 }) {
   const d = useDesign();
   return (
-    <AbsoluteFill
-      style={{
-        background: light ? d.paper : d.night,
-        color: light ? d.night : d.paper,
-      }}
-    >
-      <Safe>{children}</Safe>
-    </AbsoluteFill>
+    <ToneContext.Provider value={light ? "light" : "dark"}>
+      <AbsoluteFill
+        style={{
+          background: light ? d.paper : d.night,
+          color: light ? d.night : d.paper,
+        }}
+      >
+        <Safe>{children}</Safe>
+      </AbsoluteFill>
+    </ToneContext.Provider>
   );
 }
 
 function Swap() {
   return (
-    <>
-      <Aurora />
+    <AbsoluteFill style={{ isolation: "isolate" }}>
+      <AuroraBackdrop />
       <Safe>
         <KineticSwap
-          prefix="Testing is"
-          words={["slow.", "manual.", "done."]}
+          prefix={product.swap.prefix}
+          words={product.swap.words}
           hold={52}
         />
       </Safe>
-    </>
+    </AbsoluteFill>
   );
 }
 function Change() {
@@ -105,7 +107,6 @@ function Change() {
   );
 }
 function Terminal() {
-  const d = useDesign();
   return (
     <Frame light>
       <ScaleBlurIn>
@@ -113,11 +114,10 @@ function Terminal() {
           <TypedCommand
             command={command}
             seed="gallery"
-            size={d.codeSize}
             enter={false}
             volume={0.16}
           />
-          <OutputStream start={85} resolveAt={114} lines={lines} focus={2} />
+          <OutputStream start={85} resolveAt={29} lines={lines} focus={2} />
         </TerminalWindow>
       </ScaleBlurIn>
     </Frame>
@@ -126,8 +126,8 @@ function Terminal() {
 function Press() {
   const d = useDesign();
   const point = {
-    x: d.width * 0.5 + 60,
-    y: d.height * 0.5 - (d.portrait ? 90 : 57),
+    x: 0.5 + 60 / d.width,
+    y: 0.5 - (d.portrait ? 90 : 57) / d.height,
   };
   return (
     <>
@@ -135,39 +135,37 @@ function Press() {
         start={82}
         before={
           <Frame>
-            <Keycap at={82} />
+            <Keycap at={82} sound={false} />
             <Cursor
-              from={{ x: d.width * 0.21, y: d.height * 0.68 }}
+              from={{ x: 0.21, y: 0.68 }}
               to={point}
               at={82}
+              sound={false}
             />
             <ClickRipple at={82} point={point} />
           </Frame>
         }
         after={
           <Frame>
-            <Shimmer start={94}>
-              <div
-                style={{
-                  padding: "42px 76px",
-                  background: "#1e1c2b",
-                  textAlign: "center",
-                }}
-              >
-                Peak time
-                <BigNumber value={peak} unit=" ms" start={90} />
-              </div>
-            </Shimmer>
+            <ShimmerReveal start={94}>
+              <BigNumber
+                value={peak}
+                unit="ms"
+                label="Peak time"
+                start={90}
+                size={d.titleSize * 1.65}
+              />
+            </ShimmerReveal>
           </Frame>
         }
       />
-      <Cue file={"mouse_soft_01"} at={82} />
+      <Sfx id="mouse_soft_01" at={82} />
     </>
   );
 }
 function Explain() {
   const d = useDesign();
-  const point = { x: d.width / 2, y: d.height / 2 - (d.portrait ? 90 : 57) };
+  const point = { x: 0.5, y: 0.5 - (d.portrait ? 90 : 57) / d.height };
   return (
     <>
       <CircleWipe
@@ -189,25 +187,29 @@ function Explain() {
             <Callout
               offset={{ x: d.compact ? 58 : 100, y: -125 }}
               label="Start"
-              point={{ x: point.x + 62, y: point.y - 48 }}
+              point={{
+                x: point.x + 62 / d.width,
+                y: point.y - 48 / d.height,
+              }}
             />
             <Cursor
-              from={{ x: d.width * 0.23, y: d.height * 0.68 }}
+              from={{ x: 0.23, y: 0.68 }}
               to={point}
               at={76}
+              sound={false}
             />
           </Frame>
         }
         after={
           <Frame>
             <Sequence layout="none" from={76}>
-              <FlowDiagram nodes={["Plan", "Test", "Report"]} />
+              <FlowDiagram nodes={product.steps} />
             </Sequence>
           </Frame>
         }
       />
-      <Cue file="ui_pop_01" at={76} />
-      <Cue file="whoosh_short_01" at={76} />
+      <Sfx id="ui_pop_01" at={76} />
+      <Sfx id="whoosh_short_01" at={76} />
     </>
   );
 }
@@ -218,22 +220,18 @@ function Montage() {
         start={90}
         before={
           <Frame>
-            <FeatureGrid
-              cards={["Build", "Debug", "Fix"]}
-              selected={1}
-              liftAt={36}
-            />
+            <FeatureGrid items={product.features} selected={1} liftAt={36} />
           </Frame>
         }
         after={
           <Frame>
             <Sequence from={88} layout="none">
-              <ChapterCard label="Debug" title="Find the delay." />
+              <ChapterCard {...product.chapter} />
             </Sequence>
           </Frame>
         }
       />
-      <Cue file="whoosh_hard_01" at={85} />
+      <Sfx id="whoosh_hard_01" at={85} />
     </>
   );
 }
@@ -250,15 +248,22 @@ function Transform() {
         }
         after={
           <GradientSweep start={82}>
-            <BigNumber value={count} unit=" slow" start={68} />
+            <BigNumber
+              value={count}
+              unit="slow"
+              label=""
+              start={68}
+              size={d.titleSize * 1.65}
+            />
           </GradientSweep>
         }
       />
-      <Cue file="magic_shimmer_01" at={64} />
+      <Sfx id="magic_shimmer_01" at={64} />
     </Frame>
   );
 }
 function Push() {
+  const d = useDesign();
   return (
     <>
       <ZoomThrough
@@ -281,24 +286,19 @@ function Push() {
                 </TerminalWindow>
               }
             >
-              <div
-                style={{
-                  background: "#242132",
-                  border: "2px solid #ffffff39",
-                  padding: "32px 60px",
-                  textAlign: "center",
-                  borderRadius: 48,
-                }}
-              >
-                Add to cart
-                <BigNumber value={peak} unit=" ms" start={96} />
-              </div>
+              <BigNumber
+                value={peak}
+                unit="ms"
+                label="Add to cart"
+                start={96}
+                size={d.titleSize * 1.65}
+              />
             </DepthPop>
           </Frame>
         }
       />
-      <Cue file="build_short_01" at={30} />
-      <Cue file="impact_thud_01" at={66} />
+      <Sfx id="build_short_01" at={30} />
+      <Sfx id="impact_thud_01" at={66} />
     </>
   );
 }
@@ -306,12 +306,7 @@ function Assemble() {
   return (
     <Frame>
       <LiftOut start={157}>
-        <ParticleAssemble
-          src={feather}
-          points={points}
-          text={command}
-          start={26}
-        />
+        <ParticleAssemble text={command} start={26} size={430} />
       </LiftOut>
     </Frame>
   );
@@ -321,20 +316,9 @@ function SignOff() {
   const impactFrame = 79; // First chime in the feather landing recording.
   return (
     <Frame>
-      <EndCard
-        name="Feather Wand"
-        command="curl -fsSL https://jmeter.ai/install.sh | sh"
-        url="JMeter.AI"
-        copyAt={88}
-        sound={false}
-      >
-        <LogoReveal
-          src={feather}
-          size={d.compact ? 130 : 168}
-          start={impactFrame - d.slow}
-        />
+      <EndCard copyAt={88} sound={false}>
+        <LogoReveal size={d.compact ? 130 : 168} start={impactFrame - d.slow} />
       </EndCard>
-      <LandingSound />
     </Frame>
   );
 }
@@ -374,14 +358,13 @@ function Label() {
 }
 export function Gallery() {
   const d = useDesign();
-  const overlap = d.exit + d.normal;
   const cut = 9 * clip;
   return (
     <Canvas>
       <Sequence durationInFrames={cut - d.exit} layout="none">
         <Music />
       </Sequence>
-      <Cue file="whoosh_soft_01" at={2 * clip} volume={0.24} />
+      <Sfx id="whoosh_soft_01" at={2 * clip} volume={0.24} />
       {shots.slice(0, -2).map(([name, Shot], i) => (
         <Sequence
           key={name}
@@ -393,18 +376,19 @@ export function Gallery() {
         </Sequence>
       ))}
       <Sequence from={8 * clip} name="Brand">
-        <TransitionSeries>
-          <TransitionSeries.Sequence durationInFrames={clip + d.normal}>
-            <Assemble />
-          </TransitionSeries.Sequence>
-          <TransitionSeries.Transition
-            timing={linearTiming({ durationInFrames: overlap })}
-            presentation={{ component: FadeThroughBlack, props: {} }}
-          />
-          <TransitionSeries.Sequence durationInFrames={clip + d.exit}>
-            <SignOff />
-          </TransitionSeries.Sequence>
-        </TransitionSeries>
+        <FadeThroughBlack
+          start={clip - d.exit}
+          before={<Assemble />}
+          after={
+            <Sequence from={clip - d.exit} layout="none">
+              <SignOff />
+            </Sequence>
+          }
+        />
+      </Sequence>
+      {/* Outside the fade, which mounts SignOff too late for the opening swish. */}
+      <Sequence from={cut - d.exit} layout="none">
+        <LandingSound />
       </Sequence>
       <Label />
     </Canvas>

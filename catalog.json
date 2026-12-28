@@ -150,62 +150,156 @@
   {
     "id": "KineticSwap",
     "kind": "component",
-    "path": "shared/motion/src/brand.tsx",
+    "path": "shared/motion/src/components/text/KineticSwap.tsx",
     "summary": "Flips one word in a sentence through several options.",
     "tags": ["text", "swap", "flip", "words"],
     "use_when": "A sentence changes meaning with one word.",
     "avoid_when": "There is only one word to show. Use HeroTitle.",
-    "props": {},
-    "duration_frames": null,
-    "pairs_with": ["AuroraBackdrop"],
-    "preview": null,
+    "props": {
+      "prefix": {
+        "type": "string",
+        "default": "$product.swap.prefix",
+        "about": "Fixed first line."
+      },
+      "words": {
+        "type": "string[]",
+        "default": "$product.swap.words",
+        "about": "Words to flip through. The last one stays."
+      },
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "hold": {
+        "type": "number",
+        "default": 60,
+        "about": "Frames per word."
+      }
+    },
+    "duration_frames": 180,
+    "pairs_with": ["Stage", "AuroraBackdrop", "ui_tick_01"],
+    "preview": "shared/motion/previews/KineticSwap.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "GradientSweep",
     "kind": "component",
-    "path": "shared/motion/src/brand.tsx",
+    "path": "shared/motion/src/components/text/GradientSweep.tsx",
     "summary": "Light passes across a phrase.",
     "tags": ["text", "gradient", "shine", "emphasis"],
     "use_when": "One phrase needs a second look.",
-    "avoid_when": "The words have not settled yet.",
-    "props": {},
-    "duration_frames": null,
-    "pairs_with": ["BigNumber"],
-    "preview": null,
+    "avoid_when": "The words are still animating in, as in HeroTitle.",
+    "props": {
+      "text": {
+        "type": "string",
+        "default": "$product.name",
+        "about": "Phrase to light up. Children replace it."
+      },
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "duration": {
+        "type": "number",
+        "default": 45,
+        "about": "Frames until it finishes."
+      }
+    },
+    "duration_frames": 45,
+    "pairs_with": ["BigNumber", "magic_sparkle_01"],
+    "preview": "shared/motion/previews/GradientSweep.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "BigNumber",
     "kind": "component",
-    "path": "shared/motion/src/brand.tsx",
-    "summary": "Counts up to one large measured value with a unit.",
+    "path": "shared/motion/src/components/text/BigNumber.tsx",
+    "summary": "Counts up to one large measured value with a unit and a label.",
     "tags": ["text", "number", "counter", "stat", "metric", "count"],
     "use_when": "One measured result is the whole shot.",
     "avoid_when": "The number is illustrative or unverified.",
-    "props": {},
-    "duration_frames": null,
+    "props": {
+      "value": {
+        "type": "number",
+        "default": "$product.numbers.peak.value",
+        "about": "Number to count up to."
+      },
+      "unit": {
+        "type": "string",
+        "default": "$product.numbers.peak.unit",
+        "about": "Small unit after the number. Empty hides it."
+      },
+      "label": {
+        "type": "string",
+        "default": "$product.numbers.peak.label",
+        "about": "Line under the number. Empty hides it."
+      },
+      "decimals": {
+        "type": "number",
+        "default": 0,
+        "about": "Digits after the point, 0 to 3."
+      },
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "duration": {
+        "type": "number",
+        "default": 45,
+        "about": "Frames of counting."
+      },
+      "size": {
+        "type": "number",
+        "default": null,
+        "about": "Largest font size in px. Shrinks to fit the space."
+      }
+    },
+    "duration_frames": 90,
     "pairs_with": ["ShimmerReveal"],
-    "preview": null,
+    "preview": "shared/motion/previews/BigNumber.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "LogoReveal",
     "kind": "component",
-    "path": "shared/motion/src/brand.tsx",
-    "summary": "A cursor bar draws the logo from left to right.",
+    "path": "shared/motion/src/components/text/LogoReveal.tsx",
+    "summary": "A bar of light draws the logo from left to right.",
     "tags": ["text", "logo", "brand", "reveal"],
     "use_when": "Introducing the product mark.",
     "avoid_when": "The logo is already on screen.",
-    "props": {},
-    "duration_frames": null,
+    "props": {
+      "logo": {
+        "type": "string",
+        "default": "$product.logo",
+        "about": "Image path in public."
+      },
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "duration": {
+        "type": "number",
+        "default": 45,
+        "about": "Frames until it finishes."
+      },
+      "size": {
+        "type": "number",
+        "default": null,
+        "about": "Height in px."
+      }
+    },
+    "duration_frames": 75,
     "pairs_with": ["EndCard"],
-    "preview": null,
+    "preview": "shared/motion/previews/LogoReveal.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "EndCard",
@@ -277,112 +371,263 @@
   {
     "id": "TerminalWindow",
     "kind": "component",
-    "path": "shared/motion/src/terminal.tsx",
-    "summary": "Floating terminal window with a slight 3D tilt.",
+    "path": "shared/motion/src/components/product/TerminalWindow.tsx",
+    "summary": "Floating dark terminal window with a slight 3D tilt. Children go inside and size themselves to it.",
     "tags": ["product", "terminal", "window", "cli", "console", "3d"],
     "use_when": "Showing commands or output in context.",
     "avoid_when": "Showing a web page.",
-    "props": {},
-    "duration_frames": null,
+    "props": {
+      "title": {
+        "type": "string",
+        "default": "Terminal",
+        "about": "Title bar text."
+      },
+      "tilt": {
+        "type": "number",
+        "default": 3,
+        "about": "3D tilt in degrees. 0 is flat."
+      },
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      }
+    },
+    "duration_frames": 90,
     "pairs_with": ["TypedCommand", "OutputStream", "FocusLine"],
-    "preview": null,
+    "preview": "shared/motion/previews/TerminalWindow.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "OutputStream",
     "kind": "component",
-    "path": "shared/motion/src/terminal.tsx",
+    "path": "shared/motion/src/components/product/OutputStream.tsx",
     "summary": "Output lines cascade in and a spinner becomes a checkmark.",
     "tags": ["product", "terminal", "output", "logs", "spinner", "checkmark"],
     "use_when": "A command has just run.",
     "avoid_when": "The output is a single number. Use BigNumber.",
-    "props": {},
-    "duration_frames": null,
+    "props": {
+      "lines": {
+        "type": "string[]",
+        "default": "$product.output",
+        "about": "Output lines."
+      },
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "resolveAt": {
+        "type": "number",
+        "default": 45,
+        "about": "Frames after start when the spinner becomes a check."
+      },
+      "focus": {
+        "type": "number",
+        "default": null,
+        "about": "Line index to enlarge once resolved."
+      }
+    },
+    "duration_frames": 90,
     "pairs_with": ["TerminalWindow", "TypedCommand"],
-    "preview": null,
+    "preview": "shared/motion/previews/OutputStream.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "FocusLine",
     "kind": "component",
-    "path": "shared/motion/src/terminal.tsx",
+    "path": "shared/motion/src/components/product/FocusLine.tsx",
     "summary": "Enlarges one line and blurs the rest.",
     "tags": ["product", "terminal", "focus", "zoom", "highlight", "line"],
     "use_when": "One line of output matters.",
     "avoid_when": "Every line matters equally.",
-    "props": {},
-    "duration_frames": null,
+    "props": {
+      "lines": {
+        "type": "string[]",
+        "default": "$product.output",
+        "about": "All lines."
+      },
+      "index": {
+        "type": "number",
+        "default": 2,
+        "about": "Line to enlarge, from 0."
+      },
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "duration": {
+        "type": "number",
+        "default": 45,
+        "about": "Frames until it finishes."
+      }
+    },
+    "duration_frames": 75,
     "pairs_with": ["OutputStream"],
-    "preview": null,
+    "preview": "shared/motion/previews/FocusLine.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "Cursor",
     "kind": "component",
-    "path": "shared/motion/src/terminal.tsx",
-    "summary": "Pointer follows a curved path and squashes on click.",
+    "path": "shared/motion/src/components/product/Cursor.tsx",
+    "summary": "Pointer follows a curved path, then squashes and clicks.",
     "tags": ["product", "mouse", "pointer", "click", "ui"],
     "use_when": "A click causes the next change.",
     "avoid_when": "The action happens on the keyboard.",
-    "props": {},
-    "duration_frames": null,
-    "pairs_with": ["ClickRipple"],
-    "preview": null,
+    "props": {
+      "from": {
+        "type": "{ x: number; y: number }",
+        "default": {
+          "x": 0.2,
+          "y": 0.8
+        },
+        "about": "Start as fractions of the frame, 0 to 1."
+      },
+      "to": {
+        "type": "{ x: number; y: number }",
+        "default": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "about": "Click point as fractions of the frame, 0 to 1."
+      },
+      "at": {
+        "type": "number",
+        "default": 60,
+        "about": "Frame of the click. Movement begins 45 frames earlier."
+      },
+      "bend": {
+        "type": "number",
+        "default": -0.06,
+        "about": "Sideways curve of the path, in frame widths."
+      },
+      "sound": {
+        "type": "boolean",
+        "default": true,
+        "about": "Play the click."
+      },
+      "volume": {
+        "type": "number",
+        "default": 0.35,
+        "about": "Sound volume from 0 to 1."
+      }
+    },
+    "duration_frames": 90,
+    "pairs_with": ["ClickRipple", "CircleWipe", "mouse_soft_01"],
+    "preview": "shared/motion/previews/Cursor.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "ClickRipple",
     "kind": "component",
-    "path": "shared/motion/src/terminal.tsx",
+    "path": "shared/motion/src/components/product/ClickRipple.tsx",
     "summary": "Ring expands from a click point.",
     "tags": ["product", "mouse", "click", "ring", "feedback"],
     "use_when": "Marking the exact click point.",
     "avoid_when": "Nothing was clicked.",
-    "props": {},
-    "duration_frames": null,
+    "props": {
+      "point": {
+        "type": "{ x: number; y: number }",
+        "default": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "about": "Center as fractions of the frame, 0 to 1."
+      },
+      "at": {
+        "type": "number",
+        "default": 0,
+        "about": "Frame of the click."
+      },
+      "radius": {
+        "type": "number",
+        "default": 120,
+        "about": "Final radius in px."
+      }
+    },
+    "duration_frames": 24,
     "pairs_with": ["Cursor"],
-    "preview": null,
+    "preview": "shared/motion/previews/ClickRipple.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "Keycap",
     "kind": "component",
-    "path": "shared/motion/src/terminal.tsx",
+    "path": "shared/motion/src/components/product/Keycap.tsx",
     "summary": "Oversized 3D key that presses down on a set frame.",
     "tags": ["product", "keyboard", "key", "enter", "3d", "press"],
     "use_when": "One key press is the idea of the shot.",
     "avoid_when": "Typing a full command. Use TypedCommand.",
-    "props": {},
-    "duration_frames": null,
+    "props": {
+      "label": {
+        "type": "string",
+        "default": "Enter",
+        "about": "Text on the key."
+      },
+      "at": {
+        "type": "number",
+        "default": 30,
+        "about": "Frame when the key is fully down."
+      },
+      "sound": {
+        "type": "boolean",
+        "default": true,
+        "about": "Play the Enter sound."
+      },
+      "volume": {
+        "type": "number",
+        "default": 0.35,
+        "about": "Sound volume from 0 to 1."
+      }
+    },
+    "duration_frames": 75,
     "pairs_with": ["LightWave", "key_enter_01"],
-    "preview": null,
+    "preview": "shared/motion/previews/Keycap.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "BeforeAfter",
     "kind": "component",
-    "path": "shared/motion/src/explain.tsx",
-    "summary": "A wipe replaces the old way with the new way.",
+    "path": "shared/motion/src/components/explain/BeforeAfter.tsx",
+    "summary": "A glowing line wipes the old way away to show the new way. Scenes go in before and after, normally a Stage each.",
     "tags": ["explainer", "comparison", "wipe", "versus"],
     "use_when": "Comparing two states of the same thing.",
     "avoid_when": "The two states do not line up.",
-    "props": {},
-    "duration_frames": null,
-    "pairs_with": [],
-    "preview": null,
+    "props": {
+      "start": {
+        "type": "number",
+        "default": 45,
+        "about": "Frame when the wipe begins."
+      },
+      "duration": {
+        "type": "number",
+        "default": 45,
+        "about": "Frames until it finishes."
+      },
+      "to": {
+        "type": "number",
+        "default": 1,
+        "about": "Where the wipe stops, 0 to 1. 0.5 keeps both sides on screen."
+      }
+    },
+    "duration_frames": 120,
+    "pairs_with": ["Stage", "whoosh_wide_01"],
+    "preview": "shared/motion/previews/BeforeAfter.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "FlowDiagram",
     "kind": "component",
-    "path": "shared/motion/src/explain.tsx",
+    "path": "shared/motion/src/components/explain/FlowDiagram.tsx",
     "summary": "Nodes connect in order and a pulse travels the links.",
     "tags": [
       "explainer",
@@ -392,74 +637,196 @@
       "nodes",
       "architecture"
     ],
-    "use_when": "Explaining a sequence of two to four steps.",
+    "use_when": "Explaining a sequence of two to five steps.",
     "avoid_when": "The steps have no order. Use FeatureGrid.",
-    "props": {},
-    "duration_frames": null,
-    "pairs_with": [],
-    "preview": null,
+    "props": {
+      "nodes": {
+        "type": "string[]",
+        "default": "$product.steps",
+        "about": "One to five short steps."
+      },
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "step": {
+        "type": "number",
+        "default": 24,
+        "about": "Frames between steps."
+      }
+    },
+    "duration_frames": 150,
+    "pairs_with": ["Stage", "ui_pop_01"],
+    "preview": "shared/motion/previews/FlowDiagram.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "Callout",
     "kind": "component",
-    "path": "shared/motion/src/explain.tsx",
+    "path": "shared/motion/src/components/explain/Callout.tsx",
     "summary": "Leader line connects a label to a detail.",
     "tags": ["explainer", "label", "annotation", "pointer", "line"],
     "use_when": "Naming one part of a visible UI.",
     "avoid_when": "More than two labels are needed.",
-    "props": {},
-    "duration_frames": null,
-    "pairs_with": [],
-    "preview": null,
+    "props": {
+      "label": {
+        "type": "string",
+        "default": "$product.numbers.peak.label",
+        "about": "Label text."
+      },
+      "point": {
+        "type": "{ x: number; y: number }",
+        "default": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "about": "Detail to name, as fractions of the frame, 0 to 1."
+      },
+      "offset": {
+        "type": "{ x: number; y: number }",
+        "default": {
+          "x": 100,
+          "y": -140
+        },
+        "about": "Label position from the point in px. Negative x puts it on the left. Switches side when it would not fit."
+      },
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      }
+    },
+    "duration_frames": 75,
+    "pairs_with": ["BrowserWindow", "TerminalWindow", "ui_tick_01"],
+    "preview": "shared/motion/previews/Callout.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "FeatureGrid",
     "kind": "component",
-    "path": "shared/motion/src/explain.tsx",
+    "path": "shared/motion/src/components/explain/FeatureGrid.tsx",
     "summary": "Cards arrive in sequence and one lifts forward.",
     "tags": ["explainer", "cards", "grid", "features", "list"],
-    "use_when": "Listing three or four parallel features.",
+    "use_when": "Listing two to four parallel features.",
     "avoid_when": "The items form a sequence. Use FlowDiagram.",
-    "props": {},
-    "duration_frames": null,
-    "pairs_with": [],
-    "preview": null,
+    "props": {
+      "items": {
+        "type": "{ title: string; text?: string }[]",
+        "default": "$product.features",
+        "about": "One to four features."
+      },
+      "selected": {
+        "type": "number",
+        "default": 1,
+        "about": "Card that lifts, from 0. -1 lifts none."
+      },
+      "liftAt": {
+        "type": "number",
+        "default": 60,
+        "about": "Frames after start when it lifts."
+      },
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      }
+    },
+    "duration_frames": 120,
+    "pairs_with": ["Stage", "WhipPan", "ui_pop_01"],
+    "preview": "shared/motion/previews/FeatureGrid.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "ChapterCard",
     "kind": "component",
-    "path": "shared/motion/src/brand.tsx",
+    "path": "shared/motion/src/components/explain/ChapterCard.tsx",
     "summary": "Section label with a large title.",
     "tags": ["explainer", "chapter", "section", "title", "divider"],
     "use_when": "Separating parts of a longer video.",
     "avoid_when": "The video is under 30 seconds.",
-    "props": {},
-    "duration_frames": null,
+    "props": {
+      "label": {
+        "type": "string",
+        "default": "$product.chapter.label",
+        "about": "Small line above. Empty hides it."
+      },
+      "title": {
+        "type": "string",
+        "default": "$product.chapter.title",
+        "about": "Chapter title."
+      },
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      }
+    },
+    "duration_frames": 120,
     "pairs_with": ["WhipPan"],
-    "preview": null,
+    "preview": "shared/motion/previews/ChapterCard.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "Caption",
     "kind": "component",
-    "path": "shared/motion/src/explain.tsx",
+    "path": "shared/motion/src/components/explain/Caption.tsx",
     "summary": "Burned-in subtitles with word-level highlighting.",
     "tags": ["explainer", "subtitle", "caption", "voiceover", "accessibility"],
     "use_when": "The video will autoplay muted.",
     "avoid_when": "The headline already says the same words.",
-    "props": {},
-    "duration_frames": null,
-    "pairs_with": [],
-    "preview": null,
+    "props": {
+      "words": {
+        "type": "{ text: string; startMs: number; endMs: number }[]",
+        "default": "$product.caption",
+        "about": "Timed words. Start each word after the first with a space. Captions from @remotion/captions fit too."
+      }
+    },
+    "duration_frames": 150,
+    "pairs_with": ["Stage"],
+    "preview": "shared/motion/previews/Caption.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
+  },
+  {
+    "id": "BrowserWindow",
+    "kind": "component",
+    "path": "shared/motion/src/components/product/BrowserWindow.tsx",
+    "summary": "Floating light browser window with an address bar. Takes a screenshot, children or both.",
+    "tags": ["product", "browser", "window", "web", "url", "screenshot"],
+    "use_when": "Showing a web page or web app.",
+    "avoid_when": "Showing a terminal. Use TerminalWindow.",
+    "props": {
+      "url": {
+        "type": "string",
+        "default": "$product.url",
+        "about": "Address bar text."
+      },
+      "image": {
+        "type": "string",
+        "default": "",
+        "about": "Screenshot path in public, cropped from the top. Empty shows only children."
+      },
+      "tilt": {
+        "type": "number",
+        "default": 3,
+        "about": "3D tilt in degrees. 0 is flat."
+      },
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      }
+    },
+    "duration_frames": 90,
+    "pairs_with": ["Cursor", "Callout"],
+    "preview": "shared/motion/previews/BrowserWindow.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
   },
   {
     "id": "RiseIn",
@@ -562,77 +929,161 @@
   {
     "id": "ZoomThrough",
     "kind": "transition",
-    "path": "shared/motion/src/moves.tsx",
-    "summary": "Camera pushes through one scene into the next.",
+    "path": "shared/motion/src/components/transitions/ZoomThrough.tsx",
+    "summary": "Camera pushes through one scene into the next. Scenes go in before and after, normally a Stage each.",
     "tags": ["scene change", "zoom", "camera", "push"],
     "use_when": "Moving from problem to solution.",
     "avoid_when": "Used twice in the same video.",
-    "props": {},
-    "duration_frames": null,
+    "props": {
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "duration": {
+        "type": "number",
+        "default": 24,
+        "about": "Frames until it finishes."
+      }
+    },
+    "duration_frames": 24,
     "pairs_with": ["build_short_01", "impact_thud_01"],
-    "preview": null,
+    "preview": "shared/motion/previews/ZoomThrough.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "WhipPan",
     "kind": "transition",
-    "path": "shared/motion/src/moves.tsx",
-    "summary": "Fast sideways pan with motion blur.",
+    "path": "shared/motion/src/components/transitions/WhipPan.tsx",
+    "summary": "Fast sideways pan with motion blur. Scenes go in before and after, normally a Stage each.",
     "tags": ["scene change", "pan", "fast", "motion blur"],
     "use_when": "Moving quickly between similar shots.",
     "avoid_when": "The viewer is still reading.",
-    "props": {},
-    "duration_frames": null,
+    "props": {
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "duration": {
+        "type": "number",
+        "default": 24,
+        "about": "Frames until it finishes."
+      },
+      "direction": {
+        "type": "\"left\" | \"right\"",
+        "default": "left",
+        "about": "Way the scenes travel."
+      }
+    },
+    "duration_frames": 24,
     "pairs_with": ["whoosh_hard_01"],
-    "preview": null,
+    "preview": "shared/motion/previews/WhipPan.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "Morph",
     "kind": "transition",
-    "path": "shared/motion/src/moves.tsx",
-    "summary": "One card changes shape and content into another.",
+    "path": "shared/motion/src/components/transitions/Morph.tsx",
+    "summary": "One card changes size and content into another. Card contents go in before and after.",
     "tags": ["scene change", "shape", "card", "transform"],
     "use_when": "The second thing is the result of the first.",
     "avoid_when": "The two things are unrelated.",
-    "props": {},
-    "duration_frames": null,
-    "pairs_with": ["magic_shimmer_01"],
-    "preview": null,
+    "props": {
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "duration": {
+        "type": "number",
+        "default": 24,
+        "about": "Frames until it finishes."
+      },
+      "from": {
+        "type": "{ width: number; height: number }",
+        "default": {
+          "width": 1,
+          "height": 200
+        },
+        "about": "First card. Width is a fraction of the safe area, height is px."
+      },
+      "to": {
+        "type": "{ width: number; height: number }",
+        "default": {
+          "width": 0.8,
+          "height": 480
+        },
+        "about": "Second card."
+      }
+    },
+    "duration_frames": 24,
+    "pairs_with": ["TypedCommand", "BigNumber", "magic_shimmer_01"],
+    "preview": "shared/motion/previews/Morph.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "CircleWipe",
     "kind": "transition",
-    "path": "shared/motion/src/moves.tsx",
-    "summary": "New scene expands in a circle from a point.",
+    "path": "shared/motion/src/components/transitions/CircleWipe.tsx",
+    "summary": "The next scene expands in a circle from a point. Scenes go in before and after, normally a Stage each.",
     "tags": ["scene change", "circle", "wipe", "click"],
     "use_when": "A click opens the next scene.",
     "avoid_when": "There is no origin point on screen.",
-    "props": {},
-    "duration_frames": null,
+    "props": {
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "duration": {
+        "type": "number",
+        "default": 24,
+        "about": "Frames until it finishes."
+      },
+      "origin": {
+        "type": "{ x: number; y: number }",
+        "default": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "about": "Center as fractions of the frame, 0 to 1."
+      }
+    },
+    "duration_frames": 24,
     "pairs_with": ["Cursor", "whoosh_short_01"],
-    "preview": null,
+    "preview": "shared/motion/previews/CircleWipe.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "FadeThroughBlack",
     "kind": "transition",
-    "path": "shared/motion/src/moves.tsx",
-    "summary": "Scene fades to black and the next fades up.",
+    "path": "shared/motion/src/components/transitions/FadeThroughBlack.tsx",
+    "summary": "The scene fades to black, then the next fades up. Scenes go in before and after, normally a Stage each.",
     "tags": ["scene change", "fade", "black", "slow"],
     "use_when": "Separating acts or changing mood.",
     "avoid_when": "Energy should stay high.",
-    "props": {},
-    "duration_frames": null,
+    "props": {
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "duration": {
+        "type": "number",
+        "default": 41,
+        "about": "Frames for both halves. The fade out takes 17 of 41."
+      }
+    },
+    "duration_frames": 41,
     "pairs_with": [],
-    "preview": null,
+    "preview": "shared/motion/previews/FadeThroughBlack.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "LightWave",
@@ -683,62 +1134,126 @@
   {
     "id": "ShimmerReveal",
     "kind": "effect",
-    "path": "shared/motion/src/magic.tsx",
-    "summary": "Light crosses a card as it lands. Exported as Shimmer today.",
+    "path": "shared/motion/src/components/effects/ShimmerReveal.tsx",
+    "summary": "Light crosses a card as it lands. Children go inside.",
     "tags": ["magic", "shine", "card", "light", "shimmer"],
     "use_when": "A result card appears.",
     "avoid_when": "The card stays on screen under a second.",
-    "props": {},
-    "duration_frames": null,
+    "props": {
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "duration": {
+        "type": "number",
+        "default": 45,
+        "about": "Frames for the light to cross."
+      },
+      "card": {
+        "type": "boolean",
+        "default": true,
+        "about": "Draw a card behind the children."
+      }
+    },
+    "duration_frames": 45,
     "pairs_with": ["BigNumber", "magic_shimmer_01"],
-    "preview": null,
+    "preview": "shared/motion/previews/ShimmerReveal.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "ParticleAssemble",
     "kind": "effect",
-    "path": "shared/motion/src/magic.tsx",
+    "path": "shared/motion/src/components/effects/ParticleAssemble.tsx",
     "summary": "Characters fly together to form the logo.",
     "tags": ["magic", "particles", "logo", "assemble"],
     "use_when": "A logo reveal needs a larger moment.",
-    "avoid_when": "The logo mask has not been sampled into points.",
-    "props": {},
-    "duration_frames": null,
-    "pairs_with": ["LogoReveal"],
-    "preview": null,
+    "avoid_when": "The logo fills its whole square, so it has no shape to form.",
+    "props": {
+      "logo": {
+        "type": "string",
+        "default": "$product.logo",
+        "about": "Image path in public. Its shape is sampled for you."
+      },
+      "text": {
+        "type": "string",
+        "default": "$product.commands.report",
+        "about": "Characters to fly in."
+      },
+      "start": {
+        "type": "number",
+        "default": 12,
+        "about": "Frame when they begin to move."
+      },
+      "seed": {
+        "type": "string",
+        "default": "assemble",
+        "about": "Changes the order they move in."
+      },
+      "size": {
+        "type": "number",
+        "default": null,
+        "about": "Size in px."
+      }
+    },
+    "duration_frames": 120,
+    "pairs_with": ["LogoReveal", "magic_shimmer_01"],
+    "preview": "shared/motion/previews/ParticleAssemble.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "DepthPop",
     "kind": "effect",
-    "path": "shared/motion/src/magic.tsx",
-    "summary": "A result lifts forward in 3D while the background blurs.",
+    "path": "shared/motion/src/components/effects/DepthPop.tsx",
+    "summary": "A result lifts forward in 3D while what is behind it blurs. Pass background and children.",
     "tags": ["magic", "3d", "depth", "lift", "focus"],
     "use_when": "Pulling one result out of a busy window.",
     "avoid_when": "The background is empty.",
-    "props": {},
-    "duration_frames": null,
+    "props": {
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when it begins."
+      },
+      "duration": {
+        "type": "number",
+        "default": 24,
+        "about": "Frames until it finishes."
+      }
+    },
+    "duration_frames": 24,
     "pairs_with": ["TerminalWindow", "BigNumber"],
-    "preview": null,
+    "preview": "shared/motion/previews/DepthPop.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "AuroraBackdrop",
     "kind": "effect",
-    "path": "shared/motion/src/magic.tsx",
-    "summary": "Slow looping violet and cyan light with grain. Exported as Aurora today.",
+    "path": "shared/motion/src/components/effects/AuroraBackdrop.tsx",
+    "summary": "Slow looping violet and cyan light with grain. Put it first inside a Stage.",
     "tags": ["magic", "background", "gradient", "loop", "aurora"],
     "use_when": "A text-only shot looks too empty.",
     "avoid_when": "A window or screenshot is on screen.",
-    "props": {},
-    "duration_frames": null,
+    "props": {
+      "period": {
+        "type": "number",
+        "default": 480,
+        "about": "Frames per loop."
+      },
+      "strength": {
+        "type": "number",
+        "default": 1,
+        "about": "Brightness, 0 to 2."
+      }
+    },
+    "duration_frames": 480,
     "pairs_with": ["HeroTitle", "KineticSwap"],
-    "preview": null,
+    "preview": "shared/motion/previews/AuroraBackdrop.jpg",
     "license": "UNLICENSED (repo code)",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "key_soft_01",
@@ -1088,17 +1603,17 @@
   {
     "id": "typing_burst_01",
     "kind": "sound",
-    "path": "shared/audio/v1/N2-Cherry-KC-1000.wav",
+    "path": "shared/motion/public/sfx/typing_burst_01.wav",
     "summary": "Continuous recorded typing on a real keyboard.",
     "tags": ["typing", "burst", "keyboard", "recorded"],
     "use_when": "Someone types off screen or in a montage.",
     "avoid_when": "Characters appear one by one. Use TypedCommand.",
     "props": {},
-    "duration_frames": 239,
+    "duration_frames": 66,
     "pairs_with": [],
-    "preview": "shared/audio/v1/N2-Cherry-KC-1000.wav",
+    "preview": "shared/motion/public/sfx/typing_burst_01.wav",
     "license": "CC0-1.0",
-    "status": "placeholder"
+    "status": "ready"
   },
   {
     "id": "success_chime_01",
@@ -1131,78 +1646,213 @@
     "status": "ready"
   },
   {
-    "id": "BrowserWindow",
-    "kind": "component",
-    "path": null,
-    "summary": "Browser window with an address bar and a content slot. Not built yet.",
-    "tags": ["product", "browser", "window", "web", "url", "screenshot"],
-    "use_when": "Showing a web page or web app.",
-    "avoid_when": "Showing a terminal. Use TerminalWindow.",
-    "props": {},
-    "duration_frames": null,
-    "pairs_with": ["Cursor", "Callout"],
-    "preview": null,
-    "license": null,
-    "status": "placeholder"
-  },
-  {
     "id": "error_soft_01",
     "kind": "sound",
-    "path": null,
-    "summary": "Soft error cue. No file in the repo yet.",
+    "path": "shared/motion/public/sfx/error_soft_01.wav",
+    "summary": "Two soft falling notes for an error.",
     "tags": ["error", "fail", "warning", "negative"],
     "use_when": "A step fails.",
     "avoid_when": "Ordinary UI feedback.",
     "props": {},
-    "duration_frames": null,
+    "duration_frames": 80,
     "pairs_with": [],
-    "preview": null,
-    "license": null,
-    "status": "placeholder"
+    "preview": "shared/motion/public/sfx/error_soft_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
   },
   {
     "id": "ambience_room_01",
     "kind": "sound",
-    "path": null,
-    "summary": "Quiet room tone. No file in the repo yet.",
+    "path": "shared/motion/public/sfx/ambience_room_01.wav",
+    "summary": "Six seconds of very quiet room tone.",
     "tags": ["ambience", "room", "background", "tone"],
     "use_when": "A shot with no music feels empty.",
     "avoid_when": "A music bed is playing.",
     "props": {},
-    "duration_frames": null,
+    "duration_frames": 360,
     "pairs_with": [],
-    "preview": null,
-    "license": null,
-    "status": "placeholder"
+    "preview": "shared/motion/public/sfx/ambience_room_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
   },
   {
     "id": "music_calm_01",
     "kind": "sound",
-    "path": null,
-    "summary": "Calm looping music bed. No WAV in the repo yet.",
+    "path": "shared/motion/public/sfx/music_calm_01.wav",
+    "summary": "Calm 16-second music loop at 120 BPM. Loops without a gap.",
     "tags": ["music", "bed", "loop", "background", "calm"],
     "use_when": "Running under an explainer.",
     "avoid_when": "A voiceover has no ducking.",
     "props": {},
-    "duration_frames": null,
+    "duration_frames": 960,
     "pairs_with": [],
-    "preview": null,
-    "license": null,
-    "status": "placeholder"
+    "preview": "shared/motion/public/sfx/music_calm_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
   },
   {
     "id": "music_drop_01",
     "kind": "sound",
-    "path": null,
-    "summary": "Energetic music bed with a drop. No WAV in the repo yet.",
+    "path": "shared/motion/public/sfx/music_drop_01.wav",
+    "summary": "30-second launch music at 120 BPM. The beat drops at 4 seconds.",
     "tags": ["music", "bed", "drop", "launch", "energetic"],
     "use_when": "Driving a launch video.",
     "avoid_when": "The video is a slow walkthrough.",
     "props": {},
-    "duration_frames": null,
+    "duration_frames": 1800,
     "pairs_with": [],
-    "preview": null,
-    "license": null,
-    "status": "placeholder"
+    "preview": "shared/motion/public/sfx/music_drop_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "ambience_pad_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/ambience_pad_01.wav",
+    "summary": "Six-second warm pad that swells and fades.",
+    "tags": ["ambience", "pad", "warm", "background", "swell"],
+    "use_when": "A slow brand moment needs a soft bed.",
+    "avoid_when": "Music is already playing.",
+    "props": {},
+    "duration_frames": 360,
+    "pairs_with": [],
+    "preview": "shared/motion/public/sfx/ambience_pad_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "mouse_crisp_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/mouse_crisp_01.wav",
+    "summary": "Crisp mouse click with an audible release.",
+    "tags": ["mouse", "click", "ui", "crisp"],
+    "use_when": "A click must cut through music.",
+    "avoid_when": "The shot is quiet. Use mouse_soft_01.",
+    "props": {},
+    "duration_frames": 10,
+    "pairs_with": ["Cursor"],
+    "preview": "shared/motion/public/sfx/mouse_crisp_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "mouse_double_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/mouse_double_01.wav",
+    "summary": "Double click.",
+    "tags": ["mouse", "click", "double", "ui"],
+    "use_when": "A file or item is opened with a double click.",
+    "avoid_when": "A single click is shown.",
+    "props": {},
+    "duration_frames": 19,
+    "pairs_with": ["Cursor"],
+    "preview": "shared/motion/public/sfx/mouse_double_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "build_long_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/build_long_01.wav",
+    "summary": "Long 2.4-second riser.",
+    "tags": ["riser", "build", "tension", "long"],
+    "use_when": "Building into the main reveal.",
+    "avoid_when": "The build lasts under a second. Use build_short_01.",
+    "props": {},
+    "duration_frames": 144,
+    "pairs_with": ["impact_hit_01", "ZoomThrough"],
+    "preview": "shared/motion/public/sfx/build_long_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "build_suction_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/build_suction_01.wav",
+    "summary": "Riser that pulls inward and stops.",
+    "tags": ["riser", "build", "suction", "reverse"],
+    "use_when": "Everything collapses into one point before a cut.",
+    "avoid_when": "Nothing follows it.",
+    "props": {},
+    "duration_frames": 50,
+    "pairs_with": ["impact_sub_01", "CircleWipe"],
+    "preview": "shared/motion/public/sfx/build_suction_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "impact_hit_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/impact_hit_01.wav",
+    "summary": "Full impact with a bright edge and a tail.",
+    "tags": ["impact", "hit", "big", "reveal"],
+    "use_when": "The biggest reveal of the video lands.",
+    "avoid_when": "More than once per video.",
+    "props": {},
+    "duration_frames": 99,
+    "pairs_with": ["build_long_01"],
+    "preview": "shared/motion/public/sfx/impact_hit_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "impact_sub_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/impact_sub_01.wav",
+    "summary": "Deep sub drop.",
+    "tags": ["impact", "sub", "bass", "low", "drop"],
+    "use_when": "A scene lands with weight and no click.",
+    "avoid_when": "Phone speakers are the main target.",
+    "props": {},
+    "duration_frames": 75,
+    "pairs_with": ["build_suction_01"],
+    "preview": "shared/motion/public/sfx/impact_sub_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "magic_sparkle_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/magic_sparkle_01.wav",
+    "summary": "Three high sparkling notes.",
+    "tags": ["sparkle", "shimmer", "magic", "high"],
+    "use_when": "A small highlight, such as a badge.",
+    "avoid_when": "A large reveal. Use magic_shimmer_01.",
+    "props": {},
+    "duration_frames": 80,
+    "pairs_with": ["GradientSweep"],
+    "preview": "shared/motion/public/sfx/magic_sparkle_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "ui_slide_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/ui_slide_01.wav",
+    "summary": "Soft panel slide.",
+    "tags": ["ui", "slide", "panel", "open"],
+    "use_when": "A panel or card slides in.",
+    "avoid_when": "A whole scene moves.",
+    "props": {},
+    "duration_frames": 18,
+    "pairs_with": ["RiseIn"],
+    "preview": "shared/motion/public/sfx/ui_slide_01.wav",
+    "license": "CC0-1.0 source with original synthesis",
+    "status": "ready"
+  },
+  {
+    "id": "ui_toggle_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/ui_toggle_01.wav",
+    "summary": "Small switch.",
+    "tags": ["ui", "toggle", "switch", "tick"],
+    "use_when": "A setting turns on or off.",
+    "avoid_when": "A mouse click is visible.",
+    "props": {},
+    "duration_frames": 5,
+    "pairs_with": [],
+    "preview": "shared/motion/public/sfx/ui_toggle_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
   }
 ]

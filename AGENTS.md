@@ -27,7 +27,10 @@ Work in `shared/motion` with Node 24. Run `npm ci` and `python3 scripts/fonts.py
 ```
 
 - Every visual asset runs with no props. Its file exports `Name` and `NameSchema`.
-- Transitions wrap children: `<RiseIn start={12}>...</RiseIn>`. `LightWave` takes two full scenes: `<LightWave before={<Stage>...</Stage>} after={<Stage>...</Stage>} />`.
+- `RiseIn`, `LiftOut` and `ScaleBlurIn` wrap children. Scene changes, `LightWave` and `BeforeAfter` take two full scenes: `<WhipPan before={<Stage>...</Stage>} after={<Stage>...</Stage>} />`.
+- Content inside `TerminalWindow`, `BrowserWindow` or a card sizes itself to it. Do not set sizes by hand.
+- Points such as `Cursor.to` and `CircleWipe.origin` are fractions of the frame, so one value works in every format.
+- Play music with `<Music id="music_drop_01" />` from `src/kit/Music`. It loops, fades out and dips under a voice.
 - Play a sound with `<Sfx id="key_enter_01" at={40} />` from `src/kit/Sfx`. It plays files in `public/sfx`.
 - `typedCommandTimeline(props)` returns the frame of each key and of Enter, so you can cue what comes next.
 

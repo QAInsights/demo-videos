@@ -43,6 +43,7 @@ const bundledFonts = Promise.all(
 );
 const bundledSet = ([headline, code]: readonly [string, string]): FontSet => ({
   headline,
+  text: headline,
   code,
   load: () => bundledFonts,
 });
@@ -158,6 +159,7 @@ export function Canvas({
             lineHeight: 1.12,
             fontWeight: 400,
             overflow: "hidden",
+            isolation: "isolate",
             fontSynthesis: "none",
           }}
         >

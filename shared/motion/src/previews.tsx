@@ -2,6 +2,77 @@ import type { ComponentType } from "react";
 import { Composition } from "remotion";
 import { z } from "zod";
 import catalog from "../../../catalog.json";
+import { KineticSwap, KineticSwapSchema } from "./components/text/KineticSwap";
+import {
+  GradientSweep,
+  GradientSweepSchema,
+} from "./components/text/GradientSweep";
+import { BigNumber, BigNumberSchema } from "./components/text/BigNumber";
+import { LogoReveal, LogoRevealSchema } from "./components/text/LogoReveal";
+import {
+  TerminalWindow,
+  TerminalWindowSchema,
+} from "./components/product/TerminalWindow";
+import {
+  BrowserWindow,
+  BrowserWindowSchema,
+} from "./components/product/BrowserWindow";
+import {
+  OutputStream,
+  OutputStreamSchema,
+} from "./components/product/OutputStream";
+import { FocusLine, FocusLineSchema } from "./components/product/FocusLine";
+import { Cursor, CursorSchema } from "./components/product/Cursor";
+import {
+  ClickRipple,
+  ClickRippleSchema,
+} from "./components/product/ClickRipple";
+import { Keycap, KeycapSchema } from "./components/product/Keycap";
+import {
+  BeforeAfter,
+  BeforeAfterSchema,
+} from "./components/explain/BeforeAfter";
+import {
+  FlowDiagram,
+  FlowDiagramSchema,
+} from "./components/explain/FlowDiagram";
+import { Callout, CalloutSchema } from "./components/explain/Callout";
+import {
+  FeatureGrid,
+  FeatureGridSchema,
+} from "./components/explain/FeatureGrid";
+import {
+  ChapterCard,
+  ChapterCardSchema,
+} from "./components/explain/ChapterCard";
+import { Caption, CaptionSchema } from "./components/explain/Caption";
+import {
+  ZoomThrough,
+  ZoomThroughSchema,
+} from "./components/transitions/ZoomThrough";
+import { WhipPan, WhipPanSchema } from "./components/transitions/WhipPan";
+import { Morph, MorphSchema } from "./components/transitions/Morph";
+import {
+  CircleWipe,
+  CircleWipeSchema,
+} from "./components/transitions/CircleWipe";
+import {
+  FadeThroughBlack,
+  FadeThroughBlackSchema,
+} from "./components/transitions/FadeThroughBlack";
+import {
+  ShimmerReveal,
+  ShimmerRevealSchema,
+} from "./components/effects/ShimmerReveal";
+import {
+  ParticleAssemble,
+  ParticleAssembleSchema,
+} from "./components/effects/ParticleAssemble";
+import { DepthPop, DepthPopSchema } from "./components/effects/DepthPop";
+import {
+  AuroraBackdrop,
+  AuroraBackdropSchema,
+} from "./components/effects/AuroraBackdrop";
 import { Stage, StageSchema } from "./components/layout/Stage";
 import {
   TypedCommand,
@@ -17,6 +88,7 @@ import {
   ScaleBlurInSchema,
 } from "./components/transitions/ScaleBlurIn";
 import { HeroTitle, HeroTitleSchema } from "./components/text/HeroTitle";
+import { product } from "./kit/product";
 import { tokens } from "./tokens";
 
 const layouts = {
@@ -34,11 +106,21 @@ function framesOf(id: string) {
 
 const settled = <HeroTitle start={-tokens.duration.slow * 2} />;
 
+const scenes = {
+  before: <Stage tone="light">{settled}</Stage>,
+  after: (
+    <Stage>
+      <EndCard start={-tokens.duration.slow * 2} sound={false} />
+    </Stage>
+  ),
+};
+
 const previews: Record<
   string,
   {
     component: ComponentType;
     schema: z.ZodObject;
+    defaults?: Record<string, unknown>;
     minFrames?: (props: Record<string, unknown>) => number;
   }
 > = {
@@ -71,10 +153,6 @@ const previews: Record<
       </Stage>
     ),
     schema: EndCardSchema,
-    minFrames: (props) => {
-      const { start, copyAt } = EndCardSchema.parse(props);
-      return start + copyAt + framesOf("ui_copy_01");
-    },
   },
   RiseIn: {
     component: (props) => (
@@ -101,33 +179,264 @@ const previews: Record<
     schema: ScaleBlurInSchema,
   },
   LightWave: {
-    component: (props) => (
-      <LightWave
-        {...props}
-        before={<Stage tone="light">{settled}</Stage>}
-        after={
-          <Stage>
-            <EndCard start={-tokens.duration.slow * 2} sound={false} />
-          </Stage>
-        }
-      />
-    ),
+    component: (props) => <LightWave {...props} {...scenes} />,
     schema: LightWaveSchema,
+  },
+  KineticSwap: {
+    component: (props) => (
+      <Stage>
+        <KineticSwap {...props} />
+      </Stage>
+    ),
+    schema: KineticSwapSchema,
+    minFrames: (props) => {
+      const { start, words, hold } = KineticSwapSchema.parse(props);
+      return start + words.length * hold;
+    },
+  },
+  GradientSweep: {
+    component: (props) => (
+      <Stage>
+        <GradientSweep {...props} />
+      </Stage>
+    ),
+    schema: GradientSweepSchema,
+  },
+  BigNumber: {
+    component: (props) => (
+      <Stage>
+        <BigNumber {...props} />
+      </Stage>
+    ),
+    schema: BigNumberSchema,
+  },
+  LogoReveal: {
+    component: (props) => (
+      <Stage>
+        <LogoReveal {...props} />
+      </Stage>
+    ),
+    schema: LogoRevealSchema,
+  },
+  OutputStream: {
+    component: (props) => (
+      <Stage>
+        <OutputStream {...props} />
+      </Stage>
+    ),
+    schema: OutputStreamSchema,
+  },
+  FocusLine: {
+    component: (props) => (
+      <Stage>
+        <FocusLine {...props} />
+      </Stage>
+    ),
+    schema: FocusLineSchema,
+  },
+  FlowDiagram: {
+    component: (props) => (
+      <Stage>
+        <FlowDiagram {...props} />
+      </Stage>
+    ),
+    schema: FlowDiagramSchema,
+    minFrames: (props) => {
+      const { start, nodes, step } = FlowDiagramSchema.parse(props);
+      return start + nodes.length * step + tokens.duration.slow;
+    },
+  },
+  FeatureGrid: {
+    component: (props) => (
+      <Stage>
+        <FeatureGrid {...props} />
+      </Stage>
+    ),
+    schema: FeatureGridSchema,
+  },
+  ChapterCard: {
+    component: (props) => (
+      <Stage>
+        <ChapterCard {...props} />
+      </Stage>
+    ),
+    schema: ChapterCardSchema,
+  },
+  ParticleAssemble: {
+    component: (props) => (
+      <Stage>
+        <ParticleAssemble {...props} />
+      </Stage>
+    ),
+    schema: ParticleAssembleSchema,
+  },
+  Keycap: {
+    component: (props) => (
+      <Stage>
+        <Keycap {...props} />
+      </Stage>
+    ),
+    schema: KeycapSchema,
+  },
+  TerminalWindow: {
+    component: (props) => (
+      <Stage>
+        <TerminalWindow {...props}>
+          <TypedCommand
+            command={product.commands.report}
+            sound={false}
+            start={-tokens.fps * 2}
+          />
+          <OutputStream resolveAt={tokens.duration.normal} />
+        </TerminalWindow>
+      </Stage>
+    ),
+    schema: TerminalWindowSchema,
+  },
+  BrowserWindow: {
+    component: (props) => (
+      <Stage>
+        <BrowserWindow {...props}>
+          <HeroTitle text={product.name} start={-tokens.duration.slow * 2} />
+        </BrowserWindow>
+      </Stage>
+    ),
+    schema: BrowserWindowSchema,
+  },
+  Cursor: {
+    component: (props) => (
+      <Stage>
+        <Keycap at={60} sound={false} />
+        <Cursor {...props} />
+      </Stage>
+    ),
+    schema: CursorSchema,
+  },
+  ClickRipple: {
+    component: (props) => (
+      <Stage>
+        <ClickRipple {...props} />
+      </Stage>
+    ),
+    schema: ClickRippleSchema,
+  },
+  Callout: {
+    component: (props) => (
+      <Stage>
+        <BigNumber label="" start={-tokens.duration.slow * 2} />
+        <Callout {...props} />
+      </Stage>
+    ),
+    schema: CalloutSchema,
+    defaults: { point: { x: 0.5, y: 0.38 } },
+  },
+  Caption: {
+    component: (props) => (
+      <Stage>
+        <BigNumber start={-tokens.duration.slow * 2} />
+        <Caption {...props} />
+      </Stage>
+    ),
+    schema: CaptionSchema,
+    minFrames: (props) =>
+      Math.ceil(
+        ((CaptionSchema.parse(props).words.at(-1)?.endMs ?? 0) * tokens.fps) /
+          1000,
+      ),
+  },
+  BeforeAfter: {
+    component: (props) => <BeforeAfter {...props} {...scenes} />,
+    schema: BeforeAfterSchema,
+  },
+  ZoomThrough: {
+    component: (props) => <ZoomThrough {...props} {...scenes} />,
+    schema: ZoomThroughSchema,
+  },
+  WhipPan: {
+    component: (props) => <WhipPan {...props} {...scenes} />,
+    schema: WhipPanSchema,
+  },
+  CircleWipe: {
+    component: (props) => <CircleWipe {...props} {...scenes} />,
+    schema: CircleWipeSchema,
+  },
+  FadeThroughBlack: {
+    component: (props) => <FadeThroughBlack {...props} {...scenes} />,
+    schema: FadeThroughBlackSchema,
+  },
+  Morph: {
+    component: (props) => (
+      <Stage>
+        <Morph
+          {...props}
+          before={
+            <TypedCommand
+              command={product.commands.report}
+              sound={false}
+              start={-tokens.fps * 2}
+            />
+          }
+          after={
+            <BigNumber label="" size={300} start={-tokens.duration.slow * 2} />
+          }
+        />
+      </Stage>
+    ),
+    schema: MorphSchema,
+  },
+  ShimmerReveal: {
+    component: (props) => (
+      <Stage>
+        <ShimmerReveal {...props}>
+          <BigNumber size={300} start={-tokens.duration.slow * 2} />
+        </ShimmerReveal>
+      </Stage>
+    ),
+    schema: ShimmerRevealSchema,
+  },
+  DepthPop: {
+    component: (props) => (
+      <Stage>
+        <DepthPop
+          {...props}
+          background={
+            <TerminalWindow start={-tokens.duration.slow * 2}>
+              <OutputStream start={-tokens.fps * 2} />
+            </TerminalWindow>
+          }
+        >
+          <BigNumber size={240} start={-tokens.duration.slow * 2} />
+        </DepthPop>
+      </Stage>
+    ),
+    schema: DepthPopSchema,
+  },
+  AuroraBackdrop: {
+    component: (props) => (
+      <Stage>
+        <AuroraBackdrop {...props} />
+        {settled}
+      </Stage>
+    ),
+    schema: AuroraBackdropSchema,
   },
 };
 
-const timing = z.object({
-  start: z.number().default(0),
-  duration: z.number().optional(),
-});
-const end = (props: Record<string, unknown>, frames: number) => {
-  const { start, duration = frames } = timing.parse(props);
-  return start + duration;
-};
+const timings = ["start", "duration", "at", "copyAt", "resolveAt", "liftAt"];
+
+/** Frames that custom timings add to the defaults. */
+function added(schema: z.ZodObject, props: Record<string, unknown>) {
+  const defaults: Record<string, unknown> = schema.parse({});
+  return timings.reduce(
+    (sum, key) =>
+      sum + Math.max(0, Number(props[key] ?? 0) - Number(defaults[key] ?? 0)),
+    0,
+  );
+}
 
 export function Previews() {
   return Object.entries(previews).flatMap(
-    ([id, { component, schema, minFrames }]) => {
+    ([id, { component, schema, defaults, minFrames }]) => {
       const frames = framesOf(id);
       return Object.entries(layouts).map(([layout, size]) => (
         <Composition
@@ -140,12 +449,11 @@ export function Previews() {
           schema={schema}
           calculateMetadata={({ props }) => ({
             durationInFrames: Math.max(
-              frames,
-              end(props, frames),
+              frames + added(schema, props),
               minFrames?.(props) ?? 0,
             ),
           })}
-          defaultProps={schema.parse({})}
+          defaultProps={schema.parse(defaults ?? {})}
         />
       ));
     },

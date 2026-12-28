@@ -42,7 +42,7 @@ export function typedCommandTimeline(props: TypedCommandProps = {}) {
 export function TypedCommand(props: TypedCommandProps) {
   const p = TypedCommandSchema.parse(props);
   const frame = useCurrentFrame();
-  const { shape, safe } = useLayout();
+  const { shape, room, boxCodeSize } = useLayout();
   const { accent } = useTone();
   const fonts = useFonts();
   const { strikes, enterAt } = typedCommandTimeline(p);
@@ -65,13 +65,21 @@ export function TypedCommand(props: TypedCommandProps) {
             gap: `${tokens.type.codeAdvance}em`,
             fontFamily: fonts.code,
             fontSize:
-              p.size ?? fitCode(`${p.prompt} ${p.command}`, shape, safe.width),
+              p.size ??
+              boxCodeSize ??
+              fitCode(`${p.prompt} ${p.command}`, shape, room),
             lineHeight: tokens.type.codeLeading,
             textAlign: "left",
           }}
         >
           {p.prompt && <span style={{ color: accent }}>{p.prompt}</span>}
-          <div style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+          <div
+            style={{
+              whiteSpace: "pre-wrap",
+              overflowWrap: "anywhere",
+              textWrap: "balance",
+            }}
+          >
             {text(typed)}
             <span style={{ position: "relative" }}>
               <span

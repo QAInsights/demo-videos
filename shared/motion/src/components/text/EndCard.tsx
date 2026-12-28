@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
-import { fitText } from "@remotion/layout-utils";
 import { Img, staticFile, useCurrentFrame } from "remotion";
 import { z } from "zod";
-import { fitCode } from "../../kit/fit";
+import { fitCode, fitHeadline } from "../../kit/fit";
 import { useLayout, useTone } from "../../kit/layout";
 import { enter } from "../../kit/motion";
 import { product } from "../../kit/product";
@@ -60,16 +59,6 @@ function Card({
   const { gradient } = useTone();
   const { type, endCard } = tokens;
   const tracking = type.headlineTracking;
-  const fitHeadline = (text: string, max: number) =>
-    Math.min(
-      max,
-      fitText({
-        text,
-        withinWidth: safe.width,
-        fontFamily: fonts.headline,
-        letterSpacing: tracking,
-      }).fontSize,
-    );
   const pop = enter(frame, tokens.duration.slow, "playful");
   const headline = {
     fontFamily: fonts.headline,
@@ -82,7 +71,12 @@ function Card({
       key="name"
       style={{
         ...headline,
-        fontSize: fitHeadline(name, endCard.nameSize[shape]),
+        fontSize: fitHeadline(
+          name,
+          fonts.headline,
+          safe.width,
+          endCard.nameSize[shape],
+        ),
       }}
     >
       {name}
@@ -107,7 +101,12 @@ function Card({
       key="url"
       style={{
         ...headline,
-        fontSize: fitHeadline(url, endCard.urlSize[shape]),
+        fontSize: fitHeadline(
+          url,
+          fonts.headline,
+          safe.width,
+          endCard.urlSize[shape],
+        ),
         padding: "0.1em 0.06em 0.2em",
         backgroundImage: gradient,
         backgroundClip: "text",
