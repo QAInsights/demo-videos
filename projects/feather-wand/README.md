@@ -36,6 +36,38 @@ npx remotion render FullDemo out/Full-Demo.mp4 --crf=14 --audio-bitrate=256k
 npx remotion render EnhancedUI out/Enhanced-UI.mp4 --crf=14 --audio-bitrate=256k
 ```
 
+## ChatLaunch · 54.75 seconds
+
+Open **ChatLaunch** in Studio. The user asks about one checkout test in read-only Chat, shares two JTL files and pastes the mock shop handler. The developer edits the handler and reruns JMeter. The model picker and replies are animated examples.
+
+| Frames at 60 fps | Scene |
+| --- | --- |
+| 0–179 | Zero errors. Would you ship? |
+| 180–599 | Open Feather Wand, question the 96 ms average and select GPT Terra and Thinking High |
+| 600–1109 | Use the paperclip to attach checkout.jtl and compare each request’s maximum to 200 ms |
+| 1110–1259 | Highlight the 120 slow Add to cart requests in the original grid |
+| 1260–1709 | Ask why, paste Python and identify the 216 ms delay |
+| 1710–1829 | Remove the mock delay and rerun with a 200 ms Duration Assertion |
+| 1830–2129 | Drop in rerun.jtl and compare 232 ms with 10 ms |
+| 2130–2249 | All 360 requests pass |
+| 2250–2339 | Flip the “Customize more” switch |
+| 2340–2549 | Enable Response chime and scroll to Privacy |
+| 2550–2729 | Two stationary rows of providers and the Feather Wand Free offer |
+| 2730–2969 | Downloads and JMeter Plugins Manager search |
+| 2970–3284 | Feather landing and JMeter.AI |
+
+The original mock-shop run had 360 successful responses. The maximum for Add to cart was 232 ms. The smart JTL summary supplies per-request maxima, and the grid uses individual sample times in file order. A separate run with a 200 ms Duration Assertion under Add to cart failed all 120 samples of that request. After removing the mock delay, its maximum was 10 ms and all 360 samples finished below 200 ms.
+
+Touch runs for all 54.75 seconds. The melody continues across the provider and Plugins Manager cards and resolves on the landing chime. PluginSearch mixes its own audio at 61% in ChatLaunch and at full volume in EnhancedUI. Pointer coordinates in `src/ChatLaunch.tsx` use the 1920 × 1080 stage.
+
+```sh
+npx remotion render ChatLaunch out/Chat-Launch.mp4 --crf=14 --audio-bitrate=256k
+```
+
+- Edit the typing text and scene-local frame range in `generate-sfx.mjs`, then run `node generate-sfx.mjs`. Commit the regenerated `src/chatCues.json` and 48 kHz stereo effects in `public/sfx/` together. Both use the same key-down frames.
+- `node storyboard.mjs` renders 25 stills from the composition into a self-contained review page at `out/Chat-Storyboard.html`. Update the frame list when retiming scenes.
+- `node music-analysis.mjs` prints the per-second energy, tempo and beat grid of public/TouchChat.wav.
+
 ## Reuse the scenes
 
 - Register a new composition in src/Root.tsx. Use the EnhancedUI composition in src/Composition.tsx as the starting point.

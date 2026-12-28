@@ -3,9 +3,18 @@ import { EnhancedUI, StageScene } from "./Composition";
 import { DemoInstall } from "./Milestone";
 import { FeatherOutro } from "./Feather";
 import { FullDemo } from "./FullDemo";
+import { ChatLaunch } from "./ChatLaunch";
 
 export const RemotionRoot = () => (
   <>
+    <Composition
+      id="ChatLaunch"
+      component={ChatLaunch}
+      width={1920}
+      height={1080}
+      fps={60}
+      durationInFrames={3285}
+    />
     <Composition
       id="EnhancedUI"
       component={EnhancedUI}

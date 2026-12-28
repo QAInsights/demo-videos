@@ -14,6 +14,7 @@ export type Gesture = {
   target: [number, number];
   tap: number;
   hover?: boolean;
+  dragging?: React.ReactNode;
   bend: number;
   leave: number;
 };
@@ -125,7 +126,7 @@ export const Pointer = ({
       ? 1
       : 1 - progress(t, leave - 0.14, 0.14);
   return (
-    <AbsoluteFill style={{ opacity: fadeIn * fadeOut }}>
+    <AbsoluteFill style={{ opacity: fadeIn * fadeOut, zIndex: 9 }}>
       <div
         style={{
           position: "absolute",
@@ -139,6 +140,11 @@ export const Pointer = ({
           opacity: 1 - ring,
         }}
       />
+      {gestures[index].dragging && t < tap && (
+        <div style={{ position: "absolute", left: x + 16, top: y + 8 }}>
+          {gestures[index].dragging}
+        </div>
+      )}
       <Img
         src={staticFile("feather-wand.png")}
         style={{
