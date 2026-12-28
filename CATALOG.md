@@ -111,7 +111,7 @@ Use when: One measured result is the whole shot. Avoid when: The number is illus
 | `decimals` | `number` | `0` | Digits after the point, 0 to 3. |
 | `start` | `number` | `0` | Local frame when it begins. |
 | `duration` | `number` | `45` | Frames of counting. |
-| `size` | `number` | none | Fixed font size in px. Leave out to fit. |
+| `size` | `number` | none | Largest font size in px. Shrinks to fit the space. |
 
 ### LogoReveal
 

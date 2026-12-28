@@ -41,7 +41,7 @@ export function BigNumber(props: BigNumberProps) {
   // Widths in em, so the number and its unit fit the room together.
   const digitsEm = room / fitHeadline(format(value), fonts.headline, room, 1e6);
   const unitEm = unitSample ? (room / unitSample + 0.2) * unitScale : 0;
-  const fontSize = size ?? Math.min(max, room / (digitsEm + unitEm));
+  const fontSize = Math.min(size ?? max, room / (digitsEm + unitEm));
   return (
     <div style={{ textAlign: "center" }}>
       <div

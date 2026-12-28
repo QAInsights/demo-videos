@@ -256,7 +256,7 @@
       "size": {
         "type": "number",
         "default": null,
-        "about": "Fixed font size in px. Leave out to fit."
+        "about": "Largest font size in px. Shrinks to fit the space."
       }
     },
     "duration_frames": 90,
