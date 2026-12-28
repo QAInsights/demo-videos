@@ -1,0 +1,13 @@
+{
+  "name": "Feather Wand",
+  "tagline": "Agentic performance tasks for Apache JMeter.",
+  "url": "jmeter.ai",
+  "commands": {
+    "install": "curl -fsSL https://jmeter.ai/install.sh | sh"
+  },
+  "numbers": {
+    "requests": { "value": 360, "unit": "", "label": "Requests measured" },
+    "slowRequests": { "value": 120, "unit": "", "label": "Requests over 200 ms" },
+    "peak": { "value": 232, "unit": "ms", "label": "Add to cart peak" }
+  }
+}

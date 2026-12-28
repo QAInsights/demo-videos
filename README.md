@@ -4,7 +4,9 @@ A collection of independent product videos. Each folder in `projects/` owns its 
 
 Track the [reusable video kit](TODO.md) and check [asset sources and licenses](LICENSES.md).
 
-For the [shared motion gallery](shared/motion/README.md), run `npm ci`, `python3 scripts/cabinet.py` and `npm run dev` in `shared/motion` with Node 24. Open **TypeCard** for the approved typography, **Gallery-Wide** for the ten examples or **Teaser-Tall** for a captioned portrait cut. [Audio v2](shared/audio/v2/README.md) includes the generator for effects and full-length music.
+**Looking for an asset?** Run `node scripts/find.mjs whoosh` or browse [CATALOG.md](CATALOG.md). Agents start at [AGENTS.md](AGENTS.md).
+
+For the [shared motion gallery](shared/motion/README.md), run `npm ci`, `python3 scripts/fonts.py` and `npm run dev` in `shared/motion` with Node 24. Open **TypeCard** for the approved typography, **Gallery-Wide** for the ten examples or **Teaser-Tall** for a captioned portrait cut. [Audio v2](shared/audio/v2/README.md) includes the generator for effects and full-length music.
 
 ## Start a project
 

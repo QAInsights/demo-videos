@@ -10,16 +10,42 @@ import {
   useVideoConfig,
 } from "remotion";
 import { loadFont } from "@remotion/fonts";
-import tokens from "./tokens.json";
+import { tokens as kit } from "./tokens";
+import { FontContext, kitFonts, type FontSet } from "./tokens/fonts";
+
+const tokens = {
+  ...kit.color,
+  ...kit.duration,
+  headline: 156,
+  code: 42,
+  fps: kit.fps,
+  smooth: kit.spring.smooth,
+  playful: kit.spring.playful,
+  stagger: kit.stagger,
+  safe: kit.safeArea,
+  exitRatio: kit.exitRatio,
+};
 
 const bundled = {
   funnel: ["funnel-display", "martian-mono"],
   expanded: ["zalando-sans-expanded", "fragment-mono"],
   schibsted: ["schibsted-grotesk", "azeret-mono"],
 } as const;
-for (const family of Object.values(bundled).flat()) {
-  void loadFont({ family, url: staticFile("fonts/" + family + ".woff2") });
-}
+const bundledFonts = Promise.all(
+  Object.values(bundled)
+    .flat()
+    .map((family) =>
+      loadFont({
+        family,
+        url: staticFile("legacy-fonts/" + family + ".woff2"),
+      }),
+    ),
+);
+const bundledSet = ([headline, code]: readonly [string, string]): FontSet => ({
+  headline,
+  code,
+  load: () => bundledFonts,
+});
 const localFonts = [
   "CabinetGrotesk-Extrabold",
   "Switzer-Regular",
@@ -27,23 +53,28 @@ const localFonts = [
 ];
 const available = new Set(getStaticFiles().map((file) => file.name));
 for (const family of localFonts) {
-  const path = "generated/" + family + ".woff2";
+  const path = "fonts/" + family + ".woff2";
   if (available.has(path)) void loadFont({ family, url: staticFile(path) });
 }
-void loadFont({
-  family: "Commit Mono",
-  url: staticFile("fonts/CommitMono.otf"),
-});
-export const hasCabinet = available.has(
-  "generated/CabinetGrotesk-Extrabold.woff2",
-);
+if (available.has("fonts/CommitMono-Regular.otf"))
+  void loadFont({
+    family: "Commit Mono",
+    url: staticFile("fonts/CommitMono-Regular.otf"),
+  });
+export const hasCabinet = available.has("fonts/CabinetGrotesk-Extrabold.woff2");
 export const pairs = {
   ...bundled,
   cabinet: ["CabinetGrotesk-Extrabold", "Commit Mono"],
 } as const;
 export type Pair = keyof typeof pairs;
+const fontSets: Record<Pair, FontSet> = {
+  funnel: bundledSet(bundled.funnel),
+  expanded: bundledSet(bundled.expanded),
+  schibsted: bundledSet(bundled.schibsted),
+  cabinet: kitFonts,
+};
 const ready = localFonts.every((name) =>
-  available.has("generated/" + name + ".woff2"),
+  available.has("fonts/" + name + ".woff2"),
 );
 export const defaultPair: Pair = ready ? "cabinet" : "funnel";
 const Typography = createContext<Pair>(defaultPair);
@@ -112,25 +143,27 @@ export function Canvas({
 }) {
   if (pair === "cabinet" && !ready) {
     throw new Error(
-      "Run python3 scripts/cabinet.py in shared/motion and restart Studio.",
+      "Run python3 scripts/fonts.py in shared/motion and restart Studio.",
     );
   }
   return (
     <Typography.Provider value={pair}>
-      <AbsoluteFill
-        style={{
-          background: tokens.night,
-          color: tokens.paper,
-          fontFamily: bodyFont(pair),
-          fontSize: 48,
-          lineHeight: 1.12,
-          fontWeight: 400,
-          overflow: "hidden",
-          fontSynthesis: "none",
-        }}
-      >
-        {children}
-      </AbsoluteFill>
+      <FontContext.Provider key={pair} value={fontSets[pair]}>
+        <AbsoluteFill
+          style={{
+            background: tokens.night,
+            color: tokens.paper,
+            fontFamily: bodyFont(pair),
+            fontSize: 48,
+            lineHeight: 1.12,
+            fontWeight: 400,
+            overflow: "hidden",
+            fontSynthesis: "none",
+          }}
+        >
+          {children}
+        </AbsoluteFill>
+      </FontContext.Provider>
     </Typography.Provider>
   );
 }

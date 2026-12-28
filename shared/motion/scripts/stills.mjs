@@ -1,0 +1,46 @@
+// Renders ready assets in all three formats. node scripts/stills.mjs [ids...] [--frame=N]
+import { mkdirSync, readFileSync, rmSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { bundle } from "@remotion/bundler";
+import { renderStill, selectComposition } from "@remotion/renderer";
+
+process.chdir(fileURLToPath(new URL("..", import.meta.url)));
+const args = process.argv.slice(2);
+const ids = args.filter((arg) => !arg.startsWith("--"));
+const frameArg = args.find((arg) => arg.startsWith("--frame="))?.slice(8);
+const entries = JSON.parse(readFileSync("../../catalog.json", "utf8")).filter(
+  ({ id, kind, status }) =>
+    kind !== "sound" && status === "ready" && (!ids.length || ids.includes(id)),
+);
+if (!entries.length) throw new Error("No ready visual asset matches " + ids);
+mkdirSync("out/stills", { recursive: true });
+mkdirSync("previews", { recursive: true });
+const serveUrl = await bundle({
+  entryPoint: fileURLToPath(new URL("../src/index.tsx", import.meta.url)),
+});
+try {
+  for (const { id, duration_frames } of entries) {
+    const frame = frameArg ? Number(frameArg) : duration_frames - 1;
+    for (const layout of ["Wide", "Square", "Tall"]) {
+      const composition = await selectComposition({
+        serveUrl,
+        id: `${id}-${layout}`,
+      });
+      const output = `out/stills/${id}-${layout}-${frame}.png`;
+      await renderStill({ serveUrl, composition, frame, output });
+      if (layout === "Wide" && !frameArg)
+        await renderStill({
+          serveUrl,
+          composition,
+          frame,
+          output: `previews/${id}.jpg`,
+          imageFormat: "jpeg",
+          jpegQuality: 85,
+          scale: 0.5,
+        });
+      console.log(output);
+    }
+  }
+} finally {
+  rmSync(serveUrl, { recursive: true, force: true });
+}

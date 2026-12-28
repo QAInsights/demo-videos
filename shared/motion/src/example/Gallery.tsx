@@ -7,7 +7,6 @@ import {
   ChapterCard,
   EndCard,
   GradientSweep,
-  HeroTitle,
   KineticSwap,
   LogoReveal,
 } from "../brand";
@@ -18,8 +17,9 @@ import {
   Keycap,
   OutputStream,
   TerminalWindow,
-  TypedCommand,
 } from "../terminal";
+import { HeroTitle } from "../components/text/HeroTitle";
+import { TypedCommand } from "../components/product/TypedCommand";
 import { BeforeAfter, Callout, FeatureGrid, FlowDiagram } from "../explain";
 import {
   CircleWipe,
@@ -110,11 +110,18 @@ function Change() {
   );
 }
 function Terminal() {
+  const d = useDesign();
   return (
     <Frame light>
       <ScaleBlurIn>
         <TerminalWindow title="Illustrative replay">
-          <TypedCommand command={command} sound seed="gallery" />
+          <TypedCommand
+            command={command}
+            seed="gallery"
+            size={d.codeSize}
+            enter={false}
+            volume={0.16}
+          />
           <OutputStream start={85} resolveAt={114} lines={lines} focus={2} />
         </TerminalWindow>
       </ScaleBlurIn>

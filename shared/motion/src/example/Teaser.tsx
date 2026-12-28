@@ -18,9 +18,12 @@ import {
   useLocal,
   type Pair,
 } from "../design";
-import tokens from "../tokens.json";
-import { BigNumber, HeroTitle } from "../brand";
-import { Cue, FocusLine, TerminalWindow, TypedCommand } from "../terminal";
+import { tokens } from "../tokens";
+import { BigNumber } from "../brand";
+import { HeroTitle } from "../components/text/HeroTitle";
+import { TypedCommand } from "../components/product/TypedCommand";
+import { Sfx } from "../kit/Sfx";
+import { Cue, FocusLine, TerminalWindow } from "../terminal";
 import { Aurora, Shimmer } from "../magic";
 import { Caption } from "../explain";
 import { LiftOut, RiseIn, ScaleBlurIn } from "../moves";
@@ -46,7 +49,13 @@ function RecordedReport() {
   return (
     <ScaleBlurIn>
       <TerminalWindow title="Checkout report" tilt={2}>
-        <TypedCommand command="node report.mjs" start={8} />
+        <TypedCommand
+          command="node report.mjs"
+          start={8}
+          size={d.codeSize}
+          enter={false}
+          sound={false}
+        />
         <FocusLine
           lines={lines}
           index={2}
@@ -88,7 +97,7 @@ function Question({ headline }: { headline: string }) {
           );
         })}
       </div>
-      <HeroTitle text={headline} start={6} />
+      <HeroTitle text={headline} start={6} size={d.titleSize} />
     </div>
   );
 }
@@ -132,7 +141,10 @@ function Result() {
 }
 
 for (const family of ["syne", "manrope"]) {
-  void loadFont({ family, url: staticFile("fonts/" + family + ".woff2") });
+  void loadFont({
+    family,
+    url: staticFile("legacy-fonts/" + family + ".woff2"),
+  });
 }
 
 export function LandingSound() {
@@ -243,7 +255,7 @@ function Landing({
 export function EndCardStudy({ driftMix }: { driftMix?: DriftProps }) {
   if (driftMix && !hasCabinet) {
     throw new Error(
-      "Run python3 scripts/cabinet.py in shared/motion and restart Studio for Cabinet Grotesk.",
+      "Run python3 scripts/fonts.py in shared/motion and restart Studio for Cabinet Grotesk.",
     );
   }
   return (
@@ -261,7 +273,7 @@ export function HeroLoop() {
       <Aurora period={360} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
         <Img src={feather} style={{ width: 280 }} />
-        <HeroTitle text="Feather Wand" start={-90} />
+        <HeroTitle text="Feather Wand" start={-90} size={156} />
         <div style={{ marginTop: 36 }}>
           Agentic performance tasks for Apache JMeter.
         </div>
@@ -282,7 +294,7 @@ export function Teaser({
       <Sequence durationInFrames={675} layout="none">
         <Music />
       </Sequence>
-      <Cue file="key_enter_01" at={278} volume={0.25} />
+      <Sfx id="key_enter_01" at={278} volume={0.25} />
       <Cue file="ui_response_01" at={480} />
       <Sequence name="Question" durationInFrames={180}>
         <Aurora />
@@ -293,7 +305,7 @@ export function Teaser({
         </Safe>
       </Sequence>
       <Sequence name="Recorded report" from={180} durationInFrames={300}>
-        <AbsoluteFill style={{ background: tokens.paper }} />
+        <AbsoluteFill style={{ background: tokens.color.paper }} />
         <Safe>
           <div style={{ width: "100%" }}>
             <LiftOut start={283}>
