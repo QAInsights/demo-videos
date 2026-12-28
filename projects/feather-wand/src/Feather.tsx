@@ -125,7 +125,7 @@ export const Pointer = ({
       ? 1
       : 1 - progress(t, leave - 0.14, 0.14);
   return (
-    <AbsoluteFill style={{ opacity: fadeIn * fadeOut }}>
+    <AbsoluteFill style={{ opacity: fadeIn * fadeOut, zIndex: 9 }}>
       <div
         style={{
           position: "absolute",

@@ -36,6 +36,28 @@ npx remotion render FullDemo out/Full-Demo.mp4 --crf=14 --audio-bitrate=256k
 npx remotion render EnhancedUI out/Enhanced-UI.mp4 --crf=14 --audio-bitrate=256k
 ```
 
+## ChatLaunch · 1:20
+
+Open **ChatLaunch** in Studio for the 80-second chat-mode launch film. It uses the same Touch soundtrack as FullDemo, faded out over the last three seconds.
+
+| Frames at 60 fps | Content |
+| --- | --- |
+| 0–359 | Cold open: quill drop, wordmark and Chat mode pill |
+| 360–2159 | Open Chat, pick Claude Sonnet, type the prompt, Groovy reply with code card and follow-up chips |
+| 2160–2759 | Settings roll and Response chime toggle |
+| 2760–3359 | Connectors: Grafana URL, token and Save |
+| 3360–4199 | Provider wall and the Feather Wand Free offer |
+| 4200–4799 | Feather landing with chime |
+
+The feather pointer taps the wand tile, the Claude Sonnet row, the send button, the chime toggle and Save. Gesture targets in src/ChatLaunch.tsx use 1920 × 1080 stage coordinates; re-check them against a still if you move the window or restyle the chat.
+
+```sh
+npx remotion render ChatLaunch out/Chat-Launch.mp4 --crf=14 --audio-bitrate=256k
+```
+
+- `node storyboard.mjs` regenerates the scene-by-scene review mockup at out/Chat-Storyboard.html with all assets inlined.
+- `node music-analysis.mjs` prints the per-second energy, tempo and beat grid of public/TouchFull.wav used to time the cuts.
+
 ## Reuse the scenes
 
 - Register a new composition in src/Root.tsx. Use the EnhancedUI composition in src/Composition.tsx as the starting point.

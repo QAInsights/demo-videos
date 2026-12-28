@@ -10,4 +10,9 @@ void loadFont({
   url: staticFile("fonts/Bricolage700.ttf"),
   weight: "700",
 });
+void loadFont({
+  family: "Bricolage",
+  url: staticFile("fonts/Bricolage600.ttf"),
+  weight: "600",
+});
 registerRoot(RemotionRoot);
