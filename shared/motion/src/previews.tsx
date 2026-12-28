@@ -25,6 +25,13 @@ const layouts = {
   Tall: { width: 1080, height: 1920 },
 };
 
+function framesOf(id: string) {
+  const entry = catalog.find((item) => item.id === id);
+  if (!entry?.duration_frames)
+    throw new Error(`${id} needs duration_frames in catalog.json`);
+  return entry.duration_frames;
+}
+
 const settled = <HeroTitle start={-tokens.duration.slow * 2} />;
 
 const previews: Record<
@@ -66,7 +73,7 @@ const previews: Record<
     schema: EndCardSchema,
     minFrames: (props) => {
       const { start, copyAt } = EndCardSchema.parse(props);
-      return start + copyAt + tokens.duration.slow;
+      return start + copyAt + framesOf("ui_copy_01");
     },
   },
   RiseIn: {
@@ -121,10 +128,7 @@ const end = (props: Record<string, unknown>, frames: number) => {
 export function Previews() {
   return Object.entries(previews).flatMap(
     ([id, { component, schema, minFrames }]) => {
-      const entry = catalog.find((item) => item.id === id);
-      if (!entry?.duration_frames)
-        throw new Error(`${id} needs duration_frames in catalog.json`);
-      const frames = entry.duration_frames;
+      const frames = framesOf(id);
       return Object.entries(layouts).map(([layout, size]) => (
         <Composition
           key={id + layout}
