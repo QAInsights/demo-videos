@@ -4,6 +4,8 @@ The [shared studio](shared/motion/README.md) contains the component gallery and 
 
 ## Approved assets
 
+- [x] [FeatherDrift](shared/motion/README.md) — five-second end card, Cabinet Grotesk ExtraBold and Manrope Medium, isolated feather cue at 2.85 seconds. The production option ducks the music around the chime.
+
 - [x] [Sound library v1](shared/audio/v1/README.md) — 42 stereo WAVs at 48 kHz. All 42 checksums verified. Add future sounds in a new version.
 - [x] [MotionStudies](projects/feather-wand/src/motion-studies/MotionStudies.tsx) — 18.5 seconds with the hero, terminal, feather click, measured result and Agent-style landing. Touch carries the terminal with a soft Enter.
 - [x] [MotionLab](projects/feather-wand/src/motion-lab/MotionLab.tsx) — seven four-second shots rendered at 1080p60. [Studio and render instructions](projects/feather-wand/README.md#motionlab--28-seconds)

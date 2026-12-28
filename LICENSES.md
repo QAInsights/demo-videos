@@ -2,6 +2,8 @@
 
 ## Sounds and music
 
+[FeatherDrift](shared/motion/public/drift.flac) uses re-timed synthesized swishes, a soft impact and chimes at 2.85 s. The [production mix](shared/motion/public/drift-production.flac) adds seconds 10–15 from the original v2 `music_calm_loop`. Music falls to 33% level from 2.53–2.80 s, holds through 3.64 s, recovers by 4.14 s and fades out by 4.97 s.
+
 The new [isolated feather cue](shared/motion/public/feather-landing.flac) is original synthesis for Feather Wand, re-rendered from the Agent score's swish, drop, foot and bell functions. Three filtered noise sweeps follow the descent. The landing combines a soft impact with three sine chimes at frame 79 and two 86 ms offsets. This cue uses no backing track or sampled instruments.
 
 The [v2 catalog](shared/audio/v2/README.md) maps the 59 WAVs to the original [synthesis and arrangement](shared/audio/v2/compose.py) and CC0 keyboard recordings. The new gallery and teasers use the v2 preview cues, the synthesized 30-second bed and the selected v1 files in [assets.mjs](shared/motion/scripts/assets.mjs). The [reference checksums](shared/audio/v2/SHA256SUMS) cover the WAV masters.
@@ -17,6 +19,8 @@ The older Touch scoring tools reference [VCSL](https://github.com/sgossner/VCSL/
 | [MotionLab](projects/feather-wand/public/motion-lab/soundtrack.flac) | Original synthesized 28-second Touch arrangement with v1 cues 01, 03, S1, S2, S4, S5, F3, P2, R2 and D2. Lossless 48 kHz stereo. |
 
 ## Fonts
+
+**FeatherDrift** uses [Cabinet Grotesk ExtraBold](https://www.fontshare.com/fonts/cabinet-grotesk) from Indian Type Foundry and Manrope Medium. The [ITF Free Font License](https://www.fontshare.com/licenses) v2 permits commercial video output. Each external editor must get their own copy of Cabinet Grotesk directly from Fontshare. The [local setup script](shared/motion/scripts/cabinet.py) downloads the original font into an ignored directory for that editor. Exclude the font and built site from redistributed source archives.
 
 All bundled font families use the SIL Open Font License 1.1. Include the corresponding copyright and license text when distributing font files.
 

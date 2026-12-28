@@ -4,7 +4,17 @@ Keep the workspace folder structure when extracting. Use Node 24 in this directo
 
 ```sh
 npm ci
+python3 scripts/cabinet.py
 npm run dev
+```
+
+The Python step is only for the two **FeatherDrift** compositions. Each editor gets Cabinet Grotesk ExtraBold directly from [Fontshare](https://www.fontshare.com/fonts/cabinet-grotesk) under the [ITF Free Font License](https://www.fontshare.com/licenses). The script checks the font against the approved version and saves it locally in the ignored generated directory. Keep that directory and local browser bundles private when sharing the kit.
+
+**FeatherDrift** is the approved five-second, 1080p60 end card with isolated sound. The feather [drifts and rolls](src/example/drift.ts) until the chime at frame 171 (2.85 s). **FeatherDrift-Production** uses the same picture with music ducked 9.6 dB around the chime. Each composition uses a single stereo mix. To reproduce the approved render with FFmpeg and Python 3, run the following commands. Substitute `FeatherDrift-Production` for the music version.
+
+```sh
+npm run render -- FeatherDrift out/card.mp4 --crf=15 --concurrency=4
+python3 scripts/master.py out/card.mp4 out/card-master.mp4
 ```
 
 Choose **Gallery-Wide**, **Gallery-Square** or **Gallery-Tall** for the 30-second component gallery. Each shot lasts three seconds. The [shot list](src/example/Gallery.tsx) pairs the visual components with optional sound cues.

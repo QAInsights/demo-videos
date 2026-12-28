@@ -10,6 +10,20 @@ const layouts = [
 function Root() {
   return (
     <>
+      {["FeatherDrift", "FeatherDrift-Production"].map((id) => (
+        <Composition
+          key={id}
+          id={id}
+          width={1920}
+          height={1080}
+          fps={tokens.fps}
+          component={EndCardStudy}
+          durationInFrames={300}
+          defaultProps={{
+            driftMix: { music: id === "FeatherDrift-Production" },
+          }}
+        />
+      ))}
       <Composition
         id="EndCardStudy"
         width={1920}
@@ -17,6 +31,7 @@ function Root() {
         fps={tokens.fps}
         component={EndCardStudy}
         durationInFrames={225}
+        defaultProps={{}}
       />
       {layouts.map(({ name, width, height }) => (
         <Composition

@@ -1,12 +1,14 @@
 import {
   AbsoluteFill,
   Audio,
+  getStaticFiles,
   Img,
   interpolate,
   Sequence,
   staticFile,
 } from "remotion";
 import { loadFont } from "@remotion/fonts";
+import { drift } from "./drift";
 import { Music } from "../Music";
 import { Canvas, phase, Safe, useLocal, type Pair } from "../design";
 import tokens from "../tokens.json";
@@ -126,11 +128,18 @@ for (const family of ["syne", "manrope"]) {
   void loadFont({ family, url: staticFile("fonts/" + family + ".woff2") });
 }
 
+const cabinet = "CabinetGrotesk-Extrabold";
+const fontPath = "generated/" + cabinet + ".woff2";
+const hasCabinet = getStaticFiles().some((file) => file.name === fontPath);
+if (hasCabinet) {
+  void loadFont({ family: cabinet, url: staticFile(fontPath) });
+}
+
 export function LandingSound() {
   return <Audio src={staticFile("feather-landing.flac")} volume={0.48} />;
 }
 
-function Landing({ typeStudy = false }: { typeStudy?: boolean }) {
+function ShortLanding() {
   const { d, f } = useLocal();
   const times = [0, 0.3, 0.68, 1.09, 1.52, 1.95, 2.25, 2.37, 2.66];
   const move = (values: number[]) =>
@@ -139,15 +148,7 @@ function Landing({ typeStudy = false }: { typeStudy?: boolean }) {
       easing: (t) => t * t * (3 - 2 * t),
     });
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        textAlign: "center",
-        fontFamily: typeStudy ? "manrope" : d.display,
-      }}
-    >
+    <>
       <LandingSound />
       <Img
         src={feather}
@@ -161,7 +162,52 @@ function Landing({ typeStudy = false }: { typeStudy?: boolean }) {
           rotate: move([6, 19, 47, 75, 41, 6, 0, 2, 0]) + "deg",
         }}
       />
-      <RiseIn start={48}>
+    </>
+  );
+}
+
+type DriftProps = { music: boolean };
+
+function Landing({
+  typeStudy = false,
+  driftMix,
+}: {
+  typeStudy?: boolean;
+  driftMix?: DriftProps;
+}) {
+  const { d, f } = useLocal();
+  const display = typeStudy ? "syne" : d.display;
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        textAlign: "center",
+        fontFamily: typeStudy ? "manrope" : d.display,
+      }}
+    >
+      {driftMix ? (
+        <>
+          <Audio
+            src={staticFile(
+              driftMix.music ? "drift-production.flac" : "drift.flac",
+            )}
+            volume={driftMix.music ? 1 : 0.48}
+          />
+          <Img
+            src={feather}
+            style={{
+              width: 280,
+              transformOrigin: "53% 48%",
+              transform: drift(f / d.fps),
+            }}
+          />
+        </>
+      ) : (
+        <ShortLanding />
+      )}
+      <RiseIn start={driftMix ? 120 : 48}>
         <div
           style={{
             fontSize: typeStudy ? 44 : 54,
@@ -173,12 +219,18 @@ function Landing({ typeStudy = false }: { typeStudy?: boolean }) {
         <div
           style={{
             fontSize: typeStudy ? 164 : d.titleSize,
-            fontFamily: typeStudy ? "syne" : d.display,
-            letterSpacing: typeStudy ? "-.045em" : "-.035em",
+            fontFamily: driftMix ? cabinet : display,
+            letterSpacing: driftMix
+              ? "-.025em"
+              : typeStudy
+                ? "-.045em"
+                : "-.035em",
             marginBlock: 14,
           }}
         >
-          JMeter<span style={{ marginRight: ".035em" }}>.</span>AI
+          JMeter
+          <span style={{ marginRight: driftMix ? ".055em" : ".035em" }}>.</span>
+          AI
         </div>
         <div style={{ fontSize: 46, color: "#cfceda", textWrap: "balance" }}>
           Also download from JMeter Plugins Manager
@@ -188,11 +240,16 @@ function Landing({ typeStudy = false }: { typeStudy?: boolean }) {
   );
 }
 
-export function EndCardStudy() {
+export function EndCardStudy({ driftMix }: { driftMix?: DriftProps }) {
+  if (driftMix && !hasCabinet) {
+    throw new Error(
+      "Run python3 scripts/cabinet.py in shared/motion and restart Studio for Cabinet Grotesk.",
+    );
+  }
   return (
     <Canvas>
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
-        <Landing typeStudy />
+        <Landing typeStudy driftMix={driftMix} />
       </AbsoluteFill>
     </Canvas>
   );
