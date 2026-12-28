@@ -134,6 +134,8 @@ function Card({
             src={staticFile(logo)}
             style={{
               height: endCard.logoSize[shape],
+              maxWidth: safe.width,
+              objectFit: "contain",
               opacity: Math.min(1, pop),
               scale: 0.6 + 0.4 * pop,
             }}
