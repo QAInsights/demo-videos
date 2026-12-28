@@ -9,6 +9,7 @@ import {
 import { loadFont } from "@remotion/fonts";
 import { Audio } from "@remotion/media";
 import { drift } from "../../../../shared/motion/src/example/drift";
+import { vscode } from "../../../../shared/motion/content/product.json";
 import { phase, settle } from "../motion-lab/motion";
 import {
   feather,
@@ -24,7 +25,7 @@ import {
 import { Marketplace, Plans, Integrations, Grafana } from "./Setup";
 import { RecordCheckout } from "./RecordCheckout";
 import { Diagnose, Routes, Run } from "./Checkout";
-import { chapters, Features } from "./Features";
+import { featureFrames, Features, headlineInk } from "./Features";
 
 const asset = (file: string) => staticFile("vscode/generated/" + file);
 
@@ -62,72 +63,90 @@ function Intro() {
     </>
   );
 }
-function Landing() {
+function Downloads() {
   const f = useCurrentFrame();
-  const count = Math.round(23000 * phase(f, 0, 58, settle));
+  const count = Math.round(vscode.downloadsK * phase(f, 0, 42, settle));
   return (
     <>
-      <Mark file="demo/marks/github.svg" x={450} y={275} size={98} />
       <Label
-        x={450}
-        y={470}
-        size={193}
+        x={960}
+        y={418}
+        size={364}
         font={title}
         center
-        color={grape}
-        style={{ fontVariantNumeric: "tabular-nums" }}
+        style={{ ...headlineInk, fontVariantNumeric: "tabular-nums" }}
       >
-        {count.toLocaleString("en-US")}+
+        {count}K+
       </Label>
-      <Lift from={15}>
-        <Label x={450} y={645} size={54} center>
-          Feather Wand plugin downloads
-        </Label>
-        <Label x={450} y={732} size={44} center>
-          GitHub Releases
+      <Lift from={10}>
+        <Label x={960} y={669} size={78} center font={title}>
+          {vscode.downloadLabel}
         </Label>
       </Lift>
-      <div
-        style={{
-          position: "absolute",
-          left: 900,
-          top: 230,
-          height: 620,
-          width: 2,
-          background: "#48348d36",
-        }}
-      />
-      <Mark
-        file={feather}
-        x={1400}
-        y={239}
-        size={260}
-        style={{ transformOrigin: "53% 48%", transform: drift(f / 60) }}
-      />
-      <Lift from={12}>
-        <Label x={1410} y={445} size={54} center>
-          Feather Wand for VS Code
-        </Label>
-      </Lift>
-      <Lift from={26}>
-        <Label x={1410} y={586} size={158} center font={title}>
-          JMeter.AI
-        </Label>
-      </Lift>
-      <Lift from={44}>
-        <Label x={1410} y={756} size={47} color={grape} center>
-          Install from the VS Code Marketplace
-        </Label>
-        <Label x={1410} y={836} size={40} center>
-          Also download from JMeter Plugins Manager
+      <Lift from={21}>
+        <Label
+          x={960}
+          y={810}
+          size={42}
+          center
+          style={{ display: "flex", alignItems: "center", gap: 18 }}
+        >
+          <Img
+            src={staticFile("demo/marks/github.svg")}
+            style={{ width: 52 }}
+          />
+          {vscode.downloadSource}
         </Label>
       </Lift>
     </>
   );
 }
 
-const overview = 2700 + chapters.length * 390;
-const landing = overview + 840;
+function Landing() {
+  const f = useCurrentFrame();
+  // The last beat of FeatherDrift lands at 2.85 seconds.
+  const chime = phase(f, 162, 171) * (1 - phase(f, 171, 200));
+  return (
+    <>
+      <Mark
+        file={feather}
+        x={944}
+        y={243}
+        size={300}
+        style={{ transformOrigin: "53% 48%", transform: drift(f / 60) }}
+      />
+      <Lift from={6}>
+        <Label x={960} y={433} size={57} center>
+          Feather Wand for VS Code
+        </Label>
+      </Lift>
+      <Lift from={14}>
+        <Label
+          x={960}
+          y={592}
+          size={218}
+          center
+          font={title}
+          style={{ ...headlineInk, scale: 1 + chime * 0.035 }}
+        >
+          {vscode.website}
+        </Label>
+      </Lift>
+      <Lift from={29}>
+        <Label x={960} y={810} size={52} center>
+          {vscode.install}
+        </Label>
+        <Label x={960} y={895} size={42} color="#454659" center>
+          {vscode.also}
+        </Label>
+      </Lift>
+    </>
+  );
+}
+
+const overview = 2700 + featureFrames;
+const downloads = overview + 840;
+const landing = downloads + 180;
 export const checkoutFrames = landing + 300;
 
 const shots = [
@@ -139,12 +158,7 @@ const shots = [
   { from: 1650, view: <Diagnose />, name: "Chat and Agent" },
   { from: 2310, view: <Run />, name: "Smoke test" },
   { from: 2490, view: <Routes fixed />, name: "Independent carts" },
-  ...chapters.map((chapter, index) => ({
-    from: 2700 + index * 390,
-    view: <Features chapter={chapter} />,
-    name: chapter.lead + " " + chapter.focus,
-    grid: false,
-  })),
+  { from: 2700, view: <Features />, name: "Feature scroll" },
   { from: overview, view: <Integrations />, name: "Providers and connectors" },
   {
     from: overview + 540,
@@ -152,7 +166,8 @@ const shots = [
     name: "Grafana setup",
     grid: true,
   },
-  { from: landing, view: <Landing />, name: "Downloads and installation" },
+  { from: downloads, view: <Downloads />, name: "23K+ downloads" },
+  { from: landing, view: <Landing />, name: "JMeter.AI" },
 ];
 
 export function VSCodeCheckout() {
@@ -161,13 +176,13 @@ export function VSCodeCheckout() {
     for (const [family, file] of [
       [title, "CabinetGrotesk-Extrabold.woff2"],
       ["CartBody", "Switzer-Medium.woff2"],
-      [mono, "CommitMono.otf"],
+      [mono, "CommitMono-Regular.otf"],
     ]) {
       void loadFont({ family, url: asset(file) });
     }
   }, []);
   const fade =
-    phase(frame, 155, 195) * (1 - phase(frame, landing - 24, landing + 34));
+    phase(frame, 155, 195) * (1 - phase(frame, downloads - 24, downloads + 34));
   return (
     <AbsoluteFill
       style={{

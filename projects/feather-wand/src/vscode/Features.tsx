@@ -1,161 +1,55 @@
-import { useCurrentFrame } from "remotion";
-import { Ic } from "../ChatLaunch";
-import { phase, settle } from "../motion-lab/motion";
-import { at, Label, Lift, title } from "./Stage";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { vscode } from "../../../../shared/motion/content/product.json";
+import { tokens } from "../../../../shared/motion/src/tokens";
+import { phase } from "../motion-lab/motion";
+import { Label, title } from "./Stage";
 
-export const chapters = [
-  {
-    lead: "Reuse the",
-    focus: "checkout flow.",
-    features: [
-      ["globe", "Recording", "Capture browser requests\nwith AI or a proxy."],
-      [
-        "workflow",
-        "Auto Correlation",
-        "Find cart IDs to reuse\nin later requests.",
-      ],
-      ["users", "Parameterization", "Read shopper data\nfrom a CSV file."],
-    ],
-  },
-  {
-    lead: "Edit in",
-    focus: "VS Code.",
-    features: [
-      [
-        "chat",
-        "Interactive Q&A",
-        "Answer Agent’s questions\nright in the chat.",
-      ],
-      [
-        "circlecheck",
-        "Plan Review",
-        "Choose which changes\nto accept or undo.",
-      ],
-      [
-        "braces",
-        "Groovy & XML",
-        "Edit scripts and plan XML\nin the same workspace.",
-      ],
-    ],
-  },
-  {
-    lead: "Plan the",
-    focus: "next run.",
-    features: [
-      ["ramp", "Workload Designer", "Preview the ramp to\n100 virtual users."],
-      [
-        "play",
-        "Headless Smoke Tests",
-        "Run the plan from the\nCommand Palette.",
-      ],
-      [
-        "chart",
-        "Latency Percentiles",
-        "Compare p50, p95 and p99\nin the run results.",
-      ],
-    ],
-  },
-  {
-    lead: "More from",
-    focus: "Feather Wand.",
-    features: [
-      [
-        "bot",
-        "Decision Model",
-        "Route Agent requests to\nthe right JMeter tools.",
-      ],
-      ["bolt", "Prompticon", "Reuse quick replies in\nbrowser chats."],
-      ["shield", "BYOK", "Bring your own API key\nfor your chosen provider."],
-    ],
-  },
-];
+const words = vscode.features;
 
-function Ramp({ progress }: { progress: number }) {
-  return (
-    <svg
-      viewBox="0 0 100 100"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-    >
-      <path d="M6 8V92H96" opacity={0.35} strokeWidth="4" />
-      <path
-        d="M14 83L50 18H94"
-        strokeWidth="8"
-        strokeLinejoin="round"
-        pathLength="1"
-        strokeDasharray="1"
-        strokeDashoffset={1 - progress}
-      />
-    </svg>
-  );
-}
+// One step per beat at 120 BPM. The two words share a single rolling transition.
+const beat = tokens.fps / 2;
+export const featureFrames = words.length * beat;
 
-export function Features({ chapter }: { chapter: (typeof chapters)[number] }) {
+export const headlineInk = {
+  backgroundImage: tokens.tone.light.gradient,
+  backgroundClip: "text",
+  color: "transparent",
+  padding: "0.08em",
+};
+
+export function Features() {
   const frame = useCurrentFrame();
   return (
-    <>
-      <Lift>
-        <Label x={960} y={222} size={114} font={title} center>
-          {chapter.lead}{" "}
-          <span
+    <AbsoluteFill
+      style={{
+        maskImage:
+          "linear-gradient(transparent 29%, black 41%, black 59%, transparent 71%)",
+      }}
+    >
+      {words.map((word, index) => {
+        const local = frame - index * beat;
+        if (local < -7 || local >= beat + 7) return null;
+        const offset =
+          1 - phase(local, -7, 7) - phase(local, beat - 7, beat + 7);
+        const distance = Math.abs(offset);
+        return (
+          <Label
+            key={word}
+            x={960}
+            y={540 + offset * 330}
+            center
+            size={word.length > 12 ? 194 : 240}
+            font={title}
             style={{
-              backgroundImage:
-                "linear-gradient(110deg, #0072de, #553cd4, #a228b8)",
-              backgroundClip: "text",
-              color: "transparent",
+              ...headlineInk,
+              opacity: 1 - distance,
+              transform: `perspective(1200px) rotateX(${-offset * 58}deg)`,
             }}
           >
-            {chapter.focus}
-          </span>
-        </Label>
-      </Lift>
-      {chapter.features.map(([icon, name, caption], index) => {
-        const start = 15 + 105 * index;
-        const x = 390 + 570 * index;
-        const progress = phase(frame, start, start + 36, settle);
-        return (
-          <Lift key={name} from={start} duration={34} dy={54}>
-            <div
-              style={{
-                ...at(x - 100, 395),
-                width: 200,
-                height: 200,
-                padding: 46,
-                boxSizing: "border-box",
-                color: ["#096cc8", "#543ed4", "#942ba9"][index],
-                background: "#ffffffed",
-                borderRadius: 50,
-                boxShadow: "0 20px 50px -16px #291c6133",
-                scale: 0.74 + 0.26 * progress,
-              }}
-            >
-              {icon === "ramp" ? (
-                <Ramp progress={phase(frame, start + 12, start + 99)} />
-              ) : (
-                <Ic n={icon} />
-              )}
-            </div>
-            <Label x={x} y={695} size={54} center font={title}>
-              {name}
-            </Label>
-            <Label
-              x={x}
-              y={833}
-              size={41}
-              center
-              color="#44465c"
-              style={{
-                whiteSpace: "pre",
-                textAlign: "center",
-                lineHeight: 1.33,
-              }}
-            >
-              {caption}
-            </Label>
-          </Lift>
+            {word}
+          </Label>
         );
       })}
-    </>
+    </AbsoluteFill>
   );
 }

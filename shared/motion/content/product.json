@@ -2,6 +2,20 @@
   "name": "Feather Wand",
   "tagline": "Agentic performance tasks for Apache JMeter.",
   "url": "jmeter.ai",
+  "vscode": {
+    "features": [
+      "Recording", "Correlation", "Parameterization", "Chat", "Streaming",
+      "Q&A", "Shortcuts", "Agent", "Peek", "Diffs", "Review", "Groovy",
+      "XML", "Workloads", "Preflight", "Replay", "Percentiles",
+      "Decisions", "Prompticon", "MCP", "Budgets", "BYOK"
+    ],
+    "downloadLabel": "Feather Wand plugin downloads",
+    "downloadSource": "GitHub Releases",
+    "downloadsK": 23,
+    "website": "JMeter.AI",
+    "install": "Install from the VS Code Marketplace",
+    "also": "Also download from JMeter Plugins Manager"
+  },
   "commands": {
     "install": "curl -fsSL https://jmeter.ai/install.sh | sh"
   },
