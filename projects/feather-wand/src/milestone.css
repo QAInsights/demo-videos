@@ -52,6 +52,7 @@
   font-weight: 700;
 }
 .milestone b,
+.chat-install .wordmark span,
 .milestone .site {
   color: transparent;
   background-image: linear-gradient(
@@ -201,4 +202,31 @@
   border: solid white;
   border-width: 0 0 4px 4px;
   transform: translateY(-2px) rotate(-45deg);
+}
+
+.chat-install img {
+  width: 244px;
+  height: 244px;
+}
+.chat-install .wordmark {
+  font: 600 142px/1.16 Geist;
+  letter-spacing: -8px;
+  margin: 12px 0 34px;
+}
+.chat-install .tagline {
+  font: 400 52px/1.3 Geist;
+  color: #e2e1f1;
+}
+.chat-install .terminal {
+  margin: 76px 0 48px;
+  font-size: 56px;
+  white-space: nowrap;
+}
+.chat-install .installer-url {
+  color: #84d7ff;
+}
+.chat-install .free {
+  font: 400 40px/1.3 Geist;
+  letter-spacing: -1px;
+  color: #c1c6dd;
 }

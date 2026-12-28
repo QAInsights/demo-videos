@@ -11,7 +11,7 @@ import {
 import type { ReactNode } from "react";
 import { FeatherOutro, Pointer, type Gesture } from "./Feather";
 import { progress, useSeconds, visible } from "./motion";
-import { PluginSearch } from "./Milestone";
+import { ChatInstall, PluginSearch } from "./Milestone";
 import cues from "./chatCues.json";
 import "./chatlaunch.css";
 import "./chatControls.css";
@@ -1765,56 +1765,63 @@ const ChatLaunchFilm = () => (
       <Sequence name="Would you ship?" durationInFrames={180}>
         <Grid run="initial" />
       </Sequence>
+      <ChatInstall
+        name="Install Feather Wand"
+        from={180}
+        durationInFrames={240}
+        tagline="Agentic performance tasks for Apache JMeter."
+        offer="Start chatting without an API key."
+      />
       <Sequence
         name="Open Chat and choose GPT Terra"
-        from={180}
+        from={420}
         durationInFrames={420}
       >
         <Launch />
       </Sequence>
-      <Sequence name="Analyze checkout.jtl" from={600} durationInFrames={510}>
+      <Sequence name="Analyze checkout.jtl" from={840} durationInFrames={510}>
         <Results />
       </Sequence>
-      <Sequence name="Not yet" from={1110} durationInFrames={150}>
+      <Sequence name="Not yet" from={1350} durationInFrames={150}>
         <Grid run="limit" />
       </Sequence>
-      <Sequence name="Ask about the handler" from={1260} durationInFrames={450}>
+      <Sequence name="Ask about the handler" from={1500} durationInFrames={450}>
         <Diagnose />
       </Sequence>
       <Sequence
         name="Developer removes the delay"
-        from={1710}
+        from={1950}
         durationInFrames={120}
       >
         <Edit />
       </Sequence>
-      <Sequence name="And now?" from={1830} durationInFrames={300}>
+      <Sequence name="And now?" from={2070} durationInFrames={300}>
         <Rerun />
       </Sequence>
-      <Sequence name="All 360 passed" from={2130} durationInFrames={120}>
+      <Sequence name="All 360 passed" from={2370} durationInFrames={120}>
         <Grid run="rerun" />
       </Sequence>
-      <Sequence name="Customize more" from={2250} durationInFrames={90}>
+      <Sequence name="Customize more" from={2490} durationInFrames={90}>
         <Customize />
       </Sequence>
-      <Sequence name="Settings" from={2340} durationInFrames={210}>
+      <Sequence name="Settings" from={2580} durationInFrames={210}>
         <SettingsScene />
       </Sequence>
-      <Sequence name="Providers" from={2550} durationInFrames={180}>
+      <Sequence name="Providers" from={2790} durationInFrames={180}>
         <ProvidersScene />
       </Sequence>
       <PluginSearch
         name="Downloads and Plugins Manager"
         downloads="23,000"
         searchVolume={0.61}
-        from={2730}
+        from={2970}
         durationInFrames={240}
       />
       <FeatherOutro
         name="Feather landing"
         brand="Feather Wand"
         website="JMeter.AI"
-        from={2970}
+        from={3210}
         durationInFrames={315}
       />
     </Track>
