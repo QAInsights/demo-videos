@@ -29,12 +29,12 @@ const steps = [
 
 export function Marketplace() {
   const f = useCurrentFrame();
-  const step = f < 138 ? 0 : f < 294 ? 1 : 2;
+  const step = f < 110 ? 0 : f < 245 ? 1 : 2;
   const [action, object, caption] = steps[step];
-  const installed = f >= 368;
+  const installed = f >= 310;
   return (
     <>
-      <Lift from={[0, 138, 294][step]} dx={-40} dy={0}>
+      <Lift from={[0, 110, 245][step]} dx={-40} dy={0}>
         <Label x={128} y={359} font={title} size={107}>
           {action}
         </Label>
@@ -122,18 +122,18 @@ export function Marketplace() {
           }}
         >
           {step ? (
-            <Typed from={151} every={4} text="Feather Wand" />
+            <Typed from={120} every={4} text="Feather Wand" />
           ) : (
             "Search Extensions in Marketplace"
           )}
         </Label>
-        {f < 138 &&
+        {step === 0 &&
           ["INSTALLED", "RECOMMENDED"].map((s, i) => (
             <Label key={s} x={165} y={390 + i * 88} size={28} color={grey}>
               ›&emsp;{s}
             </Label>
           ))}
-        <Lift from={210}>
+        <Lift from={176}>
           <div
             style={{
               ...at(120, 339),
@@ -170,9 +170,9 @@ export function Marketplace() {
       </div>
       <Click start={28} tap={80} end={121} x={938} y={822} bend={-116} />
       <Click
-        start={297}
-        tap={360}
-        end={391}
+        start={247}
+        tap={302}
+        end={333}
         x={1705}
         y={729}
         source={[1970, 1000]}
@@ -279,98 +279,134 @@ export function Plans() {
     </>
   );
 }
-const models = [
+const providers = [
   [feather, "Feather Wand Free"],
   ["anthropic", "Anthropic Claude"],
   ["openai", "OpenAI"],
   ["gemini", "Google Gemini"],
   ["deepseek", "DeepSeek"],
+  ["grok", "Grok"],
+  ["meta", "Meta"],
+  ["openrouter", "OpenRouter"],
+  ["opencode", "OpenCode"],
+  ["codex", "Codex"],
+  ["claudecode", "Claude Code"],
   ["ollama", "Ollama"],
+  ["apple", "Apple On-Device"],
 ];
-export function Providers() {
-  const f = useCurrentFrame();
+
+function Providers() {
   return (
     <>
-      <Label x={140} y={350} size={119} font={title}>
-        Choose
-      </Label>
-      <Label x={140} y={470} size={119} font={title} color={grape}>
-        your AI.
-      </Label>
-      <Lift from={13}>
-        <Label x={145} y={628} size={48}>
-          Start with free Chat.
-        </Label>
-      </Lift>
-      <Lift from={47}>
-        <Label x={145} y={710} size={44}>
-          Connect a provider for Agent.
-        </Label>
-      </Lift>
-      <div style={{ ...at(858, 126), ...card, width: 905, height: 825 }}>
-        <Bar name="AI providers" width={905} />
-        {models.map(([icon, label], i) => (
-          <Lift key={label} from={i * 5} dy={24}>
-            <div
-              style={{
-                ...at(32, 113 + i * 114),
-                width: 835,
-                height: 98,
-                borderRadius: 12,
-                background: i === 1 && f >= 89 ? "#233957" : "transparent",
-              }}
-            >
-              <Mark
-                file={i ? "demo/marks/" + icon + ".svg" : feather}
-                x={64}
-                y={49}
-                size={i ? 54 : 82}
-                style={{ filter: [2, 5].includes(i) ? "invert(1)" : "none" }}
-              />
-              <Label x={128} y={49} size={42}>
-                {label}
+      {providers.map(([icon, label], i) => {
+        const row = Math.ceil(i / 2);
+        const x = i > 0 && i % 2 === 0 ? 1170 : 642;
+        const y = 139 + row * 98;
+        const invert = [
+          "openai",
+          "grok",
+          "openrouter",
+          "opencode",
+          "ollama",
+          "apple",
+        ].includes(icon);
+        return (
+          <Lift key={label} from={row * 4} dy={22}>
+            <Mark
+              file={i ? "demo/marks/" + icon + ".svg" : feather}
+              x={x + 35}
+              y={y}
+              size={i ? 52 : 82}
+              style={{ filter: invert ? "invert(1)" : "none" }}
+            />
+            <Label x={x + 93} y={y} size={41}>
+              {label}
+            </Label>
+            {i === 0 && (
+              <Label x={1263} y={y} size={31} color={mint}>
+                Chat · No key needed
               </Label>
-              {i === 1 && (
-                <Label x={603} y={49} size={31} color={mint}>
-                  ● Connected
-                </Label>
-              )}
-            </div>
+            )}
           </Lift>
-        ))}
-      </div>
-      <Click start={31} tap={89} end={121} x={1450} y={421} />
+        );
+      })}
     </>
   );
 }
-// Keep the connector list beside the credentials and actions. Both regions
-// use the same scale from the extension's 2868 x 1560 settings capture.
-export function Connectors() {
-  const f = useCurrentFrame();
-  const capture = staticFile("vscode/grafana.png");
-  const address = "http://localhost:3000";
-  const field = (y: number, start: number, end: number, text: string) => (
+
+const grafanaTap = 285;
+
+function GrafanaSettings() {
+  const f = useCurrentFrame() - grafanaTap;
+  const field = (y: number, start: number, text: string) => (
     <div
       style={{
         ...at(626, y),
         width: 1034,
         height: 62,
         background: "#1c1d20",
-        border: "2px solid " + (f < end ? blue : line),
+        border: "2px solid " + (f < start + 51 ? blue : line),
         borderRadius: 7,
         opacity: phase(f, start - 6, start),
       }}
     >
       <Label x={20} y={29} size={29} font={mono}>
-        <Typed from={start} every={2} text={text} />
+        <Typed from={grafanaTap + start} every={2} text={text} />
       </Label>
     </div>
   );
   return (
+    <Lift from={grafanaTap + 8} duration={30} dx={70} dy={0}>
+      <div
+        style={{ ...at(591, 86), width: 1109, height: 698, overflow: "hidden" }}
+      >
+        <Img
+          src={staticFile("vscode/grafana.png")}
+          style={{ ...at(-1028, -490), width: 2170 }}
+        />
+      </div>
+      {field(154, 53, "http://localhost:3000")}
+      {field(298, 113, "••••••••••••••••")}
+      <div
+        style={{
+          ...at(610, 482),
+          width: 1069,
+          height: 98,
+          borderRadius: 12,
+          border: "3px solid " + blue,
+          opacity: phase(f, 156, 175) * (1 - phase(f, 215, 235)),
+        }}
+      />
+      <div
+        style={{
+          ...at(1270, 686),
+          width: 405,
+          height: 80,
+          borderRadius: 12,
+          border: "3px solid " + blue,
+          opacity: phase(f, 221, 242),
+        }}
+      />
+    </Lift>
+  );
+}
+
+export function Connectors() {
+  const f = useCurrentFrame();
+  const open = f >= grafanaTap;
+  const leave = phase(f, grafanaTap, grafanaTap + 16);
+  return (
     <>
-      <Head y={106} size={94}>
-        Connect Grafana for server logs.
-      </Head>
+      <AbsoluteFill style={{ opacity: 1 - leave }}>
+        <Head y={106} size={94}>
+          Choose your AI and connectors.
+        </Head>
+      </AbsoluteFill>
+      <Lift from={grafanaTap + 9}>
+        <Label x={960} y={106} font={title} size={94} center>
+          Connect Grafana for server logs.
+        </Label>
+      </Lift>
       <div
         style={{
           ...at(110, 213),
@@ -380,53 +416,76 @@ export function Connectors() {
           background: "#1e1f22",
         }}
       >
-        <Bar width={1700} name="Settings  ›  Connectors" />
+        <Bar
+          width={1700}
+          name={
+            open
+              ? "Settings  ›  Connectors"
+              : "Settings  ›  Connectors and AI providers"
+          }
+        />
+        {!open && (
+          <div
+            style={{
+              ...at(590, 86),
+              height: 698,
+              borderLeft: "2px solid " + line,
+            }}
+          />
+        )}
         <div
           style={{ ...at(0, 86), width: 591, height: 630, overflow: "hidden" }}
         >
-          <Img src={capture} style={{ ...at(-437, -230), width: 2170 }} />
+          <Img
+            src={staticFile("vscode/grafana.png")}
+            style={{ ...at(-437, -230), width: 2170 }}
+          />
+          {!open && (
+            <div
+              style={{
+                ...at(25, 20),
+                width: 556,
+                height: 130,
+                background: "#1e1f22",
+              }}
+            >
+              <Mark file="demo/marks/grafana.svg" x={62} y={64} size={50} />
+              <Label x={107} y={45} size={30}>
+                Grafana
+              </Label>
+              <Label x={107} y={82} size={28} color="#a2adbb">
+                Metrics, logs and dashboards
+              </Label>
+            </div>
+          )}
         </div>
         <div
           style={{
-            ...at(591, 86),
-            width: 1109,
-            height: 698,
-            overflow: "hidden",
+            ...at(38, 111),
+            width: 540,
+            height: 118,
+            borderRadius: 11,
+            border: "3px solid " + blue,
+            opacity:
+              phase(f, grafanaTap, grafanaTap + 6) *
+              (1 - phase(f, grafanaTap + 45, grafanaTap + 72)),
           }}
+        />
+        <AbsoluteFill
+          style={{ opacity: 1 - leave, translate: -36 * leave + "px 0" }}
         >
-          <Img src={capture} style={{ ...at(-1028, -490), width: 2170 }} />
-        </div>
-        {field(154, 94, 151, address)}
-        {field(298, 156, 207, "••••••••••••••••")}
-        <div
-          style={{
-            ...at(610, 482),
-            width: 1069,
-            height: 98,
-            borderRadius: 12,
-            border: "3px solid " + blue,
-            opacity: phase(f, 194, 211) * (1 - phase(f, 254, 272)),
-          }}
-        />
-        <div
-          style={{
-            ...at(1270, 686),
-            width: 405,
-            height: 80,
-            borderRadius: 12,
-            border: "3px solid " + blue,
-            opacity: phase(f, 240, 259),
-          }}
-        />
+          <Providers />
+        </AbsoluteFill>
+        <GrafanaSettings />
       </div>
       <Click
-        start={12}
-        tap={56}
-        end={88}
-        x={602}
-        y={380}
-        source={[88, 805]}
-        hover
+        start={214}
+        tap={grafanaTap}
+        end={grafanaTap + 40}
+        x={337}
+        y={369}
+        source={[80, 860]}
+        bend={-68}
       />
     </>
   );

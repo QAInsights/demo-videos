@@ -9,7 +9,7 @@ npm run dev
 
 ## VSCodeCheckout · 60 seconds
 
-The [timeline](src/vscode/Film.tsx) follows two shoppers through a checkout failure. [Setup](src/vscode/Setup.tsx) covers Marketplace installation, creating checkout.jmx, providers and Grafana. [Recording](src/vscode/RecordCheckout.tsx) illustrates the AI browser capturing a purchase flow. [Checkout](src/vscode/Checkout.tsx) follows the replay through Chat, Agent review and the smoke test. The cart IDs and HTTP results come from a two-thread JMeter 5.6.3 run against a local shop. The download count refers to the plugin JARs on [GitHub Releases](https://github.com/QAInsights/jmeter-ai/releases).
+The [timeline](src/vscode/Film.tsx) starts with Marketplace installation and creation of checkout.jmx. [Recording](src/vscode/RecordCheckout.tsx) shows the AI browser capturing three requests. [Checkout](src/vscode/Checkout.tsx) follows the replay through Chat, Agent review and the smoke test. [Setup](src/vscode/Setup.tsx) also contains the post-test overview of all 13 AI providers and the connectors, followed by Grafana configuration. The cart IDs and HTTP results come from a two-thread JMeter 5.6.3 run against a local shop. The download count refers to the plugin JARs on [GitHub Releases](https://github.com/QAInsights/jmeter-ai/releases).
 
 Run the first command before opening **VSCodeCheckout** in Studio. It fetches the [Fontshare fonts](../../LICENSES.md#fonts), builds the [v2 sounds](../../shared/audio/v2) and mixes the cues at 48 kHz. Use NumPy 2.2.6, SciPy 1.15.3 and FFmpeg. Render the picture at 1080p60 and master from the original stereo PCM mix.
 

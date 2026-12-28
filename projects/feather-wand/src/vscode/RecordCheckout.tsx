@@ -1,4 +1,4 @@
-import { useCurrentFrame } from "remotion";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { phase } from "../motion-lab/motion";
 import {
   at,
@@ -32,15 +32,19 @@ const button = {
   borderRadius: 10,
   background: "#156dc3",
 };
+const record = 78;
+const selectAI = 174;
+const start = 352;
+const stop = 623;
 const steps = [
-  { frame: 217, method: "POST", name: "Create cart" },
-  { frame: 254, method: "GET", name: "View product" },
-  { frame: 314, method: "POST", name: "Add to cart" },
+  { frame: 389, method: "POST", name: "Create cart" },
+  { frame: 460, method: "GET", name: "View product" },
+  { frame: 548, method: "POST", name: "Add to cart" },
 ];
 
 function RecorderForm() {
   const f = useCurrentFrame();
-  const ai = f >= 87;
+  const ai = f >= selectAI;
   return (
     <>
       <Label x={65} y={157} size={43}>
@@ -69,7 +73,7 @@ function RecorderForm() {
         https://shop.example
       </Label>
       {ai ? (
-        <>
+        <Lift from={selectAI} duration={20} dy={15}>
           <Label x={65} y={420} size={31} color={grey}>
             What should the browser do?
           </Label>
@@ -80,15 +84,15 @@ function RecorderForm() {
             style={{ ...field, borderColor: blue }}
           >
             <Typed
-              from={96}
-              every={1.4}
+              from={194}
+              every={2}
               text="Open product 42 and add it to the cart."
             />
           </Label>
           <Label x={65} y={629} size={28} color={grey}>
             Uses the model selected in chat.
           </Label>
-        </>
+        </Lift>
       ) : (
         <>
           <Label x={65} y={420} size={31} color={grey}>
@@ -109,7 +113,7 @@ function RecorderForm() {
 function Capture() {
   const f = useCurrentFrame();
   const count = steps.filter((step) => step.frame <= f).length;
-  const done = f >= 370;
+  const done = f >= stop;
   const added = count === 3;
   return (
     <>
@@ -138,7 +142,26 @@ function Capture() {
             background: "#d6d6de",
           }}
         />
-        <Lift from={225}>
+        <div
+          style={{
+            ...at(0, 81),
+            height: 5,
+            width: 520 * phase(f, start + 24, steps[1].frame),
+            background: "#6949ce",
+            opacity: 1 - phase(f, steps[1].frame, steps[1].frame + 16),
+          }}
+        />
+        <Label
+          x={260}
+          y={235}
+          size={32}
+          center
+          color="#555971"
+          style={{ opacity: 1 - phase(f, steps[1].frame - 16, steps[1].frame) }}
+        >
+          Opening product 42…
+        </Label>
+        <Lift from={steps[1].frame}>
           <Mark file={feather} x={104} y={195} size={167} />
           <Label x={207} y={163} size={38}>
             Feather print
@@ -155,7 +178,7 @@ function Capture() {
             style={{
               ...button,
               background: added ? "#126451" : "#5636b6",
-              scale: 1 - 0.06 * Math.sin(Math.PI * phase(f, 297, 317)),
+              scale: 1 - 0.09 * Math.sin(Math.PI * phase(f, 531, 555)),
             }}
           >
             {added ? "Added to cart" : "Add to cart"}
@@ -197,50 +220,65 @@ function Capture() {
 
 export function RecordCheckout() {
   const f = useCurrentFrame();
+  const open = phase(f, record, record + 24);
+  const capture = phase(f, start, start + 28);
   return (
     <>
       <Head size={94}>Record a shopper’s checkout.</Head>
       <div style={{ ...card, ...at(310, 242), width: 1300, height: 710 }}>
         <Bar width={1300} name="checkout.jmx" />
-        {f < 45 ? (
-          <>
-            <Label x={58} y={164} size={39}>
-              Feather Wand
-            </Label>
-            <Label
-              x={1016}
-              y={164}
-              size={35}
-              style={{ ...button, background: "#30313d" }}
-            >
-              <span style={{ color: coral }}>●</span> Record
-            </Label>
-            <Mark file={feather} x={650} y={367} size={215} />
-            <Label x={650} y={545} size={51} center>
-              checkout.jmx
-            </Label>
-          </>
-        ) : f < 199 ? (
-          <RecorderForm />
-        ) : (
+        <AbsoluteFill style={{ opacity: 1 - open, scale: 1 - 0.06 * open }}>
+          <Label x={58} y={164} size={39}>
+            Feather Wand
+          </Label>
+          <Label
+            x={1016}
+            y={164}
+            size={35}
+            style={{ ...button, background: "#30313d" }}
+          >
+            <span style={{ color: coral }}>●</span> Record
+          </Label>
+          <Mark file={feather} x={650} y={367} size={215} />
+          <Label x={650} y={545} size={51} center>
+            checkout.jmx
+          </Label>
+        </AbsoluteFill>
+        <AbsoluteFill
+          style={{ opacity: 1 - capture, translate: -110 * capture + "px 0" }}
+        >
+          <Lift from={record + 10} duration={28} dy={50}>
+            <RecorderForm />
+          </Lift>
+        </AbsoluteFill>
+        <Lift from={start + 10} duration={32} dx={100} dy={0}>
           <Capture />
-        )}
+        </Lift>
       </div>
-      <Click start={2} tap={45} end={57} x={1462} y={411} />
+      <Click start={15} tap={record} end={record + 24} x={1445} y={410} />
       <Click
-        start={58}
-        tap={87}
-        end={101}
-        x={1456}
+        start={117}
+        tap={selectAI}
+        end={selectAI + 24}
+        x={1430}
         y={404}
         source={[1511, 570]}
       />
-      <Click start={144} tap={199} end={214} x={1480} y={874} />
+      <Click start={284} tap={start} end={start + 24} x={1460} y={874} />
       <Click
-        start={323}
-        tap={370}
-        end={391}
-        x={1223}
+        start={492}
+        tap={543}
+        end={569}
+        x={687}
+        y={794}
+        source={[885, 953]}
+        bend={-30}
+      />
+      <Click
+        start={570}
+        tap={stop}
+        end={stop + 25}
+        x={1201}
         y={833}
         source={[1501, 1058]}
       />

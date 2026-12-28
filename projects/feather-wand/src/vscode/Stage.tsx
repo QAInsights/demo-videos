@@ -176,7 +176,6 @@ export function Click({
   y,
   source,
   bend = 80,
-  hover = false,
 }: {
   start: number;
   tap: number;
@@ -185,11 +184,10 @@ export function Click({
   y: number;
   source?: Gesture["source"];
   bend?: number;
-  hover?: boolean;
 }) {
   return (
     <Pointer
-      trail={!hover}
+      trail
       gestures={[
         {
           start: start / 60,
@@ -198,7 +196,6 @@ export function Click({
           target: [x, y],
           source: source ?? [1990, y + 330],
           bend,
-          hover,
         },
       ]}
     />

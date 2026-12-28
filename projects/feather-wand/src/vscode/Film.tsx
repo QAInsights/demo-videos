@@ -21,7 +21,7 @@ import {
   Stage,
   title,
 } from "./Stage";
-import { Marketplace, Plans, Providers, Connectors } from "./Setup";
+import { Marketplace, Plans, Connectors } from "./Setup";
 import { RecordCheckout } from "./RecordCheckout";
 import { Diagnose, Routes, Run } from "./Checkout";
 
@@ -48,12 +48,12 @@ function Intro() {
           Feather Wand for VS Code
         </Label>
       </Lift>
-      <Lift from={32}>
+      <Lift from={14}>
         <Label x={960} y={616} size={56} center>
           A JMeter checkout test keeps failing.
         </Label>
       </Lift>
-      <Lift from={65}>
+      <Lift from={33}>
         <Label x={960} y={779} size={79} color={grape} center font={title}>
           Why do both shoppers use cart 42?
         </Label>
@@ -61,63 +61,63 @@ function Intro() {
     </>
   );
 }
-function Downloads() {
+function Landing() {
   const f = useCurrentFrame();
-  const count = Math.round(23000 * phase(f, 0, 68, settle));
+  const count = Math.round(23000 * phase(f, 0, 58, settle));
   return (
     <>
-      <Mark file="demo/marks/github.svg" x={960} y={213} size={108} />
+      <Mark file="demo/marks/github.svg" x={450} y={275} size={98} />
       <Label
-        x={960}
-        y={500}
-        size={305}
+        x={450}
+        y={470}
+        size={193}
         font={title}
         center
         color={grape}
-        style={{
-          fontVariantNumeric: "tabular-nums",
-          scale: 1 + 0.04 * Math.sin(Math.PI * phase(f, 60, 91)),
-        }}
+        style={{ fontVariantNumeric: "tabular-nums" }}
       >
         {count.toLocaleString("en-US")}+
       </Label>
-      <Lift from={17}>
-        <Label x={960} y={749} size={69} center>
+      <Lift from={15}>
+        <Label x={450} y={645} size={54} center>
           Feather Wand plugin downloads
         </Label>
-        <Label x={960} y={851} size={48} center>
+        <Label x={450} y={732} size={44} center>
           GitHub Releases
         </Label>
       </Lift>
-    </>
-  );
-}
-function Landing() {
-  const f = useCurrentFrame();
-  return (
-    <>
+      <div
+        style={{
+          position: "absolute",
+          left: 900,
+          top: 230,
+          height: 620,
+          width: 2,
+          background: "#48348d36",
+        }}
+      />
       <Mark
         file={feather}
-        x={944}
-        y={215}
-        size={279}
+        x={1400}
+        y={239}
+        size={260}
         style={{ transformOrigin: "53% 48%", transform: drift(f / 60) }}
       />
-      <Lift from={16}>
-        <Label x={960} y={424} size={55} center>
+      <Lift from={12}>
+        <Label x={1410} y={445} size={54} center>
           Feather Wand for VS Code
         </Label>
       </Lift>
-      <Lift from={39}>
-        <Label x={960} y={588} size={190} center font={title}>
+      <Lift from={26}>
+        <Label x={1410} y={586} size={158} center font={title}>
           JMeter.AI
         </Label>
       </Lift>
-      <Lift from={62}>
-        <Label x={960} y={786} size={55} color={grape} center>
+      <Lift from={44}>
+        <Label x={1410} y={756} size={47} color={grape} center>
           Install from the VS Code Marketplace
         </Label>
-        <Label x={960} y={874} size={47} center>
+        <Label x={1410} y={836} size={40} center>
           Also download from JMeter Plugins Manager
         </Label>
       </Lift>
@@ -127,17 +127,20 @@ function Landing() {
 
 const shots = [
   { from: 0, view: <Intro />, name: "Cart 42" },
-  { from: 240, view: <Marketplace />, name: "Marketplace", grid: true },
-  { from: 660, view: <Plans />, name: "Create checkout.jmx", grid: true },
-  { from: 870, view: <Providers />, name: "AI providers", grid: true },
-  { from: 1080, view: <Connectors />, name: "Grafana", grid: true },
-  { from: 1440, view: <RecordCheckout />, name: "Record checkout", grid: true },
-  { from: 1890, view: <Routes />, name: "Failed requests" },
-  { from: 2070, view: <Diagnose />, name: "Chat and Agent" },
-  { from: 2730, view: <Run />, name: "Smoke test" },
-  { from: 2910, view: <Routes fixed />, name: "Independent carts" },
-  { from: 3120, view: <Downloads />, name: "Downloads" },
-  { from: 3300, view: <Landing />, name: "Feather landing" },
+  { from: 180, view: <Marketplace />, name: "Marketplace", grid: true },
+  { from: 540, view: <Plans />, name: "Create checkout.jmx", grid: true },
+  { from: 750, view: <RecordCheckout />, name: "Record checkout", grid: true },
+  { from: 1470, view: <Routes />, name: "Failed requests" },
+  { from: 1650, view: <Diagnose />, name: "Chat and Agent" },
+  { from: 2310, view: <Run />, name: "Smoke test" },
+  { from: 2490, view: <Routes fixed />, name: "Independent carts" },
+  {
+    from: 2700,
+    view: <Connectors />,
+    name: "Providers and connectors",
+    grid: true,
+  },
+  { from: 3300, view: <Landing />, name: "Downloads and installation" },
 ];
 
 export function VSCodeCheckout() {
@@ -151,7 +154,7 @@ export function VSCodeCheckout() {
       void loadFont({ family, url: asset(file) });
     }
   }, []);
-  const fade = phase(frame, 215, 255) * (1 - phase(frame, 3096, 3154));
+  const fade = phase(frame, 155, 195) * (1 - phase(frame, 3276, 3334));
   return (
     <AbsoluteFill
       style={{
