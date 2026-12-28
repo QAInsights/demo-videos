@@ -11,6 +11,7 @@ import {
 import type { ReactNode } from "react";
 import { FeatherOutro, Pointer, type Gesture } from "./Feather";
 import { progress, useSeconds, visible } from "./motion";
+import { PluginSearch } from "./Milestone";
 import cues from "./chatCues.json";
 import "./chatlaunch.css";
 import "./chatControls.css";
@@ -43,12 +44,6 @@ const P: Record<string, ReactNode> = {
       <circle cx="5" cy="12" r="1" />
     </>
   ),
-  panel: (
-    <>
-      <rect width="18" height="18" x="3" y="3" rx="2" />
-      <path d="M15 3v18" />
-    </>
-  ),
   sidebar: (
     <>
       <rect width="18" height="18" x="3" y="3" rx="2" />
@@ -67,7 +62,9 @@ const P: Record<string, ReactNode> = {
       <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" />
     </>
   ),
-  chat: <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />,
+  chat: (
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+  ),
   bot: (
     <>
       <path d="M12 8V4H8" />
@@ -91,14 +88,6 @@ const P: Record<string, ReactNode> = {
       <path d="m9 12 2 2 4-4" />
     </>
   ),
-  plug: (
-    <>
-      <path d="M12 22v-5" />
-      <path d="M9 8V2" />
-      <path d="M15 8V2" />
-      <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" />
-    </>
-  ),
   globe: (
     <>
       <circle cx="12" cy="12" r="10" />
@@ -120,9 +109,6 @@ const P: Record<string, ReactNode> = {
       <path d="M13 17V5" />
       <path d="M8 17v-3" />
     </>
-  ),
-  star: (
-    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z" />
   ),
   shield: (
     <>
@@ -168,12 +154,6 @@ const P: Record<string, ReactNode> = {
   play: <path d="m6 3 14 9-14 9z" />,
   bolt: <path d="M13 2 3 14h9l-1 8 10-12h-9z" />,
   stop: <rect width="14" height="14" x="5" y="5" rx="2" />,
-  copy: (
-    <>
-      <rect width="14" height="14" x="8" y="8" rx="2" />
-      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-    </>
-  ),
   screen: (
     <>
       <rect width="20" height="14" x="2" y="3" rx="2" />
@@ -241,40 +221,25 @@ const Headline = ({
   lead,
   accent,
   k,
-  night = false,
 }: {
   lead: string;
   accent: string;
   k: number;
-  night?: boolean;
 }) => (
   <div
-    className={"headline " + (night ? "n" : "")}
+    className="headline"
     style={{ opacity: k, translate: "0 " + (1 - k) * 29 + "px" }}
   >
     {lead} <Ink>{accent}</Ink>
   </div>
 );
 
-// A white dip that book-ends a scene for crisp Apple-like transitions.
-const Dip = ({
-  t,
-  dur,
-  start = true,
-  end = true,
-}: {
-  t: number;
-  dur: number;
-  start?: boolean;
-  end?: boolean;
-}) => (
+const Dip = ({ t, dur }: { t: number; dur: number }) => (
   <AbsoluteFill
     style={{
       background: "#fff",
       pointerEvents: "none",
-      opacity:
-        (start ? 1 - progress(t, 0, 0.16) : 0) +
-        (end ? progress(t, dur - 0.16, 0.16) : 0),
+      opacity: 1 - visible(t, 0, dur, 0.16),
     }}
   />
 );
@@ -304,15 +269,11 @@ const JMeterTree = ({
 }) => (
   <div className="jm-tree">
     <div className="jm-menu">
-      {["File", "Edit", "Search", "Run", "Options", "Tools", "Help"].map((s) => (
-        <span key={s}>{s}</span>
-      ))}
-      <span
-        className={"jm-wand " + (wandActive ? "active" : "")}
-        style={{ scale: 1 - 0.16 * Math.sin(Math.PI * wandPress) }}
-      >
-        <Img src={staticFile("feather-wand.png")} />
-      </span>
+      {["File", "Edit", "Search", "Run", "Options", "Tools", "Help"].map(
+        (s) => (
+          <span key={s}>{s}</span>
+        ),
+      )}
     </div>
     <div className="jm-bar">
       <Ic n="folder" />
@@ -320,6 +281,12 @@ const JMeterTree = ({
       <Ic n="bolt" cls="gold" />
       <Ic n="stop" cls="mut" />
       <Ic n="search" cls="mut" />
+      <span
+        className={"jm-wand " + (wandActive ? "active" : "")}
+        style={{ scale: 1 - 0.16 * Math.sin(Math.PI * wandPress) }}
+      >
+        <Img src={staticFile("feather-wand.png")} />
+      </span>
     </div>
     <div className="jm-search">
       <Ic n="search" />
@@ -351,53 +318,171 @@ const JMeterTree = ({
   </div>
 );
 
-// JMeter's Thread Group editor shown in the right pane BEFORE Feather Wand launches.
+type Run = "initial" | "limit" | "rerun";
+
+// Keep the original JTL sample order while revealing the failed assertion.
+const delayedSamples = new Set([
+  2, 7, 10, 13, 18, 21, 22, 27, 31, 33, 38, 41, 44, 45, 49, 55, 58, 59, 63, 65,
+  70, 73, 74, 79, 82, 87, 90, 91, 92, 99, 100, 105, 109, 110, 113, 119, 120,
+  125, 127, 130, 131, 133, 139, 141, 147, 150, 153, 154, 157, 162, 163, 167,
+  171, 173, 176, 179, 181, 186, 187, 191, 195, 197, 200, 203, 205, 209, 211,
+  215, 219, 222, 224, 228, 229, 233, 234, 237, 241, 244, 246, 250, 254, 255,
+  257, 260, 263, 265, 269, 273, 275, 278, 281, 283, 286, 289, 291, 294, 296,
+  301, 304, 306, 309, 311, 314, 317, 319, 323, 326, 329, 330, 333, 336, 339,
+  342, 345, 346, 349, 352, 355, 356, 359,
+]);
+const Grid = ({ run }: { run: Run }) => {
+  const t = useSeconds();
+  const decision = run === "limit";
+  const rerun = run === "rerun";
+  const reveal = progress(t, 0.22, 0.34);
+  const accent = {
+    opacity: reveal,
+    translate: "0 " + (1 - reveal) * 22 + "px",
+  };
+  return (
+    <div className="stage black">
+      <div className="lead">
+        <div className="cap">
+          <Ic n="chart" />
+          JMeter ·{" "}
+          {rerun ? "Mock shop · Delay removed" : "Checkout · 360 requests"}
+        </div>
+        {decision ? (
+          <h1>
+            Would you
+            <br />
+            ship?
+            <br />
+            <span className="peach" style={accent}>
+              Not yet.
+            </span>
+          </h1>
+        ) : rerun ? (
+          <h1>
+            Same test.
+            <br />
+            <span className="mint" style={accent}>
+              All 360
+              <br />
+              passed.
+            </span>
+          </h1>
+        ) : (
+          <h1>
+            Zero errors.
+            <br />
+            <span className="mint" style={accent}>
+              Would you
+              <br />
+              ship?
+            </span>
+          </h1>
+        )}
+        <p style={{ opacity: progress(t, 0.38, 0.25) }}>
+          {decision ? (
+            <>
+              Every <b>Add to cart</b> request
+              <br />
+              missed the 200 ms target.
+            </>
+          ) : rerun ? (
+            <>
+              Add to cart peaked at <b>10 ms.</b>
+              <br />
+              The limit is still 200 ms.
+            </>
+          ) : (
+            <>
+              JMeter reported a 96 ms average.
+              <br />
+              The limit is 200 ms per request.
+            </>
+          )}
+        </p>
+      </div>
+      <div className="matrix">
+        <div className="dots">
+          {Array.from({ length: 360 }, (_, index) => {
+            const wave = progress(t, 0.08 + index / 1100, 0.2);
+            const change = delayedSamples.has(index) && run !== "initial";
+            const miss = change && (decision ? wave > 0.35 : wave < 0.35);
+            const pulse = change ? 0.48 * Math.sin(Math.PI * wave) : 0;
+            return (
+              <i
+                key={index}
+                className={miss ? "miss" : ""}
+                style={{
+                  transform:
+                    "scale(" +
+                    (1 + pulse) +
+                    ") rotate(" +
+                    (miss ? 45 : 0) +
+                    "deg)",
+                }}
+              />
+            );
+          })}
+        </div>
+        <div className="legend" style={{ opacity: reveal }}>
+          <span className="mint">
+            <i />
+            {decision
+              ? "240 within limit"
+              : rerun
+                ? "360 of 360 within 200 ms"
+                : "360 successful responses"}
+          </span>
+          {decision && (
+            <span className="peach">
+              <i />
+              120 of 360 over 200 ms
+            </span>
+          )}
+        </div>
+      </div>
+      {rerun && <Sfx file="success.wav" at={0.33} volume={0.55} />}
+    </div>
+  );
+};
+
+const LightStage = ({ children }: { children: ReactNode }) => (
+  <div className="stage light">
+    <Img className="paper" src={staticFile("paper.jpg")} />
+    {children}
+  </div>
+);
+
 const JMeterEditor = () => (
-  <div className="jm-editor">
-    <div className="jm-ed-head">
-      <span className="jm-ed-ic">
-        <Ic n="users" />
-      </span>
-      <div>
-        <b>Shoppers</b>
-        <span>Thread Group · Checkout.jmx</span>
-      </div>
+  <div className="thread">
+    <h2>
+      <Ic n="users" />
+      Thread Group
+    </h2>
+    <div className="prop">
+      <span>Name</span>
+      <b>Shoppers</b>
     </div>
-    <div className="jm-ed-grid">
-      <div className="jm-ed-field">
-        <label>Number of Threads (users)</label>
-        <div className="jm-ed-val">100</div>
-      </div>
-      <div className="jm-ed-field">
-        <label>Ramp-up period (seconds)</label>
-        <div className="jm-ed-val">30</div>
-      </div>
-      <div className="jm-ed-field">
-        <label>Loop Count</label>
-        <div className="jm-ed-val">10</div>
-      </div>
-      <div className="jm-ed-field">
-        <label>Action after Sampler error</label>
-        <div className="jm-ed-val">Continue</div>
-      </div>
+    <h3>Thread Properties</h3>
+    <div className="prop">
+      <span>Number of Threads (users)</span>
+      <b>8</b>
     </div>
-    <div className="jm-ed-card">
-      <b>Requests in this group</b>
-      <div className="jm-ed-row">
-        <span className="m post">POST</span>
-        <span>Create cart</span>
-        <code>/api/v1/cart</code>
-      </div>
-      <div className="jm-ed-row">
-        <span className="m get">GET</span>
-        <span>View product</span>
-        <code>/api/v1/products/42</code>
-      </div>
-      <div className="jm-ed-row">
-        <span className="m post">POST</span>
-        <span>Add to cart</span>
-        <code>/api/v1/cart/${"{cartId}"}/items</code>
-      </div>
+    <div className="prop">
+      <span>Ramp-up period (seconds)</span>
+      <b>4</b>
+    </div>
+    <div className="prop">
+      <span>Loop Count</span>
+      <b>15</b>
+    </div>
+    <div className="last">
+      <b>Last run</b>
+      <span>360 samples</span>
+      <span>96 ms average</span>
+      <strong>
+        <Ic n="circlecheck" />0 errors
+      </strong>
     </div>
   </div>
 );
@@ -405,40 +490,46 @@ const JMeterEditor = () => (
 const ChatHeader = () => (
   <div className="ch-head">
     <div className="ch-id">
-      <Ic n="sidebar" cls="mut" />
+      <Ic n="sidebar" />
       <Img className="ch-mark" src={staticFile("feather-wand.png")} />
-      <div className="ch-title">
-        <b>Feather Wand</b>
-        <span>JMeter Agent</span>
-      </div>
     </div>
     <div className="ch-actions">
       <span className="rec">
-        <i />
+        <Img src={staticFile("record.png")} />
         Record
       </span>
-      <Ic n="ellipsis" cls="mut" />
-      <Ic n="plus" cls="mut" />
-      <span className="peek">
-        <Ic n="panel" />
-      </span>
+      <Ic n="ellipsis" cls="vertical" />
+      <Ic n="plus" />
+      <Mark n="tandem" />
+      <Ic n="external" />
     </div>
   </div>
 );
-
 const useCases: [string, string, string][] = [
-  ["globe", "Build a load test from a URL", "Generate a ready-to-run plan from any endpoint"],
-  ["workflow", "Record a browser flow", "Capture a real user journey into HTTP samplers"],
-  ["circlecheck", "Review my plan", "Find bottlenecks, missing assertions, and issues"],
+  [
+    "globe",
+    "Build a load test from a URL",
+    "Generate a ready-to-run plan from any endpoint",
+  ],
+  [
+    "workflow",
+    "Record a browser flow",
+    "Capture a real user journey into HTTP samplers",
+  ],
+  [
+    "circlecheck",
+    "Review my plan",
+    "Find bottlenecks, missing assertions, and issues",
+  ],
   ["chart", "Design a workload", "Calculate threads, ramp-up and pacing"],
 ];
 const Welcome = ({ t }: { t: number }) => (
   <div className="welcome">
     <h2 style={{ opacity: progress(t, 0.12, 0.3) }}>Welcome to Feather Wand</h2>
     <p style={{ opacity: progress(t, 0.24, 0.3) }}>
-      Start with your open test plan. Type <code>@</code> for commands, including{" "}
-      <code>@this</code> for the selected element and <code>@testplan</code> for the
-      whole plan.
+      Start with your open test plan. Type <code>@</code> for commands,
+      including <code>@this</code> for the selected element and{" "}
+      <code>@testplan</code> for the whole plan.
     </p>
     <div className="uc-grid">
       {useCases.map(([i, title, d], idx) => {
@@ -472,50 +563,47 @@ const TypingSound = ({ cue }: { cue: TypingCue }) => (
   <Sfx file={cue.file} at={cue.frames[0] / cues.fps} volume={0.8} />
 );
 
-const FileChip = ({ pending = false }: { pending?: boolean }) => (
+type ResultsFile = "checkout.jtl" | "rerun.jtl";
+const FileChip = ({
+  file,
+  pending = false,
+}: {
+  file: ResultsFile;
+  pending?: boolean;
+}) => (
   <span className="file-chip">
     <Ic n="clip" />
-    checkout.jtl · 40.5 KB · smart
-    {pending && <Ic n="x" />}
+    {file}
+    {pending && (
+      <>
+        {" "}
+        · {file === "checkout.jtl" ? "40.5" : "40.0"} KB · smart <Ic n="x" />
+      </>
+    )}
   </span>
 );
 
-const EffortMenu = ({ high, k }: { high: boolean; k: number }) => (
-  <div className="effort-menu" style={{ opacity: k, translate: "0 " + (1 - k) * 12 + "px" }}>
-    <b>Thinking effort</b>
-    {["Low", "Medium", "High"].map((level) => {
-      const active = level === (high ? "High" : "Medium");
-      return (
-        <div className={active ? "selected" : ""} key={level}>
-          <i />
-          {level}
-          {active && <Ic n="check" />}
-        </div>
-      );
-    })}
-  </div>
-);
-
+type InputProps = {
+  text?: string;
+  sendPress?: number;
+  modelPress?: number;
+  terra?: boolean;
+  high?: boolean;
+  attached?: ResultsFile;
+  followUp?: boolean;
+};
 const Composer = ({
-  text,
-  sendPress,
-  modelPress,
-  terra,
-  high,
+  text = "",
+  sendPress = 0,
+  modelPress = 0,
+  terra = true,
+  high = true,
   attached,
-  followUp,
-}: {
-  text: string;
-  sendPress: number;
-  modelPress: number;
-  terra: boolean;
-  high: boolean;
-  attached: boolean;
-  followUp: boolean;
-}) => {
+  followUp = true,
+}: InputProps) => {
   return (
     <div className={"composer " + (text ? "typing" : "")}>
-      {attached && <FileChip pending />}
+      {attached && <FileChip file={attached} pending />}
       <div className="c-input">
         {text ? (
           <>
@@ -523,7 +611,9 @@ const Composer = ({
             <span className="caret" />
           </>
         ) : (
-          <span className="c-ph">{followUp ? "Ask a follow-up…" : "Ask about your test plan…"}</span>
+          <span className="c-ph">
+            {followUp ? "Ask a follow-up…" : "Ask about your test plan…"}
+          </span>
         )}
       </div>
       <div className="c-controls">
@@ -564,392 +654,687 @@ const Composer = ({
   );
 };
 
-const ModelPicker = ({
+const launchGestures: Gesture[] = [
+  {
+    start: 0.04,
+    source: [1920, 1060],
+    target: [629, 290],
+    tap: 0.75,
+    bend: -90,
+    leave: 1.08,
+  },
+  {
+    start: 1.08,
+    source: [629, 290],
+    target: [1194, 882],
+    tap: 1.55,
+    bend: 50,
+    leave: 1.85,
+  },
+  {
+    start: 3.14,
+    source: [1820, 1090],
+    target: [1150, 546],
+    tap: 3.65,
+    bend: -70,
+    leave: 3.9,
+  },
+  {
+    start: 3.9,
+    source: [1150, 546],
+    target: [1148, 633],
+    tap: 4.35,
+    bend: 20,
+    leave: 4.58,
+  },
+  {
+    start: 4.58,
+    source: [1148, 633],
+    target: [1465, 546],
+    tap: 5.05,
+    bend: 28,
+    leave: 5.32,
+  },
+  {
+    start: 5.32,
+    source: [1465, 546],
+    target: [1548, 811],
+    tap: 5.8,
+    bend: 38,
+    leave: 6.07,
+  },
+  {
+    start: 6.07,
+    source: [1548, 811],
+    target: [1677, 546],
+    tap: 6.55,
+    bend: 45,
+    leave: 6.94,
+  },
+];
+const [wand, , model, select, effort, chooseHigh, sendFirst] = launchGestures;
+const Taps = ({ gestures }: { gestures: Gesture[] }) => (
+  <>
+    {gestures.map(({ tap }) => (
+      <Sfx key={tap} file="tap.wav" at={tap} volume={0.87} />
+    ))}
+  </>
+);
+const press = (time: number, gesture: Gesture) =>
+  progress(time, gesture.tap - 0.06, 0.23);
+const models = [
+  ["GPT Terra", "openai"],
+  ["Claude Sonnet", "anthropic"],
+  ["Gemini Neon", "gemini"],
+];
+const levels = [["Low"], ["Medium"], ["High"]];
+const Choices = ({
+  thinking,
+  selected,
   k,
-  checked,
-  selectPulse,
 }: {
+  thinking: boolean;
+  selected: number;
   k: number;
-  checked: boolean;
-  selectPulse: number;
 }) => (
   <div
-    className="picker"
+    className="choose"
     style={{
+      right: thinking ? 76 : 335,
+      width: thinking ? 296 : 430,
       opacity: k,
-      translate: "0 " + (1 - k) * 24 + "px",
-      scale: 0.96 + 0.04 * k,
-      transformOrigin: "bottom center",
+      translate: "0 " + (k - 1) * 18 + "px",
     }}
   >
-    <div className="pk-search">
-      <Ic n="search" />
-      <span>Search models and providers</span>
-    </div>
-    <div className="pk-sec">Pinned</div>
-    <div
-      className={"pk-row " + (checked ? "sel" : "")}
-      style={{ scale: 1 - 0.025 * Math.sin(Math.PI * selectPulse) }}
-    >
-      <Ic n="star" cls="pin fill" />
-      <Mark n="openai" />
-      <div className="pk-name">
-        <b>GPT Terra</b>
-        <span>OpenAI · tools</span>
+    {(thinking ? levels : models).map(([name, mark], index) => (
+      <div key={name} className={index === selected ? "opt chosen" : "opt"}>
+        {mark ? <Mark n={mark} /> : <i />}
+        {name}
+        {index === selected && <Ic n="check" />}
       </div>
-      {checked && <Ic n="check" cls="grn" />}
-    </div>
-    <div className="pk-sec">Recent</div>
-    <div className={"pk-row " + (!checked ? "sel" : "")}>
-      <Ic n="star" cls="pin" />
-      <Mark n="anthropic" />
-      <div className="pk-name">
-        <b>Claude Sonnet</b>
-        <span>Anthropic · tools</span>
-      </div>
-      {!checked && <Ic n="check" cls="grn" />}
-    </div>
-    <div className="pk-row">
-      <Ic n="star" cls="pin" />
-      <Mark n="gemini" />
-      <div className="pk-name">
-        <b>Gemini Pro</b>
-        <span>Google · tools</span>
-      </div>
-    </div>
-    <div className="pk-sec">Featured</div>
-    <div className="pk-row">
-      <Ic n="star" cls="pin" />
-      <Mark n="deepseek" />
-      <div className="pk-name">
-        <b>DeepSeek</b>
-        <span>DeepSeek · tools</span>
-      </div>
-    </div>
-    <div className="pk-foot">
-      <Ic n="plug" />
-      Connect a provider…
-    </div>
+    ))}
   </div>
 );
 
-const codeLines: ReactNode[] = [
-  <>
-    <span className="t">import</span> javax.crypto.Mac
-  </>,
-  <>
-    <span className="t">import</span> javax.crypto.spec.SecretKeySpec
-  </>,
-  <>
-    <span className="t">def</span> key = vars.get(<span className="s">"apiSecret"</span>).getBytes(<span className="s">"UTF-8"</span>)
-  </>,
-  <>
-    <span className="t">def</span> mac = <span className="a">Mac</span>.getInstance(
-    <span className="s">"HmacSHA256"</span>)
-  </>,
-  <>
-    mac.init(<span className="t">new</span>{" "}
-    <span className="a">SecretKeySpec</span>(key, mac.algorithm))
-  </>,
-  <>
-    <span className="t">def</span> body = vars.get(<span className="s">"body"</span>).getBytes(<span className="s">"UTF-8"</span>)
-  </>,
-  <>
-    vars.put(<span className="s">"signature"</span>, mac.doFinal(body).encodeHex().toString())
-  </>,
-];
-const chips = ["Add the secret variable", "Sign only POST calls", "Explain the Mac API"];
-
-const Transcript = ({ t }: { t: number }) => {
-  // t is seconds since the user message was sent.
-  const bubble = progress(t, 0, 0.35);
-  const think = visible(t, 0.1, 0.58, 0.14);
-  const prose = progress(t, 0.58, 0.2);
-  const glow = 0.5 + 0.5 * Math.sin(t * 2.8);
-  const dim = progress(t, 3.18, 0.28);
-  return (
-    <div
-      className="ch-body talk"
-      style={{ opacity: 1 - 0.76 * dim, filter: `blur(${3 * dim}px)` }}
-    >
-      <div
-        className="bubble"
-        style={{ opacity: bubble, translate: "0 " + (1 - bubble) * 20 + "px" }}
-      >
-        {cues.prompt.text}
-      </div>
-      {think > 0 && (
-        <div className="resp" style={{ opacity: think }}>
-          <Img src={staticFile("feather-wand.png")} />
-          <div className="resp-b">
-            <p style={{ color: "#838397" }}>Thinking…</p>
-          </div>
-        </div>
-      )}
-      {prose > 0 && (
-        <div className="resp" style={{ opacity: prose }}>
-          <Img src={staticFile("feather-wand.png")} />
-          <div className="resp-b">
-            <p>
-              Use <code>{"${body}"}</code> as the UTF-8 request body and set <code>apiSecret</code>.
-              In HTTP Header Manager, set <code>X-Signature</code> to <code>{"${signature}"}</code>.
-            </p>
-            <div
-              className="code"
-              style={{
-                boxShadow:
-                  "0 0 " + (18 + glow * 26) + "px rgba(83,95,233," + (0.1 + glow * 0.12) + ")",
-              }}
-            >
-              <div className="code-top">
-                <span>JSR223 PreProcessor · Groovy</span>
-                <span className="copy">
-                  <Ic n="copy" />
-                  Copy
-                </span>
-              </div>
-              <pre>
-                {codeLines.map((l, i) => {
-                  const k = progress(t, 0.74 + i * 0.095, 0.17);
-                  return (
-                    <div
-                      key={i}
-                      style={{ opacity: k, translate: "0 " + (1 - k) * 10 + "px" }}
-                    >
-                      {l}
-                    </div>
-                  );
-                })}
-              </pre>
-            </div>
-            <div className="chips">
-              {chips.map((c, i) => {
-                const k = progress(t, 1.48 + i * 0.07, 0.18);
-                return (
-                  <span
-                    key={c}
-                    style={{ opacity: k, translate: "0 " + (1 - k) * 12 + "px" }}
-                  >
-                    {c}
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-};
-
-// The smart digest of the 360-sample checkout run includes per-label means and maxima.
-const ResultsReply = ({ t }: { t: number }) => (
-  <div className="ch-body talk">
-    <div className="bubble results-question" style={{ opacity: progress(t, 0, 0.16) }}>
-      <FileChip />
-      {cues.followUp.text}
-    </div>
-    <div className="resp" style={{ opacity: progress(t, 0.28, 0.18) }}>
-      <Img src={staticFile("feather-wand.png")} />
-      <div className="resp-b run-summary">
-        <p><b>Add to cart</b> was slowest. It averaged <b>218 ms</b> across 120 samples.</p>
-        <table>
-          <thead>
-            <tr><th>Request</th><th>Average</th><th>Max</th><th>Errors</th></tr>
-          </thead>
-          <tbody>
-            <tr style={{ opacity: progress(t, 0.5, 0.15) }}>
-              <td>Add to cart</td><td>218 ms</td><td>232 ms</td><td>0</td>
-            </tr>
-            <tr style={{ opacity: progress(t, 0.62, 0.15) }}>
-              <td>View product</td><td>45 ms</td><td>55 ms</td><td>0</td>
-            </tr>
-            <tr style={{ opacity: progress(t, 0.74, 0.15) }}>
-              <td>Create cart</td><td>26 ms</td><td>46 ms</td><td>0</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-);
-
-// ---- cold open -----------------------------------------------------------
-const ColdOpen = () => {
+const Launch = () => {
   const t = useSeconds();
+  const opened = progress(t, wand.tap, 0.39);
+  const zoom = progress(t, 2.13, 0.4);
+  const modelMenu = visible(t, model.tap, 4.8, 0.15);
+  const effortMenu = visible(t, effort.tap, 6.25, 0.15);
+  const input = {
+    text: typedText(cues.prompt, useCurrentFrame()),
+    terra: t >= select.tap,
+    high: t >= chooseHigh.tap,
+    sendPress: press(t, sendFirst),
+    modelPress: press(t, model),
+    followUp: false,
+  };
   return (
-    <AbsoluteFill className="cl">
-      <div className="stage night">
-        <div className="open">
-          <Img className="open-logo" src={staticFile("feather-wand.png")} />
-          <div className="open-name">Feather <Ink>Wand</Ink></div>
-          <div className="open-tag">Agentic performance tasks for Apache JMeter.</div>
-          <div className="open-pill" style={{ opacity: progress(t, 0.5, 0.32) }}>
-            <Ic n="chat" />
-            Chat mode
-          </div>
-        </div>
-      </div>
-      <Dip t={t} dur={2} start={false} />
-    </AbsoluteFill>
-  );
-};
-
-// ---- chat, reasoning controls and two read-only examples ------------------
-const productGestures: Gesture[] = [
-  { start: 0.13, source: [1860, 1080], target: [643, 222], tap: 0.75, bend: -90, leave: 1.08 },
-  { start: 1.78, source: [1860, 1090], target: [1115, 961], tap: 2.25, bend: 45, leave: 2.5 },
-  { start: 2.5, source: [1115, 961], target: [740, 421], tap: 3, bend: -55, leave: 3.27 },
-  { start: 3.27, source: [740, 421], target: [1381, 961], tap: 3.8, bend: 70, leave: 4.04 },
-  { start: 4.04, source: [1381, 961], target: [1418, 878], tap: 4.5, bend: 32, leave: 4.85 },
-  { start: 6.48, source: [1860, 1090], target: [1556, 961], tap: 6.95, bend: 35, leave: 7.25 },
-  {
-    start: 10.4,
-    source: [1910, 570],
-    target: [665, 870],
-    tap: 11.1,
-    bend: -45,
-    leave: 11.42,
-    dragging: <span className="drag-file"><Ic n="chart" />checkout.jtl</span>,
-  },
-  { start: 12.65, source: [1860, 1090], target: [1556, 961], tap: 13.1, bend: 35, leave: 13.4 },
-];
-const [wand, model, select, effort, chooseHigh, send, drop, ask] = productGestures;
-const sentAt = send.tap + 0.1;
-const askedAt = ask.tap + 0.1;
-
-const ProductStage = () => {
-  const t = useSeconds();
-  const frame = useCurrentFrame();
-  const wandPress = progress(t, wand.tap - 0.06, 0.23);
-  const fwOpen = progress(t, wand.tap, 0.36);
-  const closeup = progress(t, 1.65, 0.42);
-  const treeW = 560 * (1 - closeup);
-  const appW = 1680 - 320 * closeup;
-  const appLeft = 120 + 160 * closeup;
-
-  const modelPress = progress(t, model.tap - 0.06, 0.23);
-  const pickerK = visible(t, model.tap, 3.43, 0.17);
-  const checked = t >= select.tap;
-  const selectPulse = progress(t, select.tap - 0.06, 0.23);
-  const effortK = visible(t, effort.tap, 4.88, 0.16);
-  const high = t >= chooseHigh.tap;
-  const showTranscript = t >= sentAt;
-  const showResults = t >= askedAt;
-  const attached = t >= drop.tap && !showResults;
-  const text = typedText(showTranscript ? cues.followUp : cues.prompt, frame);
-  const sendPress = progress(t, (showTranscript ? ask : send).tap - 0.06, 0.23);
-  const welcomeDim = 1 - 0.68 * progress(t, model.tap, 0.18);
-  const welcomeK = 1 - progress(t, send.tap, 0.1);
-  const slideIn = progress(t, 0.02, 0.28);
-  const focus = visible(t, 4.8, sentAt + 0.16, 0.25) + visible(t, 10.25, askedAt + 0.18, 0.26);
-
-  return (
-    <AbsoluteFill className="cl">
-      <div className="stage light">
-        <Img className="paper" src={staticFile("paper.jpg")} />
-        <Headline lead="Open" accent="Chat." k={visible(t, 0.04, 1.8, 0.16)} />
-        <Headline lead="Pick your" accent="model." k={visible(t, 1.8, 3.45, 0.16)} />
-        <Headline lead="Set your" accent="thinking effort." k={visible(t, 3.45, 4.98, 0.16)} />
-        <Headline lead="Ask in" accent="plain English." k={visible(t, 4.98, sentAt, 0.16)} />
-        <Headline lead="Get" accent="Groovy." k={visible(t, sentAt, 10.3, 0.16)} />
-        <Headline lead="Attach your" accent="JMeter results." k={visible(t, 10.3, askedAt, 0.16)} />
-        <Headline lead="Spot the" accent="slowest request." k={visible(t, askedAt, 17, 0.16)} />
-        <AbsoluteFill style={{
-          scale: 1 + focus * 0.23,
-          transformOrigin: "960px 1020px",
-          maskImage: focus > 0
-            ? "linear-gradient(transparent " + (340 * focus) + "px, black " + (470 * focus) + "px)"
-            : undefined,
-        }}>
-          <div
-            className="app"
-            style={{
-              left: appLeft,
-              width: appW,
-              gridTemplateColumns: treeW + "px 1fr",
-              opacity: slideIn,
-              translate: (1 - slideIn) * 90 + "px 0",
-            }}
-          >
-            <div style={{ overflow: "hidden", opacity: Math.max(0, 1 - closeup * 1.35) }}>
-              <JMeterTree wandActive={t >= wand.tap} wandPress={wandPress} />
-            </div>
+    <LightStage>
+      {zoom < 1 && (
+        <AbsoluteFill
+          style={{
+            opacity: 1 - zoom,
+            scale: 1 + zoom * 0.18,
+            transformOrigin: "60% 85%",
+          }}
+        >
+          <Headline
+            lead="Ask"
+            accent="Feather Wand."
+            k={progress(t, 0, 0.25)}
+          />
+          <div className="app">
+            <JMeterTree
+              wandActive={t > wand.tap - 0.18}
+              wandPress={press(t, wand)}
+            />
             <div className="right-slot">
-              <div style={{ opacity: 1 - fwOpen * 0.6 }}>
-                <JMeterEditor />
-              </div>
-              {fwOpen > 0 && (
+              {opened < 1 && <JMeterEditor />}
+              {opened > 0 && (
                 <div
                   className="chat"
-                  style={{
-                    transform: "translateX(" + (1 - fwOpen) * 100 + "%)",
-                    opacity: Math.min(1, fwOpen * 1.6),
-                  }}
+                  style={{ translate: (1 - opened) * 100 + "% 0" }}
                 >
                   <ChatHeader />
-                  {showResults ? (
-                    <ResultsReply t={t - askedAt} />
-                  ) : showTranscript ? (
-                    <Transcript t={t - sentAt} />
-                  ) : (
-                    <div className="ch-body" style={{ opacity: welcomeK * welcomeDim, filter: "blur(" + 2 * focus + "px)" }}>
-                      <Welcome t={Math.max(0, t - wand.tap) * 1.5} />
-                    </div>
-                  )}
-                  <Composer
-                    text={showResults ? "" : text}
-                    sendPress={sendPress}
-                    modelPress={modelPress}
-                    terra={checked}
-                    high={high}
-                    attached={attached}
-                    followUp={showTranscript}
-                  />
-                  {effortK > 0 && <EffortMenu high={high} k={effortK} />}
-                  {pickerK > 0 && (
-                    <ModelPicker k={pickerK} checked={checked} selectPulse={selectPulse} />
-                  )}
+                  <div className="ch-body">
+                    <Welcome t={(t - wand.tap) * 1.6} />
+                  </div>
+                  <Composer {...input} />
                 </div>
               )}
             </div>
+            <div
+              className="hint"
+              style={{ opacity: visible(t, 0.39, 1.04, 0.14) }}
+            >
+              Feather Wand
+            </div>
           </div>
-          <Pointer gestures={productGestures} />
         </AbsoluteFill>
-      </div>
-      {productGestures.map(({ tap }) => (
-        <Sfx key={tap} file="tap.wav" at={tap} volume={0.87} />
-      ))}
-      <Sfx file="launch.wav" at={wand.tap} volume={0.57} />
+      )}
+      {zoom > 0 && (
+        <AbsoluteFill className="selection" style={{ opacity: zoom }}>
+          <div className="tinybrand">
+            <Img src={staticFile("feather-wand.png")} />
+            Feather Wand
+          </div>
+          <Headline
+            lead="Choose a"
+            accent="model."
+            k={1 - progress(t, 4.61, 0.17)}
+          />
+          <Headline
+            lead="Think it"
+            accent="through."
+            k={progress(t, 4.79, 0.17)}
+          />
+          <div
+            className="zoom-in"
+            style={{
+              translate: "0 " + (1 - zoom) * 370 + "px",
+              scale: 1 + zoom * 0.22,
+            }}
+          >
+            <Composer {...input} />
+            {modelMenu > 0 && (
+              <Choices
+                thinking={false}
+                k={modelMenu}
+                selected={input.terra ? 0 : 1}
+              />
+            )}
+            {effortMenu > 0 && (
+              <Choices thinking k={effortMenu} selected={input.high ? 2 : 1} />
+            )}
+          </div>
+        </AbsoluteFill>
+      )}
+      <Pointer gestures={launchGestures} />
+      <Taps gestures={launchGestures} />
       <TypingSound cue={cues.prompt} />
-      <Sfx file="send.wav" at={sentAt} volume={0.64} />
+      <Sfx file="launch.wav" at={wand.tap} volume={0.57} />
+      <Sfx file="send.wav" at={sendFirst.tap + 0.08} />
+    </LightStage>
+  );
+};
+const Bubble = ({
+  children,
+  file,
+}: {
+  children: ReactNode;
+  file?: ResultsFile;
+}) => (
+  <div className="question">
+    {file && <FileChip file={file} />}
+    {children}
+  </div>
+);
+const Reply = ({
+  children,
+  prior = false,
+}: {
+  children: ReactNode;
+  prior?: boolean;
+}) => (
+  <div className={prior ? "prior" : "chatline"}>
+    <Img src={staticFile("feather-wand.png")} />
+    <div>{children}</div>
+  </div>
+);
+
+// Older turns scroll behind the header as the next message enters.
+const Reveal = ({ children, k }: { children: ReactNode; k: number }) => (
+  <div style={{ opacity: k, translate: "0 " + (1 - k) * 30 + "px" }}>
+    {children}
+  </div>
+);
+const attachmentDrop = (
+  file: ResultsFile,
+  start: number,
+  tap: number,
+): Gesture => ({
+  start,
+  source: [1920, 590],
+  target: [516, 798],
+  tap,
+  bend: -70,
+  leave: tap + 0.27,
+  dragging: (
+    <span className="drag-file">
+      <Ic n="chart" />
+      {file}
+    </span>
+  ),
+});
+const resultsActions: Gesture[] = [
+  attachmentDrop("checkout.jtl", 2.38, 182 / cues.fps),
+  {
+    start: 4.12,
+    source: [1910, 1090],
+    target: [1592, 941],
+    tap: 4.67,
+    bend: -25,
+    leave: 4.98,
+  },
+];
+const [drop, sendResults] = resultsActions;
+const requests: [string, number][] = [
+  ["Add to cart", 232],
+  ["View product", 55],
+  ["Create cart", 46],
+];
+const Bars = ({ t }: { t: number }) => (
+  <div className="bars">
+    {requests.map(([name, ms], i) => (
+      <div className={i === 0 ? "bar first" : "bar"} key={name}>
+        <span className="title">{name}</span>
+        <div className="rail">
+          <div
+            style={{
+              width: ((100 * ms) / 250) * progress(t, i * 0.09, 0.48) + "%",
+            }}
+          />
+        </div>
+        <span className="num">{ms} ms</span>
+      </div>
+    ))}
+    <div className="target">
+      <span>200 ms limit</span>
+    </div>
+  </div>
+);
+const Results = () => {
+  const t = useSeconds();
+  const text = typedText(cues.followUp, useCurrentFrame());
+  const sent = sendResults.tap + 0.12;
+  const scroll = progress(t, sent, 0.4);
+  const files = progress(t, drop.tap, 0.2);
+  const attached = t >= drop.tap;
+  return (
+    <LightStage>
+      <Headline
+        lead="What can an average"
+        accent="hide?"
+        k={visible(t, 0, 2.45, 0.2)}
+      />
+      <Headline
+        lead="Drop in the"
+        accent="test results."
+        k={visible(t, 2.45, sent, 0.2)}
+      />
+      <Headline
+        lead="Over the limit?"
+        accent="Add to cart."
+        k={progress(t, sent, 0.3)}
+      />
+      <div className="chat-window results">
+        <ChatHeader />
+        <div className="clip">
+          <div style={{ translate: "0 " + -scroll * 120 + "px" }}>
+            <div className="first-turn">
+              <Bubble>{cues.prompt.text}</Bubble>
+            </div>
+            <Reveal k={progress(t, 0.26, 0.32)}>
+              <Reply>
+                An average can hide slow requests. Attach your{" "}
+                <b>JTL results</b>.
+              </Reply>
+            </Reveal>
+            <Reveal k={scroll}>
+              <Bubble file="checkout.jtl">{cues.followUp.text}</Bubble>
+            </Reveal>
+            <Reveal k={progress(t, sent + 0.33, 0.3)}>
+              <Reply>
+                <b>Add to cart</b> peaked at <b>232 ms</b>, 32 ms over the
+                limit.
+              </Reply>
+              <Bars t={t - sent - 0.41} />
+              <div
+                className="helper"
+                style={{ opacity: progress(t, sent + 1, 0.28) }}
+              >
+                Add a <b>200 ms Duration Assertion</b> under <b>Add to cart</b>.
+              </div>
+            </Reveal>
+          </div>
+        </div>
+        {scroll < 1 && (
+          <div
+            className="compose-area"
+            style={{ translate: "0 " + scroll * 360 + "px" }}
+          >
+            <div
+              style={{
+                translate: "0 " + (attached ? (1 - files) * 65 : 0) + "px",
+              }}
+            >
+              <Composer
+                attached={attached ? "checkout.jtl" : undefined}
+                text={text}
+                sendPress={press(t, sendResults)}
+              />
+            </div>
+          </div>
+        )}
+      </div>
+      <Pointer gestures={resultsActions} />
+      <Taps gestures={resultsActions} />
       <TypingSound cue={cues.followUp} />
-      <Sfx file="send.wav" at={askedAt} volume={0.64} />
-      <Dip t={t} dur={17} />
-    </AbsoluteFill>
+      <Sfx file="send.wav" at={sent} />
+    </LightStage>
   );
 };
 
-// ---- scene 6: settings ------------------------
+const handlerActions: Gesture[] = [
+  {
+    start: 0.61,
+    source: [1900, 1070],
+    target: [1592, 941],
+    tap: 1.05,
+    bend: -28,
+    leave: 1.36,
+  },
+  {
+    start: 3.45,
+    source: [1900, 1070],
+    target: [1592, 941],
+    tap: 3.95,
+    bend: -28,
+    leave: 4.26,
+  },
+];
+const [sendWhy, sendCode] = handlerActions;
+const Handler = ({ fixed = false }: { fixed?: boolean }) => (
+  <>
+    {"      "}0.024 if self.path == <span className="string">'/carts'</span>{" "}
+    else <strong>{fixed ? "0" : "0.216"}</strong>)
+  </>
+);
+const firstLine = (
+  <>
+    <span className="fn">sleep</span>(0.043 if self.path =={" "}
+    <span className="string">'/products/417'</span> else
+  </>
+);
+const snippet = (
+  <div className="codeblock">
+    {firstLine}
+    <br />
+    <Handler />
+  </div>
+);
+const diagnosis = (
+  <>
+    The mock shop makes <b>Add to cart</b> wait <b>216 ms</b>.<br />
+    Set the delay to <b>0</b> and rerun with the 200 ms assertion.
+  </>
+);
+const Diagnose = () => {
+  const t = useSeconds();
+  const question = typedText(cues.why, useCurrentFrame());
+  const sent = sendWhy.tap + 0.1;
+  const pasted = t >= 3.13;
+  const codeSent = sendCode.tap + 0.12;
+  const scroll = progress(t, codeSent, 0.36);
+  return (
+    <LightStage>
+      <Headline
+        lead="What’s slowing down"
+        accent="checkout?"
+        k={progress(t, 0, 0.25)}
+      />
+      <div className="chat-window diagnose">
+        <ChatHeader />
+        <div className="clip">
+          <div style={{ translate: "0 " + -scroll * 182 + "px" }}>
+            <div className="first-turn">
+              <Reply prior>
+                Add to cart peaked at 232 ms, 32 ms over the limit.
+              </Reply>
+              <Reveal k={progress(t, sent, 0.26)}>
+                <Bubble>{cues.why.text}</Bubble>
+              </Reveal>
+            </div>
+            <Reveal k={progress(t, sent + 0.35, 0.28)}>
+              <Reply>
+                Can you share the <b>Add to cart</b> handler?
+              </Reply>
+            </Reveal>
+            <Reveal k={scroll}>
+              <Bubble>Mock shop · POST /carts/418/items{snippet}</Bubble>
+            </Reveal>
+            <Reveal k={progress(t, codeSent + 0.33, 0.32)}>
+              <Reply>{diagnosis}</Reply>
+            </Reveal>
+          </div>
+        </div>
+        <div className="compose-area">
+          {pasted && t < codeSent && <div className="paste">{snippet}</div>}
+          <Composer
+            text={
+              t < sent
+                ? question
+                : pasted && t < codeSent
+                  ? "Mock shop · POST /carts/418/items"
+                  : ""
+            }
+            sendPress={press(t, t < sent ? sendWhy : sendCode)}
+          />
+        </div>
+      </div>
+      <Pointer gestures={handlerActions} />
+      <Taps gestures={handlerActions} />
+      <TypingSound cue={cues.why} />
+      <Sfx file="send.wav" at={sent} />
+      <Sfx file="toggle.wav" at={3.13} />
+      <Sfx file="send.wav" at={codeSent} />
+    </LightStage>
+  );
+};
+
+const Edit = () => {
+  const t = useSeconds();
+  return (
+    <LightStage>
+      <Headline
+        lead="Remove the"
+        accent="mock delay."
+        k={progress(t, 0, 0.23)}
+      />
+      <div className="diff">
+        <div className="file-name">
+          <Ic n="braces" />
+          mock_shop.py
+        </div>
+        <div className="line normal">
+          <i>6</i>
+          {firstLine}
+        </div>
+        <div className="line removed">
+          <i>−</i>
+          <Handler />
+        </div>
+        <div
+          className="line added"
+          style={{ opacity: progress(t, 0.42, 0.17) }}
+        >
+          <i>+</i>
+          <Handler fixed />
+        </div>
+        <div className="run" style={{ opacity: progress(t, 0.72, 0.2) }}>
+          <Ic n="play" />
+          <b>Rerun checkout</b>
+          <span>8 shoppers · 15 loops · 200 ms Duration Assertion</span>
+        </div>
+      </div>
+      <Sfx file="toggle.wav" at={0.42} />
+    </LightStage>
+  );
+};
+const rerunActions: Gesture[] = [
+  attachmentDrop("rerun.jtl", 0.08, 50 / cues.fps),
+  {
+    start: 1.29,
+    source: [1910, 1090],
+    target: [1592, 941],
+    tap: 1.8,
+    bend: -45,
+    leave: 2.16,
+  },
+];
+const [dropAgain, sendAgain] = rerunActions;
+const Rerun = () => {
+  const t = useSeconds();
+  const text = typedText(cues.rerun, useCurrentFrame());
+  const sent = sendAgain.tap + 0.12;
+  const scroll = progress(t, sent, 0.36);
+  return (
+    <LightStage>
+      <Headline
+        lead="Did we meet the"
+        accent="target?"
+        k={progress(t, 0, 0.22)}
+      />
+      <div className="chat-window rerun-chat">
+        <ChatHeader />
+        <div className="clip">
+          <div style={{ translate: "0 " + -scroll * 28 + "px" }}>
+            <div className="last-answer">
+              <Reply>{diagnosis}</Reply>
+            </div>
+            <Reveal k={scroll}>
+              <Bubble file="rerun.jtl">{cues.rerun.text}</Bubble>
+            </Reveal>
+            <Reveal k={progress(t, sent + 0.31, 0.34)}>
+              <Reply>
+                All <b>360 requests</b> finished under <b>200 ms</b>.<br />
+                Add to cart peaked at <b>10 ms</b>.
+              </Reply>
+            </Reveal>
+          </div>
+        </div>
+        <div className="compose-area">
+          <Composer
+            text={t < sent ? text : ""}
+            attached={t >= dropAgain.tap && t < sent ? "rerun.jtl" : undefined}
+            sendPress={press(t, sendAgain)}
+          />
+        </div>
+      </div>
+      <Pointer gestures={rerunActions} />
+      <Taps gestures={rerunActions} />
+      <TypingSound cue={cues.rerun} />
+      <Sfx file="send.wav" at={sent} />
+    </LightStage>
+  );
+};
+
 const settingsRows: {
   ic: string;
   title: string;
   desc: string;
   control: ReactNode;
 }[] = [
-  { ic: "screen", title: "Enhanced UI", desc: "Refresh JMeter's workspace, editors and menus", control: <span className="tog on"><i /></span> },
-  { ic: "stream", title: "Stream responses", desc: "Show tokens as they arrive", control: <span className="tog on"><i /></span> },
-  { ic: "bot", title: "Default agent mode", desc: "How agent edits are applied in new chats", control: <span className="choice">Review <Ic n="chev" /></span> },
-  { ic: "restore", title: "Restore last chat on open", desc: "Bring back your previous chat on launch", control: <span className="tog"><i /></span> },
-  { ic: "bell", title: "Response chime", desc: "Play a subtle chime when a reply finishes", control: null },
-  { ic: "bulb", title: "Suggest next message", desc: "Offer a likely next message after a reply", control: <span className="tog on"><i /></span> },
-  { ic: "motion", title: "Reduce motion", desc: "Replace glow and rotating borders with static cues", control: <span className="tog"><i /></span> },
-  { ic: "send", title: "Message delivery", desc: "What happens when you send mid-response", control: <span className="choice">Queue messages <Ic n="chev" /></span> },
-  { ic: "chat", title: "Quick replies", desc: "Choose up to seven shortcuts", control: <span className="ghost sm"><Ic n="edit" />Customize…</span> },
+  {
+    ic: "screen",
+    title: "Enhanced UI",
+    desc: "Refresh JMeter's workspace, editors and menus",
+    control: (
+      <span className="tog on">
+        <i />
+      </span>
+    ),
+  },
+  {
+    ic: "stream",
+    title: "Stream responses",
+    desc: "Show tokens as they arrive",
+    control: (
+      <span className="tog on">
+        <i />
+      </span>
+    ),
+  },
+  {
+    ic: "bot",
+    title: "Default agent mode",
+    desc: "How agent edits are applied in new chats",
+    control: (
+      <span className="choice">
+        Review <Ic n="chev" />
+      </span>
+    ),
+  },
+  {
+    ic: "restore",
+    title: "Restore last chat on open",
+    desc: "Bring back your previous chat on launch",
+    control: (
+      <span className="tog">
+        <i />
+      </span>
+    ),
+  },
+  {
+    ic: "bell",
+    title: "Response chime",
+    desc: "Play a subtle chime when a reply finishes",
+    control: null,
+  },
+  {
+    ic: "bulb",
+    title: "Suggest next message",
+    desc: "Offer a likely next message after a reply",
+    control: (
+      <span className="tog on">
+        <i />
+      </span>
+    ),
+  },
+  {
+    ic: "motion",
+    title: "Reduce motion",
+    desc: "Replace glow and rotating borders with static cues",
+    control: (
+      <span className="tog">
+        <i />
+      </span>
+    ),
+  },
+  {
+    ic: "send",
+    title: "Message delivery",
+    desc: "What happens when you send mid-response",
+    control: (
+      <span className="choice">
+        Queue messages <Ic n="chev" />
+      </span>
+    ),
+  },
+  {
+    ic: "chat",
+    title: "Quick replies",
+    desc: "Choose up to seven shortcuts",
+    control: (
+      <span className="ghost sm">
+        <Ic n="edit" />
+        Customize…
+      </span>
+    ),
+  },
 ];
 
 const settingsGestures: Gesture[] = [
-  { start: 0.24, source: [1920, 1020], target: [1317, 806], tap: 0.75, bend: -50, leave: 1.07 },
+  {
+    start: 0.24,
+    source: [1920, 1020],
+    target: [1317, 806],
+    tap: 0.75,
+    bend: -50,
+    leave: 1.07,
+  },
 ];
 
 const SettingsScene = () => {
@@ -997,7 +1382,8 @@ const SettingsScene = () => {
                     style={
                       isChime && chimePulse > 0
                         ? {
-                            background: "rgba(72,93,214," + (0.09 * chimePulse) + ")",
+                            background:
+                              "rgba(72,93,214," + 0.09 * chimePulse + ")",
                             borderRadius: 12,
                           }
                         : undefined
@@ -1018,7 +1404,9 @@ const SettingsScene = () => {
                             chimeK > 0.5 ? "var(--accent)" : "#d7dae6",
                           boxShadow:
                             chimePulse > 0
-                              ? "0 0 0 " + (6 * chimePulse) + "px rgba(72,93,214,0.22)"
+                              ? "0 0 0 " +
+                                6 * chimePulse +
+                                "px rgba(72,93,214,0.22)"
                               : undefined,
                         }}
                       >
@@ -1076,111 +1464,6 @@ const SettingsScene = () => {
   );
 };
 
-// ---- scene 7: connectors ------------------------------
-const connectorsGestures: Gesture[] = [
-  { start: 2.03, source: [1900, 998], target: [1406, 827], tap: 2.45, bend: 40, leave: 2.76 },
-];
-const ConnectorsScene = () => {
-  const t = useSeconds();
-  const inK = progress(t, 0, 0.42);
-  const frame = useCurrentFrame();
-  const testAt = connectorsGestures[0].tap;
-  const testPress = progress(t, testAt - 0.06, 0.23);
-  const startedAt = testAt + 0.35;
-  const started = progress(t, startedAt, 0.22);
-  return (
-    <AbsoluteFill className="cl">
-      <div className="stage light">
-        <Img className="paper" src={staticFile("paper.jpg")} />
-        <Headline lead="Plug in" accent="your stack." k={progress(t, 0.12, 0.38)} />
-        <div
-          className="dlg connectors"
-          style={{ opacity: inK, scale: 0.94 + 0.06 * inK }}
-        >
-          <div className="dlg-head">
-            <div>
-              <b>Connectors</b>
-              <span>External systems the agent can use in Agent mode</span>
-            </div>
-            <Ic n="x" cls="mut" />
-          </div>
-          <div className="cn-body">
-            <div className="cn-list">
-              <div className="cn-row sel">
-                <Mark n="grafana" />
-                <div>
-                  <b>Grafana</b>
-                  <span>Metrics, logs and dashboards</span>
-                </div>
-              </div>
-              <div className="cn-row">
-                <Mark n="github" />
-                <div>
-                  <b>GitHub</b>
-                  <span>Issues, pull requests and code</span>
-                </div>
-              </div>
-              <div className="cn-row">
-                <Mark n="slack" />
-                <div>
-                  <b>Slack</b>
-                  <span>Messages and channels</span>
-                </div>
-              </div>
-              <div className="cn-row">
-                <Mark n="jira" />
-                <div>
-                  <b>Jira</b>
-                  <span>Issues and load-test defects</span>
-                </div>
-              </div>
-              <div className="cn-row add">
-                <Ic n="plug" />
-                <div>
-                  <b>Add custom server</b>
-                  <span>Custom MCP server</span>
-                </div>
-              </div>
-            </div>
-            <div className="cn-detail">
-              <div className="cn-title">
-                <Mark n="grafana" />
-                <b>Grafana</b>
-              </div>
-              <label>Command or URL</label>
-              <div className="field mono">uvx mcp-grafana</div>
-              <label>Grafana URL</label>
-              <div className="field mono">{typedText(cues.url, frame)}</div>
-              <label>Service account token</label>
-              <div className="field mono">{typedText(cues.token, frame)}</div>
-              <div className="cn-foot">
-                <div className="cn-test" style={{ opacity: started }}>
-                  <Ic n="circlecheck" cls="grn" />
-                  Server started
-                </div>
-                <span className="push" />
-                <span
-                  className="cta"
-                  style={{ scale: 1 - 0.1 * Math.sin(Math.PI * testPress) }}
-                >
-                  {t >= testAt && t < startedAt ? "Testing…" : "Test connection"}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <Pointer gestures={connectorsGestures} />
-      </div>
-      <TypingSound cue={cues.url} />
-      <TypingSound cue={cues.token} />
-      <Sfx file="tap.wav" at={testAt} volume={0.87} />
-      <Sfx file="success.wav" at={startedAt} volume={0.58} />
-      <Dip t={t} dur={4} />
-    </AbsoluteFill>
-  );
-};
-
-// ---- scene 8: provider wall ---------------------------
 const providers: [string, string][] = [
   ["openai", "OpenAI"],
   ["anthropic", "Claude"],
@@ -1203,7 +1486,11 @@ const ProvidersScene = () => {
     <AbsoluteFill className="cl">
       <div className="stage light provider">
         <Img className="paper" src={staticFile("paper.jpg")} />
-        <Headline lead="Choose your" accent="provider." k={progress(t, 0.12, 0.38)} />
+        <Headline
+          lead="Start free or choose a"
+          accent="provider."
+          k={progress(t, 0.12, 0.38)}
+        />
         <div className="offer" style={{ opacity: offer }}>
           <Img src={staticFile("feather-wand.png")} />
           <b>Feather Wand Free</b>
@@ -1211,7 +1498,10 @@ const ProvidersScene = () => {
         </div>
         <div className="prov-grid">
           {providers.map(([mark, name], i) => (
-            <figure key={mark} style={{ opacity: progress(t, i < 7 ? 0.4 : 0.58, 0.25) }}>
+            <figure
+              key={mark}
+              style={{ opacity: progress(t, i < 7 ? 0.4 : 0.58, 0.25) }}
+            >
               <div className="tile">
                 <Mark n={mark} />
               </div>
@@ -1225,41 +1515,69 @@ const ProvidersScene = () => {
   );
 };
 
-// ---- root (35.25s = 2115 frames at 60 fps) --------------------------------
-const ChatLaunchFilm = () => {
-  return (
-    <AbsoluteFill className="cl">
-      <Track name="Scenes">
-        <Sequence name="Cold open" durationInFrames={120}>
-          <ColdOpen />
-        </Sequence>
-        <Sequence name="Chat, thinking effort, Groovy and results" from={120} durationInFrames={1020}>
-          <ProductStage />
-        </Sequence>
-        <Sequence name="Settings" from={1140} durationInFrames={210}>
-          <SettingsScene />
-        </Sequence>
-        <Sequence name="Connectors" from={1350} durationInFrames={240}>
-          <ConnectorsScene />
-        </Sequence>
-        <Sequence name="Providers" from={1590} durationInFrames={210}>
-          <ProvidersScene />
-        </Sequence>
-        <Sequence name="Feather landing" from={1800} durationInFrames={315}>
-          <FeatherOutro brand="Feather Wand" website="JMeter.AI" />
-        </Sequence>
-      </Track>
-      {/* Music ends cleanly at 30s (frame 1800) so FeatherOutro's Landing.wav plays without clash */}
-      <Audio
-        name="Touch · Chat"
-        src={staticFile("TouchChat.wav")}
-        durationInFrames={1800}
-        volume={0.46}
+const ChatLaunchFilm = () => (
+  <AbsoluteFill className="cl">
+    <Track name="Scenes">
+      <Sequence name="Would you ship?" durationInFrames={180}>
+        <Grid run="initial" />
+      </Sequence>
+      <Sequence
+        name="Open Chat and choose GPT Terra"
+        from={180}
+        durationInFrames={420}
+      >
+        <Launch />
+      </Sequence>
+      <Sequence name="Analyze checkout.jtl" from={600} durationInFrames={510}>
+        <Results />
+      </Sequence>
+      <Sequence name="Not yet" from={1110} durationInFrames={150}>
+        <Grid run="limit" />
+      </Sequence>
+      <Sequence name="Ask about the handler" from={1260} durationInFrames={450}>
+        <Diagnose />
+      </Sequence>
+      <Sequence
+        name="Developer removes the delay"
+        from={1710}
+        durationInFrames={120}
+      >
+        <Edit />
+      </Sequence>
+      <Sequence name="And now?" from={1830} durationInFrames={300}>
+        <Rerun />
+      </Sequence>
+      <Sequence name="All 360 passed" from={2130} durationInFrames={150}>
+        <Grid run="rerun" />
+      </Sequence>
+      <Sequence name="Settings" from={2280} durationInFrames={210}>
+        <SettingsScene />
+      </Sequence>
+      <Sequence name="Providers" from={2490} durationInFrames={210}>
+        <ProvidersScene />
+      </Sequence>
+      <PluginSearch
+        name="Downloads and Plugins Manager"
+        downloads="23,000"
+        from={2700}
+        durationInFrames={240}
       />
-    </AbsoluteFill>
-  );
-};
-
+      <FeatherOutro
+        name="Feather landing"
+        brand="Feather Wand"
+        website="JMeter.AI"
+        from={2940}
+        durationInFrames={315}
+      />
+    </Track>
+    <Audio
+      name="Touch · Chat"
+      src={staticFile("TouchChat.wav")}
+      durationInFrames={2700}
+      volume={0.46}
+    />
+  </AbsoluteFill>
+);
 export const ChatLaunch = Interactive.create({
   Component: ChatLaunchFilm,
   layout: "absolute-fill",

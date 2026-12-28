@@ -7,50 +7,8 @@
   background: #f1f1fc;
   color: #4641b7;
 }
-.cl .effort-menu {
-  position: absolute;
-  bottom: 114px;
-  right: 113px;
-  width: 316px;
-  border: 2px solid #e6e6f2;
-  border-radius: 20px;
-  padding: 12px;
-  background: white;
-  box-shadow: 0 20px 60px #211d4526;
-  font-size: 26px;
-  font-weight: 500;
-}
-.cl .effort-menu b {
-  display: block;
-  font-size: 22px;
-  padding: 12px 16px;
-  color: var(--sub);
-}
-.cl .effort-menu > div {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  height: 64px;
-  padding: 0 16px;
-  border-radius: 12px;
-}
-.cl .effort-menu i {
-  width: 22px;
-  height: 22px;
-  border: 2px solid #bcc2d4;
-  border-radius: 50%;
-}
-.cl .effort-menu .selected {
-  color: var(--accent);
-  background: #f0efff;
-}
-.cl .effort-menu .selected i {
-  border: 6px solid var(--accent);
-}
-.cl .effort-menu .ic {
-  margin-left: auto;
-}
-.cl .drag-file, .cl .file-chip {
+.cl .drag-file,
+.cl .file-chip {
   display: inline-flex;
   align-items: center;
   gap: 14px;
@@ -69,37 +27,6 @@
 .cl .composer .file-chip {
   margin-bottom: 16px;
 }
-.cl .results-question {
-  display: grid;
-  gap: 10px;
-}
-.cl .run-summary {
-  width: 100%;
-}
-.cl .run-summary table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 27px;
-  font-variant-numeric: tabular-nums;
-}
-.cl .run-summary :is(td, th) {
-  padding: 13px 24px;
-  text-align: right;
-  border-bottom: 2px solid var(--edge);
-}
-.cl .run-summary th {
-  color: var(--sub);
-  font-size: 24px;
-}
-.cl .run-summary :is(td, th):first-child {
-  text-align: left;
-}
-.cl .run-summary tbody tr:first-child {
-  background: #f0efff;
-  color: #4339ab;
-  font-weight: 600;
-}
-
 /* Keep the controls on one line while the JMeter tree is still visible. */
 .cl .chat {
   container-type: inline-size;
@@ -121,4 +48,595 @@
   .cl .uc {
     padding-block: 12px;
   }
+}
+
+.cl .stage.black {
+  background:
+    radial-gradient(100% 135% at 8% 152%, #1e52a0 0%, transparent 64%),
+    radial-gradient(68% 90% at 93% 124%, #473277, transparent 80%), #0b1020;
+  color: white;
+}
+.cl .lead {
+  position: absolute;
+  inset: 0 0 0 144px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+}
+.cl .lead h1 {
+  font: 700 130px/0.99 Bricolage;
+  letter-spacing: -6.4px;
+  margin: 32px 0 48px;
+}
+.cl .lead p {
+  margin: 0;
+  font-size: 39px;
+  line-height: 1.37;
+  color: #d1d7e8;
+  letter-spacing: -1.25px;
+}
+.cl .lead .cap {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-weight: 500;
+  font-size: 30px;
+  color: #c6cee5;
+  letter-spacing: -0.7px;
+}
+.cl .lead .cap svg {
+  color: #abb6ff;
+  font-size: 40px;
+}
+.cl .mint {
+  color: #68efc2;
+}
+.cl .peach {
+  color: #ffac80;
+}
+.cl .matrix {
+  position: absolute;
+  right: 135px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 730px;
+}
+.cl .dots {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  row-gap: 18px;
+  justify-items: center;
+}
+.cl .dots i {
+  height: 19px;
+  width: 19px;
+  background: #68efc2;
+  box-shadow: 0 0 12px #48cfac22;
+  border-radius: 50%;
+}
+.cl .dots i.miss {
+  background: #ffac80;
+  box-shadow: 0 0 17px #f878532e;
+}
+.cl .legend {
+  margin: 36px 8px 0;
+  color: #cdd7ec;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 400 26px Geist;
+  letter-spacing: -0.5px;
+}
+.cl .legend span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cl .legend i {
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.cl .chatline img {
+  width: 85px;
+  height: 85px;
+  margin-top: -9px;
+}
+.cl .chatline b {
+  font-weight: 600;
+  color: #3834aa;
+}
+.cl .choose {
+  position: absolute;
+  top: 186px;
+  width: 430px;
+  padding: 13px;
+  background: white;
+  border: 2px solid #e6e6f3;
+  border-radius: 24px;
+  box-shadow: 0 28px 58px -10px #17194926;
+  font-size: 29px;
+  letter-spacing: -0.8px;
+}
+.cl .choose .opt {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  height: 73px;
+  padding: 0 18px;
+  border-radius: 13px;
+}
+.cl .choose .opt.chosen {
+  background: #eeedff;
+  color: #4138b2;
+  font-weight: 600;
+}
+.cl .opt .mark {
+  font-size: 37px;
+}
+.cl .opt .ic {
+  margin-left: auto;
+}
+.cl .opt i {
+  width: 23px;
+  height: 23px;
+  border: 2px solid #bcc1cf;
+  border-radius: 50%;
+}
+.cl .opt.chosen i {
+  border: 7px solid #5443c3;
+}
+.cl .tinybrand {
+  position: absolute;
+  top: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 12px;
+  font: 600 36px Geist;
+  letter-spacing: -1.2px;
+}
+.cl .tinybrand img {
+  width: 68px;
+}
+.cl .bars {
+  margin: 15px 85px 30px 135px;
+  position: relative;
+}
+.cl .bar {
+  display: grid;
+  grid-template-columns: 254px 1fr 165px;
+  align-items: center;
+  gap: 32px;
+  height: 76px;
+  font-size: 35px;
+  letter-spacing: -0.9px;
+}
+.cl .rail {
+  height: 31px;
+  border-radius: 7px;
+  background: #f1f1f8;
+}
+.cl .rail div {
+  height: 100%;
+  border-radius: 7px;
+  background: #9da6d6;
+}
+.cl .bar.first .rail div {
+  background: linear-gradient(90deg, #436bed, #913acb);
+}
+.cl .bar.first {
+  font-weight: 600;
+  color: #4635aa;
+}
+.cl .bar .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.cl .bar .title {
+  font-size: 33px;
+}
+.cl .target {
+  position: absolute;
+  left: calc(286px + (100% - 483px) * 0.8);
+  height: 100%;
+  border-left: 3px dashed #e67435;
+  top: 0;
+}
+.cl .target span {
+  color: #ae4e25;
+  position: absolute;
+  top: -43px;
+  left: -125px;
+  width: 250px;
+  text-align: center;
+  font: 500 27px Geist;
+  letter-spacing: -0.5px;
+}
+.cl .helper {
+  margin: 0 50px 44px 136px;
+  border-top: 2px solid #eeeef6;
+  padding-top: 28px;
+  color: #383e61;
+  font-size: 32px;
+}
+.cl .dots i.miss {
+  border-radius: 4px;
+  transform: rotate(45deg);
+  scale: 0.91;
+}
+.cl .jm-wand {
+  flex: none;
+  width: 54px;
+  height: 54px;
+}
+.cl .hint {
+  position: absolute;
+  left: 300px;
+  top: 64px;
+  background: #202439;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 24px;
+  font-weight: 500;
+  box-shadow: 0 5px 20px #19203524;
+}
+.cl .thread {
+  padding: 60px 64px;
+  font-size: 30px;
+  color: #252b40;
+}
+.cl .thread h2 {
+  margin: 0 0 36px;
+  font: 600 56px Bricolage;
+  letter-spacing: -2px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.cl .thread h2 .ic {
+  font-size: 50px;
+  color: #5952d5;
+}
+.cl .thread h3 {
+  margin: 48px 0 16px;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+.cl .thread .prop {
+  display: flex;
+  align-items: center;
+  padding: 14px 0;
+  gap: 34px;
+}
+.cl .thread .prop span {
+  width: 395px;
+  color: #515771;
+}
+.cl .thread .prop b {
+  flex: 1;
+  font-weight: 500;
+  background: #fafbfe;
+  border: 2px solid #e5e7f0;
+  padding: 12px 20px;
+  border-radius: 12px;
+}
+.cl .thread .last {
+  margin-top: 48px;
+  border-top: 2px solid #eaebf4;
+  padding: 36px 0;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  font-size: 27px;
+}
+.cl .last strong {
+  color: #127453;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cl .stage .ch-head {
+  color: #303448;
+  padding: 0 32px;
+  background: #fafafd;
+}
+.cl .stage .ch-id,
+.cl .ch-actions {
+  gap: 30px;
+}
+.cl .stage .ch-head .ic {
+  font-size: 34px;
+  stroke-width: 2;
+}
+.cl .stage .ch-head .vertical {
+  transform: rotate(90deg);
+  font-size: 26px;
+}
+.cl .stage .ch-mark {
+  width: 64px;
+  height: 64px;
+}
+.cl .ch-head .rec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #dadde9;
+  background: #fff;
+  gap: 11px;
+  border-radius: 999px;
+  font: 500 30px/1 Geist;
+  letter-spacing: -0.6px;
+  padding: 10px 25px;
+  box-shadow: 0 2px 4px #19203508;
+}
+.cl .rec img {
+  width: 32px;
+  height: 32px;
+}
+.cl .diff {
+  position: absolute;
+  background: #161c2f;
+  color: #edf2ff;
+  left: 185px;
+  right: 185px;
+  top: 311px;
+  border-radius: 36px;
+  box-shadow: 0 42px 90px -25px #20215259;
+  overflow: hidden;
+}
+.cl .diff .file-name {
+  font: 500 32px IBMPlexMono;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  padding: 34px 62px;
+  border-bottom: 2px solid #30364b;
+}
+.cl .diff .ic {
+  color: #94abff;
+  font-size: 39px;
+}
+.cl .diff .line {
+  font: 400 42px/2.1 IBMPlexMono;
+  white-space: pre;
+}
+.cl .diff .normal {
+  margin-top: 42px;
+}
+.cl .diff .fn {
+  color: #c8b1ff;
+}
+.cl .diff .string {
+  color: #abdbff;
+}
+.cl .diff .line i {
+  display: inline-block;
+  text-align: center;
+  width: 127px;
+  color: #95a2bf;
+  font-style: normal;
+}
+.cl .diff .line strong {
+  border-radius: 9px;
+  padding: 0 4px;
+  font-weight: 500;
+}
+.cl .diff .removed {
+  background: #ff865d1c;
+}
+.cl .diff .added {
+  background: #37edb217;
+}
+.cl .diff .removed i,
+.cl .diff .removed strong {
+  color: #ffa483;
+}
+.cl .diff .added i,
+.cl .diff .added strong {
+  color: #72f7c5;
+}
+.cl .diff .removed strong {
+  background: #ee80582b;
+}
+.cl .diff .added strong {
+  background: #1ef7ab35;
+}
+.cl .diff .run {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 52px 60px 0;
+  border-top: 2px solid #30364b;
+  padding: 35px 0 41px;
+  font-size: 34px;
+  letter-spacing: -0.6px;
+}
+.cl .diff .run span {
+  margin-left: auto;
+  color: #bec9e2;
+}
+.cl .diff .run b {
+  font-weight: 550;
+}
+.cl .diff .run .ic {
+  color: #70ebbf;
+}
+.cl .lead h1 span {
+  display: inline-block;
+}
+.cl .lead p b {
+  color: white;
+  font-weight: 600;
+}
+.cl .jm-tree {
+  height: 100%;
+}
+.cl .jm-wand img {
+  width: 48px;
+}
+.cl .ch-actions .mark {
+  font-size: 38px;
+}
+.cl .selection .headline {
+  top: 164px;
+}
+.cl .zoom-in {
+  position: absolute;
+  width: 1310px;
+  top: 343px;
+  left: 305px;
+  transform-origin: 50% 0;
+}
+.cl .zoom-in .composer {
+  margin: 0;
+  padding: 33px 38px 28px;
+  border-radius: 30px;
+  box-shadow: 0 36px 84px -28px #111a4d35;
+}
+.cl .zoom-in .c-controls {
+  margin-top: 47px;
+}
+.cl .zoom-in .c-input {
+  font-size: 38px;
+  letter-spacing: -1px;
+}
+.cl .zoom-in .caret {
+  height: 44px;
+}
+.cl .composer:not(.typing) .send {
+  background: #a8abbd;
+}
+.cl .chat-window {
+  position: absolute;
+  top: 192px;
+  left: 230px;
+  width: 1460px;
+  height: 850px;
+  background: white;
+  border-radius: 36px;
+  overflow: hidden;
+  border: 2px solid #e9e8f3;
+  box-shadow:
+    0 48px 90px -42px #12143e50,
+    0 4px 14px #2321430a;
+}
+.cl .clip {
+  height: 754px;
+  overflow: hidden;
+}
+.cl .first-turn {
+  height: 120px;
+  display: flow-root;
+}
+.cl .diagnose .first-turn {
+  height: 182px;
+}
+.cl .last-answer {
+  height: 190px;
+  padding-top: 52px;
+}
+.cl .compose-area {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+}
+.cl .chat-window .composer {
+  margin: 0 42px 40px;
+  padding: 26px;
+}
+.cl .chat-window .c-input {
+  font-size: 36px;
+  min-height: 52px;
+  letter-spacing: -1px;
+}
+.cl .chat-window .caret {
+  height: 40px;
+}
+.cl .chat-window .c-controls {
+  gap: 24px;
+}
+.cl .chat-window .file-chip {
+  font: 500 27px Geist;
+}
+.cl .chat-window .question {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: max-content;
+  margin: 26px 49px 36px auto;
+  background: #f0f1ff;
+  border-radius: 32px 32px 6px 32px;
+  padding: 20px 32px;
+  font: 500 38px/1.4 Geist;
+  letter-spacing: -1px;
+}
+.cl .chat-window .chatline {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 0 52px 42px 39px;
+  font-size: 41px;
+  line-height: 1.34;
+  letter-spacing: -1.3px;
+}
+.cl .chat-window .prior {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 29px;
+  color: #626781;
+  padding: 20px 55px 0;
+}
+.cl .chat-window .prior img {
+  width: 54px;
+  height: 54px;
+}
+.cl .diagnose .question {
+  display: block;
+  margin-block: 20px 26px;
+}
+.cl .codeblock {
+  font: 500 31px/1.47 IBMPlexMono;
+  letter-spacing: -0.6px;
+  white-space: pre;
+  color: #414165;
+  margin-top: 12px;
+}
+.cl .codeblock .fn {
+  color: #423cba;
+}
+.cl .codeblock strong {
+  background: #ffd9c2;
+  border-radius: 7px;
+  color: #8d380b;
+  padding: 1px 4px;
+}
+.cl .paste {
+  margin: 0 42px 10px;
+  background: #f0f1ff;
+  padding: 8px 32px 20px;
+  border-radius: 20px;
+}
+.cl .provider .headline {
+  font-size: 92px;
+}
+
+.cl .results .first-turn + div .chatline,
+.cl .diagnose .first-turn + div .chatline {
+  padding-top: 20px;
+  padding-bottom: 0;
+  font-size: 36px;
+}
+.cl .rerun-chat .chatline {
+  font-size: 42px;
+}
+.cl .rerun-chat .last-answer .chatline {
+  font-size: 36px;
 }

@@ -273,10 +273,10 @@ function typing(name, text, firstFrame, lastFrame, seed) {
 const cues = {
   fps,
   scrollFrames,
-  prompt: typing("prompt", "Sign a JMeter request with HMAC-SHA256.", 301, 389, 801),
-  followUp: typing("results", "Which request was slowest?", 685, 757, 804),
-  url: typing("url", "https://myinstance.grafana.net", 23, 83, 802),
-  token: typing("token", "•".repeat(12), 92, 119, 803),
+  prompt: typing("prompt", "96 ms average. Did every request stay under 200 ms?", 98, 201, 801),
+  followUp: typing("results", "Which request went over 200 ms?", 188, 258, 804),
+  why: typing("why", "What’s slowing it down?", 4, 51, 805),
+  rerun: typing("rerun", "And now?", 59, 88, 806),
 };
 writeFileSync(new URL("./src/chatCues.json", import.meta.url), JSON.stringify(cues, null, 2) + "\n");
 
