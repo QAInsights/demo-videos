@@ -9,6 +9,8 @@ A collection of independent product videos. Each folder in `projects/` owns its 
 3. Add the Remotion source, local assets and lockfile to the product folder. Keep a single Git repository at the workspace root.
 4. Run each product's commands inside its own directory. Group multiple videos for one product as separately named compositions.
 
+For reusable typing, controls, transitions and feedback, choose clips from the [shared sound library v1](shared/audio/v1/README.md). Copy the selected WAVs into the product's public assets.
+
 ## Preview the example
 
 Use Node.js 24 and npm. From the workspace root run
