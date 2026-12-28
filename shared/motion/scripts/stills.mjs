@@ -1,5 +1,5 @@
 // Renders ready assets in all three formats. node scripts/stills.mjs [ids...] [--frame=N]
-import { mkdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
@@ -18,25 +18,29 @@ mkdirSync("previews", { recursive: true });
 const serveUrl = await bundle({
   entryPoint: fileURLToPath(new URL("../src/index.tsx", import.meta.url)),
 });
-for (const { id, duration_frames } of entries) {
-  const frame = frameArg ? Number(frameArg) : duration_frames - 1;
-  for (const layout of ["Wide", "Square", "Tall"]) {
-    const composition = await selectComposition({
-      serveUrl,
-      id: `${id}-${layout}`,
-    });
-    const output = `out/stills/${id}-${layout}-${frame}.png`;
-    await renderStill({ serveUrl, composition, frame, output });
-    if (layout === "Wide" && !frameArg)
-      await renderStill({
+try {
+  for (const { id, duration_frames } of entries) {
+    const frame = frameArg ? Number(frameArg) : duration_frames - 1;
+    for (const layout of ["Wide", "Square", "Tall"]) {
+      const composition = await selectComposition({
         serveUrl,
-        composition,
-        frame,
-        output: `previews/${id}.jpg`,
-        imageFormat: "jpeg",
-        jpegQuality: 85,
-        scale: 0.5,
+        id: `${id}-${layout}`,
       });
-    console.log(output);
+      const output = `out/stills/${id}-${layout}-${frame}.png`;
+      await renderStill({ serveUrl, composition, frame, output });
+      if (layout === "Wide" && !frameArg)
+        await renderStill({
+          serveUrl,
+          composition,
+          frame,
+          output: `previews/${id}.jpg`,
+          imageFormat: "jpeg",
+          jpegQuality: 85,
+          scale: 0.5,
+        });
+      console.log(output);
+    }
   }
+} finally {
+  rmSync(serveUrl, { recursive: true, force: true });
 }
