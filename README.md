@@ -4,6 +4,8 @@ A collection of independent product videos. Each folder in `projects/` owns its 
 
 Track the [reusable video kit](TODO.md) and check [asset sources and licenses](LICENSES.md).
 
+For the [shared motion gallery](shared/motion/README.md), run `npm ci` and `npm run dev` in `shared/motion` with Node 24. Open **Gallery-Wide** for the ten examples or **Teaser-Tall** for a captioned portrait cut. [Audio v2](shared/audio/v2/README.md) includes the generator for effects and full-length music.
+
 ## Start a project
 
 1. Create `projects/<product-name>/` and copy [BRIEF.md](BRIEF.md) into it. A brief is enough for the first storyboard. Git tracks the folder once it contains a file.

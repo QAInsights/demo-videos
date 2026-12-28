@@ -2,6 +2,10 @@
 
 ## Sounds and music
 
+The [v2 catalog](shared/audio/v2/README.md) maps the 59 WAVs to the original [synthesis and arrangement](shared/audio/v2/compose.py) and CC0 keyboard recordings. The new gallery and teasers use the v2 preview cues, the synthesized 30-second bed and the selected v1 files in [assets.mjs](shared/motion/scripts/assets.mjs). The [reference checksums](shared/audio/v2/SHA256SUMS) cover the WAV masters.
+
+The older Touch scoring tools reference [VCSL](https://github.com/sgossner/VCSL/blob/master/LICENSE) and [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE). Both sample libraries use CC0. Verification of each legacy master and its separate distribution terms is still open.
+
 | Assets | Origin and terms |
 | --- | --- |
 | [Shared audio v1](shared/audio/v1/README.md) | The catalog links each of the eight keyboard takes to its CC0 recording and creator. A1–A4 are independently recorded physical keyboards. The key samples for K1–K10, P1, R1 and D1 come from Unicae Games’ CC0 pack. The catalog identifies synthesis and processing for controls 01–04, S1–S5, F1–F6, P1–P3, R1–R3 and D1–D3. [Checksums](shared/audio/v1/SHA256SUMS) |
@@ -14,6 +18,12 @@
 
 All bundled font families use the SIL Open Font License 1.1. Include the corresponding copyright and license text when distributing font files.
 
+The shared kit bundles Latin WOFF2 files from Fontsource 5.3.1 with [individual OFL notices](shared/motion/public/fonts). Headlines use weight 700 and code uses 400.
+
+- **Default A** — [Funnel Display](https://fontsource.org/fonts/funnel-display) and [Martian Mono](https://fontsource.org/fonts/martian-mono)
+- **B** — [Zalando Sans Expanded](https://fontsource.org/fonts/zalando-sans-expanded) and [Fragment Mono](https://fontsource.org/fonts/fragment-mono)
+- **C** — [Schibsted Grotesk](https://fontsource.org/fonts/schibsted-grotesk) and [Azeret Mono](https://fontsource.org/fonts/azeret-mono)
+
 | Family | Files in [fonts](projects/feather-wand/public/fonts) | License |
 | --- | --- | --- |
 | [Inter](https://github.com/rsms/inter) | Inter.ttf | [Inter](projects/feather-wand/public/fonts/inter-OFL.txt) |
@@ -22,5 +32,7 @@ All bundled font families use the SIL Open Font License 1.1. Include the corresp
 | [IBM Plex Mono](https://github.com/IBM/plex) | IBMPlexMono.ttf and Plex.ttf | [IBM Plex](projects/feather-wand/public/fonts/ibmplexmono-OFL.txt) |
 
 ## Artwork
+
+The Feather Wand example uses the project's [feather](projects/feather-wand/public/feather-wand.png) and a 25 × 25 sample of its alpha mask for particle positions. Replace both for another brand.
 
 The existing icon credits cover [Phosphor](projects/feather-wand/public/icons/LICENSE.txt), [Lucide and Feather](projects/feather-wand/public/demo/Lucide-LICENSE.txt) and [provider and connector marks](projects/feather-wand/public/demo/marks/NOTICE.md). The older ChatLaunch and FullDemo provider lists include the Apple on-device mark from Lobe Icons. Exclude Apple artwork, system sounds and SF fonts from new kit assets. Use product-owned marks or licensed alternatives.
