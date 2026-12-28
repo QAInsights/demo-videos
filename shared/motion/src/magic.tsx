@@ -1,41 +1,8 @@
 import type { ReactNode } from "react";
 import { AbsoluteFill, Img, random } from "remotion";
 import { phase, pop, useLocal } from "./design";
-import type { Change } from "./moves";
 import type { Point } from "./terminal";
 
-export function EnterWave({ before, after, start }: Change) {
-  const { d, f } = useLocal(start);
-  const t = phase(f, 0, d.slow) * 140 - 20;
-  return (
-    <AbsoluteFill>
-      {before}
-      <AbsoluteFill
-        style={{
-          background: d.night,
-          clipPath: "polygon(0 0," + t + "% 0," + (t - 12) + "% 100%,0 100%)",
-        }}
-      >
-        {after}
-      </AbsoluteFill>
-      <div
-        style={{
-          position: "absolute",
-          left: t - 7 + "%",
-          width: "3%",
-          height: "100%",
-          transform:
-            "skewX(" +
-            (Math.atan((0.12 * d.width) / d.height) * 180) / Math.PI +
-            "deg)",
-          background: d.accent,
-          boxShadow: "0 0 90px " + d.violet,
-          filter: "blur(22px)",
-        }}
-      />
-    </AbsoluteFill>
-  );
-}
 export function Shimmer({
   children,
   start = 0,

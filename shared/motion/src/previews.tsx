@@ -8,6 +8,14 @@ import {
   TypedCommandSchema,
   typedCommandTimeline,
 } from "./components/product/TypedCommand";
+import { LightWave, LightWaveSchema } from "./components/effects/LightWave";
+import { EndCard, EndCardSchema } from "./components/text/EndCard";
+import { LiftOut, LiftOutSchema } from "./components/transitions/LiftOut";
+import { RiseIn, RiseInSchema } from "./components/transitions/RiseIn";
+import {
+  ScaleBlurIn,
+  ScaleBlurInSchema,
+} from "./components/transitions/ScaleBlurIn";
 import { HeroTitle, HeroTitleSchema } from "./components/text/HeroTitle";
 import { tokens } from "./tokens";
 
@@ -16,6 +24,15 @@ const layouts = {
   Square: { width: 1080, height: 1080 },
   Tall: { width: 1080, height: 1920 },
 };
+
+function framesOf(id: string) {
+  const entry = catalog.find((item) => item.id === id);
+  if (!entry?.duration_frames)
+    throw new Error(`${id} needs duration_frames in catalog.json`);
+  return entry.duration_frames;
+}
+
+const settled = <HeroTitle start={-tokens.duration.slow * 2} />;
 
 const previews: Record<
   string,
@@ -26,11 +43,7 @@ const previews: Record<
   }
 > = {
   Stage: {
-    component: (props) => (
-      <Stage {...props}>
-        <HeroTitle start={-tokens.duration.slow * 2} />
-      </Stage>
-    ),
+    component: (props) => <Stage {...props}>{settled}</Stage>,
     schema: StageSchema,
   },
   HeroTitle: {
@@ -51,15 +64,71 @@ const previews: Record<
     minFrames: (props) =>
       typedCommandTimeline(props).enterAt + tokens.duration.slow,
   },
+  EndCard: {
+    component: (props) => (
+      <Stage>
+        <EndCard {...props} />
+      </Stage>
+    ),
+    schema: EndCardSchema,
+    minFrames: (props) => {
+      const { start, copyAt } = EndCardSchema.parse(props);
+      return start + copyAt + framesOf("ui_copy_01");
+    },
+  },
+  RiseIn: {
+    component: (props) => (
+      <Stage>
+        <RiseIn {...props}>{settled}</RiseIn>
+      </Stage>
+    ),
+    schema: RiseInSchema,
+  },
+  LiftOut: {
+    component: (props) => (
+      <Stage>
+        <LiftOut {...props}>{settled}</LiftOut>
+      </Stage>
+    ),
+    schema: LiftOutSchema,
+  },
+  ScaleBlurIn: {
+    component: (props) => (
+      <Stage>
+        <ScaleBlurIn {...props}>{settled}</ScaleBlurIn>
+      </Stage>
+    ),
+    schema: ScaleBlurInSchema,
+  },
+  LightWave: {
+    component: (props) => (
+      <LightWave
+        {...props}
+        before={<Stage tone="light">{settled}</Stage>}
+        after={
+          <Stage>
+            <EndCard start={-tokens.duration.slow * 2} sound={false} />
+          </Stage>
+        }
+      />
+    ),
+    schema: LightWaveSchema,
+  },
+};
+
+const timing = z.object({
+  start: z.number().default(0),
+  duration: z.number().optional(),
+});
+const end = (props: Record<string, unknown>, frames: number) => {
+  const { start, duration = frames } = timing.parse(props);
+  return start + duration;
 };
 
 export function Previews() {
   return Object.entries(previews).flatMap(
     ([id, { component, schema, minFrames }]) => {
-      const entry = catalog.find((item) => item.id === id);
-      if (!entry?.duration_frames)
-        throw new Error(`${id} needs duration_frames in catalog.json`);
-      const frames = entry.duration_frames;
+      const frames = framesOf(id);
       return Object.entries(layouts).map(([layout, size]) => (
         <Composition
           key={id + layout}
@@ -70,7 +139,11 @@ export function Previews() {
           component={component}
           schema={schema}
           calculateMetadata={({ props }) => ({
-            durationInFrames: Math.max(frames, minFrames?.(props) ?? 0),
+            durationInFrames: Math.max(
+              frames,
+              end(props, frames),
+              minFrames?.(props) ?? 0,
+            ),
           })}
           defaultProps={schema.parse({})}
         />

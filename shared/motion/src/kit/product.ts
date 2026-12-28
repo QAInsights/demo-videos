@@ -6,6 +6,7 @@ export const product = z
     name: z.string(),
     tagline: z.string(),
     url: z.string(),
+    logo: z.string(),
     commands: z.object({ install: z.string() }),
     numbers: z.record(
       z.string(),

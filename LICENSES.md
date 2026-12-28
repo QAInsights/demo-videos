@@ -20,7 +20,7 @@
 | `key_enter_01` | [K10](shared/audio/v1/K10-enter.wav), a designed variation |
 | `typing_burst_01` | [N2](shared/audio/v1/N2-Cherry-KC-1000.wav), Human Typing 006 |
 
-**Original synthesis for this repository.** No external samples. No CC0 grant has been made, so these stay placeholders until the owner decides.
+**Original synthesis for this repository.** No external samples. The repository owns these and has approved them for kit videos. No CC0 grant has been made, so do not redistribute them as free sounds.
 
 | Id | Source |
 | --- | --- |

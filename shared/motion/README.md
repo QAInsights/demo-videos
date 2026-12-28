@@ -36,6 +36,8 @@ Choose **Gallery-Wide**, **Gallery-Square** or **Gallery-Tall** for the 30-secon
 
 **Teaser-Wide**, **Teaser-Square** and **Teaser-Tall** show the captioned 15-second story. **HeroLoop** is a silent six-second loop. Source typography and timing are in [design](src/design.tsx) and [tokens](src/tokens/index.ts). Canvas defaults to `cabinet` after setup. Select `funnel`, `expanded` or `schibsted` for the earlier pairings.
 
+**KitDemo** joins catalog assets in one 8.6-second example: HeroTitle, TypedCommand, LightWave and EndCard with sounds. Start from [its source](src/example/KitDemo.tsx) for a new video.
+
 **EndCardStudy** previews the Feather Wand landing in Syne Bold and Manrope Medium. The gallery and teaser fade the music before their end cards. The isolated feather sound follows the descent and lands at frame 79 of the 225-frame study.
 
 ## Use with another product
