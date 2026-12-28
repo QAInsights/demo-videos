@@ -15,7 +15,7 @@ Search it with `node scripts/find.mjs <words>`. A placeholder does not meet the 
 | [GradientSweep](shared/motion/src/brand.tsx) | Light passes across a phrase. |  | placeholder |
 | [BigNumber](shared/motion/src/brand.tsx) | Counts up to one large measured value with a unit. |  | placeholder |
 | [LogoReveal](shared/motion/src/brand.tsx) | A cursor bar draws the logo from left to right. |  | placeholder |
-| [EndCard](shared/motion/src/components/text/EndCard.tsx) | Closing card with logo, name, URL and a copyable command. | 150 | ready |
+| [EndCard](shared/motion/src/components/text/EndCard.tsx) | Closing card with logo, name, URL and a copyable command. | 180 | ready |
 | [TerminalWindow](shared/motion/src/terminal.tsx) | Floating terminal window with a slight 3D tilt. |  | placeholder |
 | [OutputStream](shared/motion/src/terminal.tsx) | Output lines cascade in and a spinner becomes a checkmark. |  | placeholder |
 | [FocusLine](shared/motion/src/terminal.tsx) | Enlarges one line and blurs the rest. |  | placeholder |

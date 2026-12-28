@@ -262,7 +262,7 @@
         "about": "Copy sound volume from 0 to 1."
       }
     },
-    "duration_frames": 150,
+    "duration_frames": 180,
     "pairs_with": [
       "Stage",
       "LightWave",
