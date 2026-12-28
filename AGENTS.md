@@ -27,6 +27,10 @@ Work in `shared/motion` with Node 24. Run `npm ci` and `python3 scripts/fonts.py
 ```
 
 - Every visual asset runs with no props. Its file exports `Name` and `NameSchema`.
+- `RiseIn`, `LiftOut` and `ScaleBlurIn` wrap children. Scene changes, `LightWave` and `BeforeAfter` take two full scenes: `<WhipPan before={<Stage>...</Stage>} after={<Stage>...</Stage>} />`.
+- Content inside `TerminalWindow`, `BrowserWindow` or a card sizes itself to it. Do not set sizes by hand.
+- Points such as `Cursor.to` and `CircleWipe.origin` are fractions of the frame, so one value works in every format.
+- Play music with `<Music id="music_drop_01" />` from `src/kit/Music`. It loops, fades out and dips under a voice.
 - Play a sound with `<Sfx id="key_enter_01" at={40} />` from `src/kit/Sfx`. It plays files in `public/sfx`.
 - `typedCommandTimeline(props)` returns the frame of each key and of Enter, so you can cue what comes next.
 
@@ -47,6 +51,6 @@ Work in `shared/motion` with Node 24. Run `npm ci` and `python3 scripts/fonts.py
 - Use `random(seed)` from Remotion, never `Math.random()`.
 - Everything works in 16:9, 1:1 and 9:16, inside the 8% safe area.
 - Exits run at `exitRatio` (0.7) of the entry duration.
-- Sounds come from `@remotion/sfx` or CC0 sources. If you cannot get one legitimately, register it as a placeholder and tell the user.
+- Sounds come from `@remotion/sfx`, CC0 sources or original synthesis owned by this repository. If you cannot get one legitimately, register it as a placeholder and tell the user.
 - No Apple sounds, artwork or fonts.
 - Master final mixes with `python3 scripts/master.py in.mp4 out.mp4` to about -14 LUFS with a true peak under -1 dBTP.

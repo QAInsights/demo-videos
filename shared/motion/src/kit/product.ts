@@ -6,7 +6,16 @@ export const product = z
     name: z.string(),
     tagline: z.string(),
     url: z.string(),
-    commands: z.object({ install: z.string() }),
+    logo: z.string(),
+    commands: z.object({ install: z.string(), report: z.string() }),
+    swap: z.object({ prefix: z.string(), words: z.array(z.string()) }),
+    steps: z.array(z.string()),
+    features: z.array(z.object({ title: z.string(), text: z.string() })),
+    output: z.array(z.string()),
+    chapter: z.object({ label: z.string(), title: z.string() }),
+    caption: z.array(
+      z.object({ text: z.string(), startMs: z.number(), endMs: z.number() }),
+    ),
     numbers: z.record(
       z.string(),
       z.object({ value: z.number(), unit: z.string(), label: z.string() }),

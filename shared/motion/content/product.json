@@ -1,7 +1,9 @@
 {
   "name": "Feather Wand",
   "tagline": "Agentic performance tasks for Apache JMeter.",
-  "url": "jmeter.ai",
+  "url": "JMeter.AI",
+  "download": "Also download from JMeter Plugins Manager",
+  "logo": "generated/logo.png",
   "vscode": {
     "intro": "Introducing",
     "title": "Feather Wand for VS Code",
@@ -31,16 +33,34 @@
     "downloadLabel": "Feather Wand plugin downloads",
     "downloadSource": "GitHub Releases",
     "downloads": 23000,
-    "website": "JMeter.AI",
-    "install": "Install from the VS Code Marketplace",
-    "also": "Also download from JMeter Plugins Manager"
+    "install": "Install from the VS Code Marketplace"
   },
   "commands": {
-    "install": "curl -fsSL https://jmeter.ai/install.sh | sh"
+    "install": "curl -fsSL https://jmeter.ai/install.sh | sh",
+    "report": "node report.mjs"
   },
+  "swap": { "prefix": "Testing is", "words": ["slow.", "manual.", "done."] },
+  "steps": ["Plan", "Test", "Report"],
+  "features": [
+    { "title": "Build", "text": "" },
+    { "title": "Debug", "text": "" },
+    { "title": "Fix", "text": "" }
+  ],
+  "output": ["360 requests", "Max 232 ms", "120 over 200 ms"],
+  "chapter": { "label": "Debug", "title": "Find the delay." },
+  "caption": [
+    { "text": "All", "startMs": 0, "endMs": 500 },
+    { "text": " 360", "startMs": 500, "endMs": 1000 },
+    { "text": " requests", "startMs": 1000, "endMs": 1600 },
+    { "text": " succeeded.", "startMs": 1600, "endMs": 2500 }
+  ],
   "numbers": {
     "requests": { "value": 360, "unit": "", "label": "Requests measured" },
-    "slowRequests": { "value": 120, "unit": "", "label": "Requests over 200 ms" },
+    "slowRequests": {
+      "value": 120,
+      "unit": "",
+      "label": "Requests over 200 ms"
+    },
     "peak": { "value": 232, "unit": "ms", "label": "Add to cart peak" }
   }
 }

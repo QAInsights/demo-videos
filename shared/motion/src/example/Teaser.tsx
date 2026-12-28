@@ -7,8 +7,9 @@ import {
   staticFile,
 } from "remotion";
 import { loadFont } from "@remotion/fonts";
+import product from "../../content/product.json";
 import { drift } from "./drift";
-import { Music } from "../Music";
+import { Music } from "../kit/Music";
 import {
   Canvas,
   defaultPair,
@@ -19,14 +20,18 @@ import {
   type Pair,
 } from "../design";
 import { tokens } from "../tokens";
-import { BigNumber } from "../brand";
+import { BigNumber } from "../components/text/BigNumber";
 import { HeroTitle } from "../components/text/HeroTitle";
 import { TypedCommand } from "../components/product/TypedCommand";
 import { Sfx } from "../kit/Sfx";
-import { Cue, FocusLine, TerminalWindow } from "../terminal";
-import { Aurora, Shimmer } from "../magic";
-import { Caption } from "../explain";
-import { LiftOut, RiseIn, ScaleBlurIn } from "../moves";
+import { AuroraBackdrop } from "../components/effects/AuroraBackdrop";
+import { ShimmerReveal } from "../components/effects/ShimmerReveal";
+import { Caption } from "../components/explain/Caption";
+import { FocusLine } from "../components/product/FocusLine";
+import { TerminalWindow } from "../components/product/TerminalWindow";
+import { LiftOut } from "../components/transitions/LiftOut";
+import { RiseIn } from "../components/transitions/RiseIn";
+import { ScaleBlurIn } from "../components/transitions/ScaleBlurIn";
 import events from "./session.json";
 import samples from "../../../../projects/feather-wand/src/motion-studies/timings.json";
 import script from "./captions.json";
@@ -44,15 +49,14 @@ function RecordedReport() {
   const { f, d } = useLocal();
   const start = 98;
   const lines = events.map(({ line, time }) =>
-    f - start >= time * d.fps ? line : <span>&nbsp;</span>,
+    f - start >= time * d.fps ? line : "",
   );
   return (
     <ScaleBlurIn>
       <TerminalWindow title="Checkout report" tilt={2}>
         <TypedCommand
-          command="node report.mjs"
+          command={product.commands.report}
           start={8}
-          size={d.codeSize}
           enter={false}
           sound={false}
         />
@@ -110,9 +114,14 @@ function Result() {
         <div style={{ fontSize: 58 }}>Add to cart</div>
       </RiseIn>
       <div style={{ display: "flex", justifyContent: "center" }}>
-        <Shimmer>
-          <BigNumber value={peak} unit=" ms" />
-        </Shimmer>
+        <ShimmerReveal card={false}>
+          <BigNumber
+            value={peak}
+            unit="ms"
+            label=""
+            size={d.titleSize * 1.65}
+          />
+        </ShimmerReveal>
       </div>
       <div style={{ color: "#c8c7d9", fontSize: 44 }}>Peak response time</div>
       <div
@@ -226,7 +235,7 @@ function Landing({
             letterSpacing: typeStudy ? ".035em" : undefined,
           }}
         >
-          Feather Wand
+          {product.name}
         </div>
         <div
           style={{
@@ -245,7 +254,7 @@ function Landing({
           AI
         </div>
         <div style={{ fontSize: 46, color: "#cfceda", textWrap: "balance" }}>
-          Also download from JMeter Plugins Manager
+          {product.download}
         </div>
       </RiseIn>
     </div>
@@ -270,13 +279,11 @@ export function EndCardStudy({ driftMix }: { driftMix?: DriftProps }) {
 export function HeroLoop() {
   return (
     <Canvas>
-      <Aurora period={360} />
+      <AuroraBackdrop period={360} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
         <Img src={feather} style={{ width: 280 }} />
-        <HeroTitle text="Feather Wand" start={-90} size={156} />
-        <div style={{ marginTop: 36 }}>
-          Agentic performance tasks for Apache JMeter.
-        </div>
+        <HeroTitle text={product.name} start={-90} size={156} />
+        <div style={{ marginTop: 36 }}>{product.tagline}</div>
       </AbsoluteFill>
     </Canvas>
   );
@@ -295,9 +302,9 @@ export function Teaser({
         <Music />
       </Sequence>
       <Sfx id="key_enter_01" at={278} volume={0.25} />
-      <Cue file="ui_response_01" at={480} />
+      <Sfx id="ui_response_01" at={480} />
       <Sequence name="Question" durationInFrames={180}>
-        <Aurora />
+        <AuroraBackdrop />
         <Safe>
           <LiftOut start={163}>
             <Question headline={headline} />
@@ -321,7 +328,7 @@ export function Teaser({
           </LiftOut>
         </Safe>
       </Sequence>
-      <Sequence name="Get Feather Wand" from={675}>
+      <Sequence name="Install" from={675}>
         <Safe>
           <Landing />
         </Safe>

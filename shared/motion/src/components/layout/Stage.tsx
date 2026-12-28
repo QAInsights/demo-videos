@@ -30,6 +30,7 @@ export function Stage({ children, ...props }: StageProps) {
           alignItems: "center",
           justifyContent: "center",
           overflow: "hidden",
+          isolation: "isolate",
         }}
       >
         {ready && children}

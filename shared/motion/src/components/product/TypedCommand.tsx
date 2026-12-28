@@ -1,5 +1,6 @@
 import { random, useCurrentFrame } from "remotion";
 import { z } from "zod";
+import { fitCode } from "../../kit/fit";
 import { useLayout, useTone } from "../../kit/layout";
 import { product } from "../../kit/product";
 import { Sfx } from "../../kit/Sfx";
@@ -38,22 +39,10 @@ export function typedCommandTimeline(props: TypedCommandProps = {}) {
   return { strikes, enterAt: at + tokens.duration.fast };
 }
 
-function fitSize(
-  text: string,
-  shape: "wide" | "square" | "tall",
-  width: number,
-) {
-  const { type } = tokens;
-  const longest = Math.max(...text.split(" ").map((word) => word.length)) + 2;
-  const columns = Math.max(longest, text.length / type.codeLines[shape]);
-  const fitted = Math.floor(width / (columns * type.codeAdvance));
-  return Math.max(type.codeSizeMin, Math.min(type.codeSize[shape], fitted));
-}
-
 export function TypedCommand(props: TypedCommandProps) {
   const p = TypedCommandSchema.parse(props);
   const frame = useCurrentFrame();
-  const { shape, safe } = useLayout();
+  const { shape, room, boxCodeSize } = useLayout();
   const { accent } = useTone();
   const fonts = useFonts();
   const { strikes, enterAt } = typedCommandTimeline(p);
@@ -76,13 +65,21 @@ export function TypedCommand(props: TypedCommandProps) {
             gap: `${tokens.type.codeAdvance}em`,
             fontFamily: fonts.code,
             fontSize:
-              p.size ?? fitSize(`${p.prompt} ${p.command}`, shape, safe.width),
+              p.size ??
+              boxCodeSize ??
+              fitCode(`${p.prompt} ${p.command}`, shape, room),
             lineHeight: tokens.type.codeLeading,
             textAlign: "left",
           }}
         >
           {p.prompt && <span style={{ color: accent }}>{p.prompt}</span>}
-          <div style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+          <div
+            style={{
+              whiteSpace: "pre-wrap",
+              overflowWrap: "anywhere",
+              textWrap: "balance",
+            }}
+          >
             {text(typed)}
             <span style={{ position: "relative" }}>
               <span

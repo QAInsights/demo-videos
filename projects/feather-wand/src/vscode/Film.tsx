@@ -10,7 +10,11 @@ import { loadFont } from "@remotion/fonts";
 import { Audio } from "@remotion/media";
 import { FeatherLanding } from "../Feather";
 import { progress, visible, useSeconds } from "../motion";
-import { vscode } from "../../../../shared/motion/content/product.json";
+import {
+  download,
+  url,
+  vscode,
+} from "../../../../shared/motion/content/product.json";
 import { phase, settle } from "../motion-lab/motion";
 import {
   feather,
@@ -114,7 +118,7 @@ function Landing() {
     <FeatherLanding
       t={t}
       brand={vscode.title}
-      website={vscode.website}
+      website={url}
       tilt={visible(t, 0, 2.25)}
       reveal={progress(t, 2.25, 0.54)}
       site={progress(t, 2.32, 0.58)}
@@ -124,7 +128,7 @@ function Landing() {
           {vscode.install}
         </Label>
         <Label x={960} y={910} size={39} color="#454659" center>
-          {vscode.also}
+          {download}
         </Label>
       </Lift>
     </FeatherLanding>
