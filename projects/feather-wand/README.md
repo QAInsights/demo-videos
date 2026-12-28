@@ -58,7 +58,7 @@ Open **ChatLaunch** in Studio. The user asks about one checkout test in read-onl
 
 The original mock-shop run had 360 successful responses. The maximum for Add to cart was 232 ms. The smart JTL summary supplies per-request maxima, and the grid uses individual sample times in file order. A separate run with a 200 ms Duration Assertion under Add to cart failed all 120 samples of that request. After removing the mock delay, its maximum was 10 ms and all 360 samples finished below 200 ms.
 
-The 45.5-second Touch arrangement carries the beat through the release decision. PluginSearch and FeatherOutro carry their own audio. Pointer coordinates in `src/ChatLaunch.tsx` use the 1920 × 1080 stage.
+Touch runs for all 54.75 seconds. The melody continues across the provider and Plugins Manager cards and resolves on the landing chime. PluginSearch mixes its own audio at 61% in ChatLaunch and at full volume in EnhancedUI. Pointer coordinates in `src/ChatLaunch.tsx` use the 1920 × 1080 stage.
 
 ```sh
 npx remotion render ChatLaunch out/Chat-Launch.mp4 --crf=14 --audio-bitrate=256k

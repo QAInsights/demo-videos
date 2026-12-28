@@ -1806,6 +1806,7 @@ const ChatLaunchFilm = () => (
       <PluginSearch
         name="Downloads and Plugins Manager"
         downloads="23,000"
+        searchVolume={0.61}
         from={2730}
         durationInFrames={240}
       />
@@ -1820,7 +1821,6 @@ const ChatLaunchFilm = () => (
     <Audio
       name="Touch · Chat"
       src={staticFile("TouchChat.wav")}
-      durationInFrames={2730}
       volume={0.58}
     />
   </AbsoluteFill>

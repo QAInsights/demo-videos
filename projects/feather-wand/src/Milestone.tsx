@@ -42,7 +42,8 @@ const rise = (elapsed: number) => {
 const Milestone = ({
   downloads,
   search,
-}: MilestoneProps & { search: boolean }) => {
+  searchVolume = 1,
+}: MilestoneProps & { search: boolean; searchVolume?: number }) => {
   const t = useSeconds();
   const exit = search ? progress(t, 3.72, 0.28) : 0;
   const text = "feather wand";
@@ -109,6 +110,7 @@ const Milestone = ({
           <Audio
             name="Touch · Plugin search"
             src={staticFile("PluginSearch.wav")}
+            volume={searchVolume}
           />
         </>
       )}
@@ -116,8 +118,8 @@ const Milestone = ({
   );
 };
 
-const searchCard = ({ downloads }: MilestoneProps) => (
-  <Milestone search downloads={downloads} />
+const searchCard = (props: MilestoneProps & { searchVolume?: number }) => (
+  <Milestone search {...props} />
 );
 const installCard = ({ downloads }: MilestoneProps) => (
   <Milestone search={false} downloads={downloads} />
@@ -133,7 +135,18 @@ const schema = {
 export const PluginSearch = Interactive.create({
   Component: searchCard,
   layout: "absolute-fill",
-  schema,
+  schema: {
+    ...schema,
+    searchVolume: {
+      type: "number",
+      default: 1,
+      min: 0,
+      max: 1,
+      step: 0.01,
+      hiddenFromList: false,
+      description: "Plugin search audio level",
+    },
+  },
 });
 export const DemoInstall = Interactive.create({
   Component: installCard,
