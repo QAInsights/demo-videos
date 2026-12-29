@@ -12,99 +12,137 @@ type FlightProps = {
   position: (time: number) => Point;
 };
 
-// Adapted from Feather Wand's motion-lab/Camera PointerTrail. Trace the tail of
-// the paper plane so the ribbon banks with the wings and the nose stays on target.
+// Follow the on-screen path through each camera move. Ease into a resting
+// angle at each target so the plane leaves the control label visible.
 function heading(t: number) {
   return track(t, [
-    [0, 18],
-    [0.5, -18],
-    [0.91, 36],
-    [1.76, 35],
-    [2.39, -7],
-    [3.26, 39],
-    [9.98, 218],
-    [10.51, 230],
-    [10.79, 184],
-    [11.25, 132],
-    [12.16, 94],
-    [12.81, 43],
-    [14.3, 29],
-    [14.77, 25],
-    [15.48, -20],
-    [16.2, -47],
-    [16.87, 43],
-    [17.22, 43],
-    [17.66, 166],
-    [18.36, 143],
-    [19.27, 47],
-    [19.57, 59],
-    [19.97, 155],
-    [20.56, 198],
-    [21.08, 129],
-    [23.6, 130],
-    [24.36, 100],
-    [25.32, 54],
-    [26.24, 8],
-    [27.77, 16],
-    [28.66, 38],
-    [30.24, 38],
-    [30.53, -26],
-    [31.13, 37],
-    [33.6, 16],
-    [35.7, 79],
-    [36.48, 27],
-    [37.37, 25],
-    [38.82, 1],
-    [39.79, -5],
-    [40.65, 31],
-    [41.5, 105],
-    [43.22, 213],
-    [43.58, 315],
-    [45.48, 315],
-    [45.95, 409],
-    [46.54, 394],
-    [48.1, 394],
-    [48.62, 531],
-    [49.04, 585],
-    [49.88, 585],
-    [50.21, 652],
-    [50.56, 685],
-    [52.25, 685],
-    [53.59, 676],
-    [54.08, 676],
-    [54.63, 825],
-    [55.16, 862],
-    [56.03, 862],
-    [56.85, 940],
-    [57.52, 935],
-    [58.23, 935],
-    [58.56, 1020],
-    [59.38, 962],
+    [0, 55],
+    [0.27, 52],
+    [0.63, -40],
+    [0.77, -38],
+    [1, 36],
+    [1.58, 47],
+    [2.06, -41],
+    [2.29, -35],
+    [2.62, 35],
+    [3.26, 27],
+    [9.98, 185],
+    [10.57, 222],
+    [10.99, 268],
+    [11.27, 132],
+    [12.08, 132],
+    [12.32, 149],
+    [12.78, 48],
+    [13, 37],
+    [14.25, 37],
+    [14.62, 215],
+    [14.84, 219],
+    [15.13, 245],
+    [15.62, 315],
+    [16.2, 318],
+    [16.65, 290],
+    [16.98, 403],
+    [17.28, 403],
+    [17.75, 522],
+    [18.31, 522],
+    [18.76, 341],
+    [19.08, 318],
+    [19.43, 408],
+    [19.62, 421],
+    [20.02, 500],
+    [20.66, 577],
+    [20.79, 577],
+    [21.21, 450],
+    [21.85, 411],
+    [23.77, 411],
+    [24.24, 450],
+    [25.45, 450],
+    [25.94, 596],
+    [26.13, 596],
+    [26.52, 457],
+    [26.97, 379],
+    [27.74, 379],
+    [28.21, 433],
+    [28.59, 515],
+    [28.92, 398],
+    [30.24, 398],
+    [30.53, 334],
+    [31.13, 397],
+    [33.6, 376],
+    [35.48, 412],
+    [36.19, 412],
+    [36.48, 387],
+    [37.31, 387],
+    [37.72, 207],
+    [37.99, 207],
+    [38.52, 360],
+    [39.79, 355],
+    [40.65, 391],
+    [41.13, 561],
+    [43.22, 577],
+    [43.58, 675],
+    [45.48, 675],
+    [45.78, 790],
+    [46.26, 728],
+    [46.54, 754],
+    [48.1, 754],
+    [48.52, 883],
+    [48.83, 890],
+    [49.04, 945],
+    [49.88, 945],
+    [50.21, 1012],
+    [50.56, 1045],
+    [52.25, 1069],
+    [53.59, 1036],
+    [54.08, 1036],
+    [54.42, 1176],
+    [54.78, 1210],
+    [55.52, 1210],
+    [55.97, 1323],
+    [56.36, 1284],
+    [57.52, 1295],
+    [58.06, 1295],
+    [58.39, 1125],
+    [58.64, 1125],
+    [59.1, 1308],
   ])[0];
 }
+
 function Trail({
   t,
   position,
-  direction = heading,
-}: Pick<FlightProps, "t" | "position" | "direction">) {
+  angle,
+  size,
+}: Pick<FlightProps, "t" | "position"> & { angle: number; size: number }) {
   const id = useId();
-  const count = 40;
-  const points = Array.from({ length: count + 1 }, (_, i) => {
-    const stamp = t - 0.29 * (1 - i / count);
-    const p = position(stamp);
-    const angle = (direction(stamp) * Math.PI) / 180;
-    return { x: p.x + 24 * Math.cos(angle), y: p.y + 24 * Math.sin(angle) };
-  });
+  const nose = position(t);
+  const radians = (angle * Math.PI) / 180;
+  const dx = Math.cos(radians);
+  const dy = Math.sin(radians);
+  // The notch of the 36-unit plane is at x=26. Start just inside it,
+  // skip the path hidden under the wings and stop at a reversal.
+  const tip = { x: nose.x + 25 * size * dx, y: nose.y + 25 * size * dy };
+  const points = [tip];
+  let span = 0;
+  for (let i = 1; i <= 36; i++) {
+    const p = position(t - i / 200);
+    const behind = (p.x - tip.x) * dx + (p.y - tip.y) * dy;
+    if (behind < 0 && !span) continue;
+    if (behind < span) break;
+    points.push(p);
+    span = behind;
+    if (span >= 210) break;
+  }
+  if (span < 4) return null;
+  points.reverse();
+  const count = points.length - 1;
   const start = points[0];
-  const tip = points[count];
-  const span = Math.hypot(tip.x - start.x, tip.y - start.y);
-  if (span < 3) return null;
   const side = (sign: number) =>
     points.map(({ x, y }, i) => {
       const a = points[Math.max(0, i - 1)];
       const b = points[Math.min(i + 1, count)];
       const angle = Math.atan2(b.y - a.y, b.x - a.x);
-      const radius = (sign * 2.1 * i) / count;
+      const radius = (sign * 2.3 * i) / count;
       return [x - radius * Math.sin(angle), y + radius * Math.cos(angle)].join(
         ",",
       );
@@ -112,12 +150,12 @@ function Trail({
   const ribbon = side(1).concat(side(-1).reverse()).join(" ");
   return (
     <svg
-      width={1680}
-      height={800}
+      width={1920}
+      height={1080}
       style={{
         position: "absolute",
         overflow: "visible",
-        opacity: Math.min(1, span / 88),
+        opacity: progress(span, 4, 70),
       }}
     >
       <defs>
@@ -163,13 +201,14 @@ export function Flight({
 }: FlightProps) {
   const { x, y } = position(t);
   // Maintain a readable nose-to-tail length when the camera pulls back.
-  const size = zoom ? Math.max(1, 1.6 / zoom) : 1;
+  const angle = direction(t);
   const gradientId = useId();
   const press = gate(since, -0.04, 0.19, 0.09);
+  const size = (zoom ? Math.max(zoom, 1.6) : 1) * (1 - 0.12 * press);
   const ring = progress(since, 0, 0.46);
   return (
     <div style={{ position: "absolute", inset: 0, zIndex: 20, opacity }}>
-      <Trail t={t} position={position} direction={direction} />
+      <Trail t={t} position={position} angle={angle} size={size} />
       <div style={{ position: "absolute", left: x, top: y }}>
         {since < 0.46 && (
           <div
@@ -182,7 +221,7 @@ export function Flight({
               borderRadius: "50%",
               border: "1.5px solid #659DCD",
               opacity: 1 - ring,
-              scale: 0.12 + ring,
+              scale: (0.12 + ring) * (zoom ?? 1),
               background: "rgba(161,210,246," + 0.18 * (1 - ring) + ")",
             }}
           />
@@ -191,8 +230,8 @@ export function Flight({
           <PlanePointer
             shade="cobalt"
             gradientId={gradientId}
-            angle={direction(t)}
-            width={36 * size * (1 - 0.12 * press)}
+            angle={angle}
+            width={36 * size}
           />
         </div>
       </div>

@@ -8,6 +8,10 @@ export const spectrum = [
   ["#ffda63", "#ff9676", "#ff60a7"],
   ["#c7ff70", "#48efb8", "#48d6f3"],
   ["#67d7ff", "#afa6ff", "#ff7ccd"],
+  ["#ffce6c", "#ff8971", "#ff81cf"],
+  ["#9af7ef", "#76afff", "#d28bff"],
+  ["#b3eaff", "#55dafe", "#828cff"],
+  ["#ff91da", "#ee95ff", "#ffa461"],
   ["#ffec85", "#ff9764", "#ff5b96"],
 ];
 

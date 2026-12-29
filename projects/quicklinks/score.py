@@ -122,16 +122,15 @@ for at in [.44, 3.14, 6.94, 9.27, 10.61, 12.44, 17.38, 18.79,
     swoosh(at, .57, .055 if at in (3.14, 6.94, cue["roll"] - .39) else .038)
     sample("whoosh_soft_01", at - .16, .56)
 
-# Break for the title, rush into the name and pluck each column into place.
+# Break for the title, rush into the name and bring back the full board.
 sample("whoosh_reverse_01", 3.54, 1.2)
 swoosh(3.96, .77, .068, .8)
 sample("impact_thud_01", 4.02, .78)
 for i, pitch in enumerate([64, 71, 76, 78, 80, 83]):
     keys(pitch, 4 + i * .085, .16, -.58 + .22*i, .46)
+sample("whoosh_short_01", 7.08, .78)
 for i, pitch in enumerate([66, 71, 76, 80]):
-    at = 7.26 + i * .16
-    sample("whoosh_short_01", at - .17, .65, -.5 + i*.32)
-    keys(pitch, at, .146, -.5 + i*.32, .19)
+    keys(pitch, 7.24 + i * .035, .126, -.5 + i*.32, .27)
 
 for start, end, pan, pitch in [
     ("pickGit", "dropGit", -.38, 81), ("pickLink", "dropLink", .38, 83),
@@ -167,15 +166,16 @@ for at in [12.14, 17.25, 29.98, 44.83]:
 for at, pitch in [(17.31, 76), (30, 81), (45.5, 81), (60.1, 78)]:
     keys(pitch, at, .142, .05, .47)
 
-# The seven cards resolve on E, with a shared harmonic tail under the logo.
-for i, pitch in enumerate([76, 80, 83, 85, 83, 78, 76]):
+# Two ascending phrases resolve on E, with a shared harmonic tail under the logo.
+melody = [76, 80, 83, 85, 83, 78, 81, 85, 88, 83, 76]
+for i, pitch in enumerate(melody):
     at = cue["roll"] + i * cue["beat"]
     pan = .27 * (-1)**i
     swoosh(at - .096, .34, .037, -pan)
     sample("whoosh_short_01", at - .165, .64 + (i % 3) * .065, -pan)
     keys(pitch, at, .19, pan, .34)
     keys(pitch - 12, at, .115, -pan, .29)
-    place(music, note(110 if i < 3 else 82.41, .51, .009, .15), at, .21)
+    place(music, note(110 if i < 3 or 6 <= i < 9 else 82.41, .51, .009, .15), at, .21)
 sample("impact_thud_01", cue["land"], .31)
 for i, pitch in enumerate([69, 76, 80, 83, 88]):
     keys(pitch, cue["land"] + .104 * i, .165 - .017*i, -.33 + .16*i, .82)

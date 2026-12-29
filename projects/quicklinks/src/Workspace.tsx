@@ -13,7 +13,7 @@ function capture(name: string, opacity = 1, left = 0, top = 0, width = 1680) {
   );
 }
 
-export function Workspace({ t }: { t: number }) {
+export function Workspace({ t, hovering }: { t: number; hovering: boolean }) {
   const menu = gate(t, cue.menu + 0.06, cue.dismissMenu, 0.15);
   const settings = gate(t, cue.settings + 0.06, cue.closeSettings + 0.25, 0.23);
   const toggle = progress(t, cue.domains + 0.06, 0.17);
@@ -21,9 +21,9 @@ export function Workspace({ t }: { t: number }) {
   return (
     <>
       {capture(compact ? "compact" : "board")}
-      {capture("more", gate(t, 46.24, cue.dismissMenu, 0.22), 302, 158, 295)}
-      {capture("open", menu, 378, 208, 240)}
-      {capture("move", gate(t, 50.47, cue.dismissMenu, 0.12), 406, 277, 168)}
+      {capture("more", hovering ? 1 : menu, 302, 151, 295)}
+      {capture("open", menu, 378, 194, 240)}
+      {capture("move", gate(t, 50.47, cue.dismissMenu, 0.12), 406, 263, 168)}
       {capture("settings", settings)}
       {capture("toggled", settings * toggle, 1300, 738, 52)}
     </>
