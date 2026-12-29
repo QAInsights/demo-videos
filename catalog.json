@@ -2121,6 +2121,230 @@
     "status": "ready"
   },
   {
+    "id": "SilkPaperBackdrop",
+    "kind": "effect",
+    "path": "shared/motion/src/components/effects/SilkPaperBackdrop.tsx",
+    "summary": "Luminous layered pastel silk-wave backdrop with fine paper grain. Put it first inside a light Stage.",
+    "tags": ["backdrop", "background", "paper", "light", "pastel", "silk", "grain", "prompticon"],
+    "use_when": "A bright, airy Apple-style light backdrop fits better than a dark aurora.",
+    "avoid_when": "The scene uses dark mode.",
+    "props": {
+      "period": {
+        "type": "number",
+        "default": 480,
+        "about": "Frames per full ambient drift loop."
+      },
+      "strength": {
+        "type": "number",
+        "default": 1,
+        "about": "Opacity multiplier for the pastel silk ribbons (0 to 2)."
+      }
+    },
+    "duration_frames": 120,
+    "pairs_with": ["Stage", "IslandBadge", "DualMarquee", "RotatingPillStrip"],
+    "preview": "shared/motion/previews/SilkPaperBackdrop.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
+  },
+  {
+    "id": "IslandBadge",
+    "kind": "component",
+    "path": "shared/motion/src/components/explain/IslandBadge.tsx",
+    "summary": "Centered Dynamic-Island frosted chapter pill with step badge and label.",
+    "tags": ["chapter", "pill", "badge", "step", "island", "header", "centered", "prompticon"],
+    "use_when": "Labeling a workflow step cleanly above a centered demo window without splitting eye focus.",
+    "avoid_when": "A full-screen chapter break is needed. Use ChapterCard.",
+    "props": {
+      "step": {
+        "type": "string",
+        "default": "$product.chapter.label",
+        "about": "Short monospace step indicator."
+      },
+      "label": {
+        "type": "string",
+        "default": "$product.chapter.title",
+        "about": "Concise step description."
+      },
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame when the pill enters."
+      }
+    },
+    "duration_frames": 90,
+    "pairs_with": ["SilkPaperBackdrop", "Stage", "BrowserWindow"],
+    "preview": "shared/motion/previews/IslandBadge.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
+  },
+  {
+    "id": "DualMarquee",
+    "kind": "component",
+    "path": "shared/motion/src/components/explain/DualMarquee.tsx",
+    "summary": "Two opposing smoothly scrolling horizontal card rows with soft edge fades.",
+    "tags": ["marquee", "platforms", "integrations", "providers", "cards", "scroll", "logos", "prompticon"],
+    "use_when": "Showcasing 8 to 20+ supported platforms, providers, or integrations after the payoff.",
+    "avoid_when": "The viewer must compare two to four features side by side. Use FeatureGrid.",
+    "props": {
+      "row1": {
+        "type": "Array<{ title: string; subtitle?: string }>",
+        "default": "$product.marquee.row1",
+        "about": "Cards scrolling left in the top row."
+      },
+      "row2": {
+        "type": "Array<{ title: string; subtitle?: string }>",
+        "default": "$product.marquee.row2",
+        "about": "Cards scrolling right in the bottom row."
+      },
+      "speed": {
+        "type": "number",
+        "default": 128,
+        "about": "Top row scroll speed in px/s (bottom row runs at 0.88x)."
+      }
+    },
+    "duration_frames": 180,
+    "pairs_with": ["SilkPaperBackdrop", "HeroTitle", "Stage"],
+    "preview": "shared/motion/previews/DualMarquee.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
+  },
+  {
+    "id": "RotatingPillStrip",
+    "kind": "component",
+    "path": "shared/motion/src/components/product/RotatingPillStrip.tsx",
+    "summary": "Continuously rotating row of floating reply pills with gentle vertical bob and tilt.",
+    "tags": ["pills", "chips", "strip", "marquee", "endcard", "replies", "prompticon"],
+    "use_when": "Framing an end card or showcase with a lively stream of quick actions or reply chips.",
+    "avoid_when": "The viewer needs to click a single stationary chip.",
+    "props": {
+      "items": {
+        "type": "Array<{ emoji?: string; label: string }>",
+        "default": "$product.prompticon.endStripChips",
+        "about": "Pill items repeated smoothly across the strip."
+      },
+      "highlight": {
+        "type": "string",
+        "default": "Customize",
+        "about": "Exact label to tint with the highlight pill style. Empty disables."
+      },
+      "speed": {
+        "type": "number",
+        "default": 120,
+        "about": "Horizontal scroll speed in px/s."
+      }
+    },
+    "duration_frames": 180,
+    "pairs_with": ["SilkPaperBackdrop", "EndCard", "Stage"],
+    "preview": "shared/motion/previews/RotatingPillStrip.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
+  },
+  {
+    "id": "piano_key_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/piano_key_01.wav",
+    "summary": "Soft felt-piano keystroke note (A4, A major pentatonic).",
+    "tags": ["piano", "typing", "key", "felt", "soft", "melodic", "prompticon"],
+    "use_when": "Subtle musical typing feedback in bright modern UI demos.",
+    "avoid_when": "A realistic mechanical terminal sound is wanted. Use key_soft_01..08.",
+    "props": {},
+    "duration_frames": 25,
+    "pairs_with": ["TypedCommand", "Keycap"],
+    "preview": "shared/motion/public/sfx/piano_key_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "piano_key_02",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/piano_key_02.wav",
+    "summary": "Soft felt-piano keystroke note (B4, A major pentatonic).",
+    "tags": ["piano", "typing", "key", "felt", "soft", "melodic", "prompticon"],
+    "use_when": "Subtle musical typing feedback in bright modern UI demos.",
+    "avoid_when": "A realistic mechanical terminal sound is wanted. Use key_soft_01..08.",
+    "props": {},
+    "duration_frames": 25,
+    "pairs_with": ["TypedCommand", "Keycap"],
+    "preview": "shared/motion/public/sfx/piano_key_02.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "piano_key_03",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/piano_key_03.wav",
+    "summary": "Soft felt-piano keystroke note (C#5, A major pentatonic).",
+    "tags": ["piano", "typing", "key", "felt", "soft", "melodic", "prompticon"],
+    "use_when": "Subtle musical typing feedback in bright modern UI demos.",
+    "avoid_when": "A realistic mechanical terminal sound is wanted. Use key_soft_01..08.",
+    "props": {},
+    "duration_frames": 25,
+    "pairs_with": ["TypedCommand", "Keycap"],
+    "preview": "shared/motion/public/sfx/piano_key_03.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "piano_key_04",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/piano_key_04.wav",
+    "summary": "Soft felt-piano keystroke note (E5, A major pentatonic).",
+    "tags": ["piano", "typing", "key", "felt", "soft", "melodic", "prompticon"],
+    "use_when": "Subtle musical typing feedback in bright modern UI demos.",
+    "avoid_when": "A realistic mechanical terminal sound is wanted. Use key_soft_01..08.",
+    "props": {},
+    "duration_frames": 25,
+    "pairs_with": ["TypedCommand", "Keycap"],
+    "preview": "shared/motion/public/sfx/piano_key_04.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "piano_key_05",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/piano_key_05.wav",
+    "summary": "Soft felt-piano keystroke note (F#5, A major pentatonic).",
+    "tags": ["piano", "typing", "key", "felt", "soft", "melodic", "prompticon"],
+    "use_when": "Subtle musical typing feedback in bright modern UI demos.",
+    "avoid_when": "A realistic mechanical terminal sound is wanted. Use key_soft_01..08.",
+    "props": {},
+    "duration_frames": 25,
+    "pairs_with": ["TypedCommand", "Keycap"],
+    "preview": "shared/motion/public/sfx/piano_key_05.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "piano_key_06",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/piano_key_06.wav",
+    "summary": "Soft felt-piano keystroke note (A5, A major pentatonic).",
+    "tags": ["piano", "typing", "key", "felt", "soft", "melodic", "prompticon"],
+    "use_when": "Subtle musical typing feedback in bright modern UI demos.",
+    "avoid_when": "A realistic mechanical terminal sound is wanted. Use key_soft_01..08.",
+    "props": {},
+    "duration_frames": 25,
+    "pairs_with": ["TypedCommand", "Keycap"],
+    "preview": "shared/motion/public/sfx/piano_key_06.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "piano_enter_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/piano_enter_01.wav",
+    "summary": "Warm two-note felt-piano interval (E4 + B4) for Enter or shortcut presses.",
+    "tags": ["piano", "enter", "shortcut", "felt", "soft", "melodic", "prompticon"],
+    "use_when": "Confirming a typed query or launching a command palette in bright modern UI demos.",
+    "avoid_when": "A sharp mechanical Enter clack is wanted. Use key_enter_01.",
+    "props": {},
+    "duration_frames": 39,
+    "pairs_with": ["TypedCommand", "Keycap"],
+    "preview": "shared/motion/public/sfx/piano_enter_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
     "id": "RankCharacter",
     "kind": "component",
     "path": "shared/motion/src/components/explain/RankCharacter.tsx",

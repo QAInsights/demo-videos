@@ -20,5 +20,14 @@ export const product = z
       z.string(),
       z.object({ value: z.number(), unit: z.string(), label: z.string() }),
     ),
+    marquee: z.object({
+      row1: z.array(z.object({ title: z.string(), subtitle: z.string() })),
+      row2: z.array(z.object({ title: z.string(), subtitle: z.string() })),
+    }),
+    prompticon: z.object({
+      endStripChips: z.array(
+        z.object({ emoji: z.string(), label: z.string() }),
+      ),
+    }),
   })
   .parse(data);

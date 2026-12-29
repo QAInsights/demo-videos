@@ -83,6 +83,22 @@ import {
   AuroraBackdrop,
   AuroraBackdropSchema,
 } from "./components/effects/AuroraBackdrop";
+import {
+  SilkPaperBackdrop,
+  SilkPaperBackdropSchema,
+} from "./components/effects/SilkPaperBackdrop";
+import {
+  IslandBadge,
+  IslandBadgeSchema,
+} from "./components/explain/IslandBadge";
+import {
+  DualMarquee,
+  DualMarqueeSchema,
+} from "./components/explain/DualMarquee";
+import {
+  RotatingPillStrip,
+  RotatingPillStripSchema,
+} from "./components/product/RotatingPillStrip";
 import { Stage, StageSchema } from "./components/layout/Stage";
 import {
   TypedCommand,
@@ -155,6 +171,7 @@ const previews: Record<
     schema: z.ZodObject;
     defaults?: Record<string, unknown>;
     minFrames?: (props: Record<string, unknown>) => number;
+    exactFrames?: (props: Record<string, unknown>) => number;
   }
 > = {
   Stage: {
@@ -351,9 +368,9 @@ const previews: Record<
   FeatureRoll: {
     component: FeatureRoll,
     schema: FeatureRollSchema,
-    minFrames: (props) => {
+    exactFrames: (props) => {
       const { start, duration, extraHold } = FeatureRollSchema.parse(props);
-      return start + duration + extraHold;
+      return Math.max(1, start + duration + extraHold);
     },
   },
   SwatchTitle: {
@@ -550,6 +567,42 @@ const previews: Record<
     ),
     schema: AuroraBackdropSchema,
   },
+  SilkPaperBackdrop: {
+    component: (props) => (
+      <Stage tone="light">
+        <SilkPaperBackdrop {...props} />
+        {settled}
+      </Stage>
+    ),
+    schema: SilkPaperBackdropSchema,
+  },
+  IslandBadge: {
+    component: (props) => (
+      <Stage tone="light">
+        <SilkPaperBackdrop />
+        <IslandBadge {...props} />
+      </Stage>
+    ),
+    schema: IslandBadgeSchema,
+  },
+  DualMarquee: {
+    component: (props) => (
+      <Stage tone="light">
+        <SilkPaperBackdrop />
+        <DualMarquee {...props} />
+      </Stage>
+    ),
+    schema: DualMarqueeSchema,
+  },
+  RotatingPillStrip: {
+    component: (props) => (
+      <Stage tone="light">
+        <SilkPaperBackdrop />
+        <RotatingPillStrip {...props} />
+      </Stage>
+    ),
+    schema: RotatingPillStripSchema,
+  },
 };
 
 const timings = ["start", "duration", "at", "copyAt", "resolveAt", "liftAt"];
@@ -566,7 +619,7 @@ function added(schema: z.ZodObject, props: Record<string, unknown>) {
 
 export function Previews() {
   return Object.entries(previews).flatMap(
-    ([id, { component, schema, defaults, minFrames }]) => {
+    ([id, { component, schema, defaults, minFrames, exactFrames }]) => {
       const frames = framesOf(id);
       return Object.entries(layouts).map(([layout, size]) => (
         <Composition
@@ -578,10 +631,9 @@ export function Previews() {
           component={component}
           schema={schema}
           calculateMetadata={({ props }) => ({
-            durationInFrames: Math.max(
-              frames + added(schema, props),
-              minFrames?.(props) ?? 0,
-            ),
+            durationInFrames:
+              exactFrames?.(props) ??
+              Math.max(frames + added(schema, props), minFrames?.(props) ?? 0),
           })}
           defaultProps={schema.parse(defaults ?? {})}
         />

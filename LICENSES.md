@@ -49,6 +49,13 @@
 | `theme_swatches_01` | [Quick Links theme phrase](projects/quicklinks/score.py) |
 | `ui_peek_01` | [Quick Links bunny entrance](projects/quicklinks/score.py) |
 | `logo_landing_01` | [Quick Links closing chord](projects/quicklinks/score.py) |
+| `piano_key_01` | [Prompticon felt-piano keystrokes](projects/prompticon/scripts/generate_piano_keys.mjs) |
+| `piano_key_02` | [Prompticon felt-piano keystrokes](projects/prompticon/scripts/generate_piano_keys.mjs) |
+| `piano_key_03` | [Prompticon felt-piano keystrokes](projects/prompticon/scripts/generate_piano_keys.mjs) |
+| `piano_key_04` | [Prompticon felt-piano keystrokes](projects/prompticon/scripts/generate_piano_keys.mjs) |
+| `piano_key_05` | [Prompticon felt-piano keystrokes](projects/prompticon/scripts/generate_piano_keys.mjs) |
+| `piano_key_06` | [Prompticon felt-piano keystrokes](projects/prompticon/scripts/generate_piano_keys.mjs) |
+| `piano_enter_01` | [Prompticon felt-piano keystrokes](projects/prompticon/scripts/generate_piano_keys.mjs) |
 | `whoosh_soft_01` | [S1-soft-swoosh.wav](shared/audio/v1/S1-soft-swoosh.wav) |
 | `whoosh_wide_01` | [S2-wide-swoosh.wav](shared/audio/v1/S2-wide-swoosh.wav) |
 | `whoosh_hard_01` | [S3-hard-swoosh.wav](shared/audio/v1/S3-hard-swoosh.wav) |

@@ -56,6 +56,15 @@ Work in `shared/motion` with Node 24. Run `npm ci` and `python3 scripts/fonts.py
 5. From the repo root, run `node scripts/generate.mjs`, then `node scripts/validate.mjs`. In `shared/motion`, run `npm run lint`.
 6. When sharing a film asset, import the shared implementation back into the film. Record a search tag, usage example and any sound lead-in in the kit README. Rebuild the kit and the original film, then compare representative frames and the regenerated mix with the source cut.
 
+## Visual polish, rendering & handoff
+
+- **Keep one centered focal axis.** Align headlines, `IslandBadge` chapter pills and the demo window vertically; avoid side-by-side headlines that force left↔right eye ping-pong.
+- **Fill the UI and spotlight active controls.** Avoid large empty voids inside mock windows. Enlarge active toolbars/strips and zoom deep enough (`1.35×–1.55×`) so controls read clearly. Keep clicks clean (arrow press squash + active control state); skip expanding click rings unless requested.
+- **Keep live UI text flat.** Do not apply CSS `perspective()`, `rotateX()` or `rotateY()` to windows containing text — Chromium rasterizes 3D layers and blurs text. Use flat `translate` + `scale` only.
+- **Render crisp and verify encoded pixels.** Export from lossless PNG frames (`--image-format=png --codec=h264 --x264-preset=slow --pixel-format=yuv420p`) at `--crf=12..14` (or `--crf=15..16` when targeting a `< 20 MB` inline viewer limit). Inspect 2× zoomed crops extracted from the encoded MP4, not only PNG stills.
+- **Score bright UI demos gently.** Prefer pitched felt-piano keystrokes (`piano_key_01..06`, `piano_enter_01`) or `key_marimba_01` over harsh mechanical clicks when the mood is light and modern, and align the music bar boundary to the end-card cue so the outro bridges cleanly.
+- **Bundled FFmpeg fallback.** If system `ffmpeg` is absent, prepend Remotion's bundled compositor binary directory (`node_modules/@remotion/compositor-*/`) to `PATH` when running `master.py`.
+
 ## Rules
 
 - Product names, copy, commands, numbers and URLs live only in `shared/motion/content/product.json`.

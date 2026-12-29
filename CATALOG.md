@@ -32,6 +32,9 @@ Search it with `node scripts/find.mjs <words>`. A placeholder does not meet the 
 | [BookmarkCard](shared/motion/src/components/product/BookmarkCard.tsx) | Saved link with a title, URL and a checkmark that pops into place. | 90 | ready |
 | [SwatchTitle](shared/motion/src/components/text/SwatchTitle.tsx) | Gradient headline with staggered color swatches. | 120 | ready |
 | [FeatureRoll](shared/motion/src/components/explain/FeatureRoll.tsx) | Fast icon and gradient feature cards with an independent final hold. | 660 | ready |
+| [IslandBadge](shared/motion/src/components/explain/IslandBadge.tsx) | Centered Dynamic-Island frosted chapter pill with step badge and label. | 90 | ready |
+| [DualMarquee](shared/motion/src/components/explain/DualMarquee.tsx) | Two opposing smoothly scrolling horizontal card rows with soft edge fades. | 180 | ready |
+| [RotatingPillStrip](shared/motion/src/components/product/RotatingPillStrip.tsx) | Continuously rotating row of floating reply pills with gentle vertical bob and tilt. | 180 | ready |
 | [RankCharacter](shared/motion/src/components/explain/RankCharacter.tsx) | Blinking countdown digit with a crown for first place. | 180 | ready |
 | [QuestionCharacter](shared/motion/src/components/explain/QuestionCharacter.tsx) | Bouncing question mark with a blinking dot. | 180 | ready |
 | [CommentBubble](shared/motion/src/components/explain/CommentBubble.tsx) | Smiling speech bubble with a timed wink and spark. | 240 | ready |
@@ -356,6 +359,42 @@ Use when: Show breadth after the walkthrough. Search icons with node scripts/fin
 | `duration` | `number` | `600` | Frames divided equally among all entries. |
 | `extraHold` | `number` | `60` | Additional frames for the last card before it exits. |
 
+### IslandBadge
+
+![IslandBadge](shared/motion/previews/IslandBadge.jpg)
+
+Use when: Labeling a workflow step cleanly above a centered demo window without splitting eye focus. Avoid when: A full-screen chapter break is needed. Use ChapterCard.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `step` | `string` | `$product.chapter.label` | Short monospace step indicator. |
+| `label` | `string` | `$product.chapter.title` | Concise step description. |
+| `start` | `number` | `0` | Local frame when the pill enters. |
+
+### DualMarquee
+
+![DualMarquee](shared/motion/previews/DualMarquee.jpg)
+
+Use when: Showcasing 8 to 20+ supported platforms, providers, or integrations after the payoff. Avoid when: The viewer must compare two to four features side by side. Use FeatureGrid.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `row1` | `Array<{ title: string; subtitle?: string }>` | `$product.marquee.row1` | Cards scrolling left in the top row. |
+| `row2` | `Array<{ title: string; subtitle?: string }>` | `$product.marquee.row2` | Cards scrolling right in the bottom row. |
+| `speed` | `number` | `128` | Top row scroll speed in px/s (bottom row runs at 0.88x). |
+
+### RotatingPillStrip
+
+![RotatingPillStrip](shared/motion/previews/RotatingPillStrip.jpg)
+
+Use when: Framing an end card or showcase with a lively stream of quick actions or reply chips. Avoid when: The viewer needs to click a single stationary chip.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `items` | `Array<{ emoji?: string; label: string }>` | `$product.prompticon.endStripChips` | Pill items repeated smoothly across the strip. |
+| `highlight` | `string` | `Customize` | Exact label to tint with the highlight pill style. Empty disables. |
+| `speed` | `number` | `120` | Horizontal scroll speed in px/s. |
+
 ### RankCharacter
 
 ![RankCharacter](shared/motion/previews/RankCharacter.jpg)
@@ -555,6 +594,7 @@ Use when: The same product view changes theme or state. Supply full-frame before
 | [ParticleAssemble](shared/motion/src/components/effects/ParticleAssemble.tsx) | Characters fly together to form the logo. | 120 | ready |
 | [DepthPop](shared/motion/src/components/effects/DepthPop.tsx) | A result lifts forward in 3D while what is behind it blurs. Pass background and children. | 24 | ready |
 | [AuroraBackdrop](shared/motion/src/components/effects/AuroraBackdrop.tsx) | Slow looping violet and cyan light with grain. Put it first inside a Stage. | 480 | ready |
+| [SilkPaperBackdrop](shared/motion/src/components/effects/SilkPaperBackdrop.tsx) | Luminous layered pastel silk-wave backdrop with fine paper grain. Put it first inside a light Stage. | 120 | ready |
 | [ParadeBackdrop](shared/motion/src/components/effects/ParadeBackdrop.tsx) | Seeded confetti and four rotating paper shapes around the edges. | 180 | ready |
 
 ### LightWave
@@ -616,6 +656,17 @@ Use when: A text-only shot looks too empty. Avoid when: A window or screenshot i
 | --- | --- | --- | --- |
 | `period` | `number` | `480` | Frames per loop. |
 | `strength` | `number` | `1` | Brightness, 0 to 2. |
+
+### SilkPaperBackdrop
+
+![SilkPaperBackdrop](shared/motion/previews/SilkPaperBackdrop.jpg)
+
+Use when: A bright, airy Apple-style light backdrop fits better than a dark aurora. Avoid when: The scene uses dark mode.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `period` | `number` | `480` | Frames per full ambient drift loop. |
+| `strength` | `number` | `1` | Opacity multiplier for the pastel silk ribbons (0 to 2). |
 
 ### ParadeBackdrop
 
@@ -679,6 +730,13 @@ Use when: Celebrate a milestone behind a title. Avoid when: Busy footage with im
 | [theme_swatches_01](shared/motion/public/sfx/theme_swatches_01.wav) | Soft lead-in and three ascending swatch notes. | 210 | ready |
 | [ui_peek_01](shared/motion/public/sfx/ui_peek_01.wav) | Two rising pops and a bright ringing note. | 120 | ready |
 | [logo_landing_01](shared/motion/public/sfx/logo_landing_01.wav) | Five ascending notes over a warm resolving chord. | 300 | ready |
+| [piano_key_01](shared/motion/public/sfx/piano_key_01.wav) | Soft felt-piano keystroke note (A4, A major pentatonic). | 25 | ready |
+| [piano_key_02](shared/motion/public/sfx/piano_key_02.wav) | Soft felt-piano keystroke note (B4, A major pentatonic). | 25 | ready |
+| [piano_key_03](shared/motion/public/sfx/piano_key_03.wav) | Soft felt-piano keystroke note (C#5, A major pentatonic). | 25 | ready |
+| [piano_key_04](shared/motion/public/sfx/piano_key_04.wav) | Soft felt-piano keystroke note (E5, A major pentatonic). | 25 | ready |
+| [piano_key_05](shared/motion/public/sfx/piano_key_05.wav) | Soft felt-piano keystroke note (F#5, A major pentatonic). | 25 | ready |
+| [piano_key_06](shared/motion/public/sfx/piano_key_06.wav) | Soft felt-piano keystroke note (A5, A major pentatonic). | 25 | ready |
+| [piano_enter_01](shared/motion/public/sfx/piano_enter_01.wav) | Warm two-note felt-piano interval (E4 + B4) for Enter or shortcut presses. | 39 | ready |
 | [signal_exchange_01](shared/motion/public/sfx/signal_exchange_01.wav) | Stereo call and response with a brush pass. | 120 | ready |
 | [paper_feed_01](shared/motion/public/sfx/paper_feed_01.wav) | Paper feeds in three steps and locks with Enter. | 90 | ready |
 | [plot_points_01](shared/motion/public/sfx/plot_points_01.wav) | Five ascending mallet strikes move across the stereo field. | 120 | ready |

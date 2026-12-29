@@ -27,6 +27,10 @@ const frames = {
   FeatureRoll: 24,
   SoftWipe: 8,
   GradientSweep: 22,
+  SilkPaperBackdrop: 60,
+  IslandBadge: 45,
+  DualMarquee: 90,
+  RotatingPillStrip: 90,
 };
 mkdirSync("out/stills", { recursive: true });
 mkdirSync("previews", { recursive: true });

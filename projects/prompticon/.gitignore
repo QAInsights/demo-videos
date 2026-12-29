@@ -1,0 +1,8 @@
+out/
+node_modules/
+public/fonts/
+public/features/
+public/sfx/
+public/score.wav
+public/music_energetic.wav
+/.agents/skills/remotion-*/
