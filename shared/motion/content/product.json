@@ -454,5 +454,23 @@
       { "emoji": "🙏", "label": "Thanks" },
       { "emoji": "❓", "label": "Quiz me" }
     ]
+  },
+  "marquee": {
+    "row1": [
+      { "title": "ChatGPT", "subtitle": "chatgpt.com" },
+      { "title": "Claude", "subtitle": "claude.ai" },
+      { "title": "Gemini", "subtitle": "gemini.google.com" },
+      { "title": "Perplexity", "subtitle": "perplexity.ai" },
+      { "title": "Grok", "subtitle": "grok.com" },
+      { "title": "DeepSeek", "subtitle": "chat.deepseek.com" }
+    ],
+    "row2": [
+      { "title": "Copilot", "subtitle": "github.com/copilot" },
+      { "title": "Poe", "subtitle": "poe.com" },
+      { "title": "Meta AI", "subtitle": "meta.ai" },
+      { "title": "Mistral", "subtitle": "chat.mistral.ai" },
+      { "title": "NotebookLM", "subtitle": "notebooklm.google.com" },
+      { "title": "HuggingChat", "subtitle": "huggingface.co/chat" }
+    ]
   }
 }
