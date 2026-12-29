@@ -16,10 +16,11 @@ A 92-second Chrome extension film for people who lose track of saved links. Foll
 | 48–52.25 | Open the AI news menu, hover over Move to… and dismiss with Escape. | Chime at 49.5, swish to the menu item and a soft tap on exit. |
 | 52.25–59.5 | Open Settings, show Workspace and turn off Show website domains. | Clicks and chimes at 54 and 58. |
 | 59.5–62.5 | Close Settings with Escape and zoom in on the shorter rows. | Tap, swish and resolving note. |
-| 62.5–64 | Shimmer cycles through Amber, Violet and Emerald. | Half-second accents. |
-| 64–72 | Tokyo Night, Graphite, Paper, Newspaper, Dusk, Obsidian and Aurora wipe across the same board. Hold Aurora and push in on Dosa AI. | One note per theme. |
-| 72–74 | The rabbit peeks over AI Tools and shows “Click to focus” on hover. | A short rising phrase and hover chime. |
-| 74–86 | Three cards per second. Smart Search, Quick Launcher and Child Bookmarks lead the 35 features, followed by “and more”. | Six notes per bar at 120 BPM. |
+| 62.5–64.5 | “Make it yours.” appears over the blurred board. Three swatches introduce the accent colors as the board comes into focus. | A soft sweep and one note per swatch. |
+| 64.5–66 | Shimmer cycles through Amber, Violet and Emerald. | Half-second accents. |
+| 66–74 | Tokyo Night, Graphite, Paper, Newspaper, Dusk, Obsidian and Aurora wipe across the same board. Hold Aurora and push in on Dosa AI. | One note per theme. |
+| 74–76 | The rabbit peeks over AI Tools and shows “Click to focus” on hover. | A short rising phrase and hover chime. |
+| 76–86 | Smart Search, Quick Launcher and Child Bookmarks lead the 35 features, followed by “and more”. | 36 notes and swishes over ten seconds. |
 | 86–92 | Four collections frame Add to Chrome and the URL. | Logo lands at 87 seconds on the chime. |
 
 The animated board follows [Quick Links 2.1.29](https://github.com/QAInsights/quick-links/tree/b08a7e0a5c414c2858e47bfdf19c442f5133aa9a). The toolbar, sidebar and favicon crops come from an isolated extension session with sample bookmarks. The paper plane adapts the [motion lab light trail](../feather-wand/src/motion-lab/Camera.tsx) and [curved path](../feather-wand/src/motion-lab/SendStudy.tsx). The pointer and highlights illustrate actions verified in Chromium. The logo comes from the product page. Inter and Hugeicons carry their licenses in public. The original score uses the [shared audio kit](../../shared/audio/v2/README.md).
@@ -48,7 +49,7 @@ npm run lint
 mkdir -p out
 npx remotion render QuickLinks out/refined.mp4 --muted --crf=14 --concurrency=5 --image-format=jpeg --jpeg-quality=99 --x264-preset=fast
 ffmpeg -y -i out/refined.mp4 -i public/score.wav -c copy out/combined.mov
-python3 ../../shared/motion/scripts/master.py out/combined.mov out/Quick-Links-Launch-V7.mp4
+python3 ../../shared/motion/scripts/master.py out/combined.mov out/Quick-Links-Launch-V8.mp4
 ```
 
 Check the illustrated opening at 0.35 and 1.75 seconds. The title should lead directly into the first board reveal. Check the mastered picture and sound at 4, 7, 8, 12, 13.5, 17, 21, 24, 25.5, 37, 40.5 and 44.5 seconds. Review the side titles at phone size and check the plane’s tip at each click. Watch the column edges during the reveal and the rise after pinning. Play from 48 seconds through the final fade. Check that the menu dots and domain toggle remain visible at contact and that the board order and filled star match on both sides of the tab transition.

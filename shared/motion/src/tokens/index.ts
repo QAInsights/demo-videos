@@ -9,6 +9,8 @@ const gradient = (from: string, to: string, angle = 105) =>
 export const tokens = {
   fps: 60,
   color: { night: "#07070A", paper: "#F5F5F7", violet, cyan },
+  // Amber, Violet and Emerald from the Quick Links dark theme.
+  quickLinksAccents: ["#FFF2A1", "#DBCBF6", "#AFE2CF"],
   tone: {
     dark: {
       background: "#07070A",

@@ -179,6 +179,13 @@ for at in [12.14, 17.25, 29.98, 44.83]:
 for at, pitch in [(17.31, 76), (30, 81), (45.5, 81), (60.1, 78)]:
     keys(pitch, at, .142, .05, .47)
 
+# Lead into the theme changes with three notes as the swatches appear.
+title = cue["themeTitle"]
+swoosh(title, .58, .054, .25)
+keys(69, title + .15, .14, 0, .58)
+for i, pitch in enumerate([74, 78, 81]):
+    keys(pitch, title + .38 + .15 * i, .125, -.34 + .34 * i, .39)
+
 # Each wipe crosses the center on its note. The bunny peeks out on two taps.
 theme_notes = [76, 80, 83, 85, 80, 76, 78, 81, 85, 88]
 for theme, pitch in zip(cue["themes"], theme_notes, strict=True):
@@ -192,7 +199,7 @@ type_pop(bunny + .09, 85)
 keys(90, bunny + .11, .11, .14, .31)
 type_pop(bunny + 1.19, 81)
 
-# Six notes per bar during the feature roll, resolving to E before the logo.
+# Fit one note per card into the roll, resolving to E before the logo.
 melody = [
     76, 78, 81, 85, 83, 81,
     78, 81, 85, 88, 86, 81,
@@ -206,10 +213,10 @@ roll_beat = (cue["end"] - cue["roll"]) / len(melody)
 for i, pitch in enumerate(melody):
     at = cue["roll"] + i * roll_beat
     pan = .27 * (-1)**i
-    swoosh(at - .083, .21, .032, -pan)
-    sample("whoosh_short_01", at - .15, .43 + (i % 3) * .05, -pan)
-    keys(pitch, at, .175, pan, .235)
-    keys(pitch - 12, at, .10, -pan, .19)
+    swoosh(at - .07, .18, .029, -pan)
+    sample("whoosh_short_01", at - .14, .39 + (i % 3) * .05, -pan)
+    keys(pitch, at, .175, pan, .19)
+    keys(pitch - 12, at, .10, -pan, .16)
     root = harmony[int(at // 4) % len(harmony)][0]
     bass = 440 * 2 ** ((root + 12 - 69) / 12)
     place(music, note(bass, roll_beat, .009, .105), at, .19)

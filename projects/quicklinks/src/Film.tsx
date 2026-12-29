@@ -513,14 +513,14 @@ export function Film() {
           question={<Headline id={15} />}
         />
       )}
-      {t >= 6.9 && t < cue.themes[0].at + 0.2 && (
+      {t >= 6.9 && t < cue.themeTitle + 0.2 && (
         <>
           <Board t={t} />
           <Titles t={t} />
         </>
       )}
       {t > 2.94 && t < 7.32 && <Launch t={t} />}
-      {t > cue.themes[0].at - 0.2 && t < cue.roll && <Appearance t={t} />}
+      {t > cue.themeTitle - 0.2 && t < cue.roll && <Appearance t={t} />}
       {t > cue.roll - 0.55 && t < cue.end + 0.25 && <Roll t={t} />}
       {t >= cue.end - 0.12 && <End t={t} />}
     </AbsoluteFill>

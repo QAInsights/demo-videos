@@ -805,7 +805,7 @@ function screenPosition(t: number) {
 export function Board({ t }: { t: number }) {
   const { left, top, width, height, zoom, entrance, viewX, viewY } =
     boardView(t);
-  const exit = progress(t, cue.themes[0].at - 0.38, 0.58);
+  const exit = progress(t, cue.themeTitle - 0.38, 0.58);
   const tab = gate(t, 44.48, 45.49, 0.47);
   const distance = progress(t, 44.5, 0.49) - progress(t, 44.99, 0.57);
   const camera = {
