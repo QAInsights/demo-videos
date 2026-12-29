@@ -615,6 +615,9 @@ mix = filtered(pit * 0.99 + effects * 0.98 + verb * 0.94, 32, "highpass")
 mix = np.tanh(mix * 1.65)
 mix /= np.max(abs(mix))
 mix *= shape(time(duration), 0.042, 0.41 if film else 0.24)[:, None]
-for k, sec in enumerate(np.split(mix, round(duration))):
-    print(k, "RMS", round(20 * np.log10(np.std(sec)), 1), "peak", round(20 * np.log10(abs(sec).max()), 1))
+for start in range(0, len(mix), rate):
+    sec = mix[start : start + rate]
+    rms_db = 20 * np.log10(np.std(sec))
+    peak_db = 20 * np.log10(abs(sec).max())
+    print(start // rate, "RMS", round(rms_db, 1), "peak", round(peak_db, 1))
 wavfile.write("public/film.wav" if film else "public/score.wav", rate, (mix * 30500).astype("int16"))
