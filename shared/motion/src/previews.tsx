@@ -83,6 +83,22 @@ import {
   AuroraBackdrop,
   AuroraBackdropSchema,
 } from "./components/effects/AuroraBackdrop";
+import {
+  SilkPaperBackdrop,
+  SilkPaperBackdropSchema,
+} from "./components/effects/SilkPaperBackdrop";
+import {
+  IslandBadge,
+  IslandBadgeSchema,
+} from "./components/explain/IslandBadge";
+import {
+  DualMarquee,
+  DualMarqueeSchema,
+} from "./components/explain/DualMarquee";
+import {
+  RotatingPillStrip,
+  RotatingPillStripSchema,
+} from "./components/product/RotatingPillStrip";
 import { Stage, StageSchema } from "./components/layout/Stage";
 import {
   TypedCommand,
@@ -466,6 +482,42 @@ const previews: Record<
       </Stage>
     ),
     schema: AuroraBackdropSchema,
+  },
+  SilkPaperBackdrop: {
+    component: (props) => (
+      <Stage tone="light">
+        <SilkPaperBackdrop {...props} />
+        {settled}
+      </Stage>
+    ),
+    schema: SilkPaperBackdropSchema,
+  },
+  IslandBadge: {
+    component: (props) => (
+      <Stage tone="light">
+        <SilkPaperBackdrop />
+        <IslandBadge {...props} />
+      </Stage>
+    ),
+    schema: IslandBadgeSchema,
+  },
+  DualMarquee: {
+    component: (props) => (
+      <Stage tone="light">
+        <SilkPaperBackdrop />
+        <DualMarquee {...props} />
+      </Stage>
+    ),
+    schema: DualMarqueeSchema,
+  },
+  RotatingPillStrip: {
+    component: (props) => (
+      <Stage tone="light">
+        <SilkPaperBackdrop />
+        <RotatingPillStrip {...props} />
+      </Stage>
+    ),
+    schema: RotatingPillStripSchema,
   },
 };
 
