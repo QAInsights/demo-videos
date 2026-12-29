@@ -1,26 +1,76 @@
 import type { ReactNode } from "react";
 import { AbsoluteFill, Img, interpolate, staticFile } from "remotion";
-import { copy, cue, fonts, gate, progress, pt, track } from "./motion";
+import {
+  ArrowUpIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  CloseIcon,
+  CopyIcon,
+  EditIcon,
+  GripIcon,
+  MicIcon,
+  PlusIcon,
+  RefreshIcon,
+  ResetIcon,
+  SearchIcon,
+  SparklesIcon,
+  ThumbUpIcon,
+} from "./Icons";
+import { copy, cue, gate, progress, pt, track } from "./motion";
 import { PaperBackdrop } from "./PaperBackdrop";
 import { PrompticonPointer } from "./PrompticonPointer";
 
-const WORLD_W = 1480;
-const WORLD_H = 820;
-const CHROME_H = 52;
-const TB_TOP = 678;
-const TB_H = 50;
-const TB_CY = TB_TOP + TB_H / 2; // 703
+// Centered full-stage world geometry (single vertical focal axis — ZERO left-right ping-pong!)
+const WORLD_W = 1660;
+const WORLD_H = 850;
+const CHROME_H = 50;
+const SIDEBAR_W = 244;
+const CHAT_CX = SIDEBAR_W + (WORLD_W - SIDEBAR_W) / 2; // 952
+const TB_TOP = 696;
+const TB_H = 56;
+const TB_CY = TB_TOP + TB_H / 2; // 724
+const STRIP_GAP = 10;
+const STRIP_PAD = 14;
 
-// Exact pixel centers computed from deterministic border-box strip layout
+function layoutStrip(widths: number[]) {
+  const total =
+    widths.reduce((a, b) => a + b, 0) +
+    (widths.length - 1) * STRIP_GAP +
+    STRIP_PAD * 2 +
+    2;
+  const left = CHAT_CX - total / 2;
+  let cur = left + STRIP_PAD + 1;
+  const centers = widths.map((w) => {
+    const c = cur + w / 2;
+    cur += w + STRIP_GAP;
+    return c;
+  });
+  return { left, total, centers };
+}
+
+// Deterministic border-box strip layouts (pixel-locked!)
+const GEN_W = [22, 66, 108, 98, 148, 162, 128, 38, 38, 38]; // sum 846 (matches Writer strip)
+const STU_W = [22, 66, 142, 130, 150, 206, 132, 38, 38, 38];
+const SMR_W = [22, 66, 68, 68, 68, 68, 38, 38, 38];
+
+const GEN_STRIP = layoutStrip(GEN_W);
+const STU_STRIP = layoutStrip(STU_W);
+const SMR_STRIP = layoutStrip(SMR_W);
+
+const MENU_LEFT = GEN_STRIP.left + STRIP_PAD + 1 + GEN_W[0] + STRIP_GAP; // right edge aligned with profileBtn
+const MENU_W = 306;
+const MENU_H = 290;
+const MENU_TOP = TB_TOP - 12 - MENU_H; // 394
+
 const TARGET = {
-  profileBtn: { x: 368, y: TB_CY },
-  chipYes: { x: 459, y: TB_CY },
-  chipContinue: { x: 690, y: TB_CY },
-  chipExplain: { x: 872, y: TB_CY },
-  chipSmartB: { x: 692, y: TB_CY },
-  menuWriter: { x: 474, y: 467 },
-  menuStudent: { x: 474, y: 509 },
-  modalSend: { x: 900, y: 533 },
+  profileBtn: { x: GEN_STRIP.centers[1], y: TB_CY },
+  chipYes: { x: GEN_STRIP.centers[2], y: TB_CY },
+  chipContinue: { x: GEN_STRIP.centers[4], y: TB_CY },
+  chipExplain: { x: STU_STRIP.centers[5], y: TB_CY },
+  chipSmartB: { x: SMR_STRIP.centers[3], y: TB_CY },
+  menuWriter: { x: MENU_LEFT + MENU_W * 0.48, y: MENU_TOP + 11 + 44 + 2 + 22 },
+  menuStudent: { x: MENU_LEFT + MENU_W * 0.48, y: MENU_TOP + 11 + 44 + 2 + 44 + 2 + 22 },
+  modalSend: { x: CHAT_CX + 280 - 26 - 79, y: 216 + 392 - 24 - 23 },
 } as const;
 
 type View = {
@@ -31,52 +81,62 @@ type View = {
   zoom: number;
   viewX: number;
   viewY: number;
+  tilt: number;
 };
 
+/**
+ * V5 Hybrid Centered Camera (A + B + C):
+ *  - Concept A (Beats 0, 1, 2, 4): Centered Bricolage top headline + wide centered window (1660x850)
+ *  - Concept B (Beats 3, 6): Dynamic-Island frosted chapter pill + expanded centered window (1740x896) + subtle 3D depth
+ *  - Concept C (Beat 5): Centered top headline + inline Alt+P keycaps directly above white Search modal
+ */
 function boardView(t: number): View {
-  const [left, top, width, height, cx, cy, zoomRaw] = track(t, [
-    // Opening wide frame
-    [cue.workStart, 220, 184, 1480, 820, 740, 410, 1.0],
-    [cue.b1Approach, 220, 184, 1480, 820, 740, 410, 1.0],
+  // [time, left, top, width, height, cx, cy, zoom, tiltDeg]
+  const [left, top, width, height, cx, cy, zoomRaw, tilt] = track(t, [
+    // Opening wide establishing shot (Concept A)
+    [cue.workStart, 130, 168, 1660, 850, 830, 425, 1.0, 0],
+    [cue.b1Approach, 130, 168, 1660, 850, 830, 425, 1.0, 0],
 
-    // Beat 1: One-click Continue
-    [cue.b1Land, 740, 68, 1090, 944, 700, 580, 1.32],
-    [cue.b1ZoomOut, 740, 68, 1090, 944, 700, 580, 1.32],
-    [cue.b1Wide, 220, 184, 1480, 820, 740, 410, 1.0],
-    [cue.b2Approach, 220, 184, 1480, 820, 740, 410, 1.0],
+    // Beat 1: Centered zoom IN on Continue chip
+    [cue.b1Land, 130, 168, 1660, 850, 920, 560, 1.24, 0],
+    [cue.b1ZoomOut, 130, 168, 1660, 850, 920, 560, 1.24, 0],
+    [cue.b1Wide, 130, 168, 1660, 850, 830, 425, 1.0, 0],
+    [cue.b2Approach, 130, 168, 1660, 850, 830, 425, 1.0, 0],
 
-    // Beat 2: Bubble-growing Yes long-press (no circle!)
-    [cue.b2Land, 740, 68, 1090, 944, 665, 580, 1.34],
-    [cue.b2ZoomOut, 740, 68, 1090, 944, 665, 580, 1.34],
-    [cue.b2Wide, 220, 184, 1480, 820, 740, 410, 1.0],
-    [cue.b3Approach, 220, 184, 1480, 820, 740, 410, 1.0],
+    // Beat 2: Centered zoom IN on bubble-growing 👍 Yes (Concept A)
+    [cue.b2Land, 130, 168, 1660, 850, 908, 565, 1.26, 0],
+    [cue.b2ZoomOut, 130, 168, 1660, 850, 908, 565, 1.26, 0],
+    [cue.b2Wide, 130, 168, 1660, 850, 830, 425, 1.0, 0],
+    [cue.b3Approach, 130, 168, 1660, 850, 830, 425, 1.0, 0],
 
-    // Beat 3: In-strip profile switcher (zoom cleanly onto left strip + upward menu)
-    [cue.b3BtnClick - 0.1, 740, 68, 1090, 944, 590, 520, 1.32],
-    [cue.b3SelectStudent + 0.3, 740, 68, 1090, 944, 590, 520, 1.32],
-    [cue.b3MenuClose + 0.1, 740, 68, 1090, 944, 650, 520, 1.24],
-    [cue.b3Wide, 220, 184, 1480, 820, 740, 410, 1.0],
-    [cue.b4Approach, 220, 184, 1480, 820, 740, 410, 1.0],
+    // Beat 3: Concept B — Dynamic-Island pill + expanded window + gentle 3D tilt settling to 0° for crisp clicks
+    [cue.b3BtnClick - 0.12, 90, 118, 1740, 896, 956, 515, 1.22, 1.3],
+    [cue.b3MenuOpen + 0.25, 90, 118, 1740, 896, 956, 515, 1.22, 0],
+    [cue.b3SelectStudent + 0.25, 90, 118, 1740, 896, 956, 515, 1.22, 0],
+    [cue.b3MenuClose + 0.1, 90, 118, 1740, 896, 940, 490, 1.14, 0.9],
+    [cue.b3Wide, 130, 168, 1660, 850, 830, 425, 1.0, 0],
+    [cue.b4Approach, 130, 168, 1660, 850, 830, 425, 1.0, 0],
 
-    // Beat 4: Explain {{topic}} -> white frosted Template Modal
-    [cue.b4Land, 740, 68, 1090, 944, 810, 590, 1.34],
-    [cue.b4Click + 0.05, 740, 68, 1090, 944, 810, 590, 1.34],
-    [cue.b4ModalOpen + 0.35, 740, 68, 1090, 944, 740, 410, 1.3],
-    [cue.b4SendClick + 0.15, 740, 68, 1090, 944, 740, 410, 1.3],
-    [cue.b4Wide, 220, 184, 1480, 820, 740, 410, 1.0],
-    [cue.b5KeyPress - 0.55, 220, 184, 1480, 820, 740, 410, 1.0],
+    // Beat 4: Concept A — Explain {{topic}} -> centered white modal over bright white frosted chat
+    [cue.b4Land, 130, 168, 1660, 850, 960, 565, 1.24, 0],
+    [cue.b4Click + 0.05, 130, 168, 1660, 850, 960, 565, 1.24, 0],
+    [cue.b4ModalOpen + 0.35, 130, 168, 1660, 850, 952, 425, 1.16, 0],
+    [cue.b4SendClick + 0.15, 130, 168, 1660, 850, 952, 425, 1.16, 0],
+    [cue.b4Wide, 130, 168, 1660, 850, 830, 425, 1.0, 0],
+    [cue.b5KeyPress - 0.55, 130, 168, 1660, 850, 830, 425, 1.0, 0],
 
-    // Beat 5: Alt + P Search replies modal (bright white frosted backdrop!)
-    [cue.b5PaletteOpen + 0.35, 740, 68, 1090, 944, 740, 395, 1.3],
-    [cue.b5Enter + 0.15, 740, 68, 1090, 944, 740, 395, 1.3],
-    [cue.b5Wide, 220, 184, 1480, 820, 740, 410, 1.0],
-    [cue.b6Approach, 220, 184, 1480, 820, 740, 410, 1.0],
+    // Beat 5: Concept C — Centered white Search replies modal with INLINE Alt + P keycaps right above
+    [cue.b5PaletteOpen + 0.35, 130, 168, 1660, 850, 952, 405, 1.14, 0],
+    [cue.b5Enter + 0.15, 130, 168, 1660, 850, 952, 405, 1.14, 0],
+    [cue.b5Wide, 130, 168, 1660, 850, 830, 425, 1.0, 0],
+    [cue.b6Approach, 130, 168, 1660, 850, 830, 425, 1.0, 0],
 
-    // Beat 6: Smart Detection A-D -> click B
-    [cue.b6Land, 740, 68, 1090, 944, 725, 580, 1.32],
-    [cue.b6ZoomOut, 740, 68, 1090, 944, 725, 580, 1.32],
-    [cue.b6Wide, 220, 184, 1480, 820, 740, 410, 1.0],
-    [cue.workEnd, 220, 184, 1480, 820, 740, 410, 1.0],
+    // Beat 6: Concept B — Dynamic-Island Smart Detection -> click B -> pull back to Concept A wide payoff
+    [cue.b6Land - 0.15, 90, 118, 1740, 896, 952, 540, 1.24, 1.2],
+    [cue.b6Land, 90, 118, 1740, 896, 952, 540, 1.24, 0],
+    [cue.b6ZoomOut, 90, 118, 1740, 896, 952, 540, 1.24, 0],
+    [cue.b6Wide, 130, 168, 1660, 850, 830, 425, 1.0, 0],
+    [cue.workEnd, 130, 168, 1660, 850, 830, 425, 1.0, 0],
   ]);
 
   const zoom = Math.max(zoomRaw, width / WORLD_W, height / WORLD_H);
@@ -84,25 +144,22 @@ function boardView(t: number): View {
   const halfH = height / (2 * zoom);
   const viewX = Math.max(halfW, Math.min(WORLD_W - halfW, cx));
   const viewY = Math.max(halfH, Math.min(WORLD_H - halfH, cy));
-  return { left, top, width, height, zoom, viewX, viewY };
+  return { left, top, width, height, zoom, viewX, viewY, tilt };
 }
 
 function pointerWorld(t: number): { x: number; y: number } {
   const [x, y] = track(t, [
-    // Beat 1: Continue
-    [cue.b1Approach - 0.15, 920, 560],
+    [cue.b1Approach - 0.15, 1120, 560],
     [cue.b1Land, TARGET.chipContinue.x, TARGET.chipContinue.y],
     [cue.b1ZoomOut, TARGET.chipContinue.x, TARGET.chipContinue.y],
-    [cue.b1Wide, 820, 610],
+    [cue.b1Wide, 1020, 620],
 
-    // Beat 2: Yes bubble hold
-    [cue.b2Approach, 680, 590],
+    [cue.b2Approach, 860, 590],
     [cue.b2Land, TARGET.chipYes.x, TARGET.chipYes.y],
     [cue.b2ZoomOut, TARGET.chipYes.x, TARGET.chipYes.y],
-    [cue.b2Wide, 660, 580],
+    [cue.b2Wide, 820, 600],
 
-    // Beat 3: In-strip profile button -> hover Writer -> click Student
-    [cue.b3Approach, 560, 580],
+    [cue.b3Approach, 720, 580],
     [cue.b3BtnClick - 0.1, TARGET.profileBtn.x, TARGET.profileBtn.y],
     [cue.b3MenuOpen + 0.1, TARGET.profileBtn.x, TARGET.profileBtn.y],
     [cue.b3HoverWriter - 0.1, TARGET.menuWriter.x, TARGET.menuWriter.y],
@@ -110,16 +167,14 @@ function pointerWorld(t: number): { x: number; y: number } {
     [cue.b3SelectStudent - 0.1, TARGET.menuStudent.x, TARGET.menuStudent.y],
     [cue.b3SelectStudent + 0.35, TARGET.menuStudent.x, TARGET.menuStudent.y],
 
-    // Beat 4: Explain {{topic}} -> Template Modal Send message
-    [cue.b4Approach, 980, 540],
+    [cue.b4Approach, 1140, 540],
     [cue.b4Land, TARGET.chipExplain.x, TARGET.chipExplain.y],
     [cue.b4Click + 0.05, TARGET.chipExplain.x, TARGET.chipExplain.y],
-    [cue.b4TypeAudEnd - 0.15, 920, 490],
+    [cue.b4TypeAudEnd - 0.15, 1060, 500],
     [cue.b4SendClick, TARGET.modalSend.x, TARGET.modalSend.y],
     [cue.b4ModalClose + 0.2, TARGET.modalSend.x, TARGET.modalSend.y],
 
-    // Beat 6: Smart Detection B
-    [cue.b6Approach, 860, 590],
+    [cue.b6Approach, 1040, 590],
     [cue.b6Land, TARGET.chipSmartB.x, TARGET.chipSmartB.y],
     [cue.b6ZoomOut, TARGET.chipSmartB.x, TARGET.chipSmartB.y],
   ]);
@@ -156,29 +211,32 @@ function activeClickTime(t: number): number | null {
   return past.length ? past[past.length - 1] : null;
 }
 
-function Headline({
-  text,
-  stack = false,
-}: {
-  text: string;
-  stack?: boolean;
-}) {
+function TopHeadline({ text, opacity }: { text: string; opacity: number }) {
+  if (opacity <= 0.01) return null;
   const parts = text.split("|");
   return (
     <div
       style={{
-        fontFamily: fonts.headline,
-        lineHeight: 1.04,
+        position: "absolute",
+        top: 44,
+        left: 0,
+        right: 0,
+        textAlign: "center",
+        fontFamily: "Bricolage",
+        fontWeight: 700,
+        fontSize: 74,
+        lineHeight: 1.06,
         letterSpacing: "-0.04em",
-        color: pt.inkDark,
+        color: "#0f172a",
+        opacity,
+        transform: `translateY(${(1 - opacity) * 16}px)`,
       }}
     >
       {parts.map((part, i) => (
         <span
           key={part}
           style={{
-            display: stack ? "block" : "inline",
-            marginRight: !stack && i < parts.length - 1 ? "0.24em" : 0,
+            marginRight: i < parts.length - 1 ? "0.24em" : 0,
             ...(i === 1
               ? {
                   backgroundImage: pt.appleGradient,
@@ -192,6 +250,82 @@ function Headline({
           {part}
         </span>
       ))}
+    </div>
+  );
+}
+
+function IslandPill({
+  step,
+  label,
+  opacity,
+}: {
+  step: string;
+  label: string;
+  opacity: number;
+}) {
+  if (opacity <= 0.01) return null;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 32,
+        left: 0,
+        right: 0,
+        display: "flex",
+        justifyContent: "center",
+        opacity,
+        transform: `translateY(${(1 - opacity) * -12}px) scale(${0.95 + 0.05 * opacity})`,
+        zIndex: 25,
+      }}
+    >
+      <div
+        style={{
+          height: 56,
+          padding: "0 26px 0 14px",
+          borderRadius: 999,
+          background: "rgba(255, 255, 255, 0.90)",
+          border: "1px solid rgba(15, 23, 42, 0.09)",
+          boxShadow: "0 16px 40px rgba(37, 36, 80, 0.12), inset 0 1px 0 #ffffff",
+          display: "flex",
+          alignItems: "center",
+          gap: 14,
+          fontFamily: "Geist",
+        }}
+      >
+        <span
+          style={{
+            padding: "5px 12px",
+            borderRadius: 999,
+            background: "#0f172a",
+            color: "#ffffff",
+            fontFamily: "IBMPlexMono",
+            fontSize: 13,
+            fontWeight: 500,
+          }}
+        >
+          {step}
+        </span>
+        <span
+          style={{
+            fontSize: 20,
+            fontWeight: 600,
+            color: "#0f172a",
+            letterSpacing: "-0.02em",
+          }}
+        >
+          {label}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function MessageActions() {
+  return (
+    <div style={{ display: "flex", gap: 18, marginTop: 14 }}>
+      <CopyIcon />
+      <ThumbUpIcon />
+      <RefreshIcon />
     </div>
   );
 }
@@ -210,28 +344,26 @@ function AssistantBlock({
       style={{
         opacity,
         transform: `translateY(${y}px)`,
-        color: pt.chatLightInk,
-        fontFamily: fonts.text,
-        fontSize: 22,
-        lineHeight: 1.56,
-        maxWidth: 720,
+        color: "#0f172a",
+        fontFamily: "Geist",
+        fontSize: 21.5,
+        lineHeight: 1.54,
+        letterSpacing: "-0.018em",
+        maxWidth: 790,
       }}
     >
       {children}
-      <div
-        style={{
-          display: "flex",
-          gap: 16,
-          marginTop: 10,
-          color: "#94a3b8",
-          fontSize: 15,
-        }}
-      >
-        <span>⧉</span>
-        <span>♡</span>
-        <span>↻</span>
-        <span>···</span>
-      </div>
+      <MessageActions />
+    </div>
+  );
+}
+
+function RichDayLine({ line }: { line: string }) {
+  const [boldPart, rest] = line.split(":");
+  return (
+    <div style={{ color: "#1e293b", fontWeight: 400 }}>
+      <strong style={{ fontWeight: 600, color: "#0f172a" }}>{boldPart}:</strong>
+      {rest}
     </div>
   );
 }
@@ -256,15 +388,17 @@ function UserPill({
     >
       <div
         style={{
-          maxWidth: 620,
-          padding: "13px 22px",
+          maxWidth: 660,
+          padding: "13px 23px",
           borderRadius: 24,
-          background: pt.chatLightUser,
+          background: "#f1f5f9",
           border: "1px solid rgba(15, 23, 42, 0.05)",
-          color: pt.chatLightInk,
-          fontFamily: fonts.text,
-          fontSize: 21,
+          color: "#0f172a",
+          fontFamily: "Geist",
+          fontWeight: 500,
+          fontSize: 20.5,
           lineHeight: 1.42,
+          letterSpacing: "-0.015em",
         }}
       >
         {text}
@@ -273,7 +407,7 @@ function UserPill({
   );
 }
 
-function LightChip({
+function StripChip({
   emoji,
   label,
   width,
@@ -290,9 +424,8 @@ function LightChip({
   bubbleP?: number;
   nudgeX?: number;
 }) {
-  // Elastic bubble inflation for 👍 Yes during 450 ms long-press (NO circle ring!)
   const isBubble = bubbleP > 0.005;
-  const bubbleScale = isBubble ? 1 + 0.32 * bubbleP : active ? 1.04 : 1;
+  const bubbleScale = isBubble ? 1 + 0.30 * bubbleP : active ? 1.03 : 1;
   const bubbleLift = isBubble ? -10 * bubbleP : active ? -1.5 : 0;
 
   return (
@@ -300,102 +433,54 @@ function LightChip({
       style={{
         boxSizing: "border-box",
         width,
-        height: 40,
+        height: 44,
         borderRadius: 999,
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
-        gap: 6,
-        fontFamily: fonts.textMedium,
-        fontSize: 15,
+        gap: 7,
+        fontFamily: "Geist",
+        fontSize: 15.5,
+        fontWeight: isBubble || active ? 600 : 500,
+        letterSpacing: "-0.015em",
         whiteSpace: "nowrap",
         flexShrink: 0,
         position: "relative",
         zIndex: isBubble ? 40 : active ? 10 : 1,
-        color: isBubble ? "#065f46" : active ? "#065f46" : "#1e293b",
+        color: isBubble || active ? "#065f46" : "#0f172a",
         background: isBubble
           ? "linear-gradient(180deg, #ffffff 0%, #d1fae5 100%)"
           : active
             ? "#ecfdf5"
             : smart
               ? "#f0fdf4"
-              : pt.chipLightBg,
+              : "rgba(255, 255, 255, 0.94)",
         border: isBubble
           ? "1.5px solid #10b981"
           : active
-            ? "1px solid rgba(16, 185, 129, 0.72)"
+            ? "1.2px solid rgba(16, 185, 129, 0.68)"
             : smart
               ? "1px solid rgba(16, 185, 129, 0.38)"
               : "1px solid rgba(15, 23, 42, 0.09)",
         boxShadow: isBubble
-          ? `0 ${12 + bubbleP * 10}px ${28 + bubbleP * 16}px rgba(16, 185, 129, 0.30), 0 0 0 ${4 + bubbleP * 4}px rgba(16, 185, 129, 0.14), inset 0 2px 6px #ffffff`
+          ? `0 ${14 + bubbleP * 10}px ${30 + bubbleP * 16}px rgba(16, 185, 129, 0.32), 0 0 0 ${4 + bubbleP * 4}px rgba(16, 185, 129, 0.14), inset 0 2px 6px #ffffff`
           : active
-            ? "0 0 0 3px rgba(16, 185, 129, 0.16), 0 6px 14px rgba(15, 23, 42, 0.06)"
-            : pt.chipLightShadow,
+            ? "0 0 0 3px rgba(16, 185, 129, 0.14), 0 6px 14px rgba(15, 23, 42, 0.05)"
+            : "0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.05)",
         transform: `translate(${nudgeX}px, ${bubbleLift}px) scale(${bubbleScale})`,
       }}
     >
-      {emoji && <span style={{ fontSize: 15 }}>{emoji}</span>}
+      {emoji && <span style={{ fontSize: 15.5 }}>{emoji}</span>}
       <span>{label}</span>
     </div>
   );
 }
 
-function ShortcutKeycaps({ t }: { t: number }) {
-  const show = gate(t, cue.b5KeyPress - 0.55, cue.b5Enter + 0.1, 0.25);
-  if (show <= 0.01) return null;
-  const press = Math.sin(progress(t, cue.b5KeyPress - 0.12, 0.32) * Math.PI);
-
-  const keyBox = (label: string, down: number) => (
-    <div
-      style={{
-        height: 58,
-        minWidth: 66,
-        padding: "0 18px",
-        borderRadius: 14,
-        background: "linear-gradient(180deg, #ffffff, #eef2f6)",
-        border: "1px solid rgba(15, 23, 42, 0.14)",
-        boxShadow:
-          down > 0.2
-            ? "0 1px 0 #cbd5e1, 0 4px 10px rgba(15,23,42,0.10)"
-            : "0 5px 0 #cbd5e1, 0 12px 24px rgba(15,23,42,0.12)",
-        transform: `translateY(${down * 4}px)`,
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        fontFamily: fonts.textMedium,
-        fontSize: 24,
-        color: down > 0.35 ? "#059669" : "#0f172a",
-      }}
-    >
-      {label}
-    </div>
-  );
-
-  return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: 14,
-        marginTop: 34,
-        opacity: show,
-        transform: `translateY(${(1 - show) * 14}px)`,
-      }}
-    >
-      {keyBox("Alt", press)}
-      <span style={{ fontFamily: fonts.textMedium, fontSize: 24, color: "#64748b" }}>
-        +
-      </span>
-      {keyBox("P", press)}
-    </div>
-  );
-}
-
 /**
- * V4 Unified bright Apple-light ChatGPT Workspace (6.1s -> 38.7s) over silk paper.
- * Features authentic in-strip .cqr-profile-btn switcher, bubble-growing 👍 Yes,
- * and bright white frosted overlays for Template Modal & Alt+P Search Palette.
+ * V5 Hybrid Centered Stage (A + B + C):
+ *  - Zero left-right eye ping-pong: all headlines & Dynamic-Island pills sit centered above the window.
+ *  - Multi-weight Geist typography, rich markdown hierarchy, Lucide SVGs, slim sidebar (NaveenKumar / NK).
+ *  - No "ChatGPT 5" label anywhere in the demo window.
  */
 export function WorkspaceStage({ t }: { t: number }) {
   const enter = progress(t, cue.workStart, 0.38);
@@ -407,7 +492,6 @@ export function WorkspaceStage({ t }: { t: number }) {
   const pScreen = project(pWorld, view);
   const ptrAlpha = pointerOpacity(t);
 
-  // Live toolbar pack state synced to Beat 3 in-strip preview & selection
   const inWriterPreview =
     t >= cue.b3HoverWriter - 0.1 && t < cue.b3SelectStudent - 0.08;
   const packIsStudent = t >= cue.b3SelectStudent;
@@ -416,10 +500,8 @@ export function WorkspaceStage({ t }: { t: number }) {
   const profileEmoji = packIsStudent ? "🎓" : inWriterPreview ? "✍️" : "🌐";
   const profileName = packIsStudent ? "Student" : inWriterPreview ? "Writer" : "General";
 
-  // Chip interaction states
   const b1Active = t >= cue.b1Land - 0.1 && t < cue.b1ZoomOut + 0.15;
 
-  // Beat 2 bubble growth curve (smoothly inflates across hold, settles after release)
   const b2Grow = progress(t, cue.b2HoldStart, cue.b2HoldDone - cue.b2HoldStart);
   const b2Shrink = progress(t, cue.b2HoldDone + 0.55, 0.35);
   const b2BubbleP =
@@ -434,7 +516,6 @@ export function WorkspaceStage({ t }: { t: number }) {
   const b4Active = t >= cue.b4Land - 0.1 && t < cue.b4ModalOpen + 0.2;
   const b6Active = t >= cue.b6Land - 0.1 && t < cue.b6ZoomOut + 0.15;
 
-  // Composer preview state
   let composerText = copy.chat.composerPlaceholder;
   let composerActive = false;
   if (t >= cue.b1Click && t < cue.b1StreamStart) {
@@ -445,31 +526,25 @@ export function WorkspaceStage({ t }: { t: number }) {
     composerActive = true;
   }
 
-  // Smooth continuous upward scroll of the conversation thread
+  // Smooth continuous upward scroll calibrated to rich markdown turn heights
   const threadScrollY = track(t, [
     [cue.workStart, 0],
     [cue.b1StreamStart, 0],
-    [cue.b1StreamStart + 0.65, 196],
-    [cue.b2Reply - 0.15, 196],
-    [cue.b2Reply + 0.6, 446],
-    [cue.b4ModalClose, 446],
-    [cue.b4ModalClose + 0.75, 720],
-    [cue.b5QuizShow - 0.1, 720],
-    [cue.b5QuizShow + 0.65, 976],
-    [cue.b6Confirm - 0.1, 976],
-    [cue.b6Confirm + 0.55, 1170],
+    [cue.b1StreamStart + 0.65, 340],
+    [cue.b2Reply - 0.15, 340],
+    [cue.b2Reply + 0.6, 686],
+    [cue.b4ModalClose, 686],
+    [cue.b4ModalClose + 0.75, 968],
+    [cue.b5QuizShow - 0.1, 968],
+    [cue.b5QuizShow + 0.65, 1265],
+    [cue.b6Confirm - 0.1, 1265],
+    [cue.b6Confirm + 0.55, 1515],
   ]);
 
-  const b1Chars = Math.floor(
-    interpolate(
-      t,
-      [cue.b1StreamStart + 0.18, cue.b1StreamEnd],
-      [0, copy.chat.part2Assistant.length],
-      { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-    ),
-  );
+  const b1LineP = (idx: number) =>
+    progress(t, cue.b1StreamStart + 0.2 + idx * 0.28, 0.42);
 
-  // Beat 4 white Template Modal
+  // Beat 4 Modal
   const modalAlpha = gate(t, cue.b4ModalOpen, cue.b4ModalClose, 0.22);
   const topicLen = Math.floor(
     interpolate(
@@ -490,8 +565,10 @@ export function WorkspaceStage({ t }: { t: number }) {
   const typedTopic = copy.chat.templateValues.topic.slice(0, topicLen);
   const typedAud = copy.chat.templateValues.audience.slice(0, audLen);
 
-  // Beat 5 white Alt + P Search replies palette
+  // Beat 5 Search Replies Palette (Concept C with inline Alt+P right above modal)
   const paletteAlpha = gate(t, cue.b5PaletteOpen, cue.b5Enter + 0.16, 0.2);
+  const keycapAlpha = gate(t, cue.b5KeyPress - 0.55, cue.b5Enter + 0.12, 0.24);
+  const keyPress = Math.sin(progress(t, cue.b5KeyPress - 0.12, 0.32) * Math.PI);
   const qLen = Math.floor(
     interpolate(t, [cue.b5TypeStart, cue.b5TypeEnd], [0, copy.chat.paletteQuery.length], {
       extrapolateLeft: "clamp",
@@ -501,111 +578,62 @@ export function WorkspaceStage({ t }: { t: number }) {
   const typedQuery = copy.chat.paletteQuery.slice(0, qLen);
 
   const overlayVeil = Math.max(modalAlpha, paletteAlpha);
-  const chatBlurPx = overlayVeil * 5;
+  const chatBlurPx = overlayVeil * 5.5;
 
-  const capStart = gate(t, cue.workStart + 0.25, cue.b1Approach + 0.05, 0.28);
-  const capEnd = gate(t, cue.b6Wide - 0.05, cue.workEnd - 0.2, 0.28);
+  // Centered top titles (Concept A & C) + Dynamic-Island pills (Concept B)
+  const hWide = gate(t, cue.workStart + 0.2, cue.b1Approach + 0.05, 0.28);
+  const hB1 = gate(t, cue.b1Approach + 0.1, cue.b2Approach + 0.05, 0.28);
+  const hB2 = gate(t, cue.b2Approach + 0.1, cue.b3Approach + 0.05, 0.28);
+  const pillB3 = gate(t, cue.b3Approach + 0.1, cue.b3Wide + 0.08, 0.26);
+  const hB4 = gate(t, cue.b4Approach + 0.1, cue.b5KeyPress - 0.45, 0.28);
+  const hB5 = gate(t, cue.b5KeyPress - 0.42, cue.b5SmartMorph - 0.05, 0.26);
+  const pillB6 = gate(t, cue.b5SmartMorph, cue.b6Wide - 0.05, 0.26);
+  const hEnd = gate(t, cue.b6Wide - 0.05, cue.workEnd - 0.18, 0.28);
 
-  const sideBeats = [
-    { idx: 1, sub: 0, start: cue.b1Approach + 0.15, end: cue.b1Wide - 0.15 },
-    { idx: 2, sub: 1, start: cue.b2Approach + 0.15, end: cue.b2Wide - 0.15 },
-    { idx: 3, sub: 2, start: cue.b3Approach + 0.15, end: cue.b3Wide - 0.15 },
-    { idx: 4, sub: 3, start: cue.b4Approach + 0.15, end: cue.b4Wide - 0.15 },
-    { idx: 5, sub: 4, start: cue.b5KeyPress - 0.45, end: cue.b5Wide - 0.15 },
-    { idx: 6, sub: 5, start: cue.b6Approach + 0.15, end: cue.b6Wide - 0.15 },
-  ];
-
-  const activeStep =
-    t < cue.b2Approach - 0.2
-      ? 0
-      : t < cue.b3Approach - 0.2
-        ? 1
-        : t < cue.b4Approach - 0.2
-          ? 2
-          : t < cue.b5KeyPress - 0.6
-            ? 3
-            : t < cue.b6Approach - 0.2
-              ? 4
-              : 5;
+  const keyBox = (label: string) => (
+    <div
+      style={{
+        height: 52,
+        minWidth: 62,
+        padding: "0 16px",
+        borderRadius: 13,
+        background: "linear-gradient(180deg, #ffffff, #eef2f6)",
+        border: "1px solid rgba(15, 23, 42, 0.14)",
+        boxShadow:
+          keyPress > 0.2
+            ? "0 1px 0 #cbd5e1, 0 4px 10px rgba(15,23,42,0.10)"
+            : "0 5px 0 #cbd5e1, 0 12px 24px rgba(15,23,42,0.12)",
+        transform: `translateY(${keyPress * 4}px)`,
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontFamily: "Geist",
+        fontWeight: 600,
+        fontSize: 22,
+        color: keyPress > 0.35 ? "#059669" : "#0f172a",
+      }}
+    >
+      {label}
+    </div>
+  );
 
   return (
     <AbsoluteFill style={{ overflow: "hidden", opacity: stageOpacity }}>
-      <PaperBackdrop opacity={0.76} scale={1.02} />
+      <PaperBackdrop opacity={0.78} scale={1.02} />
 
-      {/* Top Centered Apple Headline (Wide Frames Only) */}
-      {[
-        { text: copy.v3Headlines[0], a: capStart },
-        { text: copy.v3Headlines[7], a: capEnd },
-      ].map((c) =>
-        c.a > 0.01 ? (
-          <div
-            key={c.text}
-            style={{
-              position: "absolute",
-              top: 52,
-              left: 0,
-              right: 0,
-              textAlign: "center",
-              fontSize: 78,
-              opacity: c.a,
-              transform: `translateY(${(1 - c.a) * 20}px)`,
-            }}
-          >
-            <Headline text={c.text} />
-          </div>
-        ) : null,
-      )}
+      {/* Centered Concept A / C Top Headlines */}
+      <TopHeadline text={copy.v3Headlines[0]} opacity={hWide} />
+      <TopHeadline text={copy.v3Headlines[1]} opacity={hB1} />
+      <TopHeadline text={copy.v3Headlines[2]} opacity={hB2} />
+      <TopHeadline text={copy.v3Headlines[4]} opacity={hB4} />
+      <TopHeadline text={copy.v3Headlines[5]} opacity={hB5} />
+      <TopHeadline text={copy.v3Headlines[7]} opacity={hEnd} />
 
-      {/* Left Studio Margin Kinetic Headline */}
-      {sideBeats.map((b) => {
-        const a = gate(t, b.start, b.end, 0.28);
-        if (a <= 0.01) return null;
-        return (
-          <div
-            key={b.idx}
-            style={{
-              position: "absolute",
-              left: 84,
-              top: "50%",
-              width: 590,
-              opacity: a,
-              transform: `translate(${(a - 1) * 32}px, -50%)`,
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 24 }}>
-              {[0, 1, 2, 3, 4, 5].map((dot) => (
-                <div
-                  key={dot}
-                  style={{
-                    height: 6,
-                    width: dot === activeStep ? 28 : 6,
-                    borderRadius: 999,
-                    background: dot === activeStep ? "#10b981" : "rgba(15, 23, 42, 0.16)",
-                  }}
-                />
-              ))}
-            </div>
-            <div style={{ fontSize: 84 }}>
-              <Headline text={copy.v3Headlines[b.idx]} stack />
-            </div>
-            <div
-              style={{
-                marginTop: 22,
-                fontFamily: fonts.textMedium,
-                fontSize: 25,
-                lineHeight: 1.42,
-                color: "#475569",
-                maxWidth: 490,
-              }}
-            >
-              {copy.v3Subtitles[b.sub]}
-            </div>
-            {b.idx === 5 && <ShortcutKeycaps t={t} />}
-          </div>
-        );
-      })}
+      {/* Centered Concept B Dynamic-Island Frosted Chapter Pills */}
+      <IslandPill step="03 / 06" label={copy.v5IslandPills.profiles} opacity={pillB3} />
+      <IslandPill step="06 / 06" label={copy.v5IslandPills.smart} opacity={pillB6} />
 
-      {/* Synchronized Clipping White Light-Mode Browser Viewport */}
+      {/* Single Centered White Light-Mode Browser Viewport */}
       <div
         style={{
           position: "absolute",
@@ -613,12 +641,16 @@ export function WorkspaceStage({ t }: { t: number }) {
           top: view.top,
           width: view.width,
           height: view.height,
-          borderRadius: 26,
+          borderRadius: 30,
           overflow: "hidden",
-          background: pt.chatLightBg,
-          border: "1px solid rgba(255, 255, 255, 0.9)",
+          background: "#ffffff",
+          border: "1px solid rgba(255, 255, 255, 0.95)",
           boxShadow:
-            "0 40px 96px -24px rgba(37, 36, 80, 0.22), 0 8px 26px rgba(15, 23, 42, 0.06)",
+            "0 44px 108px -26px rgba(37, 36, 80, 0.22), 0 8px 26px rgba(15, 23, 42, 0.06)",
+          transform:
+            view.tilt > 0.01
+              ? `perspective(2200px) rotateX(${view.tilt.toFixed(2)}deg)`
+              : "none",
         }}
       >
         <div
@@ -630,14 +662,14 @@ export function WorkspaceStage({ t }: { t: number }) {
             height: WORLD_H,
             transformOrigin: "0 0",
             transform: `scale(${view.zoom})`,
-            background: pt.chatLightBg,
+            background: "#ffffff",
           }}
         >
-          {/* Crisp Light macOS Browser Chrome */}
+          {/* Minimal Light macOS Browser Chrome */}
           <div
             style={{
               height: CHROME_H,
-              background: pt.chatLightChrome,
+              background: "#f8fafc",
               borderBottom: "1px solid rgba(15, 23, 42, 0.07)",
               display: "flex",
               alignItems: "center",
@@ -656,66 +688,150 @@ export function WorkspaceStage({ t }: { t: number }) {
             <div
               style={{
                 width: 440,
-                height: 30,
+                height: 29,
                 borderRadius: 999,
                 background: "#ffffff",
                 border: "1px solid rgba(15, 23, 42, 0.08)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                gap: 8,
-                fontFamily: fonts.text,
-                fontSize: 13.5,
+                gap: 7,
+                fontFamily: "Geist",
+                fontWeight: 500,
+                fontSize: 13,
                 color: "#475569",
-                boxShadow: "0 1px 2px rgba(15, 23, 42, 0.04)",
               }}
             >
-              <span style={{ color: "#10b981", fontSize: 10 }}>●</span>
+              <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#10b981" }} />
               {copy.chat.url}
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <div
+              style={{
+                width: 28,
+                height: 28,
+                borderRadius: 7,
+                border: "1px solid rgba(15, 23, 42, 0.08)",
+                background: "#ffffff",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Img src={staticFile("logo.svg")} style={{ width: 18, height: 18, borderRadius: 4 }} />
+            </div>
+          </div>
+
+          {/* Slim Authentic Sidebar (user requested: NaveenKumar / NK) */}
+          <div
+            style={{
+              boxSizing: "border-box",
+              position: "absolute",
+              left: 0,
+              top: CHROME_H,
+              bottom: 0,
+              width: SIDEBAR_W,
+              background: "#f8fafc",
+              borderRight: "1px solid rgba(15, 23, 42, 0.06)",
+              padding: "18px 14px",
+              display: "flex",
+              flexDirection: "column",
+              gap: 6,
+              fontFamily: "Geist",
+              filter: chatBlurPx > 0.15 ? `blur(${chatBlurPx.toFixed(1)}px)` : "none",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 9,
+                padding: "8px 10px",
+                fontSize: 14.5,
+                fontWeight: 500,
+                color: "#0f172a",
+                marginBottom: 10,
+              }}
+            >
+              <EditIcon color="#0f172a" size={16} />
+              New chat
+            </div>
+            <div
+              style={{
+                fontSize: 11.5,
+                fontWeight: 600,
+                color: "#94a3b8",
+                padding: "0 10px",
+                marginBottom: 4,
+                letterSpacing: "0.02em",
+              }}
+            >
+              Today
+            </div>
+            {copy.chat.sidebarChats.map((title, idx) => (
+              <div
+                key={title}
+                style={{
+                  padding: "9px 11px",
+                  borderRadius: 10,
+                  background: idx === 0 ? "#eef2f6" : "transparent",
+                  fontSize: 14,
+                  fontWeight: idx === 0 ? 600 : 400,
+                  color: idx === 0 ? "#0f172a" : "#64748b",
+                  letterSpacing: "-0.01em",
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {title}
+              </div>
+            ))}
+            <div
+              style={{
+                marginTop: "auto",
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+                padding: "10px 8px 2px",
+                borderTop: "1px solid rgba(15, 23, 42, 0.06)",
+              }}
+            >
               <div
                 style={{
                   width: 30,
                   height: 30,
-                  borderRadius: 8,
+                  borderRadius: "50%",
+                  background: "#0f172a",
+                  color: "#ffffff",
+                  fontSize: 11.5,
+                  fontWeight: 600,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  background: "#ffffff",
-                  border: "1px solid rgba(15, 23, 42, 0.08)",
+                  flexShrink: 0,
                 }}
               >
-                <Img
-                  src={staticFile("logo.svg")}
-                  style={{ width: 19, height: 19, borderRadius: 5 }}
-                />
+                {copy.chat.userInitials}
               </div>
               <div
                 style={{
-                  width: 28,
-                  height: 28,
-                  borderRadius: "50%",
-                  background: "#e2e8f0",
-                  fontSize: 12,
-                  color: "#475569",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontFamily: fonts.textMedium,
+                  fontSize: 13.5,
+                  fontWeight: 600,
+                  color: "#0f172a",
+                  letterSpacing: "-0.01em",
                 }}
               >
-                N
+                {copy.chat.userDisplayName}
               </div>
             </div>
           </div>
 
-          {/* Chat body (softly blurred with BRIGHT WHITE veil when modal/palette open!) */}
+          {/* Main Chat Pane (NO "ChatGPT 5" anywhere!) */}
           <div
             style={{
               position: "absolute",
-              left: 0,
+              left: SIDEBAR_W,
               right: 0,
               top: CHROME_H,
               bottom: 0,
@@ -723,27 +839,23 @@ export function WorkspaceStage({ t }: { t: number }) {
               filter: chatBlurPx > 0.15 ? `blur(${chatBlurPx.toFixed(1)}px)` : "none",
             }}
           >
-            {/* Light Chat Header */}
+            {/* Minimal clean header: ONLY active pack pill on right */}
             <div
               style={{
                 height: 48,
                 padding: "0 28px",
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "space-between",
-                color: pt.chatLightInk,
-                fontFamily: fonts.textMedium,
-                fontSize: 17,
+                justifyContent: "flex-end",
               }}
             >
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                ChatGPT 5 <span style={{ color: "#94a3b8", fontSize: 13 }}>▾</span>
-              </span>
               <span
                 style={{
-                  fontSize: 13,
+                  fontFamily: "Geist",
+                  fontWeight: 500,
+                  fontSize: 13.5,
                   color: "#475569",
-                  padding: "4px 12px",
+                  padding: "5px 13px",
                   borderRadius: 999,
                   background: "#f1f5f9",
                   border: "1px solid rgba(15, 23, 42, 0.05)",
@@ -753,40 +865,50 @@ export function WorkspaceStage({ t }: { t: number }) {
               </span>
             </div>
 
-            {/* Scrolling Conversation Thread */}
+            {/* Scrolling Rich Geist Markdown Thread */}
             <div
               style={{
                 position: "absolute",
                 left: 0,
                 right: 0,
-                top: 52,
-                bottom: 162,
+                top: 44,
+                bottom: 170,
                 overflow: "hidden",
                 maskImage:
-                  "linear-gradient(180deg, transparent 0%, black 12%, black 92%, transparent 100%)",
+                  "linear-gradient(180deg, transparent 0%, black 10%, black 92%, transparent 100%)",
                 WebkitMaskImage:
-                  "linear-gradient(180deg, transparent 0%, black 12%, black 92%, transparent 100%)",
+                  "linear-gradient(180deg, transparent 0%, black 10%, black 92%, transparent 100%)",
               }}
             >
               <div
                 style={{
-                  width: 720,
+                  width: 820,
                   margin: "0 auto",
-                  paddingTop: 28,
+                  paddingTop: 22,
                   display: "flex",
                   flexDirection: "column",
-                  gap: 28,
-                  opacity: 1 - b3MenuAlpha * 0.45,
+                  gap: 32,
+                  opacity: 1 - b3MenuAlpha * 0.52,
                   transform: `translateY(${-threadScrollY}px)`,
                 }}
               >
-                {/* Turn 0 */}
+                {/* Turn 0: Tokyo Days 1–2 */}
                 <UserPill text={copy.chat.initialPrompt} />
                 <AssistantBlock>
-                  <div>{copy.chat.part1Assistant}</div>
+                  <div style={{ fontWeight: 700, fontSize: 25, marginBottom: 10, letterSpacing: "-0.025em" }}>
+                    {copy.chat.part1Heading}
+                  </div>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                    {copy.chat.part1Items.map((line) => (
+                      <RichDayLine key={line} line={line} />
+                    ))}
+                  </div>
+                  <div style={{ marginTop: 14, fontWeight: 500, color: "#0f172a" }}>
+                    {copy.chat.part1Followup}
+                  </div>
                 </AssistantBlock>
 
-                {/* Turn 1 */}
+                {/* Turn 1: Kyoto & Osaka Days 3–5 */}
                 {t >= cue.b1StreamStart - 0.1 && (
                   <>
                     <UserPill
@@ -795,27 +917,37 @@ export function WorkspaceStage({ t }: { t: number }) {
                       y={(1 - progress(t, cue.b1StreamStart - 0.1, 0.35)) * 18}
                     />
                     <AssistantBlock opacity={progress(t, cue.b1StreamStart + 0.12, 0.35)}>
-                      <div>
-                        {copy.chat.part2Assistant.slice(0, b1Chars)}
-                        {t < cue.b1StreamEnd && (
-                          <span
+                      <div style={{ fontWeight: 700, fontSize: 25, marginBottom: 10, letterSpacing: "-0.025em", opacity: b1LineP(0) }}>
+                        {copy.chat.part2Heading}
+                      </div>
+                      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                        {copy.chat.part2Items.map((line, i) => (
+                          <div
+                            key={line}
                             style={{
-                              display: "inline-block",
-                              width: 8,
-                              height: 18,
-                              marginLeft: 4,
-                              borderRadius: 2,
-                              background: "#10b981",
-                              verticalAlign: "middle",
+                              opacity: b1LineP(i + 1),
+                              transform: `translateY(${(1 - b1LineP(i + 1)) * 10}px)`,
                             }}
-                          />
-                        )}
+                          >
+                            <RichDayLine line={line} />
+                          </div>
+                        ))}
+                      </div>
+                      <div
+                        style={{
+                          marginTop: 14,
+                          fontWeight: 500,
+                          color: "#0f172a",
+                          opacity: b1LineP(4),
+                        }}
+                      >
+                        {copy.chat.part2Followup}
                       </div>
                     </AssistantBlock>
                   </>
                 )}
 
-                {/* Turn 2 */}
+                {/* Turn 2: Hakone highlights */}
                 {t >= cue.b2Reply - 0.12 && (
                   <>
                     <UserPill
@@ -824,19 +956,22 @@ export function WorkspaceStage({ t }: { t: number }) {
                       y={(1 - progress(t, cue.b2Reply - 0.12, 0.35)) * 18}
                     />
                     <AssistantBlock opacity={progress(t, cue.b2Reply + 0.15, 0.4)}>
-                      <div style={{ fontWeight: 500, marginBottom: 8, color: "#059669" }}>
-                        Why Hakone belongs on your Japan trip:
+                      <div style={{ fontWeight: 700, fontSize: 24, marginBottom: 10, color: "#059669", letterSpacing: "-0.025em" }}>
+                        Why Hakone belongs on your Japan trip
                       </div>
-                      <ul style={{ margin: 0, paddingLeft: 22, display: "flex", flexDirection: "column", gap: 6 }}>
+                      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                         {copy.chat.longPressAnswer.map((line) => (
-                          <li key={line}>{line}</li>
+                          <div key={line} style={{ display: "flex", alignItems: "center", gap: 10, color: "#1e293b" }}>
+                            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#10b981", flexShrink: 0 }} />
+                            <span>{line}</span>
+                          </div>
                         ))}
-                      </ul>
+                      </div>
                     </AssistantBlock>
                   </>
                 )}
 
-                {/* Turn 4 */}
+                {/* Turn 4: JR Pass Guide */}
                 {t >= cue.b4ModalClose && (
                   <>
                     <UserPill
@@ -845,12 +980,15 @@ export function WorkspaceStage({ t }: { t: number }) {
                       y={(1 - progress(t, cue.b4ModalClose, 0.35)) * 18}
                     />
                     <AssistantBlock opacity={progress(t, cue.b4ModalClose + 0.25, 0.45)}>
-                      <div>{copy.chat.templateAnswer}</div>
+                      <div style={{ fontWeight: 700, fontSize: 24, marginBottom: 8, letterSpacing: "-0.025em" }}>
+                        {copy.chat.templateHeading}
+                      </div>
+                      <div style={{ color: "#1e293b" }}>{copy.chat.templateAnswer}</div>
                     </AssistantBlock>
                   </>
                 )}
 
-                {/* Turn 5 */}
+                {/* Turn 5: Shibuya Trivia */}
                 {t >= cue.b5QuizShow - 0.1 && (
                   <>
                     <UserPill
@@ -858,33 +996,25 @@ export function WorkspaceStage({ t }: { t: number }) {
                       opacity={progress(t, cue.b5QuizShow - 0.1, 0.35)}
                     />
                     <AssistantBlock opacity={progress(t, cue.b5QuizShow + 0.15, 0.4)}>
-                      <div style={{ marginBottom: 10 }}>{copy.chat.quizQuestion}</div>
-                      <div
-                        style={{
-                          display: "grid",
-                          gridTemplateColumns: "1fr 1fr",
-                          gap: 8,
-                          fontSize: 19.5,
-                        }}
-                      >
+                      <div style={{ fontWeight: 600, fontSize: 22, marginBottom: 12 }}>
+                        {copy.chat.quizQuestion}
+                      </div>
+                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, fontSize: 19 }}>
                         {copy.chat.quizOptions.map((opt) => (
                           <div
                             key={opt}
                             style={{
-                              padding: "8px 14px",
-                              borderRadius: 12,
+                              padding: "10px 16px",
+                              borderRadius: 13,
+                              fontWeight: opt.startsWith("B)") && t >= cue.b6Confirm ? 600 : 500,
                               background:
-                                opt.startsWith("B)") && t >= cue.b6Confirm
-                                  ? "#ecfdf5"
-                                  : "#f8fafc",
+                                opt.startsWith("B)") && t >= cue.b6Confirm ? "#ecfdf5" : "#f8fafc",
                               border:
                                 opt.startsWith("B)") && t >= cue.b6Confirm
-                                  ? "1px solid rgba(16, 185, 129, 0.55)"
+                                  ? "1.5px solid rgba(16, 185, 129, 0.60)"
                                   : "1px solid rgba(15, 23, 42, 0.08)",
                               color:
-                                opt.startsWith("B)") && t >= cue.b6Confirm
-                                  ? "#065f46"
-                                  : "#1e293b",
+                                opt.startsWith("B)") && t >= cue.b6Confirm ? "#065f46" : "#1e293b",
                             }}
                           >
                             {opt}
@@ -895,7 +1025,7 @@ export function WorkspaceStage({ t }: { t: number }) {
                   </>
                 )}
 
-                {/* Turn 6 */}
+                {/* Turn 6: Smart B Confirmation */}
                 {t >= cue.b6Confirm - 0.1 && (
                   <>
                     <UserPill
@@ -903,8 +1033,9 @@ export function WorkspaceStage({ t }: { t: number }) {
                       opacity={progress(t, cue.b6Confirm - 0.1, 0.3)}
                     />
                     <AssistantBlock opacity={progress(t, cue.b6Confirm + 0.15, 0.38)}>
-                      <div style={{ color: "#059669", fontWeight: 500 }}>
-                        ✓ {copy.chat.quizConfirm}
+                      <div style={{ display: "inline-flex", alignItems: "center", gap: 10, color: "#059669", fontWeight: 600, fontSize: 22 }}>
+                        <CheckIcon color="#059669" size={20} />
+                        <span>{copy.chat.quizConfirm}</span>
                       </div>
                     </AssistantBlock>
                   </>
@@ -912,23 +1043,24 @@ export function WorkspaceStage({ t }: { t: number }) {
               </div>
             </div>
 
-            {/* Crisp white popover directly above bubble-inflated 👍 Yes */}
+            {/* Near-cursor popover above bubble-inflated 👍 Yes */}
             {b2Popover > 0.01 && (
               <div
                 style={{
                   position: "absolute",
-                  left: TARGET.chipYes.x,
-                  top: TB_TOP - CHROME_H - 74,
+                  left: TARGET.chipYes.x - SIDEBAR_W,
+                  top: TB_TOP - CHROME_H - 78,
                   opacity: b2Popover,
                   transform: `translate(-50%, ${(1 - b2Popover) * 10}px) scale(${0.92 + 0.08 * b2Popover})`,
-                  padding: "10px 18px",
-                  borderRadius: 14,
+                  padding: "11px 20px",
+                  borderRadius: 16,
                   background: "#ffffff",
                   color: "#0f172a",
-                  border: "1px solid rgba(16, 185, 129, 0.30)",
-                  boxShadow: "0 18px 44px rgba(15, 23, 42, 0.14)",
-                  fontFamily: fonts.textMedium,
-                  fontSize: 15,
+                  border: "1px solid rgba(16, 185, 129, 0.34)",
+                  boxShadow: "0 20px 48px rgba(15, 23, 42, 0.14)",
+                  fontFamily: "Geist",
+                  fontWeight: 500,
+                  fontSize: 16,
                   whiteSpace: "nowrap",
                   display: "flex",
                   alignItems: "center",
@@ -938,11 +1070,12 @@ export function WorkspaceStage({ t }: { t: number }) {
               >
                 <span
                   style={{
-                    fontFamily: fonts.code,
-                    fontSize: 11,
+                    fontFamily: "IBMPlexMono",
+                    fontSize: 12,
+                    fontWeight: 500,
                     color: "#059669",
-                    background: "rgba(16, 185, 129, 0.12)",
-                    padding: "3px 7px",
+                    background: "#ecfdf5",
+                    padding: "3px 8px",
                     borderRadius: 6,
                   }}
                 >
@@ -952,32 +1085,34 @@ export function WorkspaceStage({ t }: { t: number }) {
               </div>
             )}
 
-            {/* Subtle Smart Detection label above A-D chips */}
+            {/* Subtle Smart Detection badge above A-D strip */}
             {isSmartMode && (
               <div
                 style={{
                   position: "absolute",
                   left: "50%",
-                  top: TB_TOP - CHROME_H - 36,
+                  top: TB_TOP - CHROME_H - 42,
                   transform: "translateX(-50%)",
                   opacity: progress(t, cue.b5SmartMorph, 0.35),
-                  fontFamily: fonts.textMedium,
-                  fontSize: 13,
+                  fontFamily: "Geist",
+                  fontWeight: 500,
+                  fontSize: 13.5,
                   color: "#059669",
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 6,
-                  padding: "4px 12px",
+                  padding: "5px 14px",
                   borderRadius: 999,
                   background: "#ecfdf5",
                   border: "1px solid rgba(16, 185, 129, 0.32)",
                 }}
               >
-                <span>✦</span> Smart Detection · A–D detected locally
+                <SparklesIcon color="#059669" size={13} />
+                <span>Smart Detection · A–D detected locally</span>
               </div>
             )}
 
-            {/* Authentic Light-Mode Prompticon Toolbar Strip (with in-strip .cqr-profile-btn!) */}
+            {/* Authentic Light-Mode Prompticon Toolbar Strip (deterministic widths!) */}
             <div
               style={{
                 position: "absolute",
@@ -995,224 +1130,175 @@ export function WorkspaceStage({ t }: { t: number }) {
                 style={{
                   boxSizing: "border-box",
                   height: TB_H,
-                  padding: "0 12px",
+                  padding: `0 ${STRIP_PAD}px`,
                   borderRadius: 999,
-                  background: "rgba(255, 255, 255, 0.88)",
+                  background: "rgba(255, 255, 255, 0.92)",
                   border: "1px solid rgba(15, 23, 42, 0.08)",
-                  boxShadow:
-                    "0 10px 28px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04)",
+                  boxShadow: "0 14px 36px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04)",
                   display: "flex",
                   alignItems: "center",
-                  gap: 8,
+                  gap: STRIP_GAP,
                 }}
               >
-                <span
-                  style={{
-                    width: 22,
-                    textAlign: "center",
-                    color: "#94a3b8",
-                    fontSize: 15,
-                    flexShrink: 0,
-                  }}
-                >
-                  ⠿
-                </span>
+                <div style={{ width: 22, display: "flex", justifyContent: "center", flexShrink: 0 }}>
+                  <GripIcon />
+                </div>
 
-                {/* Authentic In-Strip Profile Switcher (.cqr-profile-btn) from content.js L1895 */}
+                {/* In-strip .cqr-profile-btn */}
                 <div
                   style={{
                     boxSizing: "border-box",
-                    width: 64,
-                    height: 40,
+                    width: 66,
+                    height: 44,
                     borderRadius: 999,
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
                     gap: 4,
                     fontSize: 15,
-                    fontFamily: fonts.textMedium,
+                    fontFamily: "Geist",
                     color: b3BtnActive ? "#065f46" : "#0f172a",
                     background: b3BtnActive ? "#ecfdf5" : "#f8fafc",
                     border: b3BtnActive
                       ? "1.5px solid #10b981"
                       : "1px solid rgba(15, 23, 42, 0.10)",
                     boxShadow: b3BtnActive
-                      ? "0 0 0 3px rgba(16, 185, 129, 0.16)"
-                      : pt.chipLightShadow,
+                      ? "0 0 0 4px rgba(16, 185, 129, 0.14)"
+                      : "0 1px 2px rgba(15, 23, 42, 0.04)",
                     flexShrink: 0,
                     transform: `translateX(${b2BubbleP > 0 ? -12 * b2BubbleP : 0}px)`,
                   }}
                 >
                   <span>{profileEmoji}</span>
-                  <span style={{ fontSize: 11, color: "#64748b" }}>▾</span>
+                  <ChevronDownIcon color={b3BtnActive ? "#059669" : "#64748b"} size={11} />
                 </div>
 
                 {isSmartMode ? (
                   <>
-                    <LightChip label="A" width={64} smart />
-                    <LightChip label="B" width={64} smart active={b6Active} />
-                    <LightChip label="C" width={64} smart />
-                    <LightChip label="D" width={64} smart />
+                    <StripChip label="A" width={68} smart />
+                    <StripChip label="B" width={68} smart active={b6Active} />
+                    <StripChip label="C" width={68} smart />
+                    <StripChip label="D" width={68} smart />
                   </>
                 ) : packIsStudent ? (
                   <>
-                    <LightChip emoji="🧠" label="Teach me" width={134} />
-                    <LightChip emoji="❓" label="Quiz me" width={122} />
-                    <LightChip emoji="🗂️" label="Flashcards" width={140} />
-                    <LightChip
-                      emoji="📖"
-                      label="Explain {{topic}}"
-                      width={194}
-                      active={b4Active}
-                    />
-                    <LightChip emoji="📚" label="Sources" width={124} />
+                    <StripChip emoji="🧠" label="Teach me" width={142} />
+                    <StripChip emoji="❓" label="Quiz me" width={130} />
+                    <StripChip emoji="🗂️" label="Flashcards" width={150} />
+                    <StripChip emoji="📖" label="Explain {{topic}}" width={206} active={b4Active} />
+                    <StripChip emoji="📚" label="Sources" width={132} />
                   </>
                 ) : inWriterPreview ? (
                   <>
-                    <LightChip emoji="✨" label="Polish" width={112} />
-                    <LightChip emoji="👔" label="Professional" width={148} />
-                    <LightChip emoji="✂️" label="Concise" width={124} />
-                    <LightChip emoji="💡" label="Expand" width={122} />
-                    <LightChip emoji="🔤" label="ELI5" width={102} />
+                    <StripChip emoji="✨" label="Polish" width={122} />
+                    <StripChip emoji="👔" label="Professional" width={162} />
+                    <StripChip emoji="✂️" label="Concise" width={134} />
+                    <StripChip emoji="💡" label="Expand" width={130} />
+                    <StripChip emoji="🔤" label="ELI5" width={110} />
                   </>
                 ) : (
                   <>
-                    <LightChip
-                      emoji="👍"
-                      label="Yes"
-                      width={102}
-                      bubbleP={b2BubbleP}
-                    />
-                    <LightChip
-                      emoji="👎"
-                      label="No"
-                      width={94}
-                      nudgeX={b2BubbleP > 0 ? 18 * b2BubbleP : 0}
-                    />
-                    <LightChip
-                      emoji="➡️"
-                      label="Continue"
-                      width={140}
-                      active={b1Active}
-                      nudgeX={b2BubbleP > 0 ? 14 * b2BubbleP : 0}
-                    />
-                    <LightChip
-                      emoji="📝"
-                      label="More detail"
-                      width={152}
-                      nudgeX={b2BubbleP > 0 ? 10 * b2BubbleP : 0}
-                    />
-                    <LightChip
-                      emoji="✂️"
-                      label="Shorter"
-                      width={120}
-                      nudgeX={b2BubbleP > 0 ? 6 * b2BubbleP : 0}
-                    />
+                    <StripChip emoji="👍" label="Yes" width={108} bubbleP={b2BubbleP} />
+                    <StripChip emoji="👎" label="No" width={98} nudgeX={b2BubbleP > 0 ? 18 * b2BubbleP : 0} />
+                    <StripChip emoji="➡️" label="Continue" width={148} active={b1Active} nudgeX={b2BubbleP > 0 ? 14 * b2BubbleP : 0} />
+                    <StripChip emoji="📝" label="More detail" width={162} nudgeX={b2BubbleP > 0 ? 10 * b2BubbleP : 0} />
+                    <StripChip emoji="✂️" label="Shorter" width={128} nudgeX={b2BubbleP > 0 ? 6 * b2BubbleP : 0} />
                   </>
                 )}
 
-                {["⌕", "×", "↺"].map((sym) => (
+                {[<SearchIcon key="s" />, <CloseIcon key="x" />, <ResetIcon key="r" />].map((icon, i) => (
                   <div
-                    key={sym}
+                    key={i}
                     style={{
                       boxSizing: "border-box",
-                      width: 34,
-                      height: 34,
+                      width: 38,
+                      height: 38,
                       borderRadius: "50%",
                       border: "1px solid rgba(15, 23, 42, 0.08)",
                       background: "#ffffff",
-                      color: "#64748b",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      fontSize: 15,
                       flexShrink: 0,
                     }}
                   >
-                    {sym}
+                    {icon}
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Crisp Light-Mode White ChatGPT Composer Pill */}
+            {/* Crisp White Composer Pill */}
             <div
               style={{
                 position: "absolute",
                 left: "50%",
-                top: 742 - CHROME_H,
+                top: 766 - CHROME_H,
                 transform: "translateX(-50%)",
-                width: 880,
-                height: 58,
+                width: 980,
+                height: 62,
                 borderRadius: 999,
                 background: "#ffffff",
-                border: composerActive
-                  ? "1.5px solid #10b981"
-                  : "1px solid rgba(15, 23, 42, 0.12)",
+                border: composerActive ? "1.5px solid #10b981" : "1px solid rgba(15, 23, 42, 0.11)",
                 boxShadow: composerActive
-                  ? "0 8px 24px rgba(16, 185, 129, 0.14)"
-                  : "0 4px 18px rgba(15, 23, 42, 0.06)",
-                padding: "0 10px 0 18px",
+                  ? "0 10px 26px rgba(16, 185, 129, 0.12)"
+                  : "0 6px 20px rgba(15, 23, 42, 0.05)",
+                padding: "0 11px 0 20px",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
+                fontFamily: "Geist",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                <span style={{ color: "#64748b", fontSize: 22 }}>+</span>
+                <PlusIcon color="#64748b" size={20} />
                 <span
                   style={{
-                    fontFamily: fonts.text,
-                    fontSize: 18,
+                    fontSize: 18.5,
+                    fontWeight: composerActive ? 500 : 400,
                     color: composerActive ? "#0f172a" : "#94a3b8",
+                    letterSpacing: "-0.015em",
                   }}
                 >
                   {composerText}
                 </span>
               </div>
-              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <span style={{ fontSize: 14, color: "#64748b" }}>Instant ▾</span>
-                <div
-                  style={{
-                    width: 38,
-                    height: 38,
-                    borderRadius: "50%",
-                    background: composerActive ? "#10b981" : "#0f172a",
-                    color: "#ffffff",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: 17,
-                    fontWeight: 600,
-                  }}
-                >
-                  {composerActive ? "↑" : "🎙"}
-                </div>
+              <div
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: "50%",
+                  background: composerActive ? "#10b981" : "#0f172a",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                {composerActive ? <ArrowUpIcon /> : <MicIcon />}
               </div>
             </div>
           </div>
 
-          {/* BEAT 3: Authentic In-Strip Frosted White Profile Menu (.cqr-profile-menu) */}
+          {/* BEAT 3: Authentic In-Strip Profile Menu (.cqr-profile-menu) */}
           {b3MenuAlpha > 0.01 && (
             <div
               style={{
                 boxSizing: "border-box",
                 position: "absolute",
-                left: 336,
-                top: 396,
-                width: 276,
-                height: 270,
-                borderRadius: 16,
-                background: "rgba(255, 255, 255, 0.97)",
+                left: MENU_LEFT,
+                top: MENU_TOP,
+                width: MENU_W,
+                height: MENU_H,
+                borderRadius: 18,
+                background: "rgba(255, 255, 255, 0.98)",
                 border: "1px solid rgba(15, 23, 42, 0.10)",
-                boxShadow:
-                  "0 22px 54px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.06)",
-                padding: 8,
+                boxShadow: "0 28px 66px rgba(15, 23, 42, 0.18), 0 4px 14px rgba(15, 23, 42, 0.06)",
+                padding: 10,
                 opacity: b3MenuAlpha,
                 transform: `translateY(${(1 - b3MenuAlpha) * 10}px) scale(${0.96 + 0.04 * b3MenuAlpha})`,
                 transformOrigin: "12% 100%",
                 zIndex: 45,
-                color: "#0f172a",
+                fontFamily: "Geist",
               }}
             >
               {copy.profilePacks.map((pack, idx) => {
@@ -1224,50 +1310,47 @@ export function WorkspaceStage({ t }: { t: number }) {
                     key={pack.id}
                     style={{
                       boxSizing: "border-box",
-                      height: 40,
+                      height: 44,
                       marginBottom: 2,
-                      padding: "0 12px",
-                      borderRadius: 10,
+                      padding: "0 13px",
+                      borderRadius: 11,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "space-between",
                       background: isHover ? "#f0fdf4" : "transparent",
                       border: isHover
-                        ? "1px solid rgba(22, 163, 74, 0.25)"
+                        ? "1px solid rgba(16, 185, 129, 0.28)"
                         : "1px solid transparent",
-                      color: isHover ? "#15803d" : "#0f172a",
-                      fontFamily: fonts.textMedium,
-                      fontSize: 15,
+                      color: isHover ? "#065f46" : "#0f172a",
+                      fontWeight: isHover ? 600 : 500,
+                      fontSize: 16,
                     }}
                   >
                     <span>
                       {pack.emoji} &nbsp;{pack.name}
                     </span>
-                    {idx === 2 && t >= cue.b3SelectStudent && (
-                      <span style={{ color: "#16a34a", fontSize: 14, fontWeight: 700 }}>
-                        ✓
-                      </span>
-                    )}
+                    {idx === 2 && t >= cue.b3SelectStudent && <CheckIcon size={16} />}
                   </div>
                 );
               })}
 
               <div
                 style={{
-                  marginTop: 6,
-                  paddingTop: 8,
+                  marginTop: 7,
+                  paddingTop: 9,
                   borderTop: "1px solid rgba(15, 23, 42, 0.07)",
                   display: "flex",
                   flexWrap: "wrap",
-                  gap: 4,
+                  gap: 5,
                 }}
               >
                 {copy.extraProfiles.map((ep) => (
                   <span
                     key={ep}
                     style={{
-                      fontSize: 10.5,
-                      padding: "2.5px 7px",
+                      fontSize: 11,
+                      fontWeight: 500,
+                      padding: "3px 8px",
                       borderRadius: 999,
                       background: "#f1f5f9",
                       color: "#475569",
@@ -1281,7 +1364,7 @@ export function WorkspaceStage({ t }: { t: number }) {
             </div>
           )}
 
-          {/* Soft BRIGHT WHITE frosted scrim behind Template Modal & Alt+P Search */}
+          {/* Bright white frosted scrim behind Modal & Search */}
           {overlayVeil > 0.01 && (
             <div
               style={{
@@ -1290,123 +1373,118 @@ export function WorkspaceStage({ t }: { t: number }) {
                 right: 0,
                 top: CHROME_H,
                 bottom: 0,
-                background: "rgba(255, 255, 255, 0.56)",
+                background: "rgba(255, 255, 255, 0.54)",
                 opacity: overlayVeil,
                 zIndex: 40,
               }}
             />
           )}
 
-          {/* BEAT 4: Crisp Pure-White Template Variable Modal */}
+          {/* BEAT 4: Pure-White Template Variable Modal */}
           {modalAlpha > 0.01 && (
             <div
               style={{
                 boxSizing: "border-box",
                 position: "absolute",
-                left: 480,
-                top: 204,
-                width: 520,
-                height: 372,
-                borderRadius: 20,
+                left: CHAT_CX - 280,
+                top: 216,
+                width: 560,
+                height: 392,
+                borderRadius: 22,
                 background: "#ffffff",
                 border: "1px solid rgba(15, 23, 42, 0.09)",
-                boxShadow: "0 28px 70px rgba(37, 36, 80, 0.16), 0 6px 18px rgba(15, 23, 42, 0.06)",
-                padding: "24px 26px",
+                boxShadow: "0 34px 82px rgba(37, 36, 80, 0.16), 0 8px 20px rgba(15, 23, 42, 0.06)",
+                padding: "26px 28px",
                 opacity: modalAlpha,
                 transform: `scale(${0.95 + 0.05 * modalAlpha})`,
                 zIndex: 45,
+                fontFamily: "Geist",
                 color: "#0f172a",
               }}
             >
-              <div style={{ fontFamily: fonts.headline, fontSize: 23, letterSpacing: "-0.02em" }}>
+              <div style={{ fontWeight: 700, fontSize: 24, letterSpacing: "-0.025em" }}>
                 Complete Explain &#123;&#123;topic&#125;&#125;
               </div>
-              <div style={{ fontSize: 13.5, color: "#64748b", marginTop: 4, marginBottom: 18 }}>
+              <div style={{ fontSize: 14.5, color: "#64748b", marginTop: 4, marginBottom: 20 }}>
                 Fill in the values for this reply.
               </div>
 
-              <div style={{ fontSize: 12.5, fontFamily: fonts.textMedium, color: "#475569", marginBottom: 6 }}>
+              <div style={{ fontSize: 13, fontWeight: 600, color: "#475569", marginBottom: 6 }}>
                 topic
               </div>
               <div
                 style={{
                   boxSizing: "border-box",
-                  height: 42,
-                  borderRadius: 10,
+                  height: 46,
+                  borderRadius: 11,
                   border:
                     t >= cue.b4TypeTopicStart && t < cue.b4TypeAudStart
                       ? "1.5px solid #16a34a"
                       : "1px solid #cbd5e1",
-                  padding: "0 14px",
+                  padding: "0 15px",
                   display: "flex",
                   alignItems: "center",
-                  fontSize: 15,
+                  fontSize: 16,
+                  fontWeight: 500,
                   marginBottom: 14,
                   background: "#ffffff",
                 }}
               >
-                {typedTopic || <span style={{ color: "#94a3b8" }}>Enter topic…</span>}
+                {typedTopic || <span style={{ color: "#94a3b8", fontWeight: 400 }}>Enter topic…</span>}
               </div>
 
-              <div style={{ fontSize: 12.5, fontFamily: fonts.textMedium, color: "#475569", marginBottom: 6 }}>
+              <div style={{ fontSize: 13, fontWeight: 600, color: "#475569", marginBottom: 6 }}>
                 audience
               </div>
               <div
                 style={{
                   boxSizing: "border-box",
-                  height: 42,
-                  borderRadius: 10,
+                  height: 46,
+                  borderRadius: 11,
                   border:
                     t >= cue.b4TypeAudStart && t < cue.b4SendClick
                       ? "1.5px solid #16a34a"
                       : "1px solid #cbd5e1",
-                  padding: "0 14px",
+                  padding: "0 15px",
                   display: "flex",
                   alignItems: "center",
-                  fontSize: 15,
-                  marginBottom: 14,
+                  fontSize: 16,
+                  fontWeight: 500,
+                  marginBottom: 15,
                   background: "#ffffff",
                 }}
               >
-                {typedAud || <span style={{ color: "#94a3b8" }}>Enter audience…</span>}
+                {typedAud || <span style={{ color: "#94a3b8", fontWeight: 400 }}>Enter audience…</span>}
               </div>
 
               <div
                 style={{
-                  padding: "10px 14px",
-                  borderRadius: 10,
+                  padding: "11px 15px",
+                  borderRadius: 11,
                   background: "#f8fafc",
                   border: "1px solid rgba(15, 23, 42, 0.06)",
-                  fontSize: 13,
+                  fontSize: 13.5,
                   color: "#475569",
-                  lineHeight: 1.4,
+                  lineHeight: 1.42,
                 }}
               >
-                Explain <strong style={{ color: "#0f172a" }}>{typedTopic || "{{topic}}"}</strong>{" "}
-                for <strong style={{ color: "#0f172a" }}>{typedAud || "{{audience}}"}</strong> with
+                Explain <strong style={{ color: "#0f172a", fontWeight: 600 }}>{typedTopic || "{{topic}}"}</strong>{" "}
+                for <strong style={{ color: "#0f172a", fontWeight: 600 }}>{typedAud || "{{audience}}"}</strong> with
                 practical tips.
               </div>
 
-              <div
-                style={{
-                  position: "absolute",
-                  right: 26,
-                  bottom: 22,
-                  display: "flex",
-                  gap: 10,
-                }}
-              >
+              <div style={{ position: "absolute", right: 26, bottom: 24, display: "flex", gap: 10 }}>
                 <div
                   style={{
                     boxSizing: "border-box",
-                    height: 42,
-                    padding: "0 18px",
-                    borderRadius: 10,
+                    height: 46,
+                    padding: "0 20px",
+                    borderRadius: 11,
                     border: "1px solid #e2e8f0",
                     display: "flex",
                     alignItems: "center",
-                    fontSize: 14,
-                    fontFamily: fonts.textMedium,
+                    fontSize: 15,
+                    fontWeight: 500,
                     color: "#475569",
                     background: "#ffffff",
                   }}
@@ -1416,16 +1494,16 @@ export function WorkspaceStage({ t }: { t: number }) {
                 <div
                   style={{
                     boxSizing: "border-box",
-                    width: 148,
-                    height: 42,
-                    borderRadius: 10,
+                    width: 158,
+                    height: 46,
+                    borderRadius: 11,
                     background: "#16a34a",
                     color: "#ffffff",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: 14,
-                    fontFamily: fonts.textMedium,
+                    fontSize: 15,
+                    fontWeight: 600,
                     boxShadow:
                       t >= cue.b4SendClick - 0.08
                         ? "0 0 0 4px rgba(22, 163, 74, 0.25)"
@@ -1438,46 +1516,65 @@ export function WorkspaceStage({ t }: { t: number }) {
             </div>
           )}
 
-          {/* BEAT 5: Crisp Pure-White Alt + P Search Replies Palette (on bright white veil!) */}
+          {/* BEAT 5 (Concept C): Inline Alt + P Keycaps right above pure-white Search modal */}
+          {keycapAlpha > 0.01 && (
+            <div
+              style={{
+                position: "absolute",
+                left: CHAT_CX - 300,
+                width: 600,
+                top: 128,
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: 14,
+                opacity: keycapAlpha,
+                transform: `translateY(${(1 - keycapAlpha) * 12}px)`,
+                zIndex: 48,
+              }}
+            >
+              {keyBox("Alt")}
+              <span style={{ fontFamily: "Geist", fontWeight: 500, fontSize: 22, color: "#64748b" }}>+</span>
+              {keyBox("P")}
+              <span style={{ marginLeft: 10, fontFamily: "Geist", fontWeight: 500, fontSize: 18, color: "#475569" }}>
+                to filter &amp; launch any reply
+              </span>
+            </div>
+          )}
+
           {paletteAlpha > 0.01 && (
             <div
               style={{
                 boxSizing: "border-box",
                 position: "absolute",
-                left: 490,
-                top: 174,
-                width: 500,
-                borderRadius: 20,
+                left: CHAT_CX - 300,
+                top: 218,
+                width: 600,
+                borderRadius: 24,
                 background: "#ffffff",
                 border: "1px solid rgba(15, 23, 42, 0.09)",
-                boxShadow: "0 28px 70px rgba(37, 36, 80, 0.16), 0 6px 18px rgba(15, 23, 42, 0.06)",
-                padding: 20,
+                boxShadow: "0 36px 84px rgba(37, 36, 80, 0.16), 0 8px 20px rgba(15, 23, 42, 0.06)",
+                padding: 26,
                 opacity: paletteAlpha,
                 transform: `scale(${0.95 + 0.05 * paletteAlpha})`,
                 zIndex: 45,
+                fontFamily: "Geist",
                 color: "#0f172a",
               }}
             >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  marginBottom: 14,
-                }}
-              >
-                <span style={{ fontFamily: fonts.headline, fontSize: 20, letterSpacing: "-0.02em" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+                <span style={{ fontSize: 23, fontWeight: 700, letterSpacing: "-0.025em" }}>
                   {copy.chat.paletteTitle}
                 </span>
                 <span
                   style={{
-                    fontFamily: fonts.code,
-                    fontSize: 12,
+                    fontFamily: "IBMPlexMono",
+                    fontSize: 13,
                     color: "#475569",
                     background: "#f1f5f9",
                     border: "1px solid #e2e8f0",
-                    padding: "4px 9px",
-                    borderRadius: 7,
+                    padding: "5px 10px",
+                    borderRadius: 8,
                   }}
                 >
                   {copy.chat.paletteShortcut}
@@ -1487,19 +1584,22 @@ export function WorkspaceStage({ t }: { t: number }) {
               <div
                 style={{
                   boxSizing: "border-box",
-                  height: 46,
-                  borderRadius: 11,
+                  height: 54,
+                  borderRadius: 13,
                   border: "1.5px solid #16a34a",
-                  boxShadow: "0 0 0 3px rgba(22, 163, 74, 0.14)",
-                  padding: "0 14px",
+                  boxShadow: "0 0 0 4px rgba(22, 163, 74, 0.12)",
+                  padding: "0 16px",
                   display: "flex",
                   alignItems: "center",
-                  fontSize: 16,
-                  marginBottom: 14,
+                  gap: 12,
+                  fontSize: 19,
+                  fontWeight: 500,
+                  marginBottom: 16,
                   background: "#ffffff",
                 }}
               >
-                {typedQuery || <span style={{ color: "#94a3b8" }}>Search replies…</span>}
+                <SearchIcon color="#16a34a" size={19} />
+                {typedQuery || <span style={{ color: "#94a3b8", fontWeight: 400 }}>Search replies…</span>}
               </div>
 
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
@@ -1510,25 +1610,25 @@ export function WorkspaceStage({ t }: { t: number }) {
                       key={item.label}
                       style={{
                         boxSizing: "border-box",
-                        height: 48,
-                        padding: "0 14px",
-                        borderRadius: 11,
+                        height: 54,
+                        padding: "0 16px",
+                        borderRadius: 13,
                         background: idx === 0 ? "#f0fdf4" : "transparent",
-                        border: idx === 0 ? "1px solid rgba(22, 163, 74, 0.25)" : "1px solid transparent",
+                        border: idx === 0 ? "1px solid rgba(22, 163, 74, 0.28)" : "1px solid transparent",
                         color: idx === 0 ? "#15803d" : "#334155",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "space-between",
-                        opacity: dimmed ? 0.28 : 1,
-                        fontFamily: fonts.textMedium,
-                        fontSize: 15.5,
+                        opacity: dimmed ? 0.3 : 1,
+                        fontWeight: idx === 0 ? 600 : 500,
+                        fontSize: 18,
                       }}
                     >
                       <span>
                         {item.emoji} &nbsp;{item.label}
                       </span>
                       {idx === 0 && (
-                        <span style={{ fontFamily: fonts.code, fontSize: 11, color: "#15803d" }}>
+                        <span style={{ fontFamily: "IBMPlexMono", fontSize: 12.5, color: "#15803d" }}>
                           ↵ Enter
                         </span>
                       )}
@@ -1541,14 +1641,14 @@ export function WorkspaceStage({ t }: { t: number }) {
         </div>
       </div>
 
-      {/* Screen-space projected Apple Studio Pointer (no circle ring!) */}
+      {/* Screen-space projected Apple Studio Pointer */}
       <PrompticonPointer
         t={t}
         position={pScreen}
         clickAt={activeClickTime(t)}
         holding={b2Holding}
         opacity={ptrAlpha}
-        scale={1.05}
+        scale={1.06}
       />
     </AbsoluteFill>
   );

@@ -15,7 +15,7 @@ import { cue, fonts } from "./motion";
 import { EndCardScene, PlatformsPrivacyScene } from "./Showcase";
 import { WorkspaceStage } from "./WorkspaceStage";
 
-const ready = delayRender("Load Prompticon studio fonts");
+const ready = delayRender("Load Prompticon V5 studio fonts");
 Promise.all([
   loadFont({
     family: fonts.headline,
@@ -33,12 +33,41 @@ Promise.all([
     family: fonts.code,
     url: staticFile("fonts/CommitMono-Regular.otf"),
   }),
+  loadFont({
+    family: "Geist",
+    url: staticFile("fonts/Geist400.ttf"),
+    weight: "400",
+  }),
+  loadFont({
+    family: "Geist",
+    url: staticFile("fonts/Geist500.ttf"),
+    weight: "500",
+  }),
+  loadFont({
+    family: "Geist",
+    url: staticFile("fonts/Geist600.ttf"),
+    weight: "600",
+  }),
+  loadFont({
+    family: "Geist",
+    url: staticFile("fonts/Geist700.ttf"),
+    weight: "700",
+  }),
+  loadFont({
+    family: "Bricolage",
+    url: staticFile("fonts/Bricolage700.ttf"),
+    weight: "700",
+  }),
+  loadFont({
+    family: "IBMPlexMono",
+    url: staticFile("fonts/IBMPlexMono.ttf"),
+  }),
 ])
   .then(() => continueRender(ready))
   .catch(cancelRender);
 
 /**
- * V4 Unified bright Apple-light 50.0s (3000 frames @ 60 fps) film.
+ * V5 Hybrid Centered Apple-light 50.0s (3000 frames @ 60 fps) film.
  */
 export function Film() {
   const frame = useCurrentFrame();
@@ -48,7 +77,7 @@ export function Film() {
   return (
     <AbsoluteFill
       style={{
-        fontFamily: fonts.text,
+        fontFamily: "Geist",
         background: "#ffffff",
         overflow: "hidden",
       }}

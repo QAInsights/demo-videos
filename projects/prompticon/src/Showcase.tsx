@@ -522,9 +522,10 @@ export function EndCardScene({ t }: { t: number }) {
                     ? "1.5px solid rgba(16, 185, 129, 0.55)"
                     : "1px solid rgba(15, 23, 42, 0.09)",
                   color: isCustomize ? "#065f46" : "#0f172a",
-                  fontFamily: fonts.textMedium,
-                  fontSize: 25,
-                  letterSpacing: "-0.015em",
+                  fontFamily: "Geist",
+                  fontWeight: isCustomize ? 600 : 500,
+                  fontSize: 24,
+                  letterSpacing: "-0.02em",
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",

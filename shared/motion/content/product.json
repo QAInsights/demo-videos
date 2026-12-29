@@ -236,6 +236,10 @@
       "Press Alt + P to filter and launch any reply.",
       "Auto-detects A–D questions 100% locally."
     ],
+    "v5IslandPills": {
+      "profiles": "12 curated profiles — switch live from the strip",
+      "smart": "Smart Detection — auto-detects A–D locally"
+    },
     "coldOpenBubbles": [
       "Continue",
       "Yes, explain why",
@@ -253,7 +257,24 @@
     ],
     "chat": {
       "url": "chatgpt.com/c/japan-5-day-trip",
+      "userDisplayName": "NaveenKumar",
+      "userInitials": "NK",
+      "sidebarChats": ["Japan 5-Day Trip", "Tokyo Ramen Spots", "Flight Packing List"],
       "initialPrompt": "Plan a 5-day Japan trip for a first-timer.",
+      "part1Heading": "Days 1–2 · Tokyo",
+      "part1Items": [
+        "Day 1 — Shibuya & Harajuku: Scramble crossing & Meiji Shrine",
+        "Day 2 — Shinjuku: Golden Gai, Omoide Yokocho & late-night ramen"
+      ],
+      "part1Followup": "Ready for Days 3–5 in Kyoto and Osaka?",
+      "part2Heading": "Days 3–5 · Kyoto & Osaka",
+      "part2Items": [
+        "Day 3 — Arashiyama: Bamboo Grove at sunrise & river walk",
+        "Day 4 — Fushimi Inari: Hike the vermilion torii gates early",
+        "Day 5 — Dotonbori: Street food, takoyaki & canal lights"
+      ],
+      "part2Followup": "Want to add a scenic stop in Hakone?",
+      "templateHeading": "Japan Rail Pass Guide",
       "templateAnswer": "Skip the 7-day JR Pass if you only visit Tokyo, Kyoto & Osaka — individual Shinkansen tickets save ~¥18,000, and an IC card (Suica) covers every metro and bus.",
       "version": "v1.10.0",
       "popupSubtitle": "Quick replies for your favorite AI chats.",

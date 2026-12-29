@@ -1,10 +1,10 @@
 import { AbsoluteFill, interpolate } from "remotion";
-import { copy, cue, fonts, progress, pt } from "./motion";
+import { ArrowUpIcon, PlusIcon } from "./Icons";
+import { copy, cue, progress, pt } from "./motion";
 import { PaperBackdrop } from "./PaperBackdrop";
 
 /**
- * Luminous Apple-light Cold Open (0.0s -> 3.65s) over silky pastel paper.
- * Crisp white composer pill replaces the dark composer for a cohesive light film.
+ * V5 Luminous Apple-light Cold Open (0.0s -> 3.65s) with Bricolage + Geist typography.
  */
 export function ColdOpen({ t }: { t: number }) {
   const headlineIn = progress(t, 0.08, 0.62);
@@ -40,7 +40,7 @@ export function ColdOpen({ t }: { t: number }) {
       <div
         style={{
           position: "absolute",
-          top: 162,
+          top: 164,
           left: 160,
           right: 160,
           textAlign: "center",
@@ -50,8 +50,9 @@ export function ColdOpen({ t }: { t: number }) {
       >
         <div
           style={{
-            fontFamily: fonts.headline,
-            fontSize: 108,
+            fontFamily: "Bricolage",
+            fontWeight: 700,
+            fontSize: 106,
             lineHeight: 1.03,
             letterSpacing: "-0.04em",
             color: pt.inkDark,
@@ -101,21 +102,24 @@ export function ColdOpen({ t }: { t: number }) {
                 gap: 10,
                 padding: "13px 24px",
                 borderRadius: 999,
-                background: "rgba(255, 255, 255, 0.88)",
+                background: "rgba(255, 255, 255, 0.90)",
                 border: "1px solid rgba(15, 23, 42, 0.08)",
                 boxShadow:
                   "0 14px 32px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04), inset 0 1px 0 #ffffff",
-                fontFamily: fonts.textMedium,
-                fontSize: 22,
-                color: "#334155",
+                fontFamily: "Geist",
+                fontWeight: 500,
+                fontSize: 21,
+                letterSpacing: "-0.015em",
+                color: "#1e293b",
                 whiteSpace: "nowrap",
               }}
             >
               <span>{pill.label}</span>
               <span
                 style={{
-                  fontFamily: fonts.code,
-                  fontSize: 15,
+                  fontFamily: "IBMPlexMono",
+                  fontSize: 14,
+                  fontWeight: 500,
                   color: "#059669",
                   background: "rgba(16, 185, 129, 0.10)",
                   padding: "3px 9px",
@@ -129,7 +133,7 @@ export function ColdOpen({ t }: { t: number }) {
         })}
       </div>
 
-      {/* Crisp Apple light-mode white composer pill */}
+      {/* Crisp white Geist composer pill */}
       <div
         style={{
           position: "absolute",
@@ -143,21 +147,14 @@ export function ColdOpen({ t }: { t: number }) {
           border: "1px solid rgba(15, 23, 42, 0.09)",
           boxShadow:
             "0 30px 72px rgba(37, 36, 80, 0.14), 0 6px 18px rgba(15, 23, 42, 0.05), inset 0 1px 0 #ffffff",
-          padding: "20px 22px 20px 32px",
+          padding: "20px 22px 20px 30px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           gap: 24,
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 20,
-            minHeight: 46,
-          }}
-        >
+        <div style={{ display: "flex", alignItems: "center", gap: 18, minHeight: 46 }}>
           <span
             style={{
               width: 38,
@@ -166,18 +163,17 @@ export function ColdOpen({ t }: { t: number }) {
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#64748b",
-              fontSize: 28,
-              fontWeight: 300,
               border: "1px solid rgba(15, 23, 42, 0.12)",
             }}
           >
-            +
+            <PlusIcon color="#64748b" size={20} />
           </span>
           <div
             style={{
-              fontFamily: fonts.text,
-              fontSize: 32,
+              fontFamily: "Geist",
+              fontWeight: typedCount > 0 ? 500 : 400,
+              fontSize: 31,
+              letterSpacing: "-0.02em",
               color: typedCount > 0 ? "#0f172a" : "#94a3b8",
               display: "flex",
               alignItems: "center",
@@ -203,16 +199,13 @@ export function ColdOpen({ t }: { t: number }) {
             height: 52,
             borderRadius: "50%",
             background: typedCount > 0 ? "#0f172a" : "#e2e8f0",
-            color: typedCount > 0 ? "#ffffff" : "#64748b",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            fontSize: 24,
-            fontWeight: 600,
             flexShrink: 0,
           }}
         >
-          ↑
+          <ArrowUpIcon color={typedCount > 0 ? "#ffffff" : "#64748b"} size={22} />
         </div>
       </div>
     </AbsoluteFill>
