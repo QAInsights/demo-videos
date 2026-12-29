@@ -132,6 +132,7 @@ const previews: Record<
     schema: z.ZodObject;
     defaults?: Record<string, unknown>;
     minFrames?: (props: Record<string, unknown>) => number;
+    exactFrames?: (props: Record<string, unknown>) => number;
   }
 > = {
   Stage: {
@@ -267,9 +268,9 @@ const previews: Record<
   FeatureRoll: {
     component: FeatureRoll,
     schema: FeatureRollSchema,
-    minFrames: (props) => {
+    exactFrames: (props) => {
       const { start, duration, extraHold } = FeatureRollSchema.parse(props);
-      return start + duration + extraHold;
+      return Math.max(1, start + duration + extraHold);
     },
   },
   SwatchTitle: {
@@ -482,7 +483,7 @@ function added(schema: z.ZodObject, props: Record<string, unknown>) {
 
 export function Previews() {
   return Object.entries(previews).flatMap(
-    ([id, { component, schema, defaults, minFrames }]) => {
+    ([id, { component, schema, defaults, minFrames, exactFrames }]) => {
       const frames = framesOf(id);
       return Object.entries(layouts).map(([layout, size]) => (
         <Composition
@@ -494,10 +495,9 @@ export function Previews() {
           component={component}
           schema={schema}
           calculateMetadata={({ props }) => ({
-            durationInFrames: Math.max(
-              frames + added(schema, props),
-              minFrames?.(props) ?? 0,
-            ),
+            durationInFrames:
+              exactFrames?.(props) ??
+              Math.max(frames + added(schema, props), minFrames?.(props) ?? 0),
           })}
           defaultProps={schema.parse(defaults ?? {})}
         />
