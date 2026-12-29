@@ -1,15 +1,7 @@
-import {
-  AbsoluteFill,
-  Img,
-  interpolate,
-  spring,
-  staticFile,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
-import { copy, fonts, pt } from "./motion";
+import { AbsoluteFill, Img, staticFile } from "remotion";
+import { copy, cue, fonts, progress, pt } from "./motion";
 
-function ChromeIcon({ size = 36 }: { size?: number }) {
+function ChromeIcon({ size = 30 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" fill="none">
       <circle cx="24" cy="24" r="20" fill="#ffffff" />
@@ -31,24 +23,24 @@ function ChromeIcon({ size = 36 }: { size?: number }) {
   );
 }
 
-function FirefoxIcon({ size = 36 }: { size?: number }) {
+function FirefoxIcon({ size = 30 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" fill="none">
       <defs>
-        <linearGradient id="ff-orb" x1="12" y1="12" x2="36" y2="36">
+        <linearGradient id="ff-orb-v3" x1="12" y1="12" x2="36" y2="36">
           <stop offset="0%" stopColor="#9059FF" />
           <stop offset="100%" stopColor="#4F46E5" />
         </linearGradient>
-        <linearGradient id="ff-flame" x1="8" y1="10" x2="40" y2="40">
+        <linearGradient id="ff-flame-v3" x1="8" y1="10" x2="40" y2="40">
           <stop offset="0%" stopColor="#FFE900" />
           <stop offset="48%" stopColor="#FF7139" />
           <stop offset="100%" stopColor="#E62157" />
         </linearGradient>
       </defs>
-      <circle cx="24" cy="25" r="14" fill="url(#ff-orb)" />
+      <circle cx="24" cy="25" r="14" fill="url(#ff-orb-v3)" />
       <path
         d="M41.5 18.8c-1-3.3-3.2-6.1-5.6-7.6 1.7 2.4 2.6 5.1 2.5 8.1-2-3.4-5.4-5.8-8.2-6.7 1.3 2.1 1.6 4.7 1 7.1-1.3-1.4-3.3-2.3-5.6-2.3-4.6 0-8.1 3.5-8.1 7.8 0 3.7 2.8 7 6.8 7.6 4.8.7 9.4-1.8 10.7-6.3.6-2 .5-4.3-.4-6.3 2.1 1.9 3.1 4.9 2.6 8-.9 5.5-5.7 9.6-11.7 9.6-6.9 0-12.6-5.2-12.9-11.8-.3-5.1 2.1-9.4 5.7-12-3.2-.6-6.8 1-9.1 4.1C6.2 18.5 5 22.1 5 25.9 5 36.4 13.5 44 24 44c10.9 0 19.5-8.4 19.5-19.2 0-2.1-.6-4.2-2-6Z"
-        fill="url(#ff-flame)"
+        fill="url(#ff-flame-v3)"
       />
     </svg>
   );
@@ -66,74 +58,53 @@ function PlatformCard({
   return (
     <div
       style={{
-        width: 348,
-        height: 124,
+        width: 344,
+        height: 112,
         flexShrink: 0,
-        background: "rgba(19, 26, 21, 0.90)",
-        border: `1.5px solid rgba(184, 255, 125, 0.22)`,
-        borderRadius: 24,
+        background: "rgba(255, 255, 255, 0.04)",
+        border: "1px solid rgba(255, 255, 255, 0.10)",
+        borderRadius: 22,
         padding: "0 22px",
         display: "flex",
         alignItems: "center",
         gap: 18,
-        boxShadow:
-          "0 18px 42px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(184, 255, 125, 0.12)",
       }}
     >
       <div
         style={{
-          width: 68,
-          height: 68,
-          borderRadius: 18,
-          background: "#f8fbf8",
+          width: 60,
+          height: 60,
+          borderRadius: 16,
+          background: "#f8fafc",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           flexShrink: 0,
-          boxShadow: "0 8px 22px rgba(0, 0, 0, 0.28)",
+          boxShadow: "0 8px 22px rgba(0, 0, 0, 0.32)",
         }}
       >
         <Img
           src={staticFile(`marks/${mark}.svg`)}
-          style={{ width: 40, height: 40, objectFit: "contain" }}
+          style={{ width: 34, height: 34, objectFit: "contain" }}
         />
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 4, flex: 1, minWidth: 0 }}>
-        <div
+      <div style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>
+        <span
           style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 8,
+            fontFamily: fonts.headline,
+            fontSize: 27,
+            letterSpacing: "-0.025em",
+            color: "#f8fafc",
+            whiteSpace: "nowrap",
           }}
         >
-          <span
-            style={{
-              fontFamily: fonts.headline,
-              fontSize: 28,
-              letterSpacing: "-0.025em",
-              color: pt.textLight,
-              whiteSpace: "nowrap",
-            }}
-          >
-            {name}
-          </span>
-          <span
-            style={{
-              width: 10,
-              height: 10,
-              borderRadius: "50%",
-              background: pt.lime,
-              boxShadow: `0 0 12px ${pt.lime}`,
-              flexShrink: 0,
-            }}
-          />
-        </div>
+          {name}
+        </span>
         <span
           style={{
             fontFamily: fonts.code,
-            fontSize: 16,
-            color: pt.dimLight,
+            fontSize: 14.5,
+            color: "rgba(226, 232, 240, 0.56)",
             whiteSpace: "nowrap",
             overflow: "hidden",
             textOverflow: "ellipsis",
@@ -147,74 +118,74 @@ function PlatformCard({
 }
 
 /**
- * Vibrant dual-row rolling AI provider SVG logo marquee + privacy strip.
+ * Act IV (38.9s -> 44.6s): Refined obsidian showcase with medium-paced
+ * opposing dual-row rolling AI provider SVG marquee + understated privacy bar.
  */
-export function PlatformsPrivacyScene() {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const localT = frame / fps;
+export function PlatformsPrivacyScene({ t }: { t: number }) {
+  const enter = progress(t, cue.platformsStart, 0.38);
+  const exit = progress(t, cue.endStart, 0.38);
+  const localT = Math.max(0, t - cue.platformsStart);
+  const opacity = enter * (1 - exit);
 
-  const enter = spring({
-    frame,
-    fps,
-    config: { damping: 16, stiffness: 180 },
-  });
+  const headIn = progress(t, cue.platformsStart + 0.12, 0.58);
+  const barIn = progress(t, cue.platformsStart + 0.45, 0.6);
 
   const row1 = copy.platforms.slice(0, 6);
   const row2 = copy.platforms.slice(6, 12);
-  const gap = 24;
-  const rowSpan = (348 + gap) * 6;
-  const offset1 = -((localT * 145) % rowSpan);
-  const offset2 = -rowSpan + ((localT * 128) % rowSpan);
+  const gap = 22;
+  const rowSpan = (344 + gap) * 6;
+  const offset1 = -((localT * 138) % rowSpan);
+  const offset2 = -rowSpan + ((localT * 122) % rowSpan);
 
   return (
     <AbsoluteFill
       style={{
-        background: pt.vividGlow,
-        color: pt.textLight,
+        background: pt.studioDark,
+        color: "#f8fafc",
         overflow: "hidden",
+        opacity,
       }}
     >
+      {/* Header */}
       <div
         style={{
           position: "absolute",
-          top: 84,
+          top: 98,
           left: 154,
           right: 154,
           textAlign: "center",
-          opacity: enter,
-          translate: `0px ${interpolate(enter, [0, 1], [28, 0])}px`,
+          opacity: headIn,
+          transform: `translateY(${(1 - headIn) * 24}px)`,
         }}
       >
         <div
           style={{
             display: "inline-flex",
-            padding: "8px 20px",
+            padding: "7px 18px",
             borderRadius: 999,
-            border: `1.5px solid rgba(184, 255, 125, 0.4)`,
-            background: "rgba(184, 255, 125, 0.12)",
-            fontFamily: fonts.code,
+            border: "1px solid rgba(52, 211, 153, 0.28)",
+            background: "rgba(16, 185, 129, 0.08)",
+            fontFamily: fonts.textMedium,
             fontSize: 18,
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            color: pt.lime,
-            marginBottom: 18,
+            letterSpacing: "0.01em",
+            color: "#6ee7b7",
+            marginBottom: 22,
           }}
         >
-          28+ Supported AI Chats
+          28+ Supported AI Platforms
         </div>
         <div
           style={{
             fontFamily: fonts.headline,
-            fontSize: 96,
-            lineHeight: 1.0,
+            fontSize: 92,
+            lineHeight: 1.02,
             letterSpacing: "-0.04em",
           }}
         >
           Every AI chat{" "}
           <span
             style={{
-              backgroundImage: pt.vividGradient,
+              backgroundImage: pt.appleDarkGradient,
               backgroundClip: "text",
               WebkitBackgroundClip: "text",
               color: "transparent",
@@ -225,20 +196,21 @@ export function PlatformsPrivacyScene() {
         </div>
       </div>
 
+      {/* Opposing dual-row medium-paced SVG logo marquee */}
       <div
         style={{
           position: "absolute",
-          top: 334,
+          top: 348,
           left: 0,
           right: 0,
           display: "flex",
           flexDirection: "column",
-          gap: 26,
+          gap: 24,
           overflow: "hidden",
           maskImage:
-            "linear-gradient(90deg, transparent 0%, black 9%, black 91%, transparent 100%)",
+            "linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%)",
           WebkitMaskImage:
-            "linear-gradient(90deg, transparent 0%, black 9%, black 91%, transparent 100%)",
+            "linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%)",
         }}
       >
         <div style={{ display: "flex", gap, transform: `translateX(${offset1}px)` }}>
@@ -263,57 +235,63 @@ export function PlatformsPrivacyScene() {
         </div>
       </div>
 
+      {/* Subtle additional platforms note */}
       <div
         style={{
           position: "absolute",
-          top: 668,
+          top: 660,
           left: 154,
           right: 154,
           textAlign: "center",
-          fontFamily: fonts.textMedium,
-          fontSize: 27,
-          color: pt.dimLight,
+          fontFamily: fonts.text,
+          fontSize: 24,
+          color: "rgba(226, 232, 240, 0.56)",
+          opacity: barIn,
         }}
       >
         {copy.platformsMore}
       </div>
 
+      {/* Understated frosted-glass privacy strip */}
       <div
         style={{
           position: "absolute",
           left: 154,
           right: 154,
-          bottom: 84,
-          borderRadius: 28,
-          background: pt.lime,
-          color: pt.obsidian,
-          padding: "30px 44px",
+          bottom: 92,
+          borderRadius: 24,
+          background: "rgba(255, 255, 255, 0.045)",
+          border: "1px solid rgba(255, 255, 255, 0.10)",
+          padding: "26px 40px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          boxShadow: "0 26px 64px rgba(184, 255, 125, 0.30)",
+          opacity: barIn,
+          transform: `translateY(${(1 - barIn) * 20}px)`,
         }}
       >
         <div
           style={{
             fontFamily: fonts.headline,
-            fontSize: 38,
-            letterSpacing: "-0.03em",
+            fontSize: 32,
+            letterSpacing: "-0.025em",
+            color: "#f8fafc",
           }}
         >
           100% Client-Side.
         </div>
-        <div style={{ display: "flex", gap: 16 }}>
+        <div style={{ display: "flex", gap: 14 }}>
           {copy.privacyBadges.map((badge) => (
             <div
               key={badge}
               style={{
-                padding: "11px 20px",
+                padding: "9px 18px",
                 borderRadius: 999,
-                border: `2px solid ${pt.obsidian}`,
-                fontFamily: fonts.code,
-                fontSize: 18,
-                fontWeight: 700,
+                border: "1px solid rgba(52, 211, 153, 0.28)",
+                background: "rgba(16, 185, 129, 0.08)",
+                fontFamily: fonts.textMedium,
+                fontSize: 16,
+                color: "#d1fae5",
               }}
             >
               ✓ {badge}
@@ -326,97 +304,76 @@ export function PlatformsPrivacyScene() {
 }
 
 /**
- * High-energy End Card with spring-bouncing logo lockup, side-by-side
- * Add to Chrome & Add to Firefox CTAs, dosa.dev/prompticon, and fanned chips.
+ * Act V (44.3s -> 50.0s): Luminous Apple-grade End Card with refined
+ * Chrome & Firefox CTAs, dosa.dev/prompticon, and subtle fanned dark chips.
  */
-export function EndCardScene() {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+export function EndCardScene({ t }: { t: number }) {
+  const enter = progress(t, cue.endStart, 0.42);
+  const logoIn = progress(t, cue.endStart + 0.18, 0.68);
+  const tagIn = progress(t, cue.endStart + 0.45, 0.62);
+  const ctaIn = progress(t, cue.endLand - 0.15, 0.65);
+  const chipsIn = progress(t, cue.endLand + 0.15, 0.85);
 
-  const logoPop = spring({
-    frame,
-    fps,
-    config: { damping: 11, stiffness: 180, mass: 0.75 },
-  });
-  const tagIn = spring({
-    frame: Math.max(0, frame - 14),
-    fps,
-    config: { damping: 14, stiffness: 180 },
-  });
-  const ctaIn = spring({
-    frame: Math.max(0, frame - 28),
-    fps,
-    config: { damping: 12, stiffness: 190 },
-  });
-
-  const fannedChips = [
-    ...copy.generalPack.slice(0, 4),
-    ...copy.developerPack.slice(0, 3),
-  ];
+  const fannedChips = copy.generalPack;
 
   return (
     <AbsoluteFill
       style={{
-        background: pt.vividLightGlow,
+        background: pt.studioLight,
         overflow: "hidden",
         alignItems: "center",
+        opacity: enter,
       }}
     >
-      <AbsoluteFill
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(7, 10, 13, 0.08) 1.5px, transparent 1.5px)",
-          backgroundSize: "38px 38px",
-        }}
-      />
-
+      {/* Centered App Icon + Wordmark Lockup */}
       <div
         style={{
-          marginTop: 138,
+          marginTop: 184,
           display: "flex",
           alignItems: "center",
-          gap: 36,
-          scale: interpolate(logoPop, [0, 1], [0.7, 1]),
-          opacity: Math.min(1, logoPop * 1.4),
+          gap: 32,
+          opacity: logoIn,
+          transform: `translateY(${(1 - logoIn) * 28}px) scale(${0.92 + 0.08 * logoIn})`,
         }}
       >
         <Img
           src={staticFile("logo.svg")}
           style={{
-            width: 148,
-            height: 148,
-            borderRadius: 34,
-            boxShadow: "0 24px 64px rgba(53, 192, 101, 0.36)",
+            width: 132,
+            height: 132,
+            borderRadius: 30,
+            boxShadow: "0 24px 56px rgba(16, 185, 129, 0.28)",
           }}
         />
         <span
           style={{
             fontFamily: fonts.headline,
-            fontSize: 150,
+            fontSize: 138,
             letterSpacing: "-0.045em",
             lineHeight: 0.96,
-            color: pt.obsidian,
+            color: pt.inkDark,
           }}
         >
           {copy.name}
         </span>
       </div>
 
+      {/* Tagline */}
       <div
         style={{
-          marginTop: 38,
+          marginTop: 40,
           fontFamily: fonts.headline,
-          fontSize: 76,
-          letterSpacing: "-0.035em",
-          color: pt.obsidian,
+          fontSize: 72,
+          letterSpacing: "-0.038em",
+          color: pt.inkDark,
           opacity: tagIn,
-          translate: `0px ${interpolate(tagIn, [0, 1], [26, 0])}px`,
+          transform: `translateY(${(1 - tagIn) * 22}px)`,
         }}
       >
         Never type{" "}
         <span
           style={{
-            backgroundImage: pt.accentGradient,
+            backgroundImage: pt.appleGradient,
             backgroundClip: "text",
             WebkitBackgroundClip: "text",
             color: "transparent",
@@ -427,116 +384,126 @@ export function EndCardScene() {
         again.
       </div>
 
+      {/* Side-by-side refined Chrome + Firefox Pill CTAs */}
       <div
         style={{
-          marginTop: 48,
+          marginTop: 52,
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
           gap: 20,
           opacity: ctaIn,
-          scale: interpolate(ctaIn, [0, 1], [0.85, 1]),
+          transform: `translateY(${(1 - ctaIn) * 24}px)`,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 15,
-              padding: "22px 44px",
-              borderRadius: 999,
-              background: pt.lime,
-              border: `3px solid ${pt.obsidian}`,
-              color: pt.obsidian,
-              fontFamily: fonts.headline,
-              fontSize: 38,
-              letterSpacing: "-0.02em",
-              boxShadow: "0 22px 52px rgba(53, 192, 101, 0.30), 0 7px 0 #070a0d",
-            }}
-          >
-            <ChromeIcon size={38} />
-            <span>{copy.ctaChrome}</span>
-          </div>
-
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 15,
-              padding: "22px 44px",
-              borderRadius: 999,
-              background: pt.obsidian,
-              border: `3px solid ${pt.lime}`,
-              color: pt.lime,
-              fontFamily: fonts.headline,
-              fontSize: 38,
-              letterSpacing: "-0.02em",
-              boxShadow: "0 22px 52px rgba(7, 10, 13, 0.28), 0 7px 0 #15803d",
-            }}
-          >
-            <FirefoxIcon size={38} />
-            <span>{copy.ctaFirefox}</span>
-          </div>
+        <div
+          style={{
+            height: 76,
+            padding: "0 38px",
+            borderRadius: 999,
+            background: "#0f172a",
+            color: "#ffffff",
+            display: "flex",
+            alignItems: "center",
+            gap: 14,
+            fontFamily: fonts.textMedium,
+            fontSize: 28,
+            letterSpacing: "-0.015em",
+            boxShadow: "0 18px 40px rgba(15, 23, 42, 0.22)",
+          }}
+        >
+          <ChromeIcon size={32} />
+          <span>{copy.ctaChrome}</span>
         </div>
 
         <div
           style={{
-            marginTop: 18,
+            height: 76,
+            padding: "0 38px",
+            borderRadius: 999,
+            background: "#ffffff",
+            color: "#0f172a",
+            border: "1px solid rgba(15, 23, 42, 0.12)",
+            display: "flex",
+            alignItems: "center",
+            gap: 14,
+            fontFamily: fonts.textMedium,
+            fontSize: 28,
+            letterSpacing: "-0.015em",
+            boxShadow: "0 18px 40px rgba(15, 23, 42, 0.10)",
+          }}
+        >
+          <FirefoxIcon size={32} />
+          <span>{copy.ctaFirefox}</span>
+        </div>
+      </div>
+
+      {/* URL + Open source subline */}
+      <div
+        style={{
+          marginTop: 34,
+          textAlign: "center",
+          opacity: ctaIn,
+        }}
+      >
+        <div
+          style={{
             fontFamily: fonts.code,
-            fontSize: 42,
-            fontWeight: 700,
-            color: pt.obsidian,
+            fontSize: 26,
+            letterSpacing: "0.01em",
+            color: "#059669",
           }}
         >
           {copy.url}
         </div>
         <div
           style={{
-            fontFamily: fonts.textMedium,
-            fontSize: 22,
-            color: pt.mutedDark,
+            marginTop: 10,
+            fontFamily: fonts.text,
+            fontSize: 20,
+            color: "#64748b",
           }}
         >
           {copy.browsers}
         </div>
       </div>
 
+      {/* Quiet fanned dark-glass Prompticon chips along bottom margin */}
       <div
         style={{
           position: "absolute",
-          bottom: 0,
-          left: "50%",
-          transform: "translateX(-50%)",
+          bottom: 42,
+          left: 0,
+          right: 0,
           display: "flex",
-          alignItems: "flex-end",
-          gap: 18,
-          opacity: ctaIn,
+          justifyContent: "center",
+          gap: 14,
+          opacity: chipsIn * 0.94,
+          transform: `translateY(${(1 - chipsIn) * 32}px)`,
         }}
       >
-        {fannedChips.map((chip, i) => {
-          const angle = (i - 3) * 2.4;
-          const lift = Math.abs(i - 3) * 8;
+        {fannedChips.map((chip, idx) => {
+          const rot = (idx - (fannedChips.length - 1) / 2) * 1.4;
+          const arch = Math.abs(idx - (fannedChips.length - 1) / 2) * 4;
           return (
             <div
-              key={`${chip.label}-${i}`}
+              key={chip.label}
               style={{
-                padding: "20px 32px 34px",
-                borderRadius: "28px 28px 0 0",
-                background: i === 2 ? pt.obsidian : pt.surfaceWhite,
-                color: i === 2 ? pt.lime : pt.inkDark,
-                border:
-                  i === 2
-                    ? `2.5px solid ${pt.lime}`
-                    : "1.5px solid rgba(15, 23, 42, 0.10)",
-                boxShadow: "0 -12px 36px rgba(7, 10, 13, 0.12)",
-                transform: `translateY(${lift}px) rotate(${angle}deg)`,
+                padding: "11px 22px",
+                borderRadius: 999,
+                background: pt.chatPill,
+                border: "1px solid rgba(255, 255, 255, 0.12)",
+                color: "#f8fafc",
                 fontFamily: fonts.textMedium,
-                fontSize: 25,
-                whiteSpace: "nowrap",
+                fontSize: 19,
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                boxShadow: "0 12px 26px rgba(15, 23, 42, 0.16)",
+                transform: `translateY(${arch}px) rotate(${rot}deg)`,
               }}
             >
-              {chip.emoji} {chip.label}
+              <span>{chip.emoji}</span>
+              <span>{chip.label}</span>
             </div>
           );
         })}

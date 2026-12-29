@@ -218,6 +218,24 @@
       "Every AI chat|you use.",
       "Never type |Continue| again."
     ],
+    "v3Headlines": [
+      "Your best replies.|One click away.",
+      "One click.|Zero retyping.",
+      "Hold to|go deeper.",
+      "12 curated|profiles.",
+      "Fill in|the blanks.",
+      "Hands on|the keys.",
+      "Smart|answers.",
+      "Plan done.|In seconds."
+    ],
+    "v3Subtitles": [
+      "Send instant follow-ups straight from the toolbar.",
+      "Press 450 ms to expand any chip into a richer prompt.",
+      "Switch packs anytime—your toolbar updates live.",
+      "Turn reusable {{variables}} into clean prompts.",
+      "Press Alt + P to filter and launch any reply.",
+      "Auto-detects A–D questions 100% locally."
+    ],
     "coldOpenBubbles": [
       "Continue",
       "Yes, explain why",
@@ -234,8 +252,12 @@
       "Smart answers."
     ],
     "chat": {
-      "url": "chatgpt.com/c/tokyo-5-day-trip",
-      "composerPlaceholder": "Message ChatGPT",
+      "url": "chatgpt.com/c/japan-5-day-trip",
+      "initialPrompt": "Plan a 5-day Japan trip for a first-timer.",
+      "templateAnswer": "Skip the 7-day JR Pass if you only visit Tokyo, Kyoto & Osaka — individual Shinkansen tickets save ~¥18,000, and an IC card (Suica) covers every metro and bus.",
+      "version": "v1.10.0",
+      "popupSubtitle": "Quick replies for your favorite AI chats.",
+      "composerPlaceholder": "Ask ChatGPT",
       "assistantName": "ChatGPT",
       "userName": "You",
       "part1Assistant": "Days 1–2 in Tokyo: Shibuya, Meiji Shrine & Shinjuku ramen. Ready for Days 3–5 in Kyoto and Osaka?",

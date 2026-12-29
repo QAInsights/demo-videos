@@ -1,51 +1,34 @@
-import {
-  AbsoluteFill,
-  Img,
-  interpolate,
-  spring,
-  staticFile,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
-import { copy, fonts, pt } from "./motion";
+import { AbsoluteFill, Img, interpolate, staticFile } from "remotion";
+import { copy, cue, fonts, progress, pt } from "./motion";
 
 /**
- * Vibrant obsidian + electric lime + cyan Title Drop slamming right on the 126 BPM beat drop.
+ * Refined obsidian Title Drop (3.35s -> 6.45s) landing on the 3.60s beat drop.
+ * Zero grid lines, single specular light sweep across pure white Cabinet Grotesk.
  */
-export function Launch() {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+export function Launch({ t }: { t: number }) {
+  const localT = t - cue.launchStart;
+  const enter = progress(t, cue.launchStart, 0.34);
+  const exit = progress(t, cue.workStart, 0.34);
+  const opacity = enter * (1 - exit);
 
-  const logoPop = spring({
-    frame,
-    fps,
-    config: { damping: 11, stiffness: 180, mass: 0.8 },
-  });
-  const introIn = spring({
-    frame: Math.max(0, frame - 8),
-    fps,
-    config: { damping: 16, stiffness: 190 },
-  });
-  const pillIn = spring({
-    frame: Math.max(0, frame - 42),
-    fps,
-    config: { damping: 13, stiffness: 170 },
-  });
+  const iconIn = progress(t, cue.launchStart + 0.18, 0.58);
+  const introIn = progress(t, cue.launchStart + 0.32, 0.52);
+  const wordIn = progress(t, cue.launchStart + 0.42, 0.65);
+  const pillIn = progress(t, cue.launchStart + 0.88, 0.58);
 
-  const flash = Math.sin(
-    Math.PI *
-      interpolate(frame, [0, 22], [0, 1], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-      }),
-  );
-
-  const sweep = interpolate(frame, [24, 156], [0, 1], {
+  // Radial emerald bloom right on the 3.60s drop
+  const bloomP = interpolate(t, [3.55, 3.72, 4.8], [0, 1, 0.36], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  const floatScale = interpolate(frame, [0, 216], [1, 1.055], {
+  // Smooth specular sheen sweep across wordmark
+  const sheenX = interpolate(t, [4.2, 5.7], [-40, 140], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  const gentleScale = interpolate(localT, [0, 3.1], [0.985, 1.03], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -53,131 +36,99 @@ export function Launch() {
   return (
     <AbsoluteFill
       style={{
-        background: pt.vividGlow,
-        color: pt.textLight,
+        background: pt.studioDark,
+        color: "#f8fafc",
         overflow: "hidden",
+        opacity,
       }}
     >
+      {/* Soft luminous emerald-cyan radial bloom */}
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(184, 255, 125, 0.72), rgba(34, 211, 238, 0.25) 35%, transparent 66%)",
-          opacity: flash * 0.52,
+            "radial-gradient(ellipse 68% 54% at 50% 48%, rgba(16, 185, 129, 0.36), rgba(14, 165, 233, 0.12) 44%, transparent 72%)",
+          opacity: bloomP,
         }}
       />
 
       <AbsoluteFill
         style={{
-          backgroundImage:
-            "linear-gradient(rgba(184, 255, 125, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(184, 255, 125, 0.06) 1px, transparent 1px)",
-          backgroundSize: "72px 72px",
-          maskImage:
-            "radial-gradient(ellipse at center, black 22%, transparent 74%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse at center, black 22%, transparent 74%)",
-        }}
-      />
-
-      <AbsoluteFill
-        style={{
-          justifyContent: "center",
           alignItems: "center",
-          scale: floatScale,
+          justifyContent: "center",
+          transform: `scale(${gentleScale})`,
         }}
       >
+        {/* App icon */}
         <div
           style={{
             position: "absolute",
-            top: 122,
-            scale: interpolate(logoPop, [0, 1], [0.4, 1]),
-            rotate: `${interpolate(logoPop, [0, 1], [-12, 0])}deg`,
-            filter: "drop-shadow(0 28px 70px rgba(184, 255, 125, 0.44))",
+            top: 158,
+            opacity: iconIn,
+            transform: `translateY(${(1 - iconIn) * 28}px) scale(${0.84 + 0.16 * iconIn})`,
+            filter: "drop-shadow(0 28px 64px rgba(16, 185, 129, 0.38))",
           }}
         >
           <Img
             src={staticFile("logo.svg")}
-            style={{ width: 174, height: 174, borderRadius: 40 }}
+            style={{ width: 164, height: 164, borderRadius: 36 }}
           />
         </div>
 
+        {/* Eyebrow */}
         <div
           style={{
             position: "absolute",
-            top: 326,
+            top: 360,
             fontFamily: fonts.textMedium,
-            fontSize: 48,
-            letterSpacing: "0.02em",
-            color: pt.dimLight,
+            fontSize: 40,
+            letterSpacing: "0.01em",
+            color: "rgba(241, 245, 249, 0.68)",
             opacity: introIn,
-            translate: `0px ${interpolate(introIn, [0, 1], [28, 0])}px`,
+            transform: `translateY(${(1 - introIn) * 22}px)`,
           }}
         >
           {copy.intro}
         </div>
 
+        {/* Pure white wordmark with a single silky diagonal light sheen */}
         <div
           style={{
-            display: "flex",
             position: "absolute",
-            top: 396,
+            top: 416,
             fontFamily: fonts.headline,
-            fontSize: 248,
-            letterSpacing: "-0.048em",
+            fontSize: 218,
+            letterSpacing: "-0.045em",
             lineHeight: 1.0,
-            whiteSpace: "pre",
+            whiteSpace: "nowrap",
+            opacity: wordIn,
+            transform: `translateY(${(1 - wordIn) * 34}px)`,
+            backgroundImage: `linear-gradient(110deg, #f8fafc ${sheenX - 24}%, #ffffff ${sheenX}%, #6ee7b7 ${sheenX + 8}%, #f8fafc ${sheenX + 28}%)`,
+            backgroundClip: "text",
+            WebkitBackgroundClip: "text",
+            color: "transparent",
           }}
         >
-          {Array.from(copy.name).map((ch, i) => {
-            const p = spring({
-              frame: Math.max(0, frame - 10 - i * 2),
-              fps,
-              config: { damping: 12, stiffness: 200, mass: 0.7 },
-            });
-            const shine =
-              1 -
-              Math.min(
-                1,
-                Math.abs(i / copy.name.length - (sweep * 1.5 - 0.25)) * 4,
-              );
-            return (
-              <span
-                key={`${ch}-${i}`}
-                style={{
-                  display: "inline-block",
-                  backgroundImage: `linear-gradient(rgba(255,255,255,${shine * 0.72}), rgba(255,255,255,${shine * 0.72})), ${pt.vividGradient}`,
-                  backgroundSize: "1480px 100%",
-                  backgroundPosition: `${-i * 136}px center`,
-                  backgroundClip: "text",
-                  WebkitBackgroundClip: "text",
-                  color: "transparent",
-                  opacity: Math.min(1, p * 1.5),
-                  transform: `translateY(${(1 - p) * (i % 2 ? -95 : 110)}px) scale(${0.65 + 0.35 * p})`,
-                }}
-              >
-                {ch}
-              </span>
-            );
-          })}
+          {copy.name}
         </div>
 
+        {/* Refined glass tagline pill matching real dark Prompticon chip */}
         <div
           style={{
             position: "absolute",
-            top: 718,
+            top: 694,
             opacity: pillIn,
-            scale: interpolate(pillIn, [0, 1], [0.84, 1]),
+            transform: `translateY(${(1 - pillIn) * 24}px)`,
             display: "flex",
             alignItems: "center",
-            gap: 18,
-            padding: "20px 38px",
+            gap: 16,
+            padding: "16px 32px",
             borderRadius: 999,
-            background: "rgba(19, 26, 21, 0.88)",
-            border: `1.5px solid rgba(184, 255, 125, 0.42)`,
-            boxShadow:
-              "0 24px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(184, 255, 125, 0.24)",
+            background: "rgba(255, 255, 255, 0.05)",
+            border: "1px solid rgba(255, 255, 255, 0.12)",
+            boxShadow: "0 20px 50px rgba(0, 0, 0, 0.36)",
             fontFamily: fonts.textMedium,
-            fontSize: 40,
-            color: pt.textLight,
+            fontSize: 34,
+            color: "rgba(248, 250, 252, 0.92)",
           }}
         >
           <span>Never type</span>
@@ -185,34 +136,35 @@ export function Launch() {
             style={{
               display: "inline-flex",
               alignItems: "center",
-              gap: 10,
-              padding: "8px 22px",
+              gap: 9,
+              padding: "7px 20px",
               borderRadius: 999,
-              background: pt.lime,
-              color: pt.obsidian,
-              fontWeight: 700,
-              fontSize: 34,
-              boxShadow: "0 0 32px rgba(184, 255, 125, 0.48)",
+              background: pt.chatPill,
+              border: "1px solid rgba(52, 211, 153, 0.45)",
+              color: "#ffffff",
+              fontSize: 28,
+              boxShadow: "0 0 22px rgba(16, 185, 129, 0.22)",
             }}
           >
-            ➡️ {copy.chat.continueReply}
+            <span>➡️</span>
+            <span>{copy.chat.continueReply}</span>
           </span>
           <span>again.</span>
         </div>
 
+        {/* Quiet bottom spec line */}
         <div
           style={{
             position: "absolute",
-            bottom: 80,
-            opacity: pillIn * 0.9,
-            fontFamily: fonts.code,
+            bottom: 84,
+            opacity: pillIn * 0.7,
+            fontFamily: fonts.text,
             fontSize: 22,
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            color: pt.dimLight,
+            letterSpacing: "0.02em",
+            color: "rgba(226, 232, 240, 0.65)",
           }}
         >
-          Chrome · Edge · Firefox · 100% Client-Side · MIT
+          Chrome · Firefox · Edge · 100% Client-Side · MIT
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

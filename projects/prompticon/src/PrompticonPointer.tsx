@@ -1,52 +1,39 @@
-import { useId } from "react";
-import { tokens } from "../../../shared/motion/src/tokens";
-import { gate, progress, pt } from "./motion";
+import { gate, progress } from "./motion";
 
 type Point = { x: number; y: number };
 
 /**
- * Lime-to-emerald curved pointer modeled after PlanePointer with an anchored
- * nose at (0,0), a subtle light tail in screen space, and a crisp click ripple.
+ * Crisp Apple-style studio arrow pointer rendered in screen space.
+ * The tip sits exactly at (pos.x, pos.y), with subtle press squash,
+ * delicate emerald click ring, and optional 450 ms radial hold ring.
  */
 export function PrompticonPointer({
   t,
   position,
-  angle,
   clickAt,
   holdProgress = 0,
   opacity = 1,
   scale = 1,
-  trail = true,
 }: {
   t: number;
-  position: (time: number) => Point;
-  angle: number;
-  clickAt: number;
+  position: Point;
+  clickAt: number | null;
   holdProgress?: number;
   opacity?: number;
   scale?: number;
-  trail?: boolean;
 }) {
-  const id = useId();
-  const pos = position(t);
-  const since = t - clickAt;
-  const press = gate(since, -0.05, 0.22, 0.08);
-  const ring = since >= 0 && since < 0.65 ? progress(since, 0, 0.65) : -1;
-  const size = 48 * scale * (1 - tokens.cursor.squash * press);
+  if (opacity <= 0.01) return null;
 
-  // Sample recent pointer positions for a sleek lime-emerald flight trail
-  const samples = trail ? 24 : 0;
-  const step = 0.012;
-  const points: Point[] = [];
-  for (let i = samples; i >= 0; i--) {
-    points.push(position(t - i * step));
-  }
-  const pathD =
-    points.length > 1
-      ? points
-          .map((p, idx) => `${idx === 0 ? "M" : "L"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
-          .join(" ")
-      : "";
+  const since = clickAt !== null ? t - clickAt : -1;
+  const press =
+    clickAt !== null ? gate(since, -0.04, 0.2, 0.06) : holdProgress > 0 ? 0.65 : 0;
+  const ring =
+    clickAt !== null && since >= 0 && since < 0.58
+      ? progress(since, 0, 0.58)
+      : -1;
+  const arrowScale = scale * (1 - 0.14 * press);
+  const ringR = 26;
+  const circ = 2 * Math.PI * ringR;
 
   return (
     <div
@@ -54,155 +41,93 @@ export function PrompticonPointer({
         position: "absolute",
         inset: 0,
         pointerEvents: "none",
-        zIndex: 50,
+        zIndex: 80,
         opacity,
       }}
     >
-      {trail && points.length > 1 && (
-        <svg
-          width={1920}
-          height={1080}
-          style={{ position: "absolute", inset: 0, overflow: "visible" }}
-        >
-          <defs>
-            <linearGradient
-              id={`${id}-trail`}
-              gradientUnits="userSpaceOnUse"
-              x1={points[0].x}
-              y1={points[0].y}
-              x2={pos.x}
-              y2={pos.y}
-            >
-              <stop offset="0%" stopColor={pt.emerald} stopOpacity={0} />
-              <stop offset="65%" stopColor={pt.limeDeep} stopOpacity={0.35} />
-              <stop offset="100%" stopColor={pt.lime} stopOpacity={0.85} />
-            </linearGradient>
-          </defs>
-          <path
-            d={pathD}
-            fill="none"
-            stroke={`url(#${id}-trail)`}
-            strokeWidth={6}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      )}
-
       <div
         style={{
           position: "absolute",
-          left: pos.x,
-          top: pos.y,
+          left: position.x,
+          top: position.y,
         }}
       >
+        {/* Crisp single emerald click ripple */}
         {ring >= 0 && (
-          <>
-            <div
-              style={{
-                position: "absolute",
-                left: -58,
-                top: -58,
-                width: 116,
-                height: 116,
-                borderRadius: "50%",
-                border: `4px solid ${pt.limeDeep}`,
-                opacity: 1 - ring,
-                transform: `scale(${0.22 + ring * 1.15})`,
-                boxShadow: `0 0 24px ${pt.lime}`,
-              }}
-            />
-            <div
-              style={{
-                position: "absolute",
-                left: -34,
-                top: -34,
-                width: 68,
-                height: 68,
-                borderRadius: "50%",
-                background: pt.lime,
-                opacity: (1 - ring) * 0.28,
-                transform: `scale(${0.35 + ring * 1.1})`,
-              }}
-            />
-          </>
-        )}
-
-        {holdProgress > 0 && (
-          <svg
-            width={92}
-            height={92}
-            viewBox="0 0 92 92"
+          <div
             style={{
               position: "absolute",
-              left: -46,
-              top: -46,
+              left: -34,
+              top: -34,
+              width: 68,
+              height: 68,
+              borderRadius: "50%",
+              border: "2.5px solid #10b981",
+              background: "rgba(16, 185, 129, 0.14)",
+              opacity: 1 - ring,
+              transform: `scale(${0.28 + ring * 0.96})`,
+            }}
+          />
+        )}
+
+        {/* Delicate 450 ms radial long-press progress ring */}
+        {holdProgress > 0.005 && (
+          <svg
+            width={72}
+            height={72}
+            viewBox="0 0 72 72"
+            style={{
+              position: "absolute",
+              left: -36,
+              top: -36,
               overflow: "visible",
-              filter: `drop-shadow(0 0 12px ${pt.emerald})`,
+              filter: "drop-shadow(0 2px 10px rgba(16, 185, 129, 0.45))",
             }}
           >
             <circle
-              cx={46}
-              cy={46}
-              r={36}
-              fill="none"
-              stroke={pt.ink}
-              strokeOpacity={0.14}
-              strokeWidth={6}
+              cx={36}
+              cy={36}
+              r={ringR}
+              fill="rgba(16, 185, 129, 0.08)"
+              stroke="rgba(255, 255, 255, 0.28)"
+              strokeWidth={3}
             />
             <circle
-              cx={46}
-              cy={46}
-              r={36}
+              cx={36}
+              cy={36}
+              r={ringR}
               fill="none"
-              stroke={pt.green}
-              strokeWidth={6}
+              stroke="#34d399"
+              strokeWidth={3.5}
               strokeLinecap="round"
-              strokeDasharray={2 * Math.PI * 36}
-              strokeDashoffset={2 * Math.PI * 36 * (1 - holdProgress)}
-              transform="rotate(-90 46 46)"
+              strokeDasharray={circ}
+              strokeDashoffset={circ * (1 - Math.min(1, holdProgress))}
+              transform="rotate(-90 36 36)"
             />
           </svg>
         )}
 
-        <div
+        {/* Studio arrow pointer anchored at exact tip (0, 0) */}
+        <svg
+          width={30 * arrowScale}
+          height={36 * arrowScale}
+          viewBox="0 0 30 36"
           style={{
-            filter: "drop-shadow(0 10px 18px rgba(13, 19, 16, 0.34))",
+            position: "absolute",
+            left: -2 * arrowScale,
+            top: -2 * arrowScale,
+            overflow: "visible",
+            filter: "drop-shadow(0 6px 14px rgba(0, 0, 0, 0.34))",
           }}
         >
-          <svg
-            width={size}
-            height={(size * 32) / 36}
-            viewBox="0 -16 36 32"
-            style={{
-              position: "absolute",
-              left: 0,
-              top: (-size * 16) / 36,
-              overflow: "visible",
-              transformOrigin: "0 50%",
-              transform: `rotate(${angle}deg)`,
-            }}
-          >
-            <defs>
-              <linearGradient id={`${id}-plane`} x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor={pt.lime} />
-                <stop offset="100%" stopColor={pt.green} />
-              </linearGradient>
-            </defs>
-            <path
-              d="M0 0L34 -14L26 0L34 14Z"
-              fill={`url(#${id}-plane)`}
-              stroke={pt.ink}
-              strokeWidth={1.6}
-              strokeLinejoin="round"
-            />
-            <path
-              d="M0 0L26 0L34 14Z"
-              fill={pt.greenDark}
-              fillOpacity={0.28}
-            />
-          </svg>
-        </div>
+          <path
+            d="M3 2 L3 29 L9.8 22.8 L14.4 33 L18.6 31.1 L14.1 21.1 L23.5 21.1 Z"
+            fill="#ffffff"
+            stroke="#0f172a"
+            strokeWidth={1.8}
+            strokeLinejoin="round"
+          />
+        </svg>
       </div>
     </div>
   );

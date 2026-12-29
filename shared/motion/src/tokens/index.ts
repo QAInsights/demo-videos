@@ -287,6 +287,23 @@ export const tokens = {
       "radial-gradient(ellipse at 18% 15%, rgba(184, 255, 125, 0.34), transparent 48%), radial-gradient(ellipse at 85% 88%, rgba(34, 211, 238, 0.26), transparent 52%), radial-gradient(ellipse at 50% 50%, rgba(53, 192, 101, 0.16), transparent 60%), #070a0d",
     vividLightGlow:
       "radial-gradient(ellipse at 82% 10%, rgba(184, 255, 125, 0.55), transparent 46%), radial-gradient(ellipse at 12% 92%, rgba(34, 211, 238, 0.28), transparent 48%), #f6faf6",
+    studioLight:
+      "radial-gradient(ellipse at 82% 8%, rgba(16, 185, 129, 0.12), transparent 46%), radial-gradient(ellipse at 12% 90%, rgba(14, 165, 233, 0.10), transparent 48%), #f5f6f8",
+    studioDark:
+      "radial-gradient(ellipse at 50% 112%, rgba(16, 185, 129, 0.22), transparent 56%), radial-gradient(ellipse at 82% 10%, rgba(14, 165, 233, 0.12), transparent 44%), #090b0f",
+    chatBg: "#141518",
+    chatChrome: "#1c1d22",
+    chatSurface: "#23252b",
+    chatPill: "#202227",
+    chatBorder: "rgba(255, 255, 255, 0.10)",
+    chatText: "#f3f4f6",
+    chatMuted: "#9ca3af",
+    appleGradient: "linear-gradient(108deg, #059669, #10b981 54%, #0284c7)",
+    appleDarkGradient: "linear-gradient(108deg, #6ee7b7, #34d399 54%, #38bdf8)",
+    shadowWindow:
+      "0 36px 90px rgba(15, 23, 42, 0.18), 0 8px 24px rgba(15, 23, 42, 0.08)",
+    shadowModal:
+      "0 32px 72px rgba(0, 0, 0, 0.45), 0 6px 18px rgba(0, 0, 0, 0.22)",
   },
 } as const;
 

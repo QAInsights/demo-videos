@@ -1,101 +1,69 @@
-import {
-  AbsoluteFill,
-  Easing,
-  interpolate,
-  spring,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
-import { copy, fonts, pt } from "./motion";
+import { AbsoluteFill, interpolate } from "remotion";
+import { copy, cue, fonts, progress, pt } from "./motion";
 
 /**
- * Punchy 3.8s high-contrast obsidian & electric-lime Cold Open:
- * Rapid-fire repetitive prompt bubbles fly in over a live composer,
- * building energy with a fast zoom-in straight into the 3.8s Title Drop.
+ * Clean, luminous Apple-studio Cold Open (0.0s -> 3.65s).
+ * Shows the universal friction of manually retyping common AI follow-ups
+ * before seamlessly pushing into the obsidian Title Drop.
  */
-export function ColdOpen() {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+export function ColdOpen({ t }: { t: number }) {
+  const headlineIn = progress(t, 0.08, 0.62);
+  const composerIn = progress(t, 0.25, 0.65);
+  const exitP = progress(t, cue.launchStart, 0.32);
 
-  const titlePop = spring({
-    frame,
-    fps,
-    config: { damping: 16, stiffness: 190 },
-  });
-
-  const zoomOutRush = interpolate(frame, [186, 228], [1, 1.48], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.in(Easing.cubic),
-  });
-
-  const typedText = "Can you explain that again, but shorter...";
-  const chars = Math.min(
-    typedText.length,
-    Math.floor(
-      interpolate(frame, [52, 168], [0, typedText.length], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-      }),
-    ),
+  const typed = copy.chat.continueReply;
+  const typedCount = Math.floor(
+    interpolate(t, [0.95, 2.35], [0, typed.length], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    }),
   );
-  const caretOn = Math.floor(frame / 14) % 2 === 0;
+  const caretOn = Math.floor(t * 2.4) % 2 === 0;
 
-  const bubbles = [
-    { at: 18, x: -355, y: 10, rot: -4.2, color: pt.lime },
-    { at: 38, x: 310, y: 26, rot: 4.0, color: pt.cyan },
-    { at: 58, x: -310, y: 118, rot: -2.0, color: pt.amber },
-    { at: 78, x: 315, y: 136, rot: 2.5, color: pt.violet },
-    { at: 98, x: 0, y: 228, rot: -0.5, color: pt.lime },
+  // Balanced, subtle arc of prior repeated prompt pills (zero overlap)
+  const ghostPills = [
+    { label: copy.coldOpenBubbles[0], at: 0.45, x: -490, y: 8, count: "×12" },
+    { label: copy.coldOpenBubbles[1], at: 0.72, x: -195, y: -44, count: "×8" },
+    { label: copy.coldOpenBubbles[2], at: 0.96, x: 185, y: -44, count: "×6" },
+    { label: copy.coldOpenBubbles[3], at: 1.2, x: 515, y: 8, count: "×9" },
   ];
 
   return (
     <AbsoluteFill
       style={{
-        background: pt.vividGlow,
+        background: pt.studioLight,
         overflow: "hidden",
-        scale: zoomOutRush,
+        opacity: 1 - exitP,
+        transform: `scale(${1 + exitP * 0.08})`,
       }}
     >
-      <AbsoluteFill
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(184, 255, 125, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(184, 255, 125, 0.05) 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
-        }}
-      />
-
+      {/* Headline */}
       <div
         style={{
           position: "absolute",
-          top: 90,
-          left: 154,
-          right: 154,
+          top: 162,
+          left: 160,
+          right: 160,
           textAlign: "center",
-          opacity: interpolate(titlePop, [0, 1], [0, 1], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          }),
-          translate: `0px ${interpolate(titlePop, [0, 1], [36, 0], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          })}px`,
+          opacity: headlineIn,
+          transform: `translateY(${(1 - headlineIn) * 32}px)`,
         }}
       >
         <div
           style={{
             fontFamily: fonts.headline,
             fontSize: 108,
-            lineHeight: 1.0,
+            lineHeight: 1.03,
             letterSpacing: "-0.04em",
-            color: pt.textLight,
+            color: pt.inkDark,
           }}
         >
           Typing the same reply.
           <span
             style={{
               display: "block",
-              backgroundImage: pt.vividGradient,
+              marginTop: 6,
+              backgroundImage: pt.appleGradient,
               backgroundClip: "text",
               WebkitBackgroundClip: "text",
               color: "transparent",
@@ -106,161 +74,145 @@ export function ColdOpen() {
         </div>
       </div>
 
+      {/* Subtle floating frosted pills representing repeated replies */}
       <div
         style={{
           position: "absolute",
           left: "50%",
-          top: 342,
+          top: 522,
           width: 1200,
-          height: 360,
+          height: 120,
           transform: "translateX(-50%)",
         }}
       >
-        {copy.coldOpenBubbles.map((label, i) => {
-          const b = bubbles[i];
-          const p = spring({
-            frame: Math.max(0, frame - b.at),
-            fps,
-            config: { damping: 12, stiffness: 220, mass: 0.7 },
-          });
-          const isLast = i === copy.coldOpenBubbles.length - 1;
+        {ghostPills.map((pill) => {
+          const p = progress(t, pill.at, 0.55);
+          const drift = Math.sin((t - pill.at) * 1.4) * 5 * p;
           return (
             <div
-              key={`${label}-${i}`}
+              key={pill.label}
               style={{
                 position: "absolute",
                 left: "50%",
-                top: b.y,
-                opacity: frame < b.at ? 0 : Math.min(1, p * 1.4),
-                transform: `translate(calc(-50% + ${b.x}px), ${(1 - p) * 52}px) rotate(${b.rot}deg) scale(${0.75 + 0.25 * p})`,
-                display: "flex",
+                top: pill.y + drift,
+                opacity: p * 0.92,
+                transform: `translate(calc(-50% + ${pill.x}px), ${(1 - p) * 26}px) scale(${0.92 + 0.08 * p})`,
+                display: "inline-flex",
                 alignItems: "center",
-                gap: 14,
-                padding: isLast ? "22px 40px" : "17px 30px",
+                gap: 10,
+                padding: "13px 24px",
                 borderRadius: 999,
-                background: isLast ? pt.lime : "rgba(255, 255, 255, 0.94)",
-                color: pt.obsidian,
-                border: isLast ? `3px solid ${pt.obsidian}` : `2px solid ${b.color}`,
-                boxShadow: isLast
-                  ? `0 22px 60px rgba(184, 255, 125, 0.48), 0 0 0 8px rgba(184, 255, 125, 0.18)`
-                  : `0 18px 36px rgba(0, 0, 0, 0.36)`,
+                background: "rgba(255, 255, 255, 0.78)",
+                border: "1px solid rgba(15, 23, 42, 0.08)",
+                boxShadow:
+                  "0 12px 30px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04)",
                 fontFamily: fonts.textMedium,
-                fontSize: isLast ? 38 : 29,
-                fontWeight: isLast ? 700 : 600,
+                fontSize: 22,
+                color: "#334155",
                 whiteSpace: "nowrap",
               }}
             >
-              <span
-                style={{
-                  width: 30,
-                  height: 30,
-                  borderRadius: "50%",
-                  background: isLast ? pt.obsidian : b.color,
-                  color: isLast ? pt.lime : pt.obsidian,
-                  fontFamily: fonts.code,
-                  fontSize: 16,
-                  fontWeight: 700,
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                {i + 1}
-              </span>
-              <span>{label}</span>
+              <span>{pill.label}</span>
               <span
                 style={{
                   fontFamily: fonts.code,
-                  fontSize: 18,
-                  opacity: 0.65,
-                  marginLeft: 6,
+                  fontSize: 15,
+                  color: "#059669",
+                  background: "rgba(16, 185, 129, 0.10)",
+                  padding: "3px 9px",
+                  borderRadius: 999,
                 }}
               >
-                ×{isLast ? "42" : i + 3}
+                {pill.count}
               </span>
             </div>
           );
         })}
       </div>
 
-      {/* Live composer at bottom */}
+      {/* Authentic dark ChatGPT composer pill */}
       <div
         style={{
           position: "absolute",
           left: "50%",
-          bottom: 102,
-          width: 1140,
-          transform: "translateX(-50%)",
-          background: "rgba(19, 26, 21, 0.92)",
-          borderRadius: 36,
-          padding: "28px 34px",
-          border: `2px solid rgba(184, 255, 125, 0.32)`,
-          boxShadow: "0 36px 80px rgba(0, 0, 0, 0.55)",
+          top: 690,
+          width: 980,
+          opacity: composerIn,
+          transform: `translate(-50%, ${(1 - composerIn) * 34}px)`,
+          borderRadius: 999,
+          background: pt.chatPill,
+          border: "1px solid rgba(255, 255, 255, 0.10)",
+          boxShadow: pt.shadowWindow,
+          padding: "22px 24px 22px 34px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 24,
         }}
       >
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            justifyContent: "space-between",
-            gap: 24,
+            gap: 20,
+            minHeight: 46,
           }}
         >
+          <span
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: "50%",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: pt.chatMuted,
+              fontSize: 28,
+              fontWeight: 300,
+              border: "1px solid rgba(255,255,255,0.14)",
+            }}
+          >
+            +
+          </span>
           <div
             style={{
               fontFamily: fonts.text,
-              fontSize: 38,
-              color: pt.textLight,
-              minHeight: 52,
+              fontSize: 32,
+              color: typedCount > 0 ? pt.chatText : pt.chatMuted,
               display: "flex",
               alignItems: "center",
             }}
           >
-            {typedText.slice(0, chars)}
+            {typedCount > 0 ? typed.slice(0, typedCount) : copy.chat.composerPlaceholder}
             <span
               style={{
                 display: "inline-block",
-                width: 4,
-                height: 44,
-                marginLeft: 5,
+                width: 2.5,
+                height: 36,
+                marginLeft: 3,
                 borderRadius: 2,
-                background: pt.lime,
-                opacity: caretOn ? 1 : 0.15,
+                background: "#34d399",
+                opacity: caretOn ? 1 : 0.12,
               }}
             />
-          </div>
-          <div
-            style={{
-              width: 68,
-              height: 68,
-              borderRadius: "50%",
-              background: pt.lime,
-              color: pt.obsidian,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 32,
-              fontFamily: fonts.headline,
-              flexShrink: 0,
-            }}
-          >
-            ↑
           </div>
         </div>
         <div
           style={{
-            marginTop: 16,
-            paddingTop: 14,
-            borderTop: "1px solid rgba(238, 242, 231, 0.12)",
+            width: 52,
+            height: 52,
+            borderRadius: "50%",
+            background: typedCount > 0 ? "#ffffff" : "rgba(255,255,255,0.14)",
+            color: typedCount > 0 ? "#090b0f" : "rgba(255,255,255,0.5)",
             display: "flex",
-            justifyContent: "space-between",
-            fontFamily: fonts.code,
-            fontSize: 20,
-            color: pt.dimLight,
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 24,
+            fontWeight: 600,
+            flexShrink: 0,
           }}
         >
-          <span>{copy.chat.composerPlaceholder}</span>
-          <span style={{ color: pt.coral }}>142 keystrokes wasted today</span>
+          ↑
         </div>
       </div>
     </AbsoluteFill>
