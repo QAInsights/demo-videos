@@ -65,7 +65,8 @@ function Ribbons({ duration }: { duration: number }) {
 }
 
 const shots = [
-  { beat: 0, name: copy.opener.join(" · "), Card: Opening },
+  { beat: 0, name: copy.opener[0], Card: Opening },
+  { beat: beats.weeks, name: copy.opener[1], Card: Opening },
   { beat: beats.title, name: copy.subject, Card: Title },
   ...copy.ranking.map((_, i) => ({
     beat: beats.countdown + i * beats.perRank,
@@ -108,6 +109,8 @@ function Film({ tempo, volume }: Props) {
               durationInFrames={duration}
             >
               <Card
+                name={name}
+                elapsed={frame * rate}
                 rank={"rank" in rest ? rest.rank : 0}
                 frame={(frame - start) * rate}
                 level={level}

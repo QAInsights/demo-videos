@@ -19,7 +19,6 @@ export const parade = {
   textWidth: 914,
   body: 49,
   heading: 137,
-  beat: 30,
   enter: 19,
   wipe: 14,
 };

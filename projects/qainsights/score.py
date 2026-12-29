@@ -163,7 +163,7 @@ for i in range(10):
 for section in ["title","countdown","honor","close"]:
     fly(grid[section]*beat,.88)
 boing(.02,74)
-boing(2*beat,81)
+boing(grid["weeks"]*beat,81)
 bell(winner*beat+.36,[74,78,81,86,90],.065,.24)
 bell(grid["honor"]*beat+.17,[78,81,85,90,93],.103,.18)
 bell((grid["end"]-4)*beat,[62,69,74,78,81,86],.085,.24)

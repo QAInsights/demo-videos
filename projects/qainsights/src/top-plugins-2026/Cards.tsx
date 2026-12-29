@@ -133,15 +133,19 @@ export function Rank({ rank, frame, level }: Timing & { rank: number }) {
   );
 }
 
-export function Opening({ frame, level }: Timing) {
-  const second = frame >= 2 * c.beat;
-  const local = frame % (2 * c.beat);
-  const scale = 0.82 + 0.18 * pop(local + 4);
-  const [number, word] = copy.opener[Number(second)].split(" ");
+export function Opening({
+  frame,
+  level,
+  name,
+  elapsed,
+}: Timing & { name: string; elapsed: number }) {
+  const second = name === copy.opener[1];
+  const scale = 0.82 + 0.18 * pop(frame + 4);
+  const [number, word] = name.split(" ");
   return (
     <AbsoluteFill style={{ ...center, background: second ? c.cream : c.sky }}>
       <svg {...artSize}>
-        <Edges frame={frame} level={level} variant={second ? 2 : 0} />
+        <Edges frame={elapsed} level={level} variant={second ? 2 : 0} />
       </svg>
       <div
         style={{
@@ -159,7 +163,7 @@ export function Opening({ frame, level }: Timing) {
           ...fitStyle,
           fontSize: 162,
           lineHeight: 1,
-          transform: `translateY(${(1 - pop(local - 3)) * 70}px)`,
+          transform: `translateY(${(1 - pop(frame - 3)) * 70}px)`,
         }}
       >
         {word}
