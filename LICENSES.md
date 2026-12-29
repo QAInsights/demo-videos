@@ -2,6 +2,24 @@
 
 ## Catalog sounds
 
+**Plugin Parade.** The [foley generator](projects/qainsights/foley.py) uses original synthesis owned by this repository. Three cues also use the CC0 keyboard recordings listed below. Regenerate these stereo files with `python3 score.py --export-cues` in `projects/qainsights`.
+
+| Id | Source |
+| --- | --- |
+| `signal_exchange_01` | Countdown rank 10 |
+| `paper_feed_01` | Countdown rank 9, Enter (CC0) |
+| `plot_points_01` | Countdown rank 8 |
+| `typing_submit_01` | Countdown rank 7, Soft keys 01–05 and Enter (CC0) |
+| `signal_split_01` | Countdown rank 6 |
+| `monitor_pulse_01` | Countdown rank 5 |
+| `clock_timeout_01` | Countdown rank 4, Soft keys 01–04 (CC0) |
+| `motor_ramp_01` | Countdown rank 3 |
+| `bell_trio_01` | Countdown rank 2 |
+| `crown_landing_01` | Victory |
+| `brush_feather_01` | Feather |
+| `ribbon_sweep_01` | Ribbon |
+| `mallet_answer_01` | Answer |
+
 `node scripts/validate.mjs` fails if a sound file in [the catalog](CATALOG.md) is missing from these tables.
 
 **CC0 1.0.** All come from [Keyboard Soundpack 1 by Unicae Games](https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes), edited as described in the [v1 catalog](shared/audio/v1/README.md).
@@ -69,6 +87,8 @@
 
 ## Sounds and music
 
+[Plugin Parade](projects/qainsights/score.py) pairs an original electronic instrumental with [synthesized picture cues](projects/qainsights/foley.py), including mallets, brass, paper, brushes and a rising motor. It reuses the shared soft keys 01–05, Enter, reverse whoosh, suction build, thud, hit, sparkle and UI pop listed above. The QAInsights project regenerates the 48 kHz stereo mix from source.
+
 [FeatherDrift](shared/motion/public/drift.flac) uses re-timed synthesized swishes, a soft impact and chimes at 2.85 s. The [production mix](shared/motion/public/drift-production.flac) adds seconds 10–15 from the original v2 `music_calm_loop`. Music falls to 33% level from 2.53–2.80 s, holds through 3.64 s, recovers by 4.14 s and fades out by 4.97 s.
 
 The new [isolated feather cue](shared/motion/public/feather-landing.flac) is original synthesis for Feather Wand, re-rendered from the Agent score's swish, drop, foot and bell functions. Three filtered noise sweeps follow the descent. The landing combines a soft impact with three sine chimes at frame 79 and two 86 ms offsets. This cue uses no backing track or sampled instruments.
@@ -86,6 +106,8 @@ The older Touch scoring tools reference [VCSL](https://github.com/sgossner/VCSL/
 | [MotionLab](projects/feather-wand/public/motion-lab/soundtrack.flac) | Original synthesized 28-second Touch arrangement with v1 cues 01, 03, S1, S2, S4, S5, F3, P2, R2 and D2. Lossless 48 kHz stereo. |
 
 ## Fonts
+
+Plugin Parade bundles [DM Sans](https://github.com/google/fonts/tree/main/ofl/dmsans) with its [SIL Open Font License 1.1](projects/qainsights/public/DMSans-OFL.txt).
 
 **TypeCard and the default studio preset** use [Cabinet Grotesk ExtraBold](https://www.fontshare.com/fonts/cabinet-grotesk), [Switzer Regular and Medium](https://www.fontshare.com/fonts/switzer) and [Commit Mono 1.43 Regular](https://github.com/eigilnikolajsen/commit-mono/tree/main/src/fonts/fontlab). FeatherDrift pairs Cabinet Grotesk with Manrope Medium. The [ITF Free Font License](https://www.fontshare.com/licenses) v2 permits commercial video output. Each external editor gets Cabinet Grotesk and Switzer directly from Fontshare via the [local setup script](shared/motion/scripts/fonts.py). Exclude the public/fonts directory and built site from redistributed source archives.
 

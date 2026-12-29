@@ -116,6 +116,29 @@ import {
 import { HeroTitle, HeroTitleSchema } from "./components/text/HeroTitle";
 import { product } from "./kit/product";
 import { tokens } from "./tokens";
+import { parade } from "./tokens/parade";
+import {
+  RankCharacter,
+  RankCharacterSchema,
+} from "./components/explain/RankCharacter";
+import {
+  QuestionCharacter,
+  QuestionCharacterSchema,
+} from "./components/explain/QuestionCharacter";
+import {
+  CommentBubble,
+  CommentBubbleSchema,
+} from "./components/explain/CommentBubble";
+import {
+  PerformanceArt,
+  PerformanceArtSchema,
+} from "./components/explain/PerformanceArt";
+import { MetricBars, MetricBarsSchema } from "./components/explain/MetricBars";
+import { ScoreMeter, ScoreMeterSchema } from "./components/explain/ScoreMeter";
+import {
+  ParadeBackdrop,
+  ParadeBackdropSchema,
+} from "./components/effects/ParadeBackdrop";
 
 const layouts = {
   Wide: { width: 1920, height: 1080 },
@@ -272,6 +295,67 @@ const previews: Record<
       const { start, nodes, step } = FlowDiagramSchema.parse(props);
       return start + nodes.length * step + tokens.duration.slow;
     },
+  },
+  RankCharacter: {
+    component: (props) => (
+      <Stage tone="light">
+        <RankCharacter {...props} />
+      </Stage>
+    ),
+    schema: RankCharacterSchema,
+  },
+  QuestionCharacter: {
+    component: (props) => (
+      <Stage tone="light">
+        <QuestionCharacter {...props} />
+      </Stage>
+    ),
+    schema: QuestionCharacterSchema,
+  },
+  CommentBubble: {
+    component: (props) => (
+      <Stage tone="light">
+        <CommentBubble {...props} />
+      </Stage>
+    ),
+    schema: CommentBubbleSchema,
+    minFrames: (props) => CommentBubbleSchema.parse(props).winkAt + 12,
+  },
+  PerformanceArt: {
+    component: (props) => (
+      <Stage tone="light">
+        <PerformanceArt {...props} />
+      </Stage>
+    ),
+    schema: PerformanceArtSchema,
+  },
+  MetricBars: {
+    component: (props) => (
+      <Stage tone="light">
+        <MetricBars {...props} />
+      </Stage>
+    ),
+    schema: MetricBarsSchema,
+    minFrames: (props) => {
+      const { data, stagger } = MetricBarsSchema.parse(props);
+      return (Object.keys(data).length - 1) * stagger + parade.traffic.barEnter;
+    },
+  },
+  ScoreMeter: {
+    component: (props) => (
+      <Stage tone="light">
+        <ScoreMeter {...props} />
+      </Stage>
+    ),
+    schema: ScoreMeterSchema,
+  },
+  ParadeBackdrop: {
+    component: (props) => (
+      <Stage tone="light">
+        <ParadeBackdrop {...props} />
+      </Stage>
+    ),
+    schema: ParadeBackdropSchema,
   },
   BookmarkCard: {
     component: (props) => (

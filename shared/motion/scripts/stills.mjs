@@ -19,6 +19,8 @@ const frames = {
   AuroraBackdrop: 60,
   BeforeAfter: 68,
   ClickRipple: 5,
+  CommentBubble: 126,
+  ScoreMeter: 26,
   Cursor: 35,
   DepthPop: 23,
   FadeThroughBlack: 30,

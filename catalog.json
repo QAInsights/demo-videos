@@ -2343,5 +2343,463 @@
     "preview": "shared/motion/public/sfx/piano_enter_01.wav",
     "license": "Original synthesis (repo-owned)",
     "status": "ready"
+  },
+  {
+    "id": "RankCharacter",
+    "kind": "component",
+    "path": "shared/motion/src/components/explain/RankCharacter.tsx",
+    "summary": "Blinking countdown digit with a crown for first place.",
+    "tags": [
+      "countdown",
+      "rank",
+      "number",
+      "winner",
+      "crown",
+      "award",
+      "parade"
+    ],
+    "use_when": "Reveal one position in a top ten.",
+    "avoid_when": "Large counts or percentages. Use BigNumber.",
+    "props": {
+      "rank": {
+        "type": "number",
+        "default": 1,
+        "about": "Integer rank from 1 to 10."
+      },
+      "color": {
+        "type": "string",
+        "default": "#2568F4",
+        "about": "Primary paint color."
+      },
+      "crown": {
+        "type": "boolean",
+        "default": true,
+        "about": "Drop a crown on first place."
+      }
+    },
+    "duration_frames": 180,
+    "pairs_with": ["crown_landing_01", "ParadeBackdrop"],
+    "preview": "shared/motion/previews/RankCharacter.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
+  },
+  {
+    "id": "QuestionCharacter",
+    "kind": "component",
+    "path": "shared/motion/src/components/explain/QuestionCharacter.tsx",
+    "summary": "Bouncing question mark with a blinking dot.",
+    "tags": ["question", "opener", "hook", "mascot", "parade"],
+    "use_when": "Introduce a question alongside large text.",
+    "avoid_when": "An instruction that needs a demonstration.",
+    "props": {
+      "color": {
+        "type": "string",
+        "default": "#2568F4",
+        "about": "Primary paint color."
+      },
+      "level": {
+        "type": "number",
+        "default": 0,
+        "about": "Audio response from 0 to 1."
+      }
+    },
+    "duration_frames": 180,
+    "pairs_with": ["CommentBubble"],
+    "preview": "shared/motion/previews/QuestionCharacter.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
+  },
+  {
+    "id": "CommentBubble",
+    "kind": "component",
+    "path": "shared/motion/src/components/explain/CommentBubble.tsx",
+    "summary": "Smiling speech bubble with a timed wink and spark.",
+    "tags": [
+      "comments",
+      "wink",
+      "chat",
+      "speech",
+      "bubble",
+      "engagement",
+      "outro",
+      "parade"
+    ],
+    "use_when": "Invite viewers to reply after the closing link.",
+    "avoid_when": "A chat transcript or a dense closing screen.",
+    "props": {
+      "color": {
+        "type": "string",
+        "default": "#2568F4",
+        "about": "Primary paint color."
+      },
+      "level": {
+        "type": "number",
+        "default": 0,
+        "about": "Audio response from 0 to 1."
+      },
+      "winkAt": {
+        "type": "number",
+        "default": 126,
+        "about": "Local frame at the center of the wink."
+      }
+    },
+    "duration_frames": 240,
+    "pairs_with": ["ui_pop_01", "mallet_answer_01"],
+    "preview": "shared/motion/previews/CommentBubble.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
+  },
+  {
+    "id": "PerformanceArt",
+    "kind": "component",
+    "path": "shared/motion/src/components/explain/PerformanceArt.tsx",
+    "summary": "Animated performance icons, pulse and illustrative load trace.",
+    "tags": [
+      "performance",
+      "chart",
+      "graph",
+      "cpu",
+      "gauge",
+      "throughput",
+      "latency",
+      "timer",
+      "load",
+      "jmeter",
+      "parade"
+    ],
+    "use_when": "Frame a performance topic with a matching motion graphic.",
+    "avoid_when": "Reporting measurements. Use MetricBars with sourced data.",
+    "props": {
+      "profile": {
+        "type": "string",
+        "default": "cpu",
+        "about": "users, trend, throughput, timeout, cpu, parallel, functions, latency, file or messages."
+      },
+      "color": {
+        "type": "string",
+        "default": "#2568F4",
+        "about": "Primary paint color."
+      },
+      "level": {
+        "type": "number",
+        "default": 0,
+        "about": "Audio response from 0 to 1."
+      }
+    },
+    "duration_frames": 180,
+    "pairs_with": ["monitor_pulse_01", "motor_ramp_01"],
+    "preview": "shared/motion/previews/PerformanceArt.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
+  },
+  {
+    "id": "MetricBars",
+    "kind": "component",
+    "path": "shared/motion/src/components/explain/MetricBars.tsx",
+    "summary": "Colored bars rise in sequence relative to the largest value.",
+    "tags": [
+      "chart",
+      "data",
+      "traffic",
+      "visits",
+      "bars",
+      "metrics",
+      "graph",
+      "parade"
+    ],
+    "use_when": "Compare a short series with a common baseline.",
+    "avoid_when": "Comparisons that require negative values or exact numeric labels.",
+    "props": {
+      "data": {
+        "type": "Record<string, number>",
+        "default": "$product.pluginParade.traffic.monthlyVisits",
+        "about": "One to four characters per label with nonnegative values."
+      },
+      "stagger": {
+        "type": "number",
+        "default": 4,
+        "about": "Frames between bar starts, 0 to 12."
+      }
+    },
+    "duration_frames": 180,
+    "pairs_with": ["plot_points_01"],
+    "preview": "shared/motion/previews/MetricBars.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
+  },
+  {
+    "id": "ScoreMeter",
+    "kind": "component",
+    "path": "shared/motion/src/components/explain/ScoreMeter.tsx",
+    "summary": "A wave travels across 24 segments as a score fills in.",
+    "tags": ["score", "progress", "rating", "percentage", "meter", "parade"],
+    "use_when": "Place a visual scale beside a numeric score.",
+    "avoid_when": "A precise reading without a separate numeric label.",
+    "props": {
+      "value": {
+        "type": "number",
+        "default": 100,
+        "about": "Score from 0 to 100."
+      },
+      "color": {
+        "type": "string",
+        "default": "#2568F4",
+        "about": "Primary paint color."
+      }
+    },
+    "duration_frames": 90,
+    "pairs_with": ["RankCharacter"],
+    "preview": "shared/motion/previews/ScoreMeter.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
+  },
+  {
+    "id": "ParadeBackdrop",
+    "kind": "effect",
+    "path": "shared/motion/src/components/effects/ParadeBackdrop.tsx",
+    "summary": "Seeded confetti and four rotating paper shapes around the edges.",
+    "tags": [
+      "confetti",
+      "celebration",
+      "background",
+      "party",
+      "paper",
+      "awards",
+      "parade"
+    ],
+    "use_when": "Celebrate a milestone behind a title.",
+    "avoid_when": "Busy footage with important controls at the edges.",
+    "props": {
+      "variant": {
+        "type": "number",
+        "default": 0,
+        "about": "Rotate the four corner colors, 0 to 3."
+      },
+      "dense": {
+        "type": "boolean",
+        "default": false,
+        "about": "Increase the confetti count."
+      },
+      "level": {
+        "type": "number",
+        "default": 0,
+        "about": "Audio response from 0 to 1."
+      }
+    },
+    "duration_frames": 180,
+    "pairs_with": ["RankCharacter", "CommentBubble"],
+    "preview": "shared/motion/previews/ParadeBackdrop.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
+  },
+  {
+    "id": "signal_exchange_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/signal_exchange_01.wav",
+    "summary": "Stereo call and response with a brush pass.",
+    "tags": [
+      "signal",
+      "handoff",
+      "messages",
+      "request",
+      "response",
+      "stereo",
+      "parade"
+    ],
+    "use_when": "Trace a round trip.",
+    "avoid_when": "A one-way transfer.",
+    "props": {},
+    "duration_frames": 120,
+    "pairs_with": ["PerformanceArt"],
+    "preview": "shared/motion/public/sfx/signal_exchange_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "paper_feed_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/paper_feed_01.wav",
+    "summary": "Paper feeds in three steps and locks with Enter.",
+    "tags": ["paper", "file", "writer", "print", "parade"],
+    "use_when": "Confirm a file write.",
+    "avoid_when": "Continuous text input.",
+    "props": {},
+    "duration_frames": 90,
+    "pairs_with": ["PerformanceArt"],
+    "preview": "shared/motion/public/sfx/paper_feed_01.wav",
+    "license": "Original synthesis (repo-owned) with CC0 keys",
+    "status": "ready"
+  },
+  {
+    "id": "plot_points_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/plot_points_01.wav",
+    "summary": "Five ascending mallet strikes move across the stereo field.",
+    "tags": ["points", "graph", "chart", "mallet", "parade"],
+    "use_when": "Draw five successive points.",
+    "avoid_when": "An animation with different point timing.",
+    "props": {},
+    "duration_frames": 120,
+    "pairs_with": ["MetricBars"],
+    "preview": "shared/motion/public/sfx/plot_points_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "typing_submit_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/typing_submit_01.wav",
+    "summary": "Five uneven keystrokes, Enter and a wooden note.",
+    "tags": ["type", "keyboard", "submit", "enter", "code", "parade"],
+    "use_when": "Imply a brief command.",
+    "avoid_when": "Frame-accurate visible typing. Use individual key sounds.",
+    "props": {},
+    "duration_frames": 120,
+    "pairs_with": ["TypedCommand"],
+    "preview": "shared/motion/public/sfx/typing_submit_01.wav",
+    "license": "Original synthesis (repo-owned) with CC0 keys",
+    "status": "ready"
+  },
+  {
+    "id": "signal_split_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/signal_split_01.wav",
+    "summary": "One strike divides into two outward stereo paths.",
+    "tags": ["parallel", "split", "fork", "stereo", "parade"],
+    "use_when": "Illustrate concurrent tasks.",
+    "avoid_when": "A sequential list.",
+    "props": {},
+    "duration_frames": 120,
+    "pairs_with": ["PerformanceArt"],
+    "preview": "shared/motion/public/sfx/signal_split_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "monitor_pulse_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/monitor_pulse_01.wav",
+    "summary": "Two paired low pulses with a high monitor beep.",
+    "tags": ["pulse", "cpu", "monitor", "heartbeat", "parade"],
+    "use_when": "Animate a monitoring gauge.",
+    "avoid_when": "Repeated alerts under dialogue.",
+    "props": {},
+    "duration_frames": 120,
+    "pairs_with": ["PerformanceArt"],
+    "preview": "shared/motion/public/sfx/monitor_pulse_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "clock_timeout_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/clock_timeout_01.wav",
+    "summary": "Four ticks lead to a metallic timeout strike.",
+    "tags": ["timer", "timeout", "clock", "spike", "parade"],
+    "use_when": "Land a spike on frame 47.",
+    "avoid_when": "A steady countdown.",
+    "props": {},
+    "duration_frames": 120,
+    "pairs_with": ["PerformanceArt"],
+    "preview": "shared/motion/public/sfx/clock_timeout_01.wav",
+    "license": "Original synthesis (repo-owned) with CC0 keys",
+    "status": "ready"
+  },
+  {
+    "id": "motor_ramp_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/motor_ramp_01.wav",
+    "summary": "A motor climbs in steps and holds its pitch.",
+    "tags": ["motor", "throughput", "speed", "ramp", "parade"],
+    "use_when": "Follow a rising load curve.",
+    "avoid_when": "A falling trend.",
+    "props": {},
+    "duration_frames": 120,
+    "pairs_with": ["PerformanceArt"],
+    "preview": "shared/motion/public/sfx/motor_ramp_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "bell_trio_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/bell_trio_01.wav",
+    "summary": "Three suspended metallic notes spread left to right.",
+    "tags": ["bell", "graph", "notes", "suspense", "parade"],
+    "use_when": "Build anticipation before a reveal.",
+    "avoid_when": "A percussive cut with no room for decay.",
+    "props": {},
+    "duration_frames": 210,
+    "pairs_with": ["PerformanceArt"],
+    "preview": "shared/motion/public/sfx/bell_trio_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "crown_landing_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/crown_landing_01.wav",
+    "summary": "Suction build, impact, ringing crown and paper scatter.",
+    "tags": [
+      "crown",
+      "winner",
+      "announcement",
+      "impact",
+      "celebration",
+      "parade"
+    ],
+    "use_when": "Start 67 frames before the winner. The rim rings 25 frames after the reveal.",
+    "avoid_when": "Frequent small wins.",
+    "props": {},
+    "duration_frames": 360,
+    "pairs_with": ["RankCharacter"],
+    "preview": "shared/motion/public/sfx/crown_landing_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "brush_feather_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/brush_feather_01.wav",
+    "summary": "A stereo brush opens into shimmer and high chimes.",
+    "tags": ["brush", "magic", "feather", "wand", "sparkle", "parade"],
+    "use_when": "Start 13 frames before a soft reveal.",
+    "avoid_when": "A hard impact.",
+    "props": {},
+    "duration_frames": 240,
+    "pairs_with": ["ParadeBackdrop"],
+    "preview": "shared/motion/public/sfx/brush_feather_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "ribbon_sweep_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/ribbon_sweep_01.wav",
+    "summary": "Ribbon flyby with a low mallet accent.",
+    "tags": ["ribbon", "sweep", "whoosh", "transition", "parade"],
+    "use_when": "Start 13 frames before a card change.",
+    "avoid_when": "A sustained ambience.",
+    "props": {},
+    "duration_frames": 120,
+    "pairs_with": ["SoftWipe"],
+    "preview": "shared/motion/public/sfx/ribbon_sweep_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "mallet_answer_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/mallet_answer_01.wav",
+    "summary": "Three metallic notes resolve the opening question.",
+    "tags": ["resolution", "ending", "answer", "chord", "chime", "parade"],
+    "use_when": "Resolve a question or wink.",
+    "avoid_when": "An opening that needs tension.",
+    "props": {},
+    "duration_frames": 180,
+    "pairs_with": ["CommentBubble"],
+    "preview": "shared/motion/public/sfx/mallet_answer_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
   }
 ]

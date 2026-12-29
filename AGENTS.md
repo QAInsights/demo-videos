@@ -17,6 +17,7 @@ Search the catalog before you create anything. You should not need to read sourc
 node scripts/find.mjs whoosh              # any words
 node scripts/find.mjs --kind transition   # component, transition, effect, sound, icon
 node scripts/find.mjs --tag quicklinks    # motion, SVG icons and isolated sounds
+node scripts/find.mjs --tag parade --ready # countdown, graphs, characters and sound cues
 node scripts/find.mjs --tag terminal --ready
 ```
 
@@ -25,6 +26,8 @@ node scripts/find.mjs --tag terminal --ready
 - `ready` assets follow every rule below. Use them as they are.
 - `placeholder` assets do not. If one fits, upgrade it. Do not build a second one.
 - A `null` path means nothing is built yet.
+
+For countdowns and editorial videos, see the [Plugin Parade examples and sound timing](shared/motion/README.md#plugin-parade-assets). Use `PerformanceArt` for illustrative traces and `MetricBars` for sourced values. Check the metric, units, dates and coverage against the source before reusing a chart. Keep directory totals, ranked subsets, visits and distinct visitors clearly labeled.
 
 ## Use it
 
@@ -51,6 +54,7 @@ Work in `shared/motion` with Node 24. Run `npm ci` and `python3 scripts/fonts.py
 3. Register it in `catalog.json`. Add visuals to `src/previews.tsx`. Log sounds in `LICENSES.md`.
 4. Render it with `node scripts/stills.mjs Name`, and mid-animation with `--frame=16`. Look at all three formats in `out/stills`.
 5. From the repo root, run `node scripts/generate.mjs`, then `node scripts/validate.mjs`. In `shared/motion`, run `npm run lint`.
+6. When sharing a film asset, import the shared implementation back into the film. Record a search tag, usage example and any sound lead-in in the kit README. Rebuild the kit and the original film, then compare representative frames and the regenerated mix with the source cut.
 
 ## Visual polish, rendering & handoff
 
