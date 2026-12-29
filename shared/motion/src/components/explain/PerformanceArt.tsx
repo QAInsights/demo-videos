@@ -1,5 +1,8 @@
-import { parade as c } from "../../../../shared/motion/src/tokens/parade";
-import { pop, ramp } from "./scene";
+import { useCurrentFrame } from "remotion";
+import { z } from "zod";
+import { parade as c } from "../../tokens/parade";
+import { pop } from "../../kit/parade";
+import { smoothProgress as ramp } from "../../kit/smooth";
 
 const users = (
   <>
@@ -55,6 +58,23 @@ const warning = (
 );
 
 // Illustrative load profiles, in rank order. The PerfAtlas score is drawn separately.
+export const profileNames = [
+  "users",
+  "trend",
+  "throughput",
+  "timeout",
+  "cpu",
+  "parallel",
+  "functions",
+  "latency",
+  "file",
+  "messages",
+] as const;
+export const PerformanceArtSchema = z.object({
+  profile: z.enum(profileNames).default("cpu"),
+  color: z.string().min(1).default(c.blue),
+  level: z.number().min(0).max(1).default(0),
+});
 const profiles = [
   {
     left: users,
@@ -118,10 +138,19 @@ const profiles = [
   },
 ];
 
-type Props = { rank: number; frame: number; color: string; level: number };
+type LayerProps = z.output<typeof PerformanceArtSchema> & {
+  frame: number;
+  centered?: boolean;
+};
 
-export function PerformanceArt({ rank, frame, color, level }: Props) {
-  const { left, right, heights } = profiles[rank - 1];
+export function PerformanceLayer({
+  profile,
+  frame,
+  color,
+  level,
+  centered,
+}: LayerProps) {
+  const { left, right, heights } = profiles[profileNames.indexOf(profile)];
   const entrance = pop(frame - 8);
   const progress = ramp(frame, 8, c.plotDraw);
   const points = heights.map((height, i) => [
@@ -133,7 +162,11 @@ export function PerformanceArt({ rank, frame, color, level }: Props) {
     -63 + 95 * ramp(frame, 12, 49) + level * 13 + Math.sin(frame * 0.095) * 7;
   return (
     <g stroke={color} fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <g strokeWidth={8} opacity={0.56}>
+      <g
+        strokeWidth={8}
+        opacity={0.56}
+        transform={centered ? "translate(-240 0)" : undefined}
+      >
         <g transform={`translate(940 ${c.iconY}) scale(${entrance * 1.33})`}>
           {left}
         </g>
@@ -195,5 +228,17 @@ export function PerformanceArt({ rank, frame, color, level }: Props) {
         )}
       </g>
     </g>
+  );
+}
+export function PerformanceArt(props: z.input<typeof PerformanceArtSchema>) {
+  const frame = useCurrentFrame();
+  return (
+    <svg width="100%" height="100%" viewBox="0 -65 1920 1250">
+      <PerformanceLayer
+        {...PerformanceArtSchema.parse(props)}
+        centered
+        frame={frame}
+      />
+    </svg>
   );
 }

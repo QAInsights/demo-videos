@@ -21,6 +21,10 @@ export const parade = {
   heading: 137,
   enter: 19,
   wipe: 14,
+  rankEnter: 25,
+  crownDelay: 18,
+  crownEnter: 23,
+  meter: { delay: 10, duration: 28, gap: 8, radius: 10, width: 9 },
   article: {
     width: 1550,
     heading: 110,
@@ -51,6 +55,7 @@ export const parade = {
     caption: 98,
   },
   traffic: {
+    stagger: 4,
     left: 180,
     date: 51,
     number: 226,

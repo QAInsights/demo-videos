@@ -27,7 +27,7 @@ import {
   Comments,
 } from "./top-plugins-2026/Cards";
 import { copy, ramp } from "./top-plugins-2026/scene";
-import { colors } from "./top-plugins-2026/art";
+import { colors } from "../../../shared/motion/src/kit/parade";
 import beats from "./top-plugins-2026/beats.json";
 
 const loaded = delayRender("DM Sans");

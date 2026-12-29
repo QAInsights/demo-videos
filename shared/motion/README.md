@@ -81,6 +81,36 @@ The roll above occupies 150 frames. Each card gets 30 frames and the last gets a
 
 The [Quick Links brief](../../projects/quicklinks/BRIEF.md) locates the extension captures, pet artwork, full score and timing data. Regenerate the six standalone sounds with `python3 score.py --export-cues` from that project after preparing the kit fonts.
 
+## Plugin Parade assets
+
+Run `node scripts/find.mjs --tag parade --ready` from the repo root. Add `--kind sound` for the 13 stereo cues. The [catalog](../../CATALOG.md) links to the previews and WAVs. In Studio, open the component name with a `-Wide`, `-Square` or `-Tall` suffix.
+
+The [countdown](../../projects/qainsights/BRIEF.md) uses these components at 60 fps. Import the characters, charts and meter from `src/components/explain`, the backdrop from `src/components/effects` and `Sfx` from `src/kit/Sfx`. Each visual starts on its local frame zero. Use a Remotion `Sequence` to place it on the timeline.
+
+```tsx
+<Stage tone="light">
+  <Sfx id="crown_landing_01" at={0} />
+  <Sequence from={67} layout="none">
+    <ParadeBackdrop dense />
+    <RankCharacter rank={1} />
+  </Sequence>
+</Stage>
+```
+
+The impact lands at frame 67. The crown rings at frame 92. Allow 360 frames for the full sound. For another project, copy the selected WAVs into its `public/sfx` folder. Start `brush_feather_01` and `ribbon_sweep_01` 13 frames before their reveals. Start the nine countdown sounds with their cards. Play `mallet_answer_01` on the closing beat.
+
+| Component | Example | Timing or data |
+| --- | --- | --- |
+| QuestionCharacter | `<QuestionCharacter />` | The dot blinks at frame 104. |
+| RankCharacter | `<RankCharacter rank={3} />` | Ranks 1–10. Use `crown={false}` for a plain first place. |
+| PerformanceArt | `<PerformanceArt profile="throughput" />` | Illustrative profiles include CPU, timeout and parallel work. Pair throughput with `motor_ramp_01`. |
+| MetricBars | `<MetricBars data={monthlyVisits} stagger={4} />` | Supply a record of short labels and nonnegative values from product content. Include the metric, period and source in the surrounding shot. |
+| ScoreMeter | `<ScoreMeter value={score} />` | Use a 0–100 value. Show its exact number beside the 24 segments. |
+| ParadeBackdrop | `<ParadeBackdrop variant={2} dense />` | Put the transparent layer behind the subject. |
+| CommentBubble | `<CommentBubble winkAt={126} />` | Set the wink in local frames. Pair with `ui_pop_01` at entry. |
+
+Regenerate the isolated WAVs with `python3 score.py --export-cues` in `projects/qainsights` using the [film dependencies](../../projects/qainsights/BRIEF.md#preview-and-edit). The regular `python3 score.py` command builds the full mix, which already includes the effects.
+
 ## Update real output
 
 The example replays an asciinema v2 recording of a local summary of [360 measured requests](../../projects/feather-wand/src/motion-studies/timings.json). The report paces its three printed lines. The original run had 360 HTTP successes and 120 Add to cart samples over 200 ms. The timings array contains durations only. Recheck labels and success counts against the JTL when changing runs.

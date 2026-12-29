@@ -20,13 +20,14 @@ The opening shows the 158 plugins listed in the current PerfAtlas directory. The
 
 The traffic chart sums Cloudflare Web Analytics daily estimates for the plugins.jmeter.ai site and hostname from July 1 through December 28, 2026 UTC. Use `rumPageloadEventsAdaptiveGroups` with `bot: 0` and `sum.visits` for each date. Cloudflare sampled older traffic and returned no rows on five dates. Repeat visits count. The card rounds the six-month sum to 10.8K and shows the partial December period.
 
-The paired icons and [animated load profiles](src/top-plugins-2026/PerformanceArt.tsx) illustrate each use case. At 24 s the PerfMon gauge responds to the soundtrack. At 30 s the line ramps up and holds a target rate for Throughput Shaping Timer. The segmented bars show the published PerfAtlas scores.
+The paired icons and [animated load profiles](../../shared/motion/src/components/explain/PerformanceArt.tsx) illustrate each use case. At 24 s the PerfMon gauge responds to the soundtrack. At 30 s the line ramps up and holds a target rate for Throughput Shaping Timer. The segmented bars show the published PerfAtlas scores.
 
 ## Preview and edit
 
 Use Node 24, FFmpeg and Python with NumPy 2.2.6 and SciPy 1.15.3. Run these commands in `projects/qainsights`. The score script also copies the existing Feather Wand artwork.
 
 ```sh
+npm ci --prefix ../../shared/motion
 npm ci
 python3 score.py
 npm run lint
@@ -35,7 +36,9 @@ npm run dev
 
 Open **PluginParade2026**. The Studio tempo prop retimes the scenes and soundtrack together. The volume prop controls playback level. The 16:9 layout uses a 1920 × 1080 canvas at 60 fps.
 
-Edit [pluginParade](../../shared/motion/content/product.json) in rank order. The composition plays the list in reverse. Use a line break in long names to choose the wrap. The [artwork](src/top-plugins-2026/art.tsx) draws all ten numerals. The [beat grid](src/top-plugins-2026/beats.json) and [arrangement](score.py) share the same downbeats. When changing the rank order, move the corresponding [sound cues](foley.py) and load profiles together. Regenerate the score and render the picture again after audio edits so the animation responds to the new mix.
+Edit [pluginParade](../../shared/motion/content/product.json) in rank order. The composition plays the list in reverse. Use a line break in long names to choose the wrap. The [artwork](../../shared/motion/src/components/explain/RankCharacter.tsx) draws all ten numerals. The [beat grid](src/top-plugins-2026/beats.json) and [arrangement](score.py) share the same downbeats. When changing the rank order, move the corresponding [sound cues](foley.py) and load profiles together. Regenerate the score and render the picture again after audio edits so the animation responds to the new mix.
+
+See [Plugin Parade assets](../../shared/motion/README.md#plugin-parade-assets) for the shared components and cue offsets. Run `python3 score.py --export-cues` to regenerate the standalone effects. If ranks change, update the rank-to-sound mapping in `export_cues` so each catalog ID keeps its original sound.
 
 ## Reproduce the 1080p60 mockup
 

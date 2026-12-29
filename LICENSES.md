@@ -2,6 +2,24 @@
 
 ## Catalog sounds
 
+**Plugin Parade.** The [foley generator](projects/qainsights/foley.py) uses original synthesis owned by this repository. Three cues also use the CC0 keyboard recordings listed below. Regenerate these stereo files with `python3 score.py --export-cues` in `projects/qainsights`.
+
+| Id | Source |
+| --- | --- |
+| `signal_exchange_01` | Countdown rank 10 |
+| `paper_feed_01` | Countdown rank 9, Enter (CC0) |
+| `plot_points_01` | Countdown rank 8 |
+| `typing_submit_01` | Countdown rank 7, Soft keys 01–05 and Enter (CC0) |
+| `signal_split_01` | Countdown rank 6 |
+| `monitor_pulse_01` | Countdown rank 5 |
+| `clock_timeout_01` | Countdown rank 4, Soft keys 01–04 (CC0) |
+| `motor_ramp_01` | Countdown rank 3 |
+| `bell_trio_01` | Countdown rank 2 |
+| `crown_landing_01` | Victory |
+| `brush_feather_01` | Feather |
+| `ribbon_sweep_01` | Ribbon |
+| `mallet_answer_01` | Answer |
+
 `node scripts/validate.mjs` fails if a sound file in [the catalog](CATALOG.md) is missing from these tables.
 
 **CC0 1.0.** All come from [Keyboard Soundpack 1 by Unicae Games](https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes), edited as described in the [v1 catalog](shared/audio/v1/README.md).

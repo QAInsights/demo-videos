@@ -32,6 +32,12 @@ Search it with `node scripts/find.mjs <words>`. A placeholder does not meet the 
 | [BookmarkCard](shared/motion/src/components/product/BookmarkCard.tsx) | Saved link with a title, URL and a checkmark that pops into place. | 90 | ready |
 | [SwatchTitle](shared/motion/src/components/text/SwatchTitle.tsx) | Gradient headline with staggered color swatches. | 120 | ready |
 | [FeatureRoll](shared/motion/src/components/explain/FeatureRoll.tsx) | Fast icon and gradient feature cards with an independent final hold. | 660 | ready |
+| [RankCharacter](shared/motion/src/components/explain/RankCharacter.tsx) | Blinking countdown digit with a crown for first place. | 180 | ready |
+| [QuestionCharacter](shared/motion/src/components/explain/QuestionCharacter.tsx) | Bouncing question mark with a blinking dot. | 180 | ready |
+| [CommentBubble](shared/motion/src/components/explain/CommentBubble.tsx) | Smiling speech bubble with a timed wink and spark. | 240 | ready |
+| [PerformanceArt](shared/motion/src/components/explain/PerformanceArt.tsx) | Animated performance icons, pulse and illustrative load trace. | 180 | ready |
+| [MetricBars](shared/motion/src/components/explain/MetricBars.tsx) | Colored bars rise in sequence relative to the largest value. | 180 | ready |
+| [ScoreMeter](shared/motion/src/components/explain/ScoreMeter.tsx) | A wave travels across 24 segments as a score fills in. | 90 | ready |
 
 ### Stage
 
@@ -350,6 +356,75 @@ Use when: Show breadth after the walkthrough. Search icons with node scripts/fin
 | `duration` | `number` | `600` | Frames divided equally among all entries. |
 | `extraHold` | `number` | `60` | Additional frames for the last card before it exits. |
 
+### RankCharacter
+
+![RankCharacter](shared/motion/previews/RankCharacter.jpg)
+
+Use when: Reveal one position in a top ten. Avoid when: Large counts or percentages. Use BigNumber.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `rank` | `number` | `1` | Integer rank from 1 to 10. |
+| `color` | `string` | `#2568F4` | Primary paint color. |
+| `crown` | `boolean` | `true` | Drop a crown on first place. |
+
+### QuestionCharacter
+
+![QuestionCharacter](shared/motion/previews/QuestionCharacter.jpg)
+
+Use when: Introduce a question alongside large text. Avoid when: An instruction that needs a demonstration.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `color` | `string` | `#2568F4` | Primary paint color. |
+| `level` | `number` | `0` | Audio response from 0 to 1. |
+
+### CommentBubble
+
+![CommentBubble](shared/motion/previews/CommentBubble.jpg)
+
+Use when: Invite viewers to reply after the closing link. Avoid when: A chat transcript or a dense closing screen.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `color` | `string` | `#2568F4` | Primary paint color. |
+| `level` | `number` | `0` | Audio response from 0 to 1. |
+| `winkAt` | `number` | `126` | Local frame at the center of the wink. |
+
+### PerformanceArt
+
+![PerformanceArt](shared/motion/previews/PerformanceArt.jpg)
+
+Use when: Frame a performance topic with a matching motion graphic. Avoid when: Reporting measurements. Use MetricBars with sourced data.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `profile` | `string` | `cpu` | users, trend, throughput, timeout, cpu, parallel, functions, latency, file or messages. |
+| `color` | `string` | `#2568F4` | Primary paint color. |
+| `level` | `number` | `0` | Audio response from 0 to 1. |
+
+### MetricBars
+
+![MetricBars](shared/motion/previews/MetricBars.jpg)
+
+Use when: Compare a short series with a common baseline. Avoid when: Comparisons that require negative values or exact numeric labels.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `data` | `Record<string, number>` | `$product.pluginParade.traffic.monthlyVisits` | One to four characters per label with nonnegative values. |
+| `stagger` | `number` | `4` | Frames between bar starts, 0 to 12. |
+
+### ScoreMeter
+
+![ScoreMeter](shared/motion/previews/ScoreMeter.jpg)
+
+Use when: Place a visual scale beside a numeric score. Avoid when: A precise reading without a separate numeric label.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `value` | `number` | `100` | Score from 0 to 100. |
+| `color` | `string` | `#2568F4` | Primary paint color. |
+
 ## Transitions
 
 | Id | Summary | Frames | Status |
@@ -480,6 +555,7 @@ Use when: The same product view changes theme or state. Supply full-frame before
 | [ParticleAssemble](shared/motion/src/components/effects/ParticleAssemble.tsx) | Characters fly together to form the logo. | 120 | ready |
 | [DepthPop](shared/motion/src/components/effects/DepthPop.tsx) | A result lifts forward in 3D while what is behind it blurs. Pass background and children. | 24 | ready |
 | [AuroraBackdrop](shared/motion/src/components/effects/AuroraBackdrop.tsx) | Slow looping violet and cyan light with grain. Put it first inside a Stage. | 480 | ready |
+| [ParadeBackdrop](shared/motion/src/components/effects/ParadeBackdrop.tsx) | Seeded confetti and four rotating paper shapes around the edges. | 180 | ready |
 
 ### LightWave
 
@@ -541,6 +617,18 @@ Use when: A text-only shot looks too empty. Avoid when: A window or screenshot i
 | `period` | `number` | `480` | Frames per loop. |
 | `strength` | `number` | `1` | Brightness, 0 to 2. |
 
+### ParadeBackdrop
+
+![ParadeBackdrop](shared/motion/previews/ParadeBackdrop.jpg)
+
+Use when: Celebrate a milestone behind a title. Avoid when: Busy footage with important controls at the edges.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `variant` | `number` | `0` | Rotate the four corner colors, 0 to 3. |
+| `dense` | `boolean` | `false` | Increase the confetti count. |
+| `level` | `number` | `0` | Audio response from 0 to 1. |
+
 ## Sounds
 
 | Id | Summary | Frames | Status |
@@ -591,6 +679,19 @@ Use when: A text-only shot looks too empty. Avoid when: A window or screenshot i
 | [theme_swatches_01](shared/motion/public/sfx/theme_swatches_01.wav) | Soft lead-in and three ascending swatch notes. | 210 | ready |
 | [ui_peek_01](shared/motion/public/sfx/ui_peek_01.wav) | Two rising pops and a bright ringing note. | 120 | ready |
 | [logo_landing_01](shared/motion/public/sfx/logo_landing_01.wav) | Five ascending notes over a warm resolving chord. | 300 | ready |
+| [signal_exchange_01](shared/motion/public/sfx/signal_exchange_01.wav) | Stereo call and response with a brush pass. | 120 | ready |
+| [paper_feed_01](shared/motion/public/sfx/paper_feed_01.wav) | Paper feeds in three steps and locks with Enter. | 90 | ready |
+| [plot_points_01](shared/motion/public/sfx/plot_points_01.wav) | Five ascending mallet strikes move across the stereo field. | 120 | ready |
+| [typing_submit_01](shared/motion/public/sfx/typing_submit_01.wav) | Five uneven keystrokes, Enter and a wooden note. | 120 | ready |
+| [signal_split_01](shared/motion/public/sfx/signal_split_01.wav) | One strike divides into two outward stereo paths. | 120 | ready |
+| [monitor_pulse_01](shared/motion/public/sfx/monitor_pulse_01.wav) | Two paired low pulses with a high monitor beep. | 120 | ready |
+| [clock_timeout_01](shared/motion/public/sfx/clock_timeout_01.wav) | Four ticks lead to a metallic timeout strike. | 120 | ready |
+| [motor_ramp_01](shared/motion/public/sfx/motor_ramp_01.wav) | A motor climbs in steps and holds its pitch. | 120 | ready |
+| [bell_trio_01](shared/motion/public/sfx/bell_trio_01.wav) | Three suspended metallic notes spread left to right. | 210 | ready |
+| [crown_landing_01](shared/motion/public/sfx/crown_landing_01.wav) | Suction build, impact, ringing crown and paper scatter. | 360 | ready |
+| [brush_feather_01](shared/motion/public/sfx/brush_feather_01.wav) | A stereo brush opens into shimmer and high chimes. | 240 | ready |
+| [ribbon_sweep_01](shared/motion/public/sfx/ribbon_sweep_01.wav) | Ribbon flyby with a low mallet accent. | 120 | ready |
+| [mallet_answer_01](shared/motion/public/sfx/mallet_answer_01.wav) | Three metallic notes resolve the opening question. | 180 | ready |
 
 ## Feature icons
 

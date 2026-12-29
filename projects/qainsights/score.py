@@ -16,6 +16,10 @@ sys.dont_write_bytecode = True
 from compose import RATE, air, note, place, time
 import foley
 
+if "--export-cues" in sys.argv:
+    foley.export_cues()
+    sys.exit(0)
+
 grid = json.loads((HERE / "src/top-plugins-2026/beats.json").read_text())
 ranking = json.loads((SHARED / "motion/content/product.json").read_text())["pluginParade"]["ranking"]
 beat = 60 / grid["bpm"]
@@ -186,7 +190,10 @@ for i in range(len(ranking) - 1):
     dip(at, .87 if rank in (3, 4, 5) else .52, .52 if rank in (4, 7) else .68)
 
 honor = grid["honor"] * beat
-foley.finale(cues, winner * beat, honor, grid["close"] * beat, resolve * beat)
+foley.victory(cues, winner * beat)
+foley.feather(cues, honor)
+foley.ribbon(cues, grid["close"] * beat)
+foley.answer(cues, resolve * beat)
 comments = grid["comments"] * beat
 place(cues, foley.sample("ui_pop_01"), comments + .08, .9, .54)
 place(cues, foley.strike(69), comments + .4, .32, -.24)

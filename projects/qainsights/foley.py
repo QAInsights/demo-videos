@@ -150,7 +150,7 @@ def shimmer(mix, at, keys, gain):
             place(mix, wave * envelope, at + .061 * i, gain / (1 + .4 * i), pan)
 
 
-def finale(mix, winner, honor, close, resolve):
+def victory(mix, winner):
     place(mix, sample("build_suction_01"), winner - 1.11, .89)
     resonance(mix, winner, .72, 36.71)
     place(mix, sample("impact_hit_01"), winner, 1.18)
@@ -168,14 +168,22 @@ def finale(mix, winner, honor, close, resolve):
         clip = brush(rng.uniform(.01, .069), [2400, 11900], 84)
         place(mix, clip, crown + delay, .102 * np.exp(-1.22 * delay), pan)
 
+
+def feather(mix, honor):
     place(mix, travel(brush(.49, [460, 3900], 147), -.98, -.22), honor - .21, .16)
     place(mix, travel(brush(.62, [2700, 11200], 62), -.52, .64), honor - .08, .091)
     shimmer(mix, honor - .14, [59, 66, 74, 81], .15)
     place(mix, sample("magic_sparkle_01"), honor + .15, .61)
     for i, key in enumerate([69, 74, 78, 81]):
         place(mix, strike(key, .36, metal=True), honor + (16 + 6*i) / FPS, .18, (-1)**i * .54)
+
+
+def ribbon(mix, close):
     flyby(mix, close, .38)
     place(mix, strike(50, .2), close + .09, .51)
+
+
+def answer(mix, resolve):
     for delay, key, pan in [(0, 62, -.4), (.135, 69, .4), (.31, 74, 0)]:
         place(mix, strike(key, .31, metal=True), resolve + delay, .39, pan)
 
@@ -187,3 +195,40 @@ def room(mix):
         impulse[:round(.026 * RATE)] = 0
         tail = fftconvolve(mix[:, side], impulse / np.linalg.norm(impulse))
         mix[:, side] += .19 * tail[:len(mix)]
+
+
+def export_cues():
+    """Print each gesture in isolation with its own room decay and pre-roll."""
+    from compose import OUT, save
+    import shutil
+
+    def write(name, mix):
+        room(mix)
+        save(name, mix)
+        filename = f"{name}.wav"
+        shutil.copyfile(OUT / filename, SFX / filename)
+
+    for rank, name, seconds in [
+        (10, "signal_exchange_01", 2),
+        (9, "paper_feed_01", 1.5),
+        (8, "plot_points_01", 2),
+        (7, "typing_submit_01", 2),
+        (6, "signal_split_01", 2),
+        (5, "monitor_pulse_01", 2),
+        (4, "clock_timeout_01", 2),
+        (3, "motor_ramp_01", 2),
+        (2, "bell_trio_01", 3.5),
+    ]:
+        mix = np.zeros((round(seconds * RATE), 2))
+        countdown(mix, rank, 0)
+        write(name, mix)
+
+    for name, play, lead_frames, seconds in [
+        ("crown_landing_01", victory, 67, 6),
+        ("brush_feather_01", feather, 13, 4),
+        ("ribbon_sweep_01", ribbon, 13, 2),
+        ("mallet_answer_01", answer, 0, 3),
+    ]:
+        mix = np.zeros((seconds * RATE, 2))
+        play(mix, lead_frames / FPS)
+        write(name, mix)
