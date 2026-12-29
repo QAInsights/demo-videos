@@ -33,6 +33,8 @@ Capture with desktop pointer input. Check that `matchMedia("(hover: hover) and (
 
 From projects/quicklinks use Node 24, FFmpeg and Python with NumPy 2.2.6 and SciPy 1.15.3. The score script prepares the display font and 48 kHz mix. Run it again after cue changes. Use npm run dev for Studio.
 
+For agent-assisted editing, run `npm run skills:install` to restore the official Remotion skills from the project lockfile. For HTML-in-canvas previews, enable `chrome://flags/#canvas-draw-element` and relaunch Chrome. Remotion enables it automatically for renders.
+
 ```sh
 npm ci
 python3 ../../shared/motion/scripts/fonts.py

@@ -10,8 +10,13 @@
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.551",
+    "@remotion/effects": "4.0.551",
     "@remotion/fonts": "4.0.551",
+    "@remotion/mac-cursors": "4.0.551",
     "@remotion/media": "4.0.551",
+    "@remotion/motion-blur": "4.0.551",
+    "@remotion/sfx": "4.0.551",
+    "@remotion/transitions": "4.0.551",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.551"
@@ -28,6 +33,7 @@
   },
   "scripts": {
     "dev": "remotion studio",
+    "skills:install": "npx --yes skills@1.7.0 experimental_install",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"
