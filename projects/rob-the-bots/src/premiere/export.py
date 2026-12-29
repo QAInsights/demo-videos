@@ -38,7 +38,8 @@ def check_takes(public, width, film=False):
             with Image.open(path) as image:
                 assert image.size == (width, width * 9 // 16), path
                 image.verify()
-    score = public / ("film.wav" if film else "score.wav")
+    # The UHD shoot snapshots assets before the final mix. Both profiles use music.py's live output.
+    score = cut / "public" / ("film.wav" if film else "score.wav")
     length = edit["end" if film else "length"]
     with wave.open(str(score)) as audio:
         assert audio.getnchannels() == 2 and audio.getframerate() == 48000
