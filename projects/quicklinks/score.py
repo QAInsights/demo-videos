@@ -115,7 +115,18 @@ def type_pop(at, pitch):
     place(foley, note(hz * 2.9, .15, .001, .014, .04), at, .038, -.09)
 
 
-for at in [.44, 3.14, 6.94, 9.27, 10.61, 12.44, 17.38, 18.79,
+# Save one link, then bury it under a quick run of other bookmarks.
+sample("mouse_crisp_02", cue["bookmark"], .76)
+chime(cue["bookmark"], 83, 0)
+swoosh(1.21, 1.18, .058, .58)
+for i, at in enumerate(cue["pile"]):
+    pan = .42 * (-1) ** (i + 1)
+    sample("ui_pop_01", at, .48, pan)
+    sample("whoosh_short_01", at - .15, .37, pan)
+sample("impact_thud_01", cue["question"], .68)
+keys(64, cue["question"], .2, 0, .4)
+
+for at in [3.14, 6.94, 9.27, 10.61, 12.44, 17.38, 18.79,
            21.64, 26.54, 28.55, 34.07, 37.76, 41.26, 44.88, 45.94,
            48.69, 50.22, 52.89, 54.46, 55.82, 56.92, 59.21, 59.94,
            61.24, cue["roll"] - .39, cue["end"] + .29]:
@@ -133,7 +144,7 @@ for i, pitch in enumerate([66, 71, 76, 80]):
     keys(pitch, 7.24 + i * .035, .126, -.5 + i*.32, .27)
 
 for start, end, pan, pitch in [
-    ("pickGit", "dropGit", -.38, 81), ("pickLink", "dropLink", .38, 83),
+    ("pickLink", "dropLink", .38, 83),
     ("reorder", "pin", .16, 85), ("pickColumn", "dropColumn", -.57, 80),
 ]:
     sample("mouse_press_01", cue[start], .88, -pan)

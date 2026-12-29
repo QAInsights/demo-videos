@@ -4,9 +4,9 @@ A 74-second Chrome extension film for people who lose track of saved links. Foll
 
 | Time | Picture | Score |
 | --- | --- | --- |
-| 0–3 | Fly the paper plane to GitHub and drag the bookmark to Dev Productivity. | Bell on contact, panning swoosh and drop. |
+| 0–3 | “You saved it.” Check off AI news. Nine bookmarks bury it. “Now where is it?” | Save chime, nine short swishes and pops, then a low accent on the question. |
 | 3–7 | Fill the screen with Introducing, then bring in Quick Links letter by letter. | Reverse swell and a stepped chord. |
-| 7–9.5 | Reveal the four Compact collections together, hold, then pull back. | One swish and a rolled chord. |
+| 7–9.5 | “Your bookmarks. Kanban style.” Reveal the four Compact collections together, hold, then pull back. | One swish and a rolled chord. |
 | 9.5–18 | Click Add bookmark in General, type AI news, paste the URL and click Save. | Chime on each click, muted marimba on each letter. |
 | 18–28 | Drag AI news into News and move it above Hacker News. | Separate press and release cues with directional swishes. |
 | 28–34 | Search for AI across collections with Ctrl + K or ⌘ + K. | Two taps and a reading pause. |
@@ -22,7 +22,9 @@ The animated board follows [Quick Links 2.1.29](https://github.com/QAInsights/qu
 
 The flight uses the [shared Cobalt plane](../../shared/motion/src/kit/PlanePointer.tsx). For a standard curved click, use `<Cursor plane="cobalt" />` or choose another [gradient preset](../../CATALOG.md#cursor).
 
-Edit quickLinks in [product copy](../../shared/motion/content/product.json) for titles and board data. Keep the ninth developer link and first News link in those positions when replacing the 35 examples. Refresh [the dark board, menu and Workspace captures](public/workspace/) to match any bookmark changes. Use the same Compact layout at 1680 × 940 with a 3× pixel ratio and check crop positions in Workspace.tsx. For timing changes, review src/timeline.json in seconds alongside the camera and pointer in Board.tsx and Flight.tsx, titles in Film.tsx and Launch.tsx and score.py.
+Edit quickLinks in [product copy](../../shared/motion/content/product.json) for titles and board data. The first News link supplies the bookmark in the opening, form and drag. The nine illustrated cards in LostBookmark.tsx use links from the four collections. Keep one arrival time per card in the timeline’s pile array so the score follows the animation.
+
+Refresh [the dark board, menu and Workspace captures](public/workspace/) to match any bookmark changes. Use the same Compact layout at 1680 × 940 with a 3× pixel ratio and check crop positions in Workspace.tsx. For timing changes, review src/timeline.json in seconds alongside the camera and pointer in Board.tsx and Flight.tsx, titles in Film.tsx and Launch.tsx and score.py.
 
 Capture with desktop pointer input. Check that `matchMedia("(hover: hover) and (pointer: fine)").matches` is true in the extension tab. In Chromium on a VM without a mouse, launch the isolated capture profile with `--blink-settings=primaryPointerType=4,availablePointerTypes=4,primaryHoverType=2,availableHoverTypes=2`. Confirm zero visible row action groups at rest and one on hover or while its menu is open. Capture the light row actions separately from the dark board and menu.
 
@@ -38,7 +40,7 @@ npm run lint
 mkdir -p out
 npx remotion render QuickLinks out/refined.mp4 --muted --crf=14 --concurrency=5 --image-format=jpeg --jpeg-quality=99 --x264-preset=fast
 ffmpeg -y -i out/refined.mp4 -i public/score.wav -c copy out/combined.mov
-python3 ../../shared/motion/scripts/master.py out/combined.mov out/Quick-Links-Launch-V4.mp4
+python3 ../../shared/motion/scripts/master.py out/combined.mov out/Quick-Links-Launch-V5.mp4
 ```
 
-Check the mastered picture and sound at 1, 4, 7, 8, 12, 13.5, 17, 21, 25.5, 37, 40.5 and 44.5 seconds. Watch the plane during zooms and check the fixed column alignment through the reveal and the vertical drag. Play from 48 seconds through the final fade. Check that the menu dots and domain toggle remain visible at contact and that the board order matches on both sides of the tab transition.
+Check the illustrated opening at 0.35 and 1.75 seconds. The title should lead directly into the first board reveal. Check the mastered picture and sound at 4, 7, 8, 12, 13.5, 17, 21, 25.5, 37, 40.5 and 44.5 seconds. Watch the plane during zooms and check the fixed column alignment through the reveal and the vertical drag. Play from 48 seconds through the final fade. Check that the menu dots and domain toggle remain visible at contact and that the board order matches on both sides of the tab transition.

@@ -13,6 +13,7 @@ import {
 } from "remotion";
 import { tokens } from "../../../shared/motion/src/tokens";
 import { Board } from "./Board";
+import { LostBookmark } from "./LostBookmark";
 import { copy, cue, gate, news, progress } from "./motion";
 
 const ready = delayRender("Load display and board fonts");
@@ -83,8 +84,7 @@ function Headline({ id, stack = false }: { id: number; stack?: boolean }) {
   );
 }
 const captions = [
-  [0, 0, 3.33, 105],
-  [10, 6.92, 10.21, 100],
+  [0, 6.92, 10.21, 105],
   [1, 10.13, 12.38, 92],
   [3, 17.65, 23, 99],
   [4, 22.83, 28.13, 92],
@@ -511,7 +511,14 @@ export function Film() {
             120 * Math.sin(0.21 * t) + "px " + 65 * Math.cos(0.31 * t) + "px",
         }}
       />
-      {t < cue.roll + 0.03 && (
+      {t < 3.34 && (
+        <LostBookmark
+          t={t}
+          statement={<Headline id={10} />}
+          question={<Headline id={15} />}
+        />
+      )}
+      {t >= 6.9 && t < cue.roll + 0.03 && (
         <>
           <Board t={t} />
           <Titles t={t} />

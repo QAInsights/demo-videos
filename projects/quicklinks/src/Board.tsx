@@ -4,7 +4,6 @@ import { Img, staticFile } from "remotion";
 import { copy, cue, gate, news, progress, track } from "./motion";
 
 const collections = copy.collections;
-const github = collections[1].links[8];
 const columnX = [298, 612, 926, 1240];
 const dots = ["#6587fd", "#ae7ace", "#52a68c", "#cf9958"];
 const columnY = 105;
@@ -324,16 +323,10 @@ function Column({
   const drag =
     i === 3 ? gate(t, cue.pickColumn, cue.dropColumn + 0.33, 0.37) : 0;
   const lift = i === 3 ? Math.sin(Math.PI * progress(t, 38.38, 2.02)) : 0;
-  const firstMove = progress(t, cue.dropGit - 0.36, 0.35);
   const transfer = progress(t, cue.dropLink - 0.36, 0.35);
   const added = progress(t, cue.save + 0.1, 0.32);
   const pinned = progress(t, cue.pin - 0.47, 0.42);
-  const counts = [
-    9,
-    8 + firstMove,
-    9 - firstMove + added - transfer,
-    8 + transfer,
-  ];
+  const counts = [9, 9, 8 + added - transfer, 8 + transfer];
   const extra =
     i === 2 ? 396 * gate(t, cue.add + 0.07, cue.save + 0.22, 0.22) : 0;
   const addY = 51 + step * counts[i] + extra;
@@ -434,7 +427,7 @@ function Column({
         </div>
       )}
       {column.links.map((link, index) => {
-        if ((link === github && t < 6) || link === news) return null;
+        if (link === news) return null;
         const slot = i === 3 ? index - 1 + pinned : index;
         const top = 51 + slot * step + extra;
         return (
@@ -482,38 +475,28 @@ function Column({
   );
 }
 
-function movingLink(t: number, git: boolean) {
-  const start = git ? cue.pickGit : cue.pickLink;
-  const finish = git ? cue.dropGit : cue.dropLink;
+function movingLink(t: number) {
+  const start = cue.pickLink;
+  const finish = cue.dropLink;
   const travel = progress(t, start + 0.24, finish - start - 0.35);
   const lift = Math.sin(Math.PI * travel);
-  const up = git ? 0 : progress(t, cue.reorder + 0.17, 1.24);
+  const up = progress(t, cue.reorder + 0.17, 1.24);
   const holding = Math.max(
     gate(t, start, finish, 0.25),
-    git ? 0 : gate(t, cue.reorder, cue.pin, 0.25),
+    gate(t, cue.reorder, cue.pin, 0.25),
   );
-  const x = 935 + (git ? -314 : 314) * travel;
+  const x = 935 + 314 * travel;
   const y = 508 - 72 * lift - 352 * up - holding * 4;
   return {
     x,
     y,
     holding,
-    angle: lift * (git ? -3 : 3),
+    angle: lift * 3,
   };
 }
-function FloatingRow({
-  t,
-  git = false,
-  pointer,
-}: {
-  t: number;
-  git?: boolean;
-  pointer: Point | null;
-}) {
-  const { x, y, holding, angle } = movingLink(t, git);
-  const focus = git
-    ? gate(t, 2.44, 3.2)
-    : Math.max(gate(t, 17.42, 19.65), gate(t, 20.96, 24.1));
+function FloatingRow({ t, pointer }: { t: number; pointer: Point | null }) {
+  const { x, y, holding, angle } = movingLink(t);
+  const focus = Math.max(gate(t, 17.42, 19.65), gate(t, 20.96, 24.1));
   return (
     <div
       style={{
@@ -523,7 +506,7 @@ function FloatingRow({
         zIndex: 5,
         background: "white",
         borderRadius: 9,
-        opacity: git ? 1 : progress(t, 17.17, 0.24),
+        opacity: progress(t, 17.17, 0.24),
         transformOrigin: grip + "px 22px",
         transform:
           "rotate(" + angle + "deg) scale(" + (1 + holding * 0.071) + ")",
@@ -535,25 +518,15 @@ function FloatingRow({
           ")",
       }}
     >
-      <Row
-        link={git ? github : news}
-        focus={focus}
-        hovered={overRow(pointer, x, y)}
-      />
+      <Row link={news} focus={focus} hovered={overRow(pointer, x, y)} />
     </div>
   );
 }
 
 function flightPosition(t: number) {
-  const git = movingLink(t, true);
-  const link = movingLink(t, false);
+  const link = movingLink(t);
   const column = columnPosition(t, 3);
   const [x, y] = track(t, [
-    [0, 1535, 618],
-    [0.87, 935 + grip, 530],
-    [cue.pickGit, 935 + grip, 530],
-    [cue.dropGit, 621 + grip, 530],
-    [3.29, 572, 354],
     [9.98, 664, 288],
     [11.19, 1138, 530],
     [12.15, 1138, 530],
@@ -605,10 +578,6 @@ function flightPosition(t: number) {
   ]);
   let px = x,
     py = y;
-  if (t >= cue.pickGit && t <= cue.dropGit) {
-    px = git.x + grip;
-    py = git.y + 22;
-  }
   if (t >= cue.pickLink && t <= cue.pin) {
     px = link.x + grip;
     py = link.y + 22;
@@ -623,27 +592,18 @@ function flightPosition(t: number) {
   // The SendStudy flight path bends between the pointer stops, outside of drags.
   const arc = (start: number, length: number) =>
     Math.sin(Math.PI * progress(t, start, length));
-  py -=
-    157 * arc(0, 0.87) +
-    122 * arc(45.48, 1.06) +
-    6 * arc(48.25, 0.79) +
-    82 * arc(56.05, 1.51);
+  py -= 122 * arc(45.48, 1.06) + 6 * arc(48.25, 0.79) + 82 * arc(56.05, 1.51);
   px += 52 * arc(12.15, 0.75) - 33 * arc(16.18, 0.65);
   px += 41 * arc(49.88, 0.67) - 75 * arc(cue.dismissMenu, 1.34);
   return { x: px, y: py };
 }
 
 function pointerOpacity(t: number) {
-  return (
-    gate(t, 0, 3.28, 0.26) +
-    gate(t, 9.98, 33.45, 0.3) +
-    gate(t, 35.26, 59.34, 0.29)
-  );
+  return gate(t, 9.98, 33.45, 0.3) + gate(t, 35.26, 59.34, 0.29);
 }
 
 function Pointer({ t, zoom }: { t: number; zoom: number }) {
   const clicks = [
-    cue.pickGit,
     cue.add,
     cue.url,
     cue.save,
@@ -670,13 +630,6 @@ function Pointer({ t, zoom }: { t: number; zoom: number }) {
 
 function boardView(t: number) {
   const [cx, cy, zoom] = track(t, [
-    [0, 920, 371, 1.39],
-    [0.27, 920, 371, 1.39],
-    [0.86, 994, 393, 1.98],
-    [1.34, 994, 393, 1.98],
-    [2.25, 875, 416, 2.02],
-    [2.69, 875, 416, 2.02],
-    [3.38, 918, 340, 1.37],
     [6.85, 920, 371, 1.39],
     [8.91, 920, 371, 1.39],
     [9.63, 840, 374, 1.085],
@@ -838,7 +791,6 @@ export function Board({ t }: { t: number }) {
 
 function LightBoard({ t }: { t: number }) {
   const dragging =
-    (t >= cue.pickGit && t < cue.dropGit) ||
     (t >= cue.pickLink && t < cue.dropLink) ||
     (t >= cue.reorder && t < cue.pin) ||
     (t >= cue.pickColumn && t < cue.dropColumn);
@@ -875,11 +827,8 @@ function LightBoard({ t }: { t: number }) {
       {[
         34 + Number(t >= cue.save + 0.22),
         9,
-        8 + Number(t >= cue.dropGit),
-        9 -
-          Number(t >= cue.dropGit) +
-          Number(t >= cue.save + 0.22) -
-          Number(t >= cue.dropLink),
+        9,
+        8 + Number(t >= cue.save + 0.22) - Number(t >= cue.dropLink),
         8 + Number(t >= cue.dropLink),
       ].map((n, i) => (
         <div
@@ -910,7 +859,6 @@ function LightBoard({ t }: { t: number }) {
       {collections.map((c, i) => (
         <Column key={c.name} t={t} i={i} pointer={pointer} />
       ))}
-      {t < 6 && <FloatingRow t={t} git pointer={pointer} />}
       {t > 17.13 && t < cue.pin && <FloatingRow t={t} pointer={pointer} />}
       {t >= cue.search && t < 33.8 && (
         <div

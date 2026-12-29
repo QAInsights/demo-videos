@@ -16,16 +16,6 @@ type FlightProps = {
 // angle at each target so the plane leaves the control label visible.
 function heading(t: number) {
   return track(t, [
-    [0, 55],
-    [0.27, 52],
-    [0.63, -40],
-    [0.77, -38],
-    [1, 36],
-    [1.58, 47],
-    [2.06, -41],
-    [2.29, -35],
-    [2.62, 35],
-    [3.26, 27],
     [9.98, 185],
     [10.57, 222],
     [10.99, 268],
