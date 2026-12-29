@@ -20,6 +20,9 @@ Search it with `node scripts/find.mjs <words>`. A placeholder does not meet the 
 | [OutputStream](shared/motion/src/components/product/OutputStream.tsx) | Output lines cascade in and a spinner becomes a checkmark. | 90 | ready |
 | [FocusLine](shared/motion/src/components/product/FocusLine.tsx) | Enlarges one line and blurs the rest. | 75 | ready |
 | [Cursor](shared/motion/src/components/product/Cursor.tsx) | Curved click with a classic pointer or a gradient paper plane in Blue Dark, Blue Light, Cobalt, Lagoon, Indigo or Iris, with an optional light trail. | 90 | ready |
+| [FletchCursor](shared/motion/src/components/product/FletchCursor.tsx) | Fletch arrow and hand with per-pack click coordinates for Robot, Neon, Dot Matrix and Mercury. | 90 | ready |
+| [Telly](shared/motion/src/components/explain/Telly.tsx) | Robot mascot with five SVG poses, a wave, timed blinks and horizontal gaze. | 144 | ready |
+| [SpeechBubble](shared/motion/src/components/explain/SpeechBubble.tsx) | Mint dialogue bubble that pops in above a character and shrinks away. | 133 | ready |
 | [ClickRipple](shared/motion/src/components/product/ClickRipple.tsx) | Ring expands from a click point. | 24 | ready |
 | [Keycap](shared/motion/src/components/product/Keycap.tsx) | Oversized 3D key that presses down on a set frame. | 75 | ready |
 | [BeforeAfter](shared/motion/src/components/explain/BeforeAfter.tsx) | A glowing line wipes the old way away to show the new way. Scenes go in before and after, normally a Stage each. | 120 | ready |
@@ -210,6 +213,52 @@ Use when: A click causes the next change. Avoid when: The action happens on the 
 | `sound` | `boolean` | `true` | Play the click. |
 | `volume` | `number` | `0.35` | Sound volume from 0 to 1. |
 | `trail` | `boolean` | `false` | Turn the paper plane along its path and trace the tail in screen space. Ignored for classic or custom pointers. |
+
+### FletchCursor
+
+![FletchCursor](shared/motion/previews/FletchCursor.jpg)
+
+Use when: Point to a product control and press it with an illustrated hand. Avoid when: A paper plane or classic pointer fits the shot. Use Cursor for those.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `pack` | `robot \| neon \| dot-matrix \| mercury` | `robot` | Choose the pair of SVGs and their hotspots. |
+| `from` | `{ x: number; y: number }` | `[object Object]` | Start as fractions of the frame, 0 to 1. |
+| `to` | `{ x: number; y: number }` | `[object Object]` | Click point as fractions of the frame, 0 to 1. |
+| `at` | `number` | `60` | Frame of the click. Movement begins 45 frames earlier. |
+| `bend` | `number` | `-0.06` | Sideways curve of the path, in frame widths. |
+| `sound` | `boolean` | `true` | Play the click. |
+| `volume` | `number` | `0.35` | Sound volume from 0 to 1. |
+| `height` | `number` | `78` | Drawing height in pixels. Each state scales around its hotspot. |
+| `handLead` | `number` | `8` | Frames before the click to show the hand. |
+| `release` | `number` | none | Local frame to restore the arrow. Omit to hold the hand. |
+
+### Telly
+
+![Telly](shared/motion/previews/Telly.jpg)
+
+Use when: Illustrate a mascot change, wink or flight. Avoid when: A shot needs a rotating 3D character. Use the Blender rig in the film project.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `pose` | `original \| violet \| wink \| full \| hover` | `hover` | Orange head, violet head, wink, full robot with boots or hovering robot. |
+| `size` | `number` | `560` | Square side in pixels, capped at the safe area. |
+| `waveFrom` | `number` | `0` | Local frame where the wave cycle crosses neutral. |
+| `blinks` | `number[]` | `58` | Local frames when the eyes close. Use [] for a fixed gaze. |
+| `glance` | `number` | `0` | Horizontal eye offset from -7.8 to 7.8 in SVG units. |
+
+### SpeechBubble
+
+![SpeechBubble](shared/motion/previews/SpeechBubble.jpg)
+
+Use when: Give a character a short line or reaction. Avoid when: The text needs more than two lines or runs throughout the scene.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `text` | `string` | `$product.robTheBots.question` | A short line from product copy. |
+| `duration` | `number` | `133` | Local frames including the entry and exit, at least 31. |
+| `aside` | `boolean` | `false` | Place the bubble left of center with its tail pointing right. |
+| `fontFamily` | `string` | `CabinetGrotesk-Extrabold` | Use the Stage headline font or a family loaded by the film. |
 
 ### ClickRipple
 
@@ -589,6 +638,7 @@ Use when: The same product view changes theme or state. Supply full-frame before
 
 | Id | Summary | Frames | Status |
 | --- | --- | --- | --- |
+| [LightPool](shared/motion/src/components/effects/LightPool.tsx) | Dark studio backdrop with a soft pool of light, an overhead beam and drifting specks. | 180 | ready |
 | [LightWave](shared/motion/src/components/effects/LightWave.tsx) | A beam of light crosses the frame and reveals the next scene. Pass a full Stage as before and as after. | 45 | ready |
 | [ShimmerReveal](shared/motion/src/components/effects/ShimmerReveal.tsx) | Light crosses a card as it lands. Children go inside. | 45 | ready |
 | [ParticleAssemble](shared/motion/src/components/effects/ParticleAssemble.tsx) | Characters fly together to form the logo. | 120 | ready |
@@ -596,6 +646,19 @@ Use when: The same product view changes theme or state. Supply full-frame before
 | [AuroraBackdrop](shared/motion/src/components/effects/AuroraBackdrop.tsx) | Slow looping violet and cyan light with grain. Put it first inside a Stage. | 480 | ready |
 | [SilkPaperBackdrop](shared/motion/src/components/effects/SilkPaperBackdrop.tsx) | Luminous layered pastel silk-wave backdrop with fine paper grain. Put it first inside a light Stage. | 120 | ready |
 | [ParadeBackdrop](shared/motion/src/components/effects/ParadeBackdrop.tsx) | Seeded confetti and four rotating paper shapes around the edges. | 180 | ready |
+
+### LightPool
+
+![LightPool](shared/motion/previews/LightPool.jpg)
+
+Use when: Frame a centered character or floating product on a dark stage. Avoid when: The underlying footage needs to show through.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `pool` | `string` | `#362F66` | Color behind the subject. |
+| `beam` | `string` | `#BDACFF` | Color of the overhead light. |
+| `intensity` | `number` | `0.22` | Beam opacity from 0 to 1. |
+| `offset` | `number` | `0` | Frame offset for continuous drift across cuts. |
 
 ### LightWave
 
@@ -750,6 +813,16 @@ Use when: Celebrate a milestone behind a title. Avoid when: Busy footage with im
 | [brush_feather_01](shared/motion/public/sfx/brush_feather_01.wav) | A stereo brush opens into shimmer and high chimes. | 240 | ready |
 | [ribbon_sweep_01](shared/motion/public/sfx/ribbon_sweep_01.wav) | Ribbon flyby with a low mallet accent. | 120 | ready |
 | [mallet_answer_01](shared/motion/public/sfx/mallet_answer_01.wav) | Three metallic notes resolve the opening question. | 180 | ready |
+| [robot_step_01](shared/motion/public/sfx/robot_step_01.wav) | One steel boot plants heel then toe. | 24 | ready |
+| [robot_march_01](shared/motion/public/sfx/robot_march_01.wav) | Six boots land across the stereo field. | 45 | ready |
+| [robot_chirp_01](shared/motion/public/sfx/robot_chirp_01.wav) | Two quick electronic notes. | 16 | ready |
+| [robot_jump_01](shared/motion/public/sfx/robot_jump_01.wav) | A motor winds up into a rising swoop. | 45 | ready |
+| [robot_landing_01](shared/motion/public/sfx/robot_landing_01.wav) | A pair of staggered metal boot impacts. | 27 | ready |
+| [robot_servo_01](shared/motion/public/sfx/robot_servo_01.wav) | Short geared motor turn. | 26 | ready |
+| [robot_question_01](shared/motion/public/sfx/robot_question_01.wav) | Rising electronic question with a small motor shrug. | 40 | ready |
+| [robot_answer_01](shared/motion/public/sfx/robot_answer_01.wav) | Three upward chirps answer the question. | 37 | ready |
+| [robot_hover_01](shared/motion/public/sfx/robot_hover_01.wav) | Twin oscillators spin up with a soft exhaust pulse. | 90 | ready |
+| [robot_flyby_01](shared/motion/public/sfx/robot_flyby_01.wav) | A falling whistle and rush of air travel right to left. | 89 | ready |
 
 ## Feature icons
 

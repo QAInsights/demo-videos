@@ -18,6 +18,7 @@ node scripts/find.mjs whoosh              # any words
 node scripts/find.mjs --kind transition   # component, transition, effect, sound, icon
 node scripts/find.mjs --tag quicklinks    # motion, SVG icons and isolated sounds
 node scripts/find.mjs --tag parade --ready # countdown, graphs, characters and sound cues
+node scripts/find.mjs --tag robots --ready # Fletch, Telly, speech, lighting and robot sounds
 node scripts/find.mjs --tag terminal --ready
 ```
 
@@ -28,6 +29,8 @@ node scripts/find.mjs --tag terminal --ready
 - A `null` path means nothing is built yet.
 
 For countdowns and editorial videos, see the [Plugin Parade examples and sound timing](shared/motion/README.md#plugin-parade-assets). Use `PerformanceArt` for illustrative traces and `MetricBars` for sourced values. Check the metric, units, dates and coverage against the source before reusing a chart. Keep directory totals, ranked subsets, visits and distinct visitors clearly labeled.
+
+For illustrated pointers, start with [FletchCursor and the robot kit](shared/motion/README.md#rob-the-bots-assets). Place the hotspot with `to`, set `at` to the click frame and use `sound={false}` when the score already contains that click. Use `Telly` for the five editable SVG poses. For 3D shots, [reopen a Blender rig](projects/rob-the-bots/BRIEF.md#reuse-a-blender-rig) and check one pose first. Reuse the cached 1080p takes for changes to copy, cursors or sound.
 
 ## Use it
 

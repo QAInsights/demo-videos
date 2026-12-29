@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+src/nightshot/frames
+src/nightshot/temp/
+src/nightshot/scene/
+src/nightshot/plates/*.png
+src/nightshot/plates/reflection.hdr
+src/premiere/public/takes
+src/premiere/public/*.wav
+src/premiere/node_modules
+src/premiere/uhd/

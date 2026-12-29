@@ -24,6 +24,16 @@ import {
 import { FocusLine, FocusLineSchema } from "./components/product/FocusLine";
 import { Cursor, CursorSchema } from "./components/product/Cursor";
 import {
+  FletchCursor,
+  FletchCursorSchema,
+} from "./components/product/FletchCursor";
+import { Telly, TellySchema } from "./components/explain/Telly";
+import {
+  SpeechBubble,
+  SpeechBubbleSchema,
+} from "./components/explain/SpeechBubble";
+import { LightPool, LightPoolSchema } from "./components/effects/LightPool";
+import {
   BookmarkCard,
   BookmarkCardSchema,
 } from "./components/product/BookmarkCard";
@@ -448,6 +458,44 @@ const previews: Record<
       </Stage>
     ),
     schema: BrowserWindowSchema,
+  },
+  FletchCursor: {
+    component: (props) => (
+      <Stage>
+        <Keycap at={FletchCursorSchema.parse(props).at} sound={false} />
+        <FletchCursor {...props} />
+      </Stage>
+    ),
+    schema: FletchCursorSchema,
+    defaults: {
+      height: 178,
+      from: { x: 0.2, y: 0.68 },
+      to: { x: 0.605, y: 0.55 },
+    },
+  },
+  Telly: {
+    component: (props) => (
+      <Stage>
+        <LightPool />
+        <Telly {...props} />
+      </Stage>
+    ),
+    schema: TellySchema,
+  },
+  SpeechBubble: {
+    component: (props) => (
+      <Stage>
+        <LightPool />
+        <Telly pose="original" />
+        <SpeechBubble {...props} />
+      </Stage>
+    ),
+    schema: SpeechBubbleSchema,
+    exactFrames: (props) => SpeechBubbleSchema.parse(props).duration,
+  },
+  LightPool: {
+    component: LightPool,
+    schema: LightPoolSchema,
   },
   Cursor: {
     component: (props) => (
