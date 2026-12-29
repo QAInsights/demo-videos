@@ -4,6 +4,24 @@
   "url": "JMeter.AI",
   "download": "Also download from JMeter Plugins Manager",
   "logo": "generated/logo.png",
+  "vscode": {
+    "intro": "Introducing",
+    "title": "Feather Wand for VS Code",
+    "features": [
+      { "label": "Recording", "icon": "circle-dot" },
+      { "label": "Correlation", "icon": "link-2" },
+      { "label": "Parameterization", "icon": "settings-2" },
+      { "label": "Q&A", "icon": "messages-square" },
+      { "label": "Workloads", "icon": "chart-spline" },
+      { "label": "Prompticon", "icon": "smile" },
+      { "label": "BYOK", "icon": "key-round" },
+      { "label": "and more", "icon": "plus" }
+    ],
+    "downloadLabel": "Feather Wand plugin downloads",
+    "downloadSource": "GitHub Releases",
+    "downloads": 23000,
+    "install": "Install from the VS Code Marketplace"
+  },
   "commands": {
     "install": "curl -fsSL https://jmeter.ai/install.sh | sh",
     "report": "node report.mjs"

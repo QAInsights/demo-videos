@@ -288,16 +288,6 @@ export function Integrations() {
   return (
     <>
       <Storyboard page="checkout" sourceFrame={3870 - held} />
-      <Label
-        x={1575}
-        y={949}
-        size={23}
-        center
-        color={grape}
-        style={{ opacity: phase(f, 60, 76) * (1 - phase(f, 282, 294)) }}
-      >
-        JMeter plugin
-      </Label>
       <Click
         start={443}
         tap={510}
