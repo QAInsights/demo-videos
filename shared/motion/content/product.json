@@ -67,7 +67,11 @@
       "Put |News| up front.",
       "Your board. |Every new tab.",
       "Manage bookmarks like |Kanban.",
-      "Four collections. |One new tab."
+      "Four collections. |One new tab.",
+      "More options |for every link.",
+      "Make it |yours.",
+      "Hide |website domains.",
+      "More room |for bookmarks."
     ],
     "collections": [
       {
@@ -153,7 +157,9 @@
     "searchLabel": "BOOKMARKS",
     "meaning": "Explore “AI” by meaning",
     "key": "Ctrl K",
-    "newTab": "Ctrl T",
+    "shortcutModifiers": ["Ctrl", "⌘"],
+    "searchKey": "K",
+    "newTab": "T",
     "return": "Enter"
   }
 }

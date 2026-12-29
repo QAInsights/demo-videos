@@ -90,7 +90,11 @@ const captions = [
   [4, 22.83, 28.13, 92],
   [5, 27.93, 34.15, 98],
   [7, 37.9, 44.8, 100],
-  [8, 45, 50.49, 99],
+  [8, 45, 48.17, 99],
+  [11, 48.1, 52.27, 96],
+  [12, 52.21, 54.35, 100],
+  [13, 56.55, 59.59, 100],
+  [14, 59.55, 62.29, 97],
 ];
 function Titles({ t }: { t: number }) {
   return (
@@ -150,58 +154,108 @@ function Titles({ t }: { t: number }) {
           )
         );
       })}
-      {[
-        [28.49, 30.35, copy.key],
-        [43.96, 45.43, copy.newTab],
-      ].map(([start, end, name]) => {
-        const scale = gate(t, Number(start), Number(end), 0.3);
-        return (
-          scale > 0 && (
-            <div
-              key={name}
-              style={{
-                position: "absolute",
-                top: 855,
-                left: 835,
-                width: 250,
-                ...center,
-                gap: 9,
-                opacity: scale,
-                transform: "scale(" + (0.85 + 0.15 * scale) + ")",
-              }}
-            >
-              {String(name)
-                .split(" ")
-                .map((key) => (
-                  <div
-                    key={key}
-                    style={{
-                      ...center,
-                      background: "#1b1930",
-                      borderRadius: 16,
-                      height: 79,
-                      minWidth: 79,
-                      padding: "0 21px",
-                      color: "white",
-                      fontFamily: "Inter",
-                      fontWeight: 550,
-                      fontSize: 39,
-                      boxShadow: "0 6px #716c89,0 12px 24px #211c4c44",
-                    }}
-                  >
-                    {key}
-                  </div>
-                ))}
-            </div>
-          )
-        );
-      })}
+      <Shortcut t={t} at={cue.search} letter={copy.searchKey} />
+      <Shortcut t={t} at={cue.newTab} letter={copy.newTab} />
     </>
   );
 }
 
+function Shortcut({
+  t,
+  at,
+  letter,
+}: {
+  t: number;
+  at: number;
+  letter: string;
+}) {
+  const search = at === cue.search;
+  const amount = gate(t, at - (search ? 0.46 : 0.92), at + 0.64, 0.18);
+  if (!amount) return null;
+
+  // Adapt the shared Keycap travel to a 50px key, with the modifier held first.
+  const { keycap } = tokens;
+  const duration = tokens.duration.fast / tokens.fps;
+  function key(label: string, offset: number) {
+    const press = Math.sin(
+      progress(t, at + offset - duration / 2, duration) * Math.PI,
+    );
+    const lift = (1 - press) * keycap.travel * 0.14;
+    return (
+      <div
+        style={{
+          ...center,
+          height: 50,
+          minWidth: 50,
+          padding: "0 10px",
+          borderRadius: 11,
+          border: "1px solid #a5b6ca",
+          color: "#162e48",
+          background: "linear-gradient(180deg,white," + keycap.face + ")",
+          boxShadow: "0 " + (lift + 1) + "px #aabccf, 0 6px 12px #11395324",
+          transform:
+            "perspective(450px) translateY(" +
+            -lift +
+            "px) rotateX(" +
+            keycap.tilt +
+            "deg)",
+        }}
+      >
+        <div
+          style={{
+            ...center,
+            position: "absolute",
+            inset: 0,
+            borderRadius: 10,
+            background: "linear-gradient(#96CDF5,#4387C2)",
+            opacity: press * 0.84,
+          }}
+        />
+        <span style={{ position: "relative" }}>{label}</span>
+      </div>
+    );
+  }
+  return (
+    <div
+      style={{
+        ...center,
+        position: "absolute",
+        left: 0,
+        right: 0,
+        top: search ? 380 : 928,
+        opacity: amount,
+        translate: "0 " + (1 - amount) * 15 + "px",
+        fontFamily: "Inter",
+        fontWeight: 600,
+        fontSize: 26,
+        gap: 17,
+      }}
+    >
+      {copy.shortcutModifiers.map((modifier, i) => (
+        <div key={modifier} style={{ ...center, gap: 9 }}>
+          {i > 0 && (
+            <div
+              style={{
+                height: 32,
+                width: 1,
+                background: "#aabccf",
+                marginRight: 8,
+              }}
+            />
+          )}
+          {key(modifier, -0.045)}
+          <span style={{ fontSize: 21, color: "#456585", fontWeight: 500 }}>
+            +
+          </span>
+          {key(letter, 0)}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Roll({ t }: { t: number }) {
-  const intro = gate(t, 49.96, 54.24, 0.38);
+  const intro = gate(t, cue.roll - 0.54, cue.end + 0.24, 0.38);
   const active = Math.min(
     spectrum.length - 1,
     Math.max(0, Math.floor((t - cue.roll + 0.12) / cue.beat)),
@@ -279,7 +333,7 @@ function Roll({ t }: { t: number }) {
           borderRadius: 20,
           top: 838,
           height: 14,
-          width: 900 * progress(t, 50.18, 0.5),
+          width: 900 * progress(t, cue.roll - 0.32, 0.5),
           background: "linear-gradient(90deg," + colors.join(",") + ")",
         }}
       />
@@ -290,8 +344,8 @@ function Roll({ t }: { t: number }) {
 function End({ t }: { t: number }) {
   const logo = progress(t, cue.end + 0.18, cue.land - cue.end - 0.18);
   const bounce = Math.sin(Math.PI * progress(t, cue.end, 0.88));
-  const headline = progress(t, 54.63, 0.69);
-  const action = progress(t, 55.02, 0.61);
+  const headline = progress(t, cue.end + 0.63, 0.69);
+  const action = progress(t, cue.land + 0.02, 0.61);
   return (
     <AbsoluteFill style={{ alignItems: "center" }}>
       <div
@@ -368,7 +422,7 @@ function End({ t }: { t: number }) {
         </div>
       </div>
       {[3, 0, 1, 2].map((col, i) => {
-        const rise = progress(t, 54.39 + 0.12 * i, 0.92);
+        const rise = progress(t, cue.end + 0.39 + 0.12 * i, 0.92);
         const angle = (i - 1.5) * 4;
         return (
           <div
@@ -412,35 +466,22 @@ function End({ t }: { t: number }) {
                 {copy.collections[col].links.length}
               </span>
             </div>
-            {copy.collections[col].links
-              .slice(0, 6)
-              .map(([name, domain, file]) => (
-                <div
-                  key={file}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 15,
-                    height: 65,
-                    fontWeight: 510,
-                    fontSize: 19,
-                  }}
-                >
-                  <Img src={staticFile(file)} style={{ width: 43 }} />
-                  <div>
-                    {name}
-                    <div
-                      style={{
-                        fontSize: 15,
-                        color: "#646d79",
-                        fontWeight: 400,
-                      }}
-                    >
-                      {domain}
-                    </div>
-                  </div>
-                </div>
-              ))}
+            {copy.collections[col].links.slice(0, 6).map(([name, , file]) => (
+              <div
+                key={file}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 15,
+                  height: 65,
+                  fontWeight: 510,
+                  fontSize: 19,
+                }}
+              >
+                <Img src={staticFile(file)} style={{ width: 43 }} />
+                <div>{name}</div>
+              </div>
+            ))}
           </div>
         );
       })}
@@ -470,15 +511,15 @@ export function Film() {
             120 * Math.sin(0.21 * t) + "px " + 65 * Math.cos(0.31 * t) + "px",
         }}
       />
-      {t < 50.53 && (
+      {t < cue.roll + 0.03 && (
         <>
           <Board t={t} />
           <Titles t={t} />
         </>
       )}
       {t > 2.94 && t < 7.32 && <Launch t={t} />}
-      {t > 49.95 && t < 54.25 && <Roll t={t} />}
-      {t >= 53.88 && <End t={t} />}
+      {t > cue.roll - 0.55 && t < cue.end + 0.25 && <Roll t={t} />}
+      {t >= cue.end - 0.12 && <End t={t} />}
     </AbsoluteFill>
   );
 }

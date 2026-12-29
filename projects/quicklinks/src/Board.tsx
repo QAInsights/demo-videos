@@ -1,3 +1,4 @@
+import { Workspace } from "./Workspace";
 import { Flight } from "./Flight";
 import { Img, staticFile } from "remotion";
 import { copy, cue, gate, news, progress, track } from "./motion";
@@ -493,16 +494,16 @@ function flightPosition(t: number) {
     [3.29, 572, 354],
     [9.98, 664, 288],
     [10.55, 1021, 435],
-    [11.19, 1121, 530],
-    [12.15, 1121, 530],
+    [11.19, 1138, 530],
+    [12.15, 1138, 530],
     [12.9, 1067, 209],
     [14.42, 1067, 209],
     [14.92, 1154, 283],
     [15.17, 1154, 283],
     [15.46, 1167, 317],
     [16.18, 1167, 317],
-    [16.83, 981, 516],
-    [17.2, 981, 516],
+    [16.83, 1004, 528],
+    [17.2, 1004, 528],
     [17.86, 1190, 473],
     [18.8, 1190, 473],
     [19.35, 1136, 530],
@@ -512,8 +513,8 @@ function flightPosition(t: number) {
     [cue.pin, 1450, 178],
     [26.35, 1510, 267],
     [27.68, 1510, 267],
-    [28.4, 834, 283],
-    [30.24, 867, 270],
+    [28.66, 904, 57],
+    [30.24, 904, 57],
     [30.9, 730, 172],
     [33.35, 730, 172],
     [34.4, 1150, 264],
@@ -523,12 +524,23 @@ function flightPosition(t: number) {
     [cue.dropColumn + 0.33, 333, 131],
     [41.62, 583, 261],
     [42.6, 583, 261],
-    [43.61, 1070, 376],
-    [45.64, 938, 307],
-    [46.54, 466, 178],
-    [48.66, 466, 178],
-    [49.5, 982, 244],
-    [50.21, 1503, 98],
+    [43.58, 1105, 653],
+    [45.48, 1105, 653],
+    [46.54, 456, 186],
+    [48.25, 456, 186],
+    [49.04, 569, 178],
+    [49.88, 569, 178],
+    [50.55, 541, 295],
+    [cue.dismissMenu, 541, 295],
+    [53.59, 115, 861],
+    [54.08, 115, 861],
+    [54.97, 439, 172],
+    [56.05, 439, 172],
+    [57.56, 1313, 748],
+    [58.18, 1313, 748],
+    [58.5, 1279, 714],
+    [58.82, 1279, 714],
+    [59.38, 1372, 803],
   ]);
   let px = x,
     py = y;
@@ -553,13 +565,15 @@ function flightPosition(t: number) {
   py -=
     157 * arc(0, 0.87) +
     92 * arc(9.98, 1.21) +
-    67 * arc(45.64, 0.9) +
-    94 * arc(48.66, 1.55);
+    122 * arc(45.48, 1.06) +
+    48 * arc(48.25, 0.79) +
+    82 * arc(56.05, 1.51);
   px += 52 * arc(12.15, 0.75) - 33 * arc(16.18, 0.65);
+  px += 41 * arc(49.88, 0.67) - 75 * arc(cue.dismissMenu, 1.34);
   return { x: px, y: py };
 }
 
-function Pointer({ t }: { t: number }) {
+function Pointer({ t, zoom }: { t: number; zoom: number }) {
   const clicks = [
     cue.pickGit,
     cue.add,
@@ -568,17 +582,24 @@ function Pointer({ t }: { t: number }) {
     cue.pickLink,
     cue.reorder,
     cue.pickColumn,
+    cue.menu,
+    cue.settings,
+    cue.domains,
   ];
   const since = t - Math.max(...clicks.filter((click) => click <= t));
   const opacity =
     gate(t, 0, 3.28, 0.26) +
-    gate(t, 9.98, 28.32, 0.32) +
-    gate(t, 30.23, 33.45, 0.21) +
-    gate(t, 35.26, 43.59, 0.29) +
-    gate(t, 45.65, 50.08, 0.31);
+    gate(t, 9.98, 33.45, 0.3) +
+    gate(t, 35.26, 59.34, 0.29);
   if (!opacity) return null;
   return (
-    <Flight t={t} since={since} position={flightPosition} opacity={opacity} />
+    <Flight
+      zoom={zoom}
+      t={t}
+      since={since}
+      position={flightPosition}
+      opacity={opacity}
+    />
   );
 }
 
@@ -610,7 +631,7 @@ export function Board({ t }: { t: number }) {
     [26.2, 1300, 259, 2.3],
     [26.86, 1167, 349, 1.52],
     [28.19, 1167, 349, 1.52],
-    [28.93, 692, 181, 2.21],
+    [28.64, 692, 181, 2.21],
     [33.61, 692, 181, 2.21],
     [34.47, 1390, 346, 1.9],
     [37.38, 1390, 346, 1.9],
@@ -618,135 +639,172 @@ export function Board({ t }: { t: number }) {
     [40.87, 920, 359, 1.37],
     [41.64, 840, 374, 1.085],
     [42.84, 840, 374, 1.085],
-    [43.48, 855, 365, 1.1],
-    [44.61, 855, 365, 1.1],
+    [43.48, 840, 370, 1.085],
+    [44.61, 840, 370, 1.085],
     [45.47, 840, 374, 1.085],
     [46.37, 623, 227, 1.88],
-    [47.96, 623, 227, 1.88],
-    [48.65, 920, 341, 1.4],
-    [49.53, 920, 341, 1.4],
-    [50.32, 840, 374, 1.085],
+    [48.16, 623, 227, 1.88],
+    [49.06, 475, 279, 2.16],
+    [49.65, 475, 279, 2.16],
+    [50.38, 485, 281, 2.2],
+    [cue.dismissMenu, 485, 281, 2.2],
+    [53.59, 395, 753, 2.4],
+    [54.09, 395, 753, 2.4],
+    [54.83, 840, 470, 1.11],
+    [55.53, 840, 470, 1.11],
+    [56.11, 675, 294, 1.88],
+    [56.3, 675, 294, 1.88],
+    [57.54, 1138, 719, 2.42],
+    [58.89, 1138, 719, 2.42],
+    [59.57, 840, 470, 1.11],
+    [60.36, 591, 258, 1.95],
+    [60.89, 591, 258, 1.95],
+    [61.59, 840, 357, 1.09],
   ]);
   const side = gate(t, 12.08, 17.78, 0.69) + gate(t, 33.86, 38.12, 0.72);
   const opening = progress(t, 0, 0.39);
-  const exit = progress(t, 49.65, 0.87);
+  const exit = progress(t, cue.roll - 0.85, 0.87);
   const tab = gate(t, 44.48, 45.49, 0.47);
   const width = 1820 - 1190 * side;
   // Keep the right edge of News in frame until the entire board is visible.
   const cameraX =
     t >= 37 && t < 38.65 ? Math.max(cx, 1555 - width / (2 * zoom)) : cx;
-  const height = 812 + 160 * side;
+  const expanded = gate(t, cue.settings + 0.27, 56.73, 0.4);
+  const height = 812 + 160 * side + 160 * expanded;
   const left = 50 + 1020 * side;
-  const top = 201 - 145 * side;
+  const top = 201 - 145 * side - 145 * expanded;
   const distance = progress(t, 44.5, 0.49) - progress(t, 44.99, 0.57);
   const entrance = t >= 44.99;
+  // Keep the camera inside the dark-mode capture during diagonal pans.
+  const viewX = entrance ? Math.max(width / (2 * zoom), cameraX) : cameraX;
+  const viewY = entrance
+    ? Math.max(height / (2 * zoom), Math.min(940 - height / (2 * zoom), cy))
+    : cy;
+  const camera = {
+    position: "absolute",
+    width: 1680,
+    height: 1200,
+    transformOrigin: "0 0",
+    transform: `translate(${width / 2 - zoom * viewX}px,${height / 2 - zoom * viewY}px) scale(${zoom})`,
+  } as const;
+  const pointer = <Pointer t={t} zoom={zoom} />;
   return (
-    <div
-      style={{
-        position: "absolute",
-        left,
-        top,
-        width,
-        height,
-        overflow: "hidden",
-        borderRadius: 32,
-        background: "#f7f8fa",
-        boxShadow: "0 28px 64px #37216c2e,0 5px 16px #44327212",
-        opacity: (1 - exit) * (1 - tab),
-        transform:
-          "translateY(" +
-          ((1 - opening) * 100 +
-            exit * 220 +
-            distance * (entrance ? 80 : -80)) +
-          "px) scale(" +
-          (1 - 0.12 * exit - distance * 0.09) +
-          ")",
-      }}
-    >
+    <>
       <div
         style={{
           position: "absolute",
-          width: 1680,
-          height: 1200,
-          transformOrigin: "0 0",
+          left,
+          top,
+          width,
+          height,
+          overflow: "hidden",
+          borderRadius: 32,
+          background: "#f7f8fa",
+          boxShadow: "0 28px 64px #37216c2e,0 5px 16px #44327212",
+          opacity: (1 - exit) * (1 - tab),
           transform:
-            "translate(" +
-            (width / 2 - zoom * cameraX) +
-            "px," +
-            (height / 2 - zoom * cy) +
+            "translateY(" +
+            ((1 - opening) * 100 +
+              exit * 220 +
+              distance * (entrance ? 80 : -80)) +
             "px) scale(" +
-            zoom +
+            (1 - 0.12 * exit - distance * 0.09) +
             ")",
-          fontFamily: "Inter",
-          color: "#1e2430",
         }}
       >
         <div
           style={{
-            position: "absolute",
-            left: 0,
-            top: 70,
-            width: 248,
-            height: 1130,
-            background: "#fbfbfc",
-            borderRight: outline,
+            ...camera,
+            fontFamily: "Inter",
+            color: "#1e2430",
           }}
-        />
-        <Img
-          src={staticFile("sidebar.png")}
-          style={{ position: "absolute", left: 0, top: 70, width: 248 }}
-        />
-        {[
-          34 + Number(t >= cue.save + 0.22),
-          9,
-          8 + Number(t >= cue.dropGit),
-          9 -
-            Number(t >= cue.dropGit) +
-            Number(t >= cue.save + 0.22) -
-            Number(t >= cue.dropLink),
-          8 + Number(t >= cue.dropLink),
-        ].map((n, i) => (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              left: 191,
-              top: [87, 193, 241, 289, 337][i],
-              background: i ? "#fbfbfc" : "#e9eaef",
-              color: i ? "#40495a" : "#155893",
-              width: 35,
-              lineHeight: "22px",
-              fontSize: 12,
-              textAlign: "right",
-              paddingRight: 5,
-            }}
-          >
-            {n}
-          </div>
-        ))}
-        <Img
-          src={staticFile("top.png")}
-          style={{ position: "absolute", width: 1680 }}
-        />
-        {collections.map((c, i) => (
-          <Column key={c.name} t={t} i={i} />
-        ))}
-        {t < 6 && <FloatingRow t={t} git />}
-        {t > 17.13 && t < cue.pin && <FloatingRow t={t} />}
-        {t >= cue.search && t < 33.8 && (
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              zIndex: 10,
-              background: "rgba(54,48,98," + 0.09 * gate(t, 29, 33.75) + ")",
-            }}
-          >
-            <Search t={t} />
-          </div>
-        )}
-        <Pointer t={t} />
+        >
+          {entrance ? <Workspace t={t} /> : <LightBoard t={t} />}
+          {tab === 0 && pointer}
+        </div>
       </div>
-    </div>
+      {/* Keep the pointer on screen while the old tab fades into the new one. */}
+      {tab > 0 && <div style={{ ...camera, left, top }}>{pointer}</div>}
+    </>
+  );
+}
+
+function LightBoard({ t }: { t: number }) {
+  return (
+    <>
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 70,
+          width: 248,
+          height: 1130,
+          background: "#fbfbfc",
+          borderRight: outline,
+        }}
+      />
+      <Img
+        src={staticFile("sidebar.png")}
+        style={{ position: "absolute", left: 0, top: 70, width: 248 }}
+      />
+      {t >= cue.dropColumn && (
+        <Img
+          src={staticFile("workspace/sidebar.png")}
+          style={{ position: "absolute", top: 180, left: 0, width: 248 }}
+        />
+      )}
+      {[
+        34 + Number(t >= cue.save + 0.22),
+        9,
+        8 + Number(t >= cue.dropGit),
+        9 -
+          Number(t >= cue.dropGit) +
+          Number(t >= cue.save + 0.22) -
+          Number(t >= cue.dropLink),
+        8 + Number(t >= cue.dropLink),
+      ].map((n, i) => (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            left: 191,
+            top:
+              t >= cue.dropColumn
+                ? [87, 241, 289, 337, 193][i]
+                : [87, 193, 241, 289, 337][i],
+            background: i ? "#fbfbfc" : "#e9eaef",
+            color: i ? "#40495a" : "#155893",
+            width: 35,
+            lineHeight: "22px",
+            fontSize: 12,
+            textAlign: "right",
+            paddingRight: 5,
+          }}
+        >
+          {n}
+        </div>
+      ))}
+      <Img
+        src={staticFile("top.png")}
+        style={{ position: "absolute", width: 1680 }}
+      />
+      {collections.map((c, i) => (
+        <Column key={c.name} t={t} i={i} />
+      ))}
+      {t < 6 && <FloatingRow t={t} git />}
+      {t > 17.13 && t < cue.pin && <FloatingRow t={t} />}
+      {t >= cue.search && t < 33.8 && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            zIndex: 10,
+            background: "rgba(54,48,98," + 0.09 * gate(t, 29, 33.75) + ")",
+          }}
+        >
+          <Search t={t} />
+        </div>
+      )}
+    </>
   );
 }

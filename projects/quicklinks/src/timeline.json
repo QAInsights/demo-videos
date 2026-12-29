@@ -14,9 +14,14 @@
   "pickColumn": 37,
   "dropColumn": 40.5,
   "newTab": 44.5,
-  "roll": 50.5,
+  "menu": 49.5,
+  "dismissMenu": 52.25,
+  "settings": 54,
+  "domains": 58,
+  "closeSettings": 59.5,
+  "roll": 62.5,
   "beat": 0.5,
-  "end": 54,
-  "land": 55,
-  "duration": 60
+  "end": 66,
+  "land": 67,
+  "duration": 72
 }

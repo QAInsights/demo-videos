@@ -47,14 +47,14 @@ harmony = [
     (33, 52, 59, 61, 68), (28, 52, 56, 63, 66),
     (30, 49, 57, 64, 68), (26, 50, 57, 61, 64)
 ]
-for bar in range(28):
+for bar in range(cue["land"] // 2 + 1):
     at = 2 * bar
     root, *chord = harmony[(bar // 2) % 4]
     for i, pitch in enumerate(chord):
         keys(pitch, at + i * .018, .065, -.63 + .42 * i, 1.36, .18)
-    if at >= 50:
+    if at >= cue["roll"] - .5:
         continue
-    sparse = bar in (1, 6, 7, 14, 16, 22)
+    sparse = bar in (1, 6, 7, 14, 16, 22, 25, 27, 29)
     sequence = [2, 1, 3, 2, 1] if bar % 2 else [0, 2, 1, 3, 2]
     for i, delay in enumerate([0, .375, .75, 1.25, 1.75]):
         if sparse and i % 2:
@@ -117,8 +117,9 @@ def type_pop(at, pitch):
 
 for at in [.44, 3.14, 6.94, 9.27, 10.61, 12.44, 17.38, 18.79,
            21.64, 26.54, 28.55, 34.07, 37.76, 41.26, 44.88, 45.94,
-           48.32, 50.11, 54.29]:
-    swoosh(at, .57, .055 if at in (3.14, 6.94, 50.11) else .038)
+           48.69, 50.22, 52.89, 54.46, 55.82, 56.92, 59.21, 59.94,
+           61.24, cue["roll"] - .39, cue["end"] + .29]:
+    swoosh(at, .57, .055 if at in (3.14, 6.94, cue["roll"] - .39) else .038)
     sample("whoosh_soft_01", at - .16, .56)
 
 # Break for the title, rush into the name and pluck each column into place.
@@ -146,7 +147,8 @@ for start, end, pan, pitch in [
     sample("impact_thud_01", cue[end], .47, pan)
     keys(pitch - 7, cue[end], .18, pan, .35)
     keys(pitch + 5, cue[end] + .06, .092, -pan, .27)
-for event, pitch in [("add", 81), ("url", 76), ("save", 83)]:
+for event, pitch in [("add", 81), ("url", 76), ("save", 83),
+                     ("menu", 81), ("settings", 76), ("domains", 85)]:
     sample("mouse_crisp_02", cue[event], .8, .09)
     chime(cue[event], pitch, .09)
 
@@ -157,11 +159,12 @@ pattern = [62, 66, 69, 66, 69, 73, 76]
 for i in range(len(name)):
     type_pop(cue["name"] + i / typing_rate, pattern[i % len(pattern)])
 for at, pitch in [(cue["url"] + .18, 69), (cue["search"], 74), (29.75, 66),
-                  (29.93, 69), (cue["escape"], 64), (cue["newTab"], 74)]:
+                  (29.93, 69), (cue["escape"], 64), (cue["newTab"], 74),
+                  (cue["dismissMenu"] - .12, 66), (cue["closeSettings"], 71)]:
     type_pop(at, pitch)
 for at in [12.14, 17.25, 29.98, 44.83]:
     sample("whoosh_short_01", at - .074, .72)
-for at, pitch in [(17.31, 76), (30, 81), (45.5, 81)]:
+for at, pitch in [(17.31, 76), (30, 81), (45.5, 81), (60.1, 78)]:
     keys(pitch, at, .142, .05, .47)
 
 # The seven cards resolve on E, with a shared harmonic tail under the logo.

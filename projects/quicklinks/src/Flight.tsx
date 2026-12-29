@@ -1,16 +1,19 @@
 import { useId } from "react";
+import { PlanePointer } from "../../../shared/motion/src/kit/PlanePointer";
 import { gate, progress, track } from "./motion";
 
 type Point = { x: number; y: number };
 type FlightProps = {
   t: number;
   since: number;
+  zoom?: number;
+  direction?: (time: number) => number;
   opacity: number;
   position: (time: number) => Point;
 };
 
 // Adapted from Feather Wand's motion-lab/Camera PointerTrail. Trace the tail of
-// the folded plane so the ribbon banks with the wings and the nose stays on target.
+// the paper plane so the ribbon banks with the wings and the nose stays on target.
 function heading(t: number) {
   return track(t, [
     [0, 18],
@@ -29,8 +32,8 @@ function heading(t: number) {
     [14.77, 25],
     [15.48, -20],
     [16.2, -47],
-    [16.87, -12],
-    [17.22, -10],
+    [16.87, 43],
+    [17.22, 43],
     [17.66, 166],
     [18.36, 143],
     [19.27, 47],
@@ -43,8 +46,9 @@ function heading(t: number) {
     [25.32, 54],
     [26.24, 8],
     [27.77, 16],
-    [28.34, 5],
-    [30.24, 25],
+    [28.66, 38],
+    [30.24, 38],
+    [30.53, -26],
     [31.13, 37],
     [33.6, 16],
     [35.7, 79],
@@ -54,22 +58,42 @@ function heading(t: number) {
     [39.79, -5],
     [40.65, 31],
     [41.5, 105],
-    [43.2, 185],
-    [45.61, 5],
-    [46.54, 34],
-    [48.6, 32],
-    [49.39, 158],
-    [50.2, 139],
+    [43.22, 213],
+    [43.58, 315],
+    [45.48, 315],
+    [45.95, 409],
+    [46.54, 394],
+    [48.1, 394],
+    [48.62, 531],
+    [49.04, 585],
+    [49.88, 585],
+    [50.21, 652],
+    [50.56, 685],
+    [52.25, 685],
+    [53.59, 676],
+    [54.08, 676],
+    [54.63, 825],
+    [55.16, 862],
+    [56.03, 862],
+    [56.85, 940],
+    [57.52, 935],
+    [58.23, 935],
+    [58.56, 1020],
+    [59.38, 962],
   ])[0];
 }
-function Trail({ t, position }: Pick<FlightProps, "t" | "position">) {
+function Trail({
+  t,
+  position,
+  direction = heading,
+}: Pick<FlightProps, "t" | "position" | "direction">) {
   const id = useId();
   const count = 40;
   const points = Array.from({ length: count + 1 }, (_, i) => {
-    const stamp = t - 0.34 * (1 - i / count);
+    const stamp = t - 0.29 * (1 - i / count);
     const p = position(stamp);
-    const angle = (heading(stamp) * Math.PI) / 180;
-    return { x: p.x + 38 * Math.cos(angle), y: p.y + 38 * Math.sin(angle) };
+    const angle = (direction(stamp) * Math.PI) / 180;
+    return { x: p.x + 24 * Math.cos(angle), y: p.y + 24 * Math.sin(angle) };
   });
   const start = points[0];
   const tip = points[count];
@@ -80,7 +104,7 @@ function Trail({ t, position }: Pick<FlightProps, "t" | "position">) {
       const a = points[Math.max(0, i - 1)];
       const b = points[Math.min(i + 1, count)];
       const angle = Math.atan2(b.y - a.y, b.x - a.x);
-      const radius = (sign * 7 * i) / count;
+      const radius = (sign * 2.1 * i) / count;
       return [x - radius * Math.sin(angle), y + radius * Math.cos(angle)].join(
         ",",
       );
@@ -93,7 +117,7 @@ function Trail({ t, position }: Pick<FlightProps, "t" | "position">) {
       style={{
         position: "absolute",
         overflow: "visible",
-        opacity: Math.min(1, span / 70),
+        opacity: Math.min(1, span / 88),
       }}
     >
       <defs>
@@ -106,84 +130,71 @@ function Trail({ t, position }: Pick<FlightProps, "t" | "position">) {
           y2={tip.y}
         >
           <stop stopColor="#0ad2ee" stopOpacity=".04" />
-          <stop offset=".27" stopColor="#26c9fa" stopOpacity=".76" />
-          <stop offset=".52" stopColor="#5533ff" />
-          <stop offset=".77" stopColor="#ff28b2" />
-          <stop offset="1" stopColor="#ff8934" />
+          <stop offset=".27" stopColor="#47d4f5" stopOpacity=".76" />
+          <stop offset=".52" stopColor="#659DCD" />
+          <stop offset=".77" stopColor="#b38aff" />
+          <stop offset="1" stopColor="#A1D2F6" />
         </linearGradient>
       </defs>
       <polygon
         points={ribbon}
         fill={"url(#" + id + ")"}
-        style={{ filter: "blur(6px)" }}
+        style={{ filter: "blur(1.6px)" }}
       />
       <polygon points={ribbon} fill={"url(#" + id + ")"} />
       <polyline
         points={points.map((p) => p.x + "," + p.y).join(" ")}
         stroke="white"
-        opacity=".82"
-        strokeWidth="1.8"
+        opacity=".5"
+        strokeWidth=".6"
         fill="none"
       />
     </svg>
   );
 }
 
-export function Flight({ position, t, since, opacity }: FlightProps) {
+export function Flight({
+  position,
+  t,
+  since,
+  opacity,
+  zoom,
+  direction = heading,
+}: FlightProps) {
   const { x, y } = position(t);
+  // Maintain a readable nose-to-tail length when the camera pulls back.
+  const size = zoom ? Math.max(1, 1.6 / zoom) : 1;
+  const gradientId = useId();
   const press = gate(since, -0.04, 0.19, 0.09);
   const ring = progress(since, 0, 0.46);
   return (
     <div style={{ position: "absolute", inset: 0, zIndex: 20, opacity }}>
-      <Trail t={t} position={position} />
+      <Trail t={t} position={position} direction={direction} />
       <div style={{ position: "absolute", left: x, top: y }}>
-        {since < 0.46 &&
-          [0, 1].map((i) => (
-            <div
-              key={i}
-              style={{
-                position: "absolute",
-                top: -39,
-                left: -39,
-                width: 78,
-                height: 78,
-                borderRadius: "50%",
-                border: "solid 2px " + (i ? "#00aeee" : "#6237fa"),
-                opacity: 1 - ring,
-                scale: 0.12 + ring * (1 + i * 0.31),
-              }}
-            />
-          ))}
-        <svg
-          width={55}
-          height={50}
-          viewBox="0 -25 55 50"
-          style={{
-            position: "absolute",
-            top: -25,
-            left: 0,
-            overflow: "visible",
-            transformOrigin: "0 50%",
-            rotate: heading(t) + "deg",
-            scale: 1 - 0.24 * press,
-            filter: "drop-shadow(0 3px 3px #17155550)",
-          }}
-        >
-          <path
-            d="M0 0L50 -22L39 -3L48 21L28 10L25 17L21 7Z"
-            fill="#3030b5"
-            stroke="white"
-            strokeLinejoin="round"
-            strokeWidth="4"
+        {since < 0.46 && (
+          <div
+            style={{
+              position: "absolute",
+              left: -27,
+              top: -27,
+              width: 54,
+              height: 54,
+              borderRadius: "50%",
+              border: "1.5px solid #659DCD",
+              opacity: 1 - ring,
+              scale: 0.12 + ring,
+              background: "rgba(161,210,246," + 0.18 * (1 - ring) + ")",
+            }}
           />
-          <path d="M0 0L50 -22L33 -1Z" fill="#16c4fb" />
-          <path d="M0 0L39 -3L25 17L21 7Z" fill="#24218e" />
-          <path d="M0 0L39 -3L48 21Z" fill="#6443fc" />
-          <path d="M0 0L50 -22L39 -3Z" fill="#2692ff" />
-          <path d="M0 0L41 -4L38 -1Z" fill="white" />
-          <path d="M0 0L48 21L38 -1Z" fill="#5537ed" />
-          <path d="M25 17L21 7L31 13Z" fill="#ff58ac" />
-        </svg>
+        )}
+        <div style={{ filter: "drop-shadow(0 1px 1px #061c3f30)" }}>
+          <PlanePointer
+            shade="cobalt"
+            gradientId={gradientId}
+            angle={direction(t)}
+            width={36 * size * (1 - 0.12 * press)}
+          />
+        </div>
       </div>
     </div>
   );
