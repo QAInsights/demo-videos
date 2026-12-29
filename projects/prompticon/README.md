@@ -1,4 +1,4 @@
-# Prompticon — Launch Video V5 (`1920×1080` @ 60 fps)
+# Prompticon — Launch Video V6 (`1920×1080` @ 60 fps)
 
 A **50.0-second** (`3,000` frames) luminous Apple-light launch film for **Prompticon** (`dosa.dev/prompticon`) built on the **A + B + C Hybrid** centered layout: single vertical eye-flow axis (zero left↔right ping-pong), multi-weight **`Geist` (400/500/600/700)** rich markdown typography, **`Bricolage 700`** headlines, **`IBMPlexMono`** badges/URLs, 1.7px Lucide SVG icons (`src/Icons.tsx`), felt-piano keystroke SFX, silk-wave `paper.jpg`, and a bar-aligned 124 BPM soundtrack that bridges seamlessly into the End Card.
 
@@ -20,15 +20,16 @@ node scripts/generate_paper.mjs
 node scripts/generate_piano_keys.mjs
 node scripts/generate_music.mjs
 
-# 5. Lint, bundle, render 1080p60 & master to -14 LUFS / < -1.0 dBTP
+# 5. Lint, bundle, render crisp 1080p60 & master to -14 LUFS / < -1.0 dBTP
 npm run lint
 npx remotion bundle src/index.tsx --out-dir=out/bundle
-npx remotion render out/bundle Prompticon out/Prompticon-Launch-V5-raw.mp4 --codec=h264 --crf=17
-PATH="$PWD/node_modules/@remotion/compositor-linux-x64-gnu:$PATH" python3 scripts/master.py out/Prompticon-Launch-V5-raw.mp4 out/Prompticon-Launch-V5.mp4
+npx remotion render out/bundle Prompticon out/Prompticon-Launch-V6-raw.mp4 --image-format=png --codec=h264 --crf=12 --x264-preset=slow --pixel-format=yuv420p
+PATH="$PWD/node_modules/@remotion/compositor-linux-x64-gnu:$PATH" python3 scripts/master.py out/Prompticon-Launch-V6-raw.mp4 out/Prompticon-Launch-V6.mp4
 ```
 
-## V5 Highlights
+## V6 Highlights
 
-- **A + B + C Hybrid Centered Framing**: Eliminated the side-headline ping-pong completely. Centered `Bricolage 700` headlines (`Concept A`), Dynamic-Island frosted step pills with subtle 3D depth (`Concept B` for Profiles & Smart Detection), and inline contextual `Alt + P` keycaps right above the white Search modal (`Concept C`).
-- **Upgraded Demo App Typography**: Multi-weight `Geist` (`400/500/600/700`), rich markdown hierarchy (**Days 1–2 · Tokyo**, **Days 3–5 · Kyoto & Osaka**, **Japan Rail Pass Guide**), slim sidebar (`NK` / `NaveenKumar`), zero `ChatGPT 5` header label, and crisp 1.7px Lucide SVG icons replacing Unicode glyphs.
-- **Preserved Favorites**: Silk-wave `public/paper.jpg`, white light-mode UI & white frosted modal/search scrims, bubble-growing `👍 Yes` (no circle ring), in-strip `.cqr-profile-btn` switcher, felt-piano typing SFX, seamless `44.245s` music bridge, dual-row 12 AI SVG marquee, Chrome + Firefox CTAs, and larger rotating bottom strip with `Customize`.
+- **Razor-Sharp Rendering & Clean Clicks**: Removed CSS 3D `perspective() rotateX()` compositor blur on Beats 3 & 6, removed the expanding click ripple ring on mouse clicks, and rendered from lossless PNG frames with `--crf=12 --x264-preset=slow --pixel-format=yuv420p`.
+- **Prompticon Strip Showcase & Reduced Whitespace**: Added a dedicated opening zoom-in (`7.8s`) spotlighting the enlarged 64px Prompticon strip, deeper strip zooms across Beats 1, 2, 3, 4 & 6, structured light itinerary/highlight cards, intro prose, and tighter scroll calibration so the chat pane feels full and balanced.
+- **A + B + C Hybrid Centered Framing**: Centered `Bricolage 700` headlines (`Concept A`), Dynamic-Island frosted step pills (`Concept B` for Profiles & Smart Detection), and inline contextual `Alt + P` keycaps right above the white Search modal (`Concept C`).
+- **Preserved Favorites**: Multi-weight `Geist` (`400/500/600/700`), slim sidebar (`NK` / `NaveenKumar`), zero `ChatGPT 5` header label, silk-wave `public/paper.jpg`, white light-mode UI & white frosted modal/search scrims, bubble-growing `👍 Yes` (no circle ring), in-strip `.cqr-profile-btn` switcher, felt-piano typing SFX, seamless `44.245s` music bridge, dual-row 12 AI SVG marquee, Chrome + Firefox CTAs, and larger rotating bottom strip with `Customize`.

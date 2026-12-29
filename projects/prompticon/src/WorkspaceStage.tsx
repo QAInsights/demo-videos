@@ -26,11 +26,11 @@ const WORLD_H = 850;
 const CHROME_H = 50;
 const SIDEBAR_W = 244;
 const CHAT_CX = SIDEBAR_W + (WORLD_W - SIDEBAR_W) / 2; // 952
-const TB_TOP = 696;
-const TB_H = 56;
-const TB_CY = TB_TOP + TB_H / 2; // 724
+const TB_TOP = 676;
+const TB_H = 64;
+const TB_CY = TB_TOP + TB_H / 2; // 708
 const STRIP_GAP = 10;
-const STRIP_PAD = 14;
+const STRIP_PAD = 15;
 
 function layoutStrip(widths: number[]) {
   const total =
@@ -49,18 +49,18 @@ function layoutStrip(widths: number[]) {
 }
 
 // Deterministic border-box strip layouts (pixel-locked!)
-const GEN_W = [22, 66, 108, 98, 148, 162, 128, 38, 38, 38]; // sum 846 (matches Writer strip)
-const STU_W = [22, 66, 142, 130, 150, 206, 132, 38, 38, 38];
-const SMR_W = [22, 66, 68, 68, 68, 68, 38, 38, 38];
+const GEN_W = [22, 72, 114, 102, 156, 170, 134, 40, 40, 40]; // total 1012px (matches Writer strip)
+const STU_W = [22, 72, 148, 136, 156, 214, 138, 40, 40, 40]; // total 1128px
+const SMR_W = [22, 72, 74, 74, 74, 74, 40, 40, 40]; // total 622px
 
 const GEN_STRIP = layoutStrip(GEN_W);
 const STU_STRIP = layoutStrip(STU_W);
 const SMR_STRIP = layoutStrip(SMR_W);
 
 const MENU_LEFT = GEN_STRIP.left + STRIP_PAD + 1 + GEN_W[0] + STRIP_GAP; // right edge aligned with profileBtn
-const MENU_W = 306;
-const MENU_H = 290;
-const MENU_TOP = TB_TOP - 12 - MENU_H; // 394
+const MENU_W = 314;
+const MENU_H = 294;
+const MENU_TOP = TB_TOP - 12 - MENU_H; // 370
 
 const TARGET = {
   profileBtn: { x: GEN_STRIP.centers[1], y: TB_CY },
@@ -81,62 +81,59 @@ type View = {
   zoom: number;
   viewX: number;
   viewY: number;
-  tilt: number;
 };
 
 /**
- * V5 Hybrid Centered Camera (A + B + C):
+ * V6 Hybrid Centered Camera (A + B + C, strictly flat for razor-sharp text):
  *  - Concept A (Beats 0, 1, 2, 4): Centered Bricolage top headline + wide centered window (1660x850)
- *  - Concept B (Beats 3, 6): Dynamic-Island frosted chapter pill + expanded centered window (1740x896) + subtle 3D depth
+ *  - Concept B (Beats 3, 6): Dynamic-Island frosted chapter pill + expanded centered window (1740x896)
  *  - Concept C (Beat 5): Centered top headline + inline Alt+P keycaps directly above white Search modal
  */
 function boardView(t: number): View {
-  // [time, left, top, width, height, cx, cy, zoom, tiltDeg]
-  const [left, top, width, height, cx, cy, zoomRaw, tilt] = track(t, [
+  // [time, left, top, width, height, cx, cy, zoom]
+  const [left, top, width, height, cx, cy, zoomRaw] = track(t, [
     // Opening wide establishing shot (Concept A)
-    [cue.workStart, 130, 168, 1660, 850, 830, 425, 1.0, 0],
-    [cue.b1Approach, 130, 168, 1660, 850, 830, 425, 1.0, 0],
+    [cue.workStart, 130, 168, 1660, 850, 830, 425, 1.0],
+    [7.0, 130, 168, 1660, 850, 830, 425, 1.0],
 
-    // Beat 1: Centered zoom IN on Continue chip
-    [cue.b1Land, 130, 168, 1660, 850, 920, 560, 1.24, 0],
-    [cue.b1ZoomOut, 130, 168, 1660, 850, 920, 560, 1.24, 0],
-    [cue.b1Wide, 130, 168, 1660, 850, 830, 425, 1.0, 0],
-    [cue.b2Approach, 130, 168, 1660, 850, 830, 425, 1.0, 0],
+    // Dedicated smooth zoom-in spotlighting the full Prompticon strip + Tokyo reply right above it
+    [7.8, 130, 168, 1660, 850, 952, 636, 1.46],
+    [cue.b1ZoomOut, 130, 168, 1660, 850, 952, 636, 1.46],
+    [cue.b1Wide, 130, 168, 1660, 850, 830, 425, 1.0],
+    [cue.b2Approach, 130, 168, 1660, 850, 830, 425, 1.0],
 
-    // Beat 2: Centered zoom IN on bubble-growing 👍 Yes (Concept A)
-    [cue.b2Land, 130, 168, 1660, 850, 908, 565, 1.26, 0],
-    [cue.b2ZoomOut, 130, 168, 1660, 850, 908, 565, 1.26, 0],
-    [cue.b2Wide, 130, 168, 1660, 850, 830, 425, 1.0, 0],
-    [cue.b3Approach, 130, 168, 1660, 850, 830, 425, 1.0, 0],
+    // Beat 2: Centered deeper zoom IN on bubble-growing 👍 Yes (Concept A)
+    [cue.b2Land, 130, 168, 1660, 850, 952, 636, 1.48],
+    [cue.b2ZoomOut, 130, 168, 1660, 850, 952, 636, 1.48],
+    [cue.b2Wide, 130, 168, 1660, 850, 830, 425, 1.0],
+    [cue.b3Approach, 130, 168, 1660, 850, 830, 425, 1.0],
 
-    // Beat 3: Concept B — Dynamic-Island pill + expanded window + gentle 3D tilt settling to 0° for crisp clicks
-    [cue.b3BtnClick - 0.12, 90, 118, 1740, 896, 956, 515, 1.22, 1.3],
-    [cue.b3MenuOpen + 0.25, 90, 118, 1740, 896, 956, 515, 1.22, 0],
-    [cue.b3SelectStudent + 0.25, 90, 118, 1740, 896, 956, 515, 1.22, 0],
-    [cue.b3MenuClose + 0.1, 90, 118, 1740, 896, 940, 490, 1.14, 0.9],
-    [cue.b3Wide, 130, 168, 1660, 850, 830, 425, 1.0, 0],
-    [cue.b4Approach, 130, 168, 1660, 850, 830, 425, 1.0, 0],
+    // Beat 3: Concept B — Dynamic-Island pill + expanded flat window, full menu + Student strip visible
+    [cue.b3BtnClick - 0.12, 90, 118, 1740, 896, 952, 535, 1.34],
+    [cue.b3SelectStudent + 0.25, 90, 118, 1740, 896, 952, 535, 1.34],
+    [cue.b3MenuClose + 0.1, 90, 118, 1740, 896, 940, 490, 1.18],
+    [cue.b3Wide, 130, 168, 1660, 850, 830, 425, 1.0],
+    [cue.b4Approach, 130, 168, 1660, 850, 830, 425, 1.0],
 
-    // Beat 4: Concept A — Explain {{topic}} -> centered white modal over bright white frosted chat
-    [cue.b4Land, 130, 168, 1660, 850, 960, 565, 1.24, 0],
-    [cue.b4Click + 0.05, 130, 168, 1660, 850, 960, 565, 1.24, 0],
-    [cue.b4ModalOpen + 0.35, 130, 168, 1660, 850, 952, 425, 1.16, 0],
-    [cue.b4SendClick + 0.15, 130, 168, 1660, 850, 952, 425, 1.16, 0],
-    [cue.b4Wide, 130, 168, 1660, 850, 830, 425, 1.0, 0],
-    [cue.b5KeyPress - 0.55, 130, 168, 1660, 850, 830, 425, 1.0, 0],
+    // Beat 4: Concept A — Full 1128px Student strip visible -> centered white modal
+    [cue.b4Land, 130, 168, 1660, 850, 952, 636, 1.35],
+    [cue.b4Click + 0.05, 130, 168, 1660, 850, 952, 636, 1.35],
+    [cue.b4ModalOpen + 0.35, 130, 168, 1660, 850, 952, 425, 1.22],
+    [cue.b4SendClick + 0.15, 130, 168, 1660, 850, 952, 425, 1.22],
+    [cue.b4Wide, 130, 168, 1660, 850, 830, 425, 1.0],
+    [cue.b5KeyPress - 0.55, 130, 168, 1660, 850, 830, 425, 1.0],
 
     // Beat 5: Concept C — Centered white Search replies modal with INLINE Alt + P keycaps right above
-    [cue.b5PaletteOpen + 0.35, 130, 168, 1660, 850, 952, 405, 1.14, 0],
-    [cue.b5Enter + 0.15, 130, 168, 1660, 850, 952, 405, 1.14, 0],
-    [cue.b5Wide, 130, 168, 1660, 850, 830, 425, 1.0, 0],
-    [cue.b6Approach, 130, 168, 1660, 850, 830, 425, 1.0, 0],
+    [cue.b5PaletteOpen + 0.35, 130, 168, 1660, 850, 952, 405, 1.20],
+    [cue.b5Enter + 0.15, 130, 168, 1660, 850, 952, 405, 1.20],
+    [cue.b5Wide, 130, 168, 1660, 850, 830, 425, 1.0],
+    [cue.b6Approach, 130, 168, 1660, 850, 830, 425, 1.0],
 
-    // Beat 6: Concept B — Dynamic-Island Smart Detection -> click B -> pull back to Concept A wide payoff
-    [cue.b6Land - 0.15, 90, 118, 1740, 896, 952, 540, 1.24, 1.2],
-    [cue.b6Land, 90, 118, 1740, 896, 952, 540, 1.24, 0],
-    [cue.b6ZoomOut, 90, 118, 1740, 896, 952, 540, 1.24, 0],
-    [cue.b6Wide, 130, 168, 1660, 850, 830, 425, 1.0, 0],
-    [cue.workEnd, 130, 168, 1660, 850, 830, 425, 1.0, 0],
+    // Beat 6: Concept B — Dynamic-Island Smart Detection -> big A-D strip + quiz cards above
+    [cue.b6Land, 90, 118, 1740, 896, 952, 620, 1.50],
+    [cue.b6ZoomOut, 90, 118, 1740, 896, 952, 620, 1.50],
+    [cue.b6Wide, 130, 168, 1660, 850, 830, 425, 1.0],
+    [cue.workEnd, 130, 168, 1660, 850, 830, 425, 1.0],
   ]);
 
   const zoom = Math.max(zoomRaw, width / WORLD_W, height / WORLD_H);
@@ -144,7 +141,7 @@ function boardView(t: number): View {
   const halfH = height / (2 * zoom);
   const viewX = Math.max(halfW, Math.min(WORLD_W - halfW, cx));
   const viewY = Math.max(halfH, Math.min(WORLD_H - halfH, cy));
-  return { left, top, width, height, zoom, viewX, viewY, tilt };
+  return { left, top, width, height, zoom, viewX, viewY };
 }
 
 function pointerWorld(t: number): { x: number; y: number } {
@@ -346,10 +343,10 @@ function AssistantBlock({
         transform: `translateY(${y}px)`,
         color: "#0f172a",
         fontFamily: "Geist",
-        fontSize: 21.5,
-        lineHeight: 1.54,
+        fontSize: 22.5,
+        lineHeight: 1.52,
         letterSpacing: "-0.018em",
-        maxWidth: 790,
+        maxWidth: 920,
       }}
     >
       {children}
@@ -361,7 +358,17 @@ function AssistantBlock({
 function RichDayLine({ line }: { line: string }) {
   const [boldPart, rest] = line.split(":");
   return (
-    <div style={{ color: "#1e293b", fontWeight: 400 }}>
+    <div
+      style={{
+        padding: "11px 16px",
+        borderRadius: 12,
+        background: "#f8fafc",
+        border: "1px solid rgba(15, 23, 42, 0.055)",
+        color: "#1e293b",
+        fontWeight: 400,
+        fontSize: 21,
+      }}
+    >
       <strong style={{ fontWeight: 600, color: "#0f172a" }}>{boldPart}:</strong>
       {rest}
     </div>
@@ -388,15 +395,15 @@ function UserPill({
     >
       <div
         style={{
-          maxWidth: 660,
-          padding: "13px 23px",
+          maxWidth: 720,
+          padding: "14px 25px",
           borderRadius: 24,
           background: "#f1f5f9",
           border: "1px solid rgba(15, 23, 42, 0.05)",
           color: "#0f172a",
           fontFamily: "Geist",
           fontWeight: 500,
-          fontSize: 20.5,
+          fontSize: 22,
           lineHeight: 1.42,
           letterSpacing: "-0.015em",
         }}
@@ -433,14 +440,14 @@ function StripChip({
       style={{
         boxSizing: "border-box",
         width,
-        height: 44,
+        height: 50,
         borderRadius: 999,
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
         gap: 7,
         fontFamily: "Geist",
-        fontSize: 15.5,
+        fontSize: 16.5,
         fontWeight: isBubble || active ? 600 : 500,
         letterSpacing: "-0.015em",
         whiteSpace: "nowrap",
@@ -470,7 +477,7 @@ function StripChip({
         transform: `translate(${nudgeX}px, ${bubbleLift}px) scale(${bubbleScale})`,
       }}
     >
-      {emoji && <span style={{ fontSize: 15.5 }}>{emoji}</span>}
+      {emoji && <span style={{ fontSize: 16.5 }}>{emoji}</span>}
       <span>{label}</span>
     </div>
   );
@@ -501,6 +508,7 @@ export function WorkspaceStage({ t }: { t: number }) {
   const profileName = packIsStudent ? "Student" : inWriterPreview ? "Writer" : "General";
 
   const b1Active = t >= cue.b1Land - 0.1 && t < cue.b1ZoomOut + 0.15;
+  const stripShowcase = gate(t, 7.15, 8.6, 0.35);
 
   const b2Grow = progress(t, cue.b2HoldStart, cue.b2HoldDone - cue.b2HoldStart);
   const b2Shrink = progress(t, cue.b2HoldDone + 0.55, 0.35);
@@ -526,19 +534,20 @@ export function WorkspaceStage({ t }: { t: number }) {
     composerActive = true;
   }
 
-  // Smooth continuous upward scroll calibrated to rich markdown turn heights
+  // Smooth continuous upward scroll calibrated to structured card heights
+  // so every reply sits comfortably above the enlarged strip with prior context visible.
   const threadScrollY = track(t, [
     [cue.workStart, 0],
     [cue.b1StreamStart, 0],
-    [cue.b1StreamStart + 0.65, 340],
-    [cue.b2Reply - 0.15, 340],
-    [cue.b2Reply + 0.6, 686],
-    [cue.b4ModalClose, 686],
-    [cue.b4ModalClose + 0.75, 968],
-    [cue.b5QuizShow - 0.1, 968],
-    [cue.b5QuizShow + 0.65, 1265],
-    [cue.b6Confirm - 0.1, 1265],
-    [cue.b6Confirm + 0.55, 1515],
+    [cue.b1StreamStart + 0.65, 445],
+    [cue.b2Reply - 0.15, 445],
+    [cue.b2Reply + 0.6, 820],
+    [cue.b4ModalClose, 820],
+    [cue.b4ModalClose + 0.75, 1140],
+    [cue.b5QuizShow - 0.1, 1140],
+    [cue.b5QuizShow + 0.65, 1465],
+    [cue.b6Confirm - 0.1, 1465],
+    [cue.b6Confirm + 0.55, 1660],
   ]);
 
   const b1LineP = (idx: number) =>
@@ -647,10 +656,6 @@ export function WorkspaceStage({ t }: { t: number }) {
           border: "1px solid rgba(255, 255, 255, 0.95)",
           boxShadow:
             "0 44px 108px -26px rgba(37, 36, 80, 0.22), 0 8px 26px rgba(15, 23, 42, 0.06)",
-          transform:
-            view.tilt > 0.01
-              ? `perspective(2200px) rotateX(${view.tilt.toFixed(2)}deg)`
-              : "none",
         }}
       >
         <div
@@ -872,7 +877,7 @@ export function WorkspaceStage({ t }: { t: number }) {
                 left: 0,
                 right: 0,
                 top: 44,
-                bottom: 170,
+                bottom: 186,
                 overflow: "hidden",
                 maskImage:
                   "linear-gradient(180deg, transparent 0%, black 10%, black 92%, transparent 100%)",
@@ -882,12 +887,12 @@ export function WorkspaceStage({ t }: { t: number }) {
             >
               <div
                 style={{
-                  width: 820,
+                  width: 940,
                   margin: "0 auto",
-                  paddingTop: 22,
+                  paddingTop: 52,
                   display: "flex",
                   flexDirection: "column",
-                  gap: 32,
+                  gap: 28,
                   opacity: 1 - b3MenuAlpha * 0.52,
                   transform: `translateY(${-threadScrollY}px)`,
                 }}
@@ -895,10 +900,13 @@ export function WorkspaceStage({ t }: { t: number }) {
                 {/* Turn 0: Tokyo Days 1–2 */}
                 <UserPill text={copy.chat.initialPrompt} />
                 <AssistantBlock>
-                  <div style={{ fontWeight: 700, fontSize: 25, marginBottom: 10, letterSpacing: "-0.025em" }}>
+                  <div style={{ color: "#334155", fontSize: 21, marginBottom: 14 }}>
+                    {copy.chat.part1Intro}
+                  </div>
+                  <div style={{ fontWeight: 700, fontSize: 26, marginBottom: 10, letterSpacing: "-0.025em" }}>
                     {copy.chat.part1Heading}
                   </div>
-                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
                     {copy.chat.part1Items.map((line) => (
                       <RichDayLine key={line} line={line} />
                     ))}
@@ -917,10 +925,13 @@ export function WorkspaceStage({ t }: { t: number }) {
                       y={(1 - progress(t, cue.b1StreamStart - 0.1, 0.35)) * 18}
                     />
                     <AssistantBlock opacity={progress(t, cue.b1StreamStart + 0.12, 0.35)}>
-                      <div style={{ fontWeight: 700, fontSize: 25, marginBottom: 10, letterSpacing: "-0.025em", opacity: b1LineP(0) }}>
+                      <div style={{ color: "#334155", fontSize: 21, marginBottom: 14, opacity: b1LineP(0) }}>
+                        {copy.chat.part2Intro}
+                      </div>
+                      <div style={{ fontWeight: 700, fontSize: 26, marginBottom: 10, letterSpacing: "-0.025em", opacity: b1LineP(0) }}>
                         {copy.chat.part2Heading}
                       </div>
-                      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                      <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
                         {copy.chat.part2Items.map((line, i) => (
                           <div
                             key={line}
@@ -956,16 +967,25 @@ export function WorkspaceStage({ t }: { t: number }) {
                       y={(1 - progress(t, cue.b2Reply - 0.12, 0.35)) * 18}
                     />
                     <AssistantBlock opacity={progress(t, cue.b2Reply + 0.15, 0.4)}>
-                      <div style={{ fontWeight: 700, fontSize: 24, marginBottom: 10, color: "#059669", letterSpacing: "-0.025em" }}>
-                        Why Hakone belongs on your Japan trip
-                      </div>
-                      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                        {copy.chat.longPressAnswer.map((line) => (
-                          <div key={line} style={{ display: "flex", alignItems: "center", gap: 10, color: "#1e293b" }}>
-                            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#10b981", flexShrink: 0 }} />
-                            <span>{line}</span>
-                          </div>
-                        ))}
+                      <div
+                        style={{
+                          background: "#f8fafc",
+                          border: "1px solid rgba(15, 23, 42, 0.055)",
+                          borderRadius: 14,
+                          padding: "16px 20px",
+                        }}
+                      >
+                        <div style={{ fontWeight: 700, fontSize: 24, marginBottom: 12, color: "#059669", letterSpacing: "-0.025em" }}>
+                          Why Hakone belongs on your Japan trip
+                        </div>
+                        <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
+                          {copy.chat.longPressAnswer.map((line) => (
+                            <div key={line} style={{ display: "flex", alignItems: "center", gap: 10, color: "#1e293b", fontSize: 21 }}>
+                              <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#10b981", flexShrink: 0 }} />
+                              <span>{line}</span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </AssistantBlock>
                   </>
@@ -980,10 +1000,19 @@ export function WorkspaceStage({ t }: { t: number }) {
                       y={(1 - progress(t, cue.b4ModalClose, 0.35)) * 18}
                     />
                     <AssistantBlock opacity={progress(t, cue.b4ModalClose + 0.25, 0.45)}>
-                      <div style={{ fontWeight: 700, fontSize: 24, marginBottom: 8, letterSpacing: "-0.025em" }}>
-                        {copy.chat.templateHeading}
+                      <div
+                        style={{
+                          background: "#f8fafc",
+                          border: "1px solid rgba(15, 23, 42, 0.055)",
+                          borderRadius: 14,
+                          padding: "16px 20px",
+                        }}
+                      >
+                        <div style={{ fontWeight: 700, fontSize: 24, marginBottom: 8, letterSpacing: "-0.025em" }}>
+                          {copy.chat.templateHeading}
+                        </div>
+                        <div style={{ color: "#1e293b", fontSize: 21 }}>{copy.chat.templateAnswer}</div>
                       </div>
-                      <div style={{ color: "#1e293b" }}>{copy.chat.templateAnswer}</div>
                     </AssistantBlock>
                   </>
                 )}
@@ -996,15 +1025,15 @@ export function WorkspaceStage({ t }: { t: number }) {
                       opacity={progress(t, cue.b5QuizShow - 0.1, 0.35)}
                     />
                     <AssistantBlock opacity={progress(t, cue.b5QuizShow + 0.15, 0.4)}>
-                      <div style={{ fontWeight: 600, fontSize: 22, marginBottom: 12 }}>
+                      <div style={{ fontWeight: 600, fontSize: 22.5, marginBottom: 12 }}>
                         {copy.chat.quizQuestion}
                       </div>
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, fontSize: 19 }}>
+                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, fontSize: 20 }}>
                         {copy.chat.quizOptions.map((opt) => (
                           <div
                             key={opt}
                             style={{
-                              padding: "10px 16px",
+                              padding: "11px 17px",
                               borderRadius: 13,
                               fontWeight: opt.startsWith("B)") && t >= cue.b6Confirm ? 600 : 500,
                               background:
@@ -1049,7 +1078,7 @@ export function WorkspaceStage({ t }: { t: number }) {
                 style={{
                   position: "absolute",
                   left: TARGET.chipYes.x - SIDEBAR_W,
-                  top: TB_TOP - CHROME_H - 78,
+                  top: TB_TOP - CHROME_H - 82,
                   opacity: b2Popover,
                   transform: `translate(-50%, ${(1 - b2Popover) * 10}px) scale(${0.92 + 0.08 * b2Popover})`,
                   padding: "11px 20px",
@@ -1091,7 +1120,7 @@ export function WorkspaceStage({ t }: { t: number }) {
                 style={{
                   position: "absolute",
                   left: "50%",
-                  top: TB_TOP - CHROME_H - 42,
+                  top: TB_TOP - CHROME_H - 44,
                   transform: "translateX(-50%)",
                   opacity: progress(t, cue.b5SmartMorph, 0.35),
                   fontFamily: "Geist",
@@ -1132,9 +1161,15 @@ export function WorkspaceStage({ t }: { t: number }) {
                   height: TB_H,
                   padding: `0 ${STRIP_PAD}px`,
                   borderRadius: 999,
-                  background: "rgba(255, 255, 255, 0.92)",
-                  border: "1px solid rgba(15, 23, 42, 0.08)",
-                  boxShadow: "0 14px 36px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04)",
+                  background: "rgba(255, 255, 255, 0.94)",
+                  border:
+                    stripShowcase > 0.05
+                      ? `1px solid rgba(16, 185, 129, ${(0.08 + 0.28 * stripShowcase).toFixed(2)})`
+                      : "1px solid rgba(15, 23, 42, 0.08)",
+                  boxShadow:
+                    stripShowcase > 0.05
+                      ? `0 18px 46px rgba(16, 185, 129, ${(0.14 * stripShowcase).toFixed(3)}), 0 4px 12px rgba(15, 23, 42, 0.05)`
+                      : "0 14px 36px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04)",
                   display: "flex",
                   alignItems: "center",
                   gap: STRIP_GAP,
@@ -1148,14 +1183,14 @@ export function WorkspaceStage({ t }: { t: number }) {
                 <div
                   style={{
                     boxSizing: "border-box",
-                    width: 66,
-                    height: 44,
+                    width: 72,
+                    height: 50,
                     borderRadius: 999,
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
                     gap: 4,
-                    fontSize: 15,
+                    fontSize: 16,
                     fontFamily: "Geist",
                     color: b3BtnActive ? "#065f46" : "#0f172a",
                     background: b3BtnActive ? "#ecfdf5" : "#f8fafc",
@@ -1175,34 +1210,34 @@ export function WorkspaceStage({ t }: { t: number }) {
 
                 {isSmartMode ? (
                   <>
-                    <StripChip label="A" width={68} smart />
-                    <StripChip label="B" width={68} smart active={b6Active} />
-                    <StripChip label="C" width={68} smart />
-                    <StripChip label="D" width={68} smart />
+                    <StripChip label="A" width={74} smart />
+                    <StripChip label="B" width={74} smart active={b6Active} />
+                    <StripChip label="C" width={74} smart />
+                    <StripChip label="D" width={74} smart />
                   </>
                 ) : packIsStudent ? (
                   <>
-                    <StripChip emoji="🧠" label="Teach me" width={142} />
-                    <StripChip emoji="❓" label="Quiz me" width={130} />
-                    <StripChip emoji="🗂️" label="Flashcards" width={150} />
-                    <StripChip emoji="📖" label="Explain {{topic}}" width={206} active={b4Active} />
-                    <StripChip emoji="📚" label="Sources" width={132} />
+                    <StripChip emoji="🧠" label="Teach me" width={148} />
+                    <StripChip emoji="❓" label="Quiz me" width={136} />
+                    <StripChip emoji="🗂️" label="Flashcards" width={156} />
+                    <StripChip emoji="📖" label="Explain {{topic}}" width={214} active={b4Active} />
+                    <StripChip emoji="📚" label="Sources" width={138} />
                   </>
                 ) : inWriterPreview ? (
                   <>
-                    <StripChip emoji="✨" label="Polish" width={122} />
-                    <StripChip emoji="👔" label="Professional" width={162} />
-                    <StripChip emoji="✂️" label="Concise" width={134} />
-                    <StripChip emoji="💡" label="Expand" width={130} />
-                    <StripChip emoji="🔤" label="ELI5" width={110} />
+                    <StripChip emoji="✨" label="Polish" width={128} />
+                    <StripChip emoji="👔" label="Professional" width={170} />
+                    <StripChip emoji="✂️" label="Concise" width={140} />
+                    <StripChip emoji="💡" label="Expand" width={136} />
+                    <StripChip emoji="🔤" label="ELI5" width={116} />
                   </>
                 ) : (
                   <>
-                    <StripChip emoji="👍" label="Yes" width={108} bubbleP={b2BubbleP} />
-                    <StripChip emoji="👎" label="No" width={98} nudgeX={b2BubbleP > 0 ? 18 * b2BubbleP : 0} />
-                    <StripChip emoji="➡️" label="Continue" width={148} active={b1Active} nudgeX={b2BubbleP > 0 ? 14 * b2BubbleP : 0} />
-                    <StripChip emoji="📝" label="More detail" width={162} nudgeX={b2BubbleP > 0 ? 10 * b2BubbleP : 0} />
-                    <StripChip emoji="✂️" label="Shorter" width={128} nudgeX={b2BubbleP > 0 ? 6 * b2BubbleP : 0} />
+                    <StripChip emoji="👍" label="Yes" width={114} bubbleP={b2BubbleP} />
+                    <StripChip emoji="👎" label="No" width={102} nudgeX={b2BubbleP > 0 ? 18 * b2BubbleP : 0} />
+                    <StripChip emoji="➡️" label="Continue" width={156} active={b1Active} nudgeX={b2BubbleP > 0 ? 14 * b2BubbleP : 0} />
+                    <StripChip emoji="📝" label="More detail" width={170} nudgeX={b2BubbleP > 0 ? 10 * b2BubbleP : 0} />
+                    <StripChip emoji="✂️" label="Shorter" width={134} nudgeX={b2BubbleP > 0 ? 6 * b2BubbleP : 0} />
                   </>
                 )}
 
@@ -1211,8 +1246,8 @@ export function WorkspaceStage({ t }: { t: number }) {
                     key={i}
                     style={{
                       boxSizing: "border-box",
-                      width: 38,
-                      height: 38,
+                      width: 40,
+                      height: 40,
                       borderRadius: "50%",
                       border: "1px solid rgba(15, 23, 42, 0.08)",
                       background: "#ffffff",
@@ -1233,17 +1268,17 @@ export function WorkspaceStage({ t }: { t: number }) {
               style={{
                 position: "absolute",
                 left: "50%",
-                top: 766 - CHROME_H,
+                top: 754 - CHROME_H,
                 transform: "translateX(-50%)",
-                width: 980,
-                height: 62,
+                width: 1030,
+                height: 64,
                 borderRadius: 999,
                 background: "#ffffff",
                 border: composerActive ? "1.5px solid #10b981" : "1px solid rgba(15, 23, 42, 0.11)",
                 boxShadow: composerActive
                   ? "0 10px 26px rgba(16, 185, 129, 0.12)"
                   : "0 6px 20px rgba(15, 23, 42, 0.05)",
-                padding: "0 11px 0 20px",
+                padding: "0 11px 0 22px",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -1254,7 +1289,7 @@ export function WorkspaceStage({ t }: { t: number }) {
                 <PlusIcon color="#64748b" size={20} />
                 <span
                   style={{
-                    fontSize: 18.5,
+                    fontSize: 19.5,
                     fontWeight: composerActive ? 500 : 400,
                     color: composerActive ? "#0f172a" : "#94a3b8",
                     letterSpacing: "-0.015em",
@@ -1265,8 +1300,8 @@ export function WorkspaceStage({ t }: { t: number }) {
               </div>
               <div
                 style={{
-                  width: 40,
-                  height: 40,
+                  width: 42,
+                  height: 42,
                   borderRadius: "50%",
                   background: composerActive ? "#10b981" : "#0f172a",
                   display: "flex",

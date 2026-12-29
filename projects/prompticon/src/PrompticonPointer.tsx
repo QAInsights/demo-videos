@@ -1,11 +1,12 @@
-import { gate, progress } from "./motion";
+import { gate } from "./motion";
 
 type Point = { x: number; y: number };
 
 /**
  * Crisp Apple-style studio arrow pointer rendered in screen space.
- * No radial circle ring — during long-press, the target chip itself inflates
- * smoothly like a frosted glass bubble.
+ * No click ring on tap clicks or holds — only the studio arrow pointer
+ * and subtle press squash (`arrowScale`). During long-press, the target chip
+ * itself inflates smoothly like a frosted glass bubble.
  */
 export function PrompticonPointer({
   t,
@@ -27,10 +28,6 @@ export function PrompticonPointer({
   const since = clickAt !== null ? t - clickAt : -1;
   const press =
     clickAt !== null ? gate(since, -0.04, 0.2, 0.06) : holding ? 0.55 : 0;
-  const ring =
-    clickAt !== null && since >= 0 && since < 0.54
-      ? progress(since, 0, 0.54)
-      : -1;
   const arrowScale = scale * (1 - 0.14 * press);
 
   return (
@@ -50,24 +47,6 @@ export function PrompticonPointer({
           top: position.y,
         }}
       >
-        {/* Subtle click ripple only on tap clicks (never on long-press hold!) */}
-        {ring >= 0 && !holding && (
-          <div
-            style={{
-              position: "absolute",
-              left: -30,
-              top: -30,
-              width: 60,
-              height: 60,
-              borderRadius: "50%",
-              border: "2px solid #10b981",
-              background: "rgba(16, 185, 129, 0.10)",
-              opacity: 1 - ring,
-              transform: `scale(${0.28 + ring * 0.92})`,
-            }}
-          />
-        )}
-
         {/* Studio arrow pointer anchored at exact tip (0, 0) */}
         <svg
           width={30 * arrowScale}
