@@ -91,18 +91,42 @@ A = (33, 57, 61, 64, 71)
 Bm = (35, 57, 62, 66, 73)
 Em = (40, 59, 62, 67, 74)
 Fsm = (42, 57, 61, 64, 69)
-chords = [G, A, D, Bm, G, A, D, Fsm, G, Em, A, D, G, Bm, A, G, D]
+ranking = json.loads((SHARED / "motion/content/product.json").read_text())["pluginParade"]["ranking"]
+winner = grid["countdown"] + (len(ranking)-1)*grid["perRank"]
+resolve = grid["end"] - 4
+
+# Pair harmony, melodic phrase and lead voice. A short last bar lets the
+# pickup and final chord land exactly on their cues even between downbeats.
+verse = [(G,2,keys), (A,3,brass), (D,0,brass), (Bm,1,keys), (G,2,brass),
+         (A,3,brass), (D,0,brass), (Fsm,1,keys), (G,2,brass), (Em,2,keys)]
+celebration = [(D,0,brass), (G,2,brass), (Bm,1,keys), (A,3,keys), (G,2,brass)]
+
+
+def section(start, stop, progression):
+    index = 0
+    while start < stop:
+        yield start, min(4, stop-start), *progression[index % len(progression)]
+        start += 4
+        index += 1
+
+
+def bars():
+    yield from section(0, winner-4, verse)
+    yield winner-4, 4, A, 3, brass
+    yield from section(winner, resolve, celebration)
+    yield resolve, 4, D, 0, brass
+
+
 kick_sound = kick()
-winner = grid["honor"] - 8
-for bar, (root, *voicing) in enumerate(chords):
-    start = 4*bar
-    final = bar == len(chords)-1
+for start, span, (root, *voicing), _, _ in bars():
+    final = start == resolve
     buildup = start == winner-4
+    play_until = 2 if buildup else span
     # Four-on-the-floor, doubled handclaps, alternating sixteenths on the shaker.
     for n in range(4):
         at = (start+n)*beat
-        if (final and n) or (buildup and n >= 2):
-            continue
+        if n >= play_until:
+            break
         place(drums, kick_sound, at, .72)
         if n%2:
             for pan in [-.42,.42]:
@@ -118,17 +142,17 @@ for bar, (root, *voicing) in enumerate(chords):
             place(drums, clap(), (start+2+n*.19)*beat, .16+.045*n, n*.06-.3)
     for offset, interval, duration in [(0,0,.73),(.81,12,.14),(1.5,7,.31),
                                         (2,0,.38),(2.75,12,.2),(3.5,7,.32)]:
-        if (buildup and offset>=2) or (final and offset):
+        if offset >= play_until or (final and offset):
             break
         place(drums, bass(root+interval, .88 if final else beat*duration),
               (start+offset)*beat, .38)
     for offset in [0,.5,1.5,2.25,3.5]:
-        if (final and offset) or (buildup and offset>=2):
+        if offset >= play_until or (final and offset):
             break
         for index, pitch in enumerate(voicing):
             place(band, keys(pitch, .73 if final else .12), (start+offset)*beat+index*.006,
                   .16, index*.41-.64)
-    if start in [0,4,grid["countdown"],winner,grid["close"],grid["end"]-4]:
+    if start in [0,grid["title"],grid["countdown"],winner,grid["close"],resolve]:
         t = time(1.45)
         place(band, air(1.45,[4300,14500])*np.exp(-4*t), start*beat, .122, .31)
 
@@ -139,13 +163,15 @@ phrases = [
     [(0,67,.63),(.75,69,.28),(1.5,71,.4),(2.75,74,.46),(3.5,71,.3)],
     [(0,69,1.11),(1.5,64,.28),(2.5,69,.25),(3,71,.32),(3.5,73,.38)],
 ]
-for bar, pattern in enumerate([2,3,0,1,2,3,0,1,2,2,3,0,2,1,3,2,0]):
+for start, span, _, pattern, voice in bars():
+    final = start == resolve
+    play_until = 2 if start == winner-4 else span
     for offset, pitch, duration in phrases[pattern]:
-        if (bar==10 and offset>=2) or (bar==16 and offset):
-            continue
-        at = (bar*4+offset)*beat
-        length = .76 if bar==16 else duration*beat
-        if bar in [0,3,7,9,13,14]:
+        if offset >= play_until or (final and offset):
+            break
+        at = (start+offset)*beat
+        length = .76 if final else duration*beat
+        if voice is keys:
             place(band, keys(pitch+12,length), at, .245, -.12)
             place(band, keys(pitch+12,length), at+.1875, .06, .58)
         else:
@@ -153,7 +179,7 @@ for bar, pattern in enumerate([2,3,0,1,2,3,0,1,2,2,3,0,2,1,3,2,0]):
                 place(band, brass(pitch,length,1+pan*.008), at, .167, pan)
             place(band, brass(pitch-12,length,1), at, .13, .1)
 
-for i in range(10):
+for i in range(len(ranking)):
     at = (grid["countdown"]+i*grid["perRank"])*beat
     fly(at,.33)
     boing(at+.064,[62,66,67,69,74,73,71,76,76,86][i])
@@ -166,7 +192,7 @@ boing(.02,74)
 boing(grid["weeks"]*beat,81)
 bell(winner*beat+.36,[74,78,81,86,90],.065,.24)
 bell(grid["honor"]*beat+.17,[78,81,85,90,93],.103,.18)
-bell((grid["end"]-4)*beat,[62,69,74,78,81,86],.085,.24)
+bell(resolve*beat,[62,69,74,78,81,86],.085,.24)
 _, sparkle = wavfile.read(SHARED / "motion/public/sfx/magic_sparkle_01.wav")
 place(cues, sparkle/32768, grid["honor"]*beat+.33, .39)
 
