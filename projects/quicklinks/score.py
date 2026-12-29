@@ -47,7 +47,7 @@ harmony = [
     (33, 52, 59, 61, 68), (28, 52, 56, 63, 66),
     (30, 49, 57, 64, 68), (26, 50, 57, 61, 64)
 ]
-for bar in range(cue["land"] // 2 + 1):
+for bar in range(int(cue["land"] // 2) + 1):
     at = 2 * bar
     root, *chord = harmony[(bar // 2) % 4]
     for i, pitch in enumerate(chord):
