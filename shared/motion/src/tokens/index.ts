@@ -368,6 +368,43 @@ export const tokens = {
     chipLightShadow:
       "0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
   },
+  agenticCalendar: {
+    paper: "#FBF4E6",
+    ink: "#1B1A2E",
+    surface: "#FFFFFF",
+    line: "#E4D9C3",
+    hatch: "#F1E6CF",
+    yellow: "#F5C842",
+    firefly: "#FFE98F",
+    muted: "#57556E",
+    darkPaper: "#14131F",
+    darkInk: "#F4EEDD",
+    darkSurface: "#1F1D30",
+    darkLine: "#36334C",
+    darkMuted: "#A9A5BD",
+    marWash: "#EEF6E5",
+    marAccent: "#93CC6E",
+    janBlue: "#97B8EA",
+    febPink: "#E99CB5",
+    aprCoral: "#F7907D",
+    mayViolet: "#B49DE6",
+    junTeal: "#66CCD1",
+    julOrange: "#FF9D73",
+    augGold: "#EDBE47",
+    sepSage: "#A3C78C",
+    octTerra: "#F08868",
+    novMint: "#96BCAD",
+    decLilac: "#CBACF3",
+    deskWood: "#E3C193",
+    deskWoodDark: "#C79E69",
+    stickyYellow: "#FFF3A1",
+    shadowInk: "0 3px 0 #1B1A2E",
+    shadowInkSm: "0 2px 0 #1B1A2E",
+    shadowCard:
+      "0 24px 64px rgba(27, 26, 46, 0.14), 0 4px 12px rgba(27, 26, 46, 0.08)",
+    shadowDarkCard:
+      "0 24px 64px rgba(0, 0, 0, 0.45), 0 4px 14px rgba(0, 0, 0, 0.28)",
+  },
 } as const;
 
 export type Tone = keyof typeof tokens.tone;

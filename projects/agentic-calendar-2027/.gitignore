@@ -1,0 +1,6 @@
+out/
+node_modules/
+public/fonts/
+public/sfx/
+public/*.wav
+/.agents/skills/remotion-*/
