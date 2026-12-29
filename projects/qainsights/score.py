@@ -1,24 +1,31 @@
-"""Plugin Parade. Stereo disco-pop arrangement on the same beat grid as the edit."""
+"""Plugin Parade. Original electronic score and picture cues at 48 kHz."""
 import json
 import shutil
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 from scipy.io import wavfile
-from scipy.signal import fftconvolve
+from scipy.signal import fftconvolve, sawtooth, butter, sosfilt
 
 HERE = Path(__file__).resolve().parent
 SHARED = HERE.parents[1] / "shared"
 sys.path.insert(0, str(SHARED / "audio/v2"))
 sys.dont_write_bytecode = True
 from compose import RATE, air, note, place, time
+import foley
 
 grid = json.loads((HERE / "src/top-plugins-2026/beats.json").read_text())
+ranking = json.loads((SHARED / "motion/content/product.json").read_text())["pluginParade"]["ranking"]
 beat = 60 / grid["bpm"]
+winner = grid["countdown"] + (len(ranking) - 1) * grid["perRank"]
+resolve = grid["end"] - 4
 drums = np.zeros((round(grid["end"] * beat * RATE), 2))
-band = np.zeros_like(drums)
+bass = np.zeros_like(drums)
+synth = np.zeros_like(drums)
 cues = np.zeros_like(drums)
+duck = np.ones(len(drums))
 tau = 2 * np.pi
 
 
@@ -26,183 +33,180 @@ def hz(key):
     return 440 * 2 ** ((key - 69) / 12)
 
 
-def gate(t, hold, release=.042):
-    return np.minimum(1, t / .004) * np.exp(-np.maximum(t - hold, 0) / release)
+def gate(t, hold, attack=.004, release=.042):
+    return (1 - np.exp(-t / attack)) * np.exp(-np.maximum(t - hold, 0) / release)
 
 
 def kick():
-    t = time(.5)
-    body = np.sin(tau * (52*t + 2.3*(1-np.exp(-61*t))))
-    return np.tanh(1.75*body) * np.exp(-9*t) + .27*air(.5, [1500, 5400])*np.exp(-270*t)
+    t = time(.43)
+    sweep = 48*t + 3.1*(1-np.exp(-58*t)) + 1.3*(1-np.exp(-13*t))
+    body = np.tanh(1.33*np.sin(tau*sweep)) * np.exp(-10*t)
+    return body + .27*air(.43, [1200, 5900])*np.exp(-360*t)
 
 
-def clap():
-    t = time(.35)
-    flutter = sum(np.exp(-np.abs(t-hit)*290) for hit in [.006, .014, .023])
-    return (air(.35, [900, 8200]) * (.3*flutter + .23*np.exp(-22*t))
-            + .4*note(202, .35, decay=.038))
-
-
-def bass(key, length):
-    t = time(length + .22)
-    angle = tau * hz(key) * (t + .001*(1-np.exp(-90*t)))
-    body = np.sin(angle) + .48*np.sin(2*angle) + .32*np.sin(3*angle)
-    slap = np.sin(6*angle) * np.exp(-33*t)
-    return np.tanh(1.38*body + .9*slap) * gate(t, length, .026) * np.exp(-1.6*t)
-
-
-def brass(key, length, detune):
-    t = time(length + .24)
-    angle = tau*hz(key)*detune*(t - .0016*(1-np.exp(-85*t)) + .00012*np.sin(32*t)*t)
-    tone = sum(np.sin(n*angle) / n**1.12 for n in range(1, 10))
-    return tone * gate(t, length) * (1-np.exp(-105*t)) * (.62 + .38*np.exp(-13*t))
-
-
-def keys(key, length):
-    t = time(length + .25)
-    angle = tau*hz(key)*t
-    return (np.sin(angle + 1.7*np.sin(2.002*angle)*np.exp(-15*t)) + .27*np.sin(2*angle)) * gate(t, length) * np.exp(-4*t)
-
-
-def fly(at, power):
+def snap():
     t = time(.32)
-    env = np.sin(np.pi*t/.32)**3
-    sound = .14*air(.32, [680, 4800]) + .25*np.sin(tau*(220*t + 800*t*t))
-    place(cues, env*sound, at-.16, power, -.45)
-    place(cues, env*sound, at-.139, power*.7, .55)
+    clicks = sum(np.exp(-np.abs(t-offset)*530) for offset in [.002, .009, .017])
+    tone = np.sin(tau*(195*t + .22*(1-np.exp(-120*t)))) * np.exp(-28*t)
+    return tone + air(.32, [950, 9600])*(.3*clicks + .43*np.exp(-24*t))
 
 
-def boing(at, key):
-    t = time(.28)
-    angle = tau*hz(key)*(t + .009*np.exp(-40*t) - .24*t*t)
-    place(cues, np.sin(angle)*gate(t,.012)*np.exp(-4*t), at, .38, -.3)
+@lru_cache(None)
+def low(key, hold):
+    t = time(hold + .22)
+    phase = tau*hz(key)*(t + .005*(1-np.exp(-96*t)))
+    body = np.sin(phase) + .27*np.sin(phase*2) + .14*np.sin(phase*3)
+    return np.tanh(1.04*body) * gate(t, hold, .009, .031)
 
 
-def bell(at, pitches, gap, volume):
-    for i, key in enumerate(pitches):
-        place(cues, note(hz(key), 1.45, .003, .33, .32),
-              at + i*gap, volume, -.46 + .82*i/len(pitches))
+@lru_cache(None)
+def pad(chord, hold, bright):
+    # Spread the detuned voices across the stereo field, leaving the sub in mono.
+    t = time(hold + .55)
+    mix = np.zeros((len(t), 2))
+    for key in chord:
+        for pan in [-.93, -.38, .38, .93]:
+            phase = tau*hz(key)*(1 + pan*.008)*t + key*pan
+            wave = sawtooth(phase) + .35*np.sin(phase*2)
+            place(mix, wave, 0, .54, pan)
+    filt = butter(2, 1800 if bright else 720, fs=RATE, output="sos")
+    return sosfilt(filt, mix, axis=0) * gate(t, hold, .013, .084)[:, None]
 
 
-# Bass root and upper voicings in D major, including a dominant pickup to the winner.
-D = (38, 57, 61, 66, 73)
-G = (31, 59, 62, 66, 69)
-A = (33, 57, 61, 64, 71)
-Bm = (35, 57, 62, 66, 73)
-Em = (40, 59, 62, 67, 74)
-Fsm = (42, 57, 61, 64, 69)
-ranking = json.loads((SHARED / "motion/content/product.json").read_text())["pluginParade"]["ranking"]
-winner = grid["countdown"] + (len(ranking)-1)*grid["perRank"]
-resolve = grid["end"] - 4
+# Bass and wide upper voicings in D major.
+G = (31, (55, 62, 66, 69))
+A = (33, (57, 61, 64, 71))
+Bm = (35, (54, 59, 62, 69))
+D = (38, (54, 57, 62, 64))
 
-# Pair harmony, melodic phrase and lead voice. A short last bar lets the
-# pickup and final chord land exactly on their cues even between downbeats.
-verse = [(G,2,keys), (A,3,brass), (D,0,brass), (Bm,1,keys), (G,2,brass),
-         (A,3,brass), (D,0,brass), (Fsm,1,keys), (G,2,brass), (Em,2,keys)]
-celebration = [(D,0,brass), (G,2,brass), (Bm,1,keys), (A,3,keys), (G,2,brass)]
+# Alternate two bass rhythms. Leave a pocket before the second snare.
+grooves = [
+    [(0, 0, .78), (1.25, 12, .21), (1.75, 0, .41), (2.5, 0, .62), (3.5, 7, .21)],
+    [(0, 0, 1.13), (1.5, 7, .23), (2.25, 0, .46), (3.25, 12, .21), (3.75, 0, .17)],
+]
 
 
 def section(start, stop, progression):
-    index = 0
-    while start < stop:
-        yield start, min(4, stop-start), *progression[index % len(progression)]
-        start += 4
-        index += 1
+    for index, at in enumerate(range(start, stop, 4)):
+        yield at, min(4, stop-at), progression[index % len(progression)]
 
 
 def bars():
-    yield from section(0, winner-4, verse)
-    yield winner-4, 4, A, 3, brass
-    yield from section(winner, resolve, celebration)
-    yield resolve, 4, D, 0, brass
+    yield from section(0, grid["plugins"], [G, A])
+    yield from section(grid["plugins"], grid["visits"], [Bm])
+    yield from section(grid["visits"], grid["title"], [D, G])
+    yield from section(grid["title"], grid["countdown"], [A])
+    yield from section(grid["countdown"], winner-4, [G, A, Bm, D, G, A, D, Bm])
+    yield winner-4, 4, A
+    yield from section(winner, resolve, [D, G, Bm, A, G])
+    yield resolve, 4, D
 
 
 kick_sound = kick()
-for start, span, (root, *voicing), _, _ in bars():
+recovery = 1 - .94*np.exp(-np.maximum(time(.5) - .043, 0)*12)
+for bar, (start, span, (root, chord)) in enumerate(bars()):
     final = start == resolve
-    buildup = start == winner-4
-    play_until = 2 if buildup else span
-    # Four-on-the-floor, doubled handclaps, alternating sixteenths on the shaker.
-    for n in range(4):
-        at = (start+n)*beat
-        if n >= play_until:
-            break
-        place(drums, kick_sound, at, .72)
-        if n%2:
-            for pan in [-.42,.42]:
-                place(drums, clap(), at + .008*(1+pan), .52, pan)
-        if final:
-            break
-        for j in range(4):
-            t = time(.25)
-            hat = air(.25, [6200,15500])*np.exp(-t*(29 if j==2 else 89))
-            place(drums, hat, at+j*beat/4+.008*(j%2), [.05,.036,.103,.041][j], (-1)**j*.43)
-    if buildup:
-        for n in range(10):
-            place(drums, clap(), (start+2+n*.19)*beat, .16+.045*n, n*.06-.3)
-    for offset, interval, duration in [(0,0,.73),(.81,12,.14),(1.5,7,.31),
-                                        (2,0,.38),(2.75,12,.2),(3.5,7,.32)]:
-        if offset >= play_until or (final and offset):
-            break
-        place(drums, bass(root+interval, .88 if final else beat*duration),
-              (start+offset)*beat, .38)
-    for offset in [0,.5,1.5,2.25,3.5]:
-        if offset >= play_until or (final and offset):
-            break
-        for index, pitch in enumerate(voicing):
-            place(band, keys(pitch, .73 if final else .12), (start+offset)*beat+index*.006,
-                  .16, index*.41-.64)
-    if start in [0,grid["title"],grid["countdown"],winner,grid["close"],resolve]:
-        t = time(1.45)
-        place(band, air(1.45,[4300,14500])*np.exp(-4*t), start*beat, .122, .31)
-
-# A syncopated hook, passed between short horn stabs and bell-like electric keys.
-phrases = [
-    [(0,74,.54),(.75,73,.26),(1.5,69,.39),(2.5,66,.63),(3.5,69,.28)],
-    [(0,71,.74),(1.5,69,.33),(2,66,.73),(3,64,.29),(3.5,62,.36)],
-    [(0,67,.63),(.75,69,.28),(1.5,71,.4),(2.75,74,.46),(3.5,71,.3)],
-    [(0,69,1.11),(1.5,64,.28),(2.5,69,.25),(3,71,.32),(3.5,73,.38)],
-]
-for start, span, _, pattern, voice in bars():
-    final = start == resolve
-    play_until = 2 if start == winner-4 else span
-    for offset, pitch, duration in phrases[pattern]:
-        if offset >= play_until or (final and offset):
+    pickup = start in (winner-4, grid["title"])
+    limit = min(span, 2) if pickup else span
+    drop = grid["countdown"] <= start < grid["honor"]
+    for offset in ([0] if final else [0, 1.75, 2.5, 3.5]):
+        if offset >= limit:
             break
         at = (start+offset)*beat
-        length = .76 if final else duration*beat
-        if voice is keys:
-            place(band, keys(pitch+12,length), at, .245, -.12)
-            place(band, keys(pitch+12,length), at+.1875, .06, .58)
-        else:
-            for pan in [-.44,.44]:
-                place(band, brass(pitch,length,1+pan*.008), at, .167, pan)
-            place(band, brass(pitch-12,length,1), at, .13, .1)
+        place(drums, kick_sound, at, .98 if offset == 0 else .84)
+        pos = round(at*RATE)
+        window = duck[pos:pos+len(recovery)]
+        window *= recovery[:len(window)]
+    if final:
+        place(synth, pad(chord, .85, True), start*beat, .136)
+        place(bass, low(root, .96), start*beat, .55)
+        break
+    for n in range(limit):
+        at = (start+n)*beat
+        if n % 2:
+            place(drums, snap(), at+.006, .52)
+            place(drums, snap(), at+.021, .17, .59)
+        for j, gain in enumerate([.032, .048, .098, .04]):
+            if not drop and j % 2:
+                continue
+            t = time(.25)
+            hat = air(.25, [6300, 15800])*np.exp(-t*(26 if j == 2 else 92))
+            place(drums, hat, at + beat*(j*.25 + .041*(j%2)), gain, (-1)**j*.47)
+        # Short stereo shaker answers the snare on the swung sixteenths.
+        if n % 2:
+            for delay, pan in [(.29, -.54), (.8, .54)]:
+                t = time(.125)
+                brush = air(.125, [4200, 12800])*np.sin(np.pi*t/.125)**3
+                place(drums, brush, at+delay*beat-.035, .06, pan)
+    for offset, interval, hold in grooves[bar % 2]:
+        if offset < limit:
+            place(bass, low(root+interval, hold*beat), (start+offset)*beat, .58)
+    # An airy chord slides in behind the beat. Keep the melody out of the
+    # foreground so the motion cues can lead the countdown.
+    pulses = [(0, 1.14), (1.5, .53), (2.75, .84)]
+    for offset, hold in pulses if drop else [(0, limit-.2)]:
+        if offset < limit:
+            place(synth, pad(chord, hold*beat, drop), (start+offset)*beat, .117)
+    if not pickup and span == 4:
+        swell = pad(chord, beat, False)[::-1]
+        place(synth, swell, (start+span)*beat-len(swell)/RATE, .072)
 
-for i in range(len(ranking)):
-    at = (grid["countdown"]+i*grid["perRank"])*beat
-    fly(at,.33)
-    boing(at+.064,[62,66,67,69,74,73,71,76,76,86][i])
-    for tick in range(4):
-        place(cues, note(1190+tick*128,.074,.0006,.011), at+.19+tick*.082, .088, tick*.11)
 
-for cue in ["title","countdown","honor","close"]:
-    fly(grid[cue]*beat,.88)
-boing(.02,74)
-boing(grid["weeks"]*beat,81)
-bell(winner*beat+.36,[74,78,81,86,90],.065,.24)
-bell(grid["honor"]*beat+.17,[78,81,85,90,93],.103,.18)
-bell(resolve*beat,[62,69,74,78,81,86],.085,.24)
-_, sparkle = wavfile.read(SHARED / "motion/public/sfx/magic_sparkle_01.wav")
-place(cues, sparkle/32768, grid["honor"]*beat+.33, .39)
+# Make space for each foreground event before summing, especially the
+# short silence between the last snare roll and the winner's downbeat.
+music_gain = np.ones(len(drums))
 
-# A short stereo room keeps the brass and bell trails out of the kick and bass.
-mix = drums+band+cues
+
+def dip(at, hold, gain, attack=.09, release=.31):
+    start = max(0, round((at - attack) * RATE))
+    stop = min(len(drums), round((at + hold + release) * RATE))
+    t = np.arange(start, stop) / RATE - at
+    amount = np.interp(t, [-attack, 0, hold, hold + release], [1, gain, gain, 1])
+    music_gain[start:stop] *= amount
+
+
+for arrival in [grid["countdown"], winner]:
+    pause = .29 if arrival == winner else .09
+    duration = 2 * beat - pause
+    t = time(duration)
+    rise = air(duration, [780, 8000]) * (t / duration)**2
+    place(cues, rise, (arrival - 2) * beat, .13)
+    for n in range(8):
+        at = (arrival - 2) * beat + duration * n / 8
+        place(drums, snap(), at, .065 + .029 * n, n * .06 - .2)
+
+foley.opening(cues, grid, beat)
+dip(0, .37, .44)
+dip(grid["plugins"] * beat, .16, .74)
+dip(grid["visits"] * beat, .38, .61)
+for i in range(len(ranking) - 1):
+    rank = len(ranking) - i
+    at = (grid["countdown"] + i * grid["perRank"]) * beat
+    foley.countdown(cues, rank, at)
+    dip(at, .87 if rank in (3, 4, 5) else .52, .52 if rank in (4, 7) else .68)
+
+honor = grid["honor"] * beat
+foley.finale(cues, winner * beat, honor, grid["close"] * beat, resolve * beat)
+foley.room(cues)
+dip(winner * beat, .84, .57)
+dip(honor - .14, 1.39, .09, attack=.4, release=.75)
+dip(resolve * beat, .34, .68)
+
+# Sidechain the bass and synth to each kick, leaving the graphic cues upfront.
 for side in range(2):
-    impulse = air(.62,[380,7100])*np.exp(-time(.62)*8.8)
-    echo = fftconvolve((band+cues)[:,side], impulse/np.linalg.norm(impulse))
-    mix[:,side] += .145*echo[:len(mix)]
-mix = np.tanh(mix*1.04)
-mix[-RATE:] *= np.linspace(1,0,RATE)[:,None]
-wavfile.write(HERE / "public/parade.wav",RATE,np.rint(mix*31500).astype("<i2"))
-shutil.copyfile(HERE.parent / "feather-wand/public/feather-wand.png",HERE / "public/feather-wand.png")
+    impulse = air(1.1, [280, 7800])*np.exp(-time(1.1)*5.7)
+    echo = fftconvolve(synth[:, side], impulse/np.linalg.norm(impulse))
+    synth[:, side] += .23*echo[:len(synth)]
+music = drums + bass*duck[:, None] + synth*(.33 + .67*duck[:, None])
+mix = music * music_gain[:, None] + cues
+# Cut the reverb along with the music. Fade back in over the first millisecond.
+cut = round(winner * beat * RATE)
+gap = round(.26 * RATE)
+mix[cut-gap:cut] *= np.interp(
+    np.arange(gap), [0, .055 * RATE, gap-1], [1, .012, .012]
+)[:, None]
+mix[cut:cut+48] *= np.linspace(0, 1, 48)[:, None]
+mix = np.tanh(mix * .58)
+mix[-RATE:] *= np.linspace(1, 0, RATE)[:, None]
+wavfile.write(HERE / "public/parade.wav", RATE, np.rint(mix*31500).astype("<i2"))
+shutil.copyfile(HERE.parent / "feather-wand/public/feather-wand.png", HERE / "public/feather-wand.png")

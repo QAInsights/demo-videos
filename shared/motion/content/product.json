@@ -3,7 +3,15 @@
     "source": "https://plugins.jmeter.ai/top-jmeter-plugins-2026/",
     "site": "plugins.jmeter.ai",
     "byline": "PerfAtlas by QAInsights",
-    "opener": ["106 plugins", "49 weeks"],
+    "question": ["Which JMeter", "plugins led", "2026?"],
+    "catalogCount": "158",
+    "catalogLabel": "plugins on PerfAtlas",
+    "traffic": {
+      "label": "visits to",
+      "period": "Jul 1 – Dec 28, 2026",
+      "source": "Cloudflare Web Analytics",
+      "monthlyVisits": { "Jul": 2080, "Aug": 1310, "Sep": 1030, "Oct": 1350, "Nov": 1500, "Dec": 3554 }
+    },
     "title": "Top",
     "subject": "JMeter plugins",
     "year": "2026",

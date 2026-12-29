@@ -1,8 +1,9 @@
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { fitText } from "@remotion/layout-utils";
 import { parade as c } from "../../../../shared/motion/src/tokens/parade";
-import { Confetti, Crown, Edges, Numeral, spark } from "./art";
+import { colors, Confetti, Crown, Edges, Numeral, spark } from "./art";
 import { PerformanceArt } from "./PerformanceArt";
+import beats from "./beats.json";
 import { copy, fitStyle, pop, ramp } from "./scene";
 import product from "../../../../shared/motion/content/product.json";
 type Timing = { frame: number; level: number };
@@ -135,41 +136,187 @@ export function Rank({ rank, frame, level }: Timing & { rank: number }) {
   );
 }
 
-export function Opening({
-  frame,
-  level,
-  name,
-  elapsed,
-}: Timing & { name: string; elapsed: number }) {
-  const second = name === copy.opener[1];
-  const scale = 0.82 + 0.18 * pop(frame + 4);
-  const [number, word] = name.split(" ");
+export function Intro({ frame, level }: Timing) {
+  const blink = 1 - 0.91 * Math.exp(-(((frame - 104) / 3) ** 2));
+  const bounce = Math.sin(frame * 0.084) * 9 + 12 * level;
   return (
-    <AbsoluteFill style={{ ...center, background: second ? c.cream : c.sky }}>
+    <AbsoluteFill style={{ background: c.paper }}>
       <svg {...artSize}>
-        <Edges frame={elapsed} level={level} variant={second ? 2 : 0} />
+        <Edges frame={frame} compact level={level} />
+        <Confetti frame={frame} />
+        <g
+          transform={`translate(1410 ${510 - bounce}) rotate(${9 + 2 * Math.sin(frame * 0.05)}) scale(${pop(frame + 3, c.intro.questionEnter)})`}
+        >
+          <path
+            d="M-171 -122 C-180 -371 165 -358 165 -154 C165 -10 6 -35 6 84"
+            stroke={c.blue}
+            strokeWidth="147"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <g transform={`translate(6 265) scale(${pop(frame - 13)})`}>
+            <circle r="96" fill={c.red} />
+            {[-36, 36].map((x) => (
+              <g key={x} transform={`translate(${x} 0) scale(1 ${blink})`}>
+                <ellipse rx="35" ry="44" fill={c.white} />
+                <ellipse
+                  cx={-13}
+                  cy={-8 + ramp(frame, 38, 14) * 10}
+                  rx="18"
+                  ry="25"
+                  fill={c.ink}
+                />
+              </g>
+            ))}
+          </g>
+        </g>
+        {[
+          [1140, 720],
+          [1730, 333],
+        ].map(([x, y], i) => (
+          <path
+            key={x}
+            d={spark}
+            fill={i ? c.green : c.yellow}
+            transform={`translate(${x} ${y}) scale(${(58 + level * 16) * pop(frame - 22 - i * 5)})`}
+          />
+        ))}
+      </svg>
+      <AbsoluteFill style={{ justifyContent: "center", left: c.intro.left }}>
+        <div
+          style={{ ...label, color: c.soft, marginBottom: c.intro.bylineGap }}
+        >
+          {copy.byline}
+        </div>
+        {copy.question.map((line, i) => {
+          const enter = pop(frame + 9 - i * 3, c.intro.lineEnter);
+          return (
+            <div
+              key={line}
+              style={{
+                ...fitStyle,
+                fontSize: i === 2 ? c.intro.year : c.intro.heading,
+                lineHeight: 1.03,
+                color: i === 2 ? c.blue : c.ink,
+                opacity: enter,
+                transform: `translateY(${(1 - enter) * 70}px)`,
+              }}
+            >
+              {line}
+            </div>
+          );
+        })}
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+}
+
+export function Opening({ frame, level }: Timing) {
+  const scale = 0.82 + 0.18 * pop(frame + 4);
+  return (
+    <AbsoluteFill style={{ ...center, background: c.sky }}>
+      <svg {...artSize}>
+        <Edges frame={frame} level={level} />
       </svg>
       <div
         style={{
           ...fitStyle,
-          fontSize: 378,
+          fontSize: c.intro.count,
           lineHeight: 1,
-          color: second ? c.green : c.blue,
+          color: c.blue,
           transform: `scale(${scale}) rotate(${-4 + 1.3 * level}deg)`,
         }}
       >
-        {number}
+        {copy.catalogCount}
       </div>
       <div
         style={{
           ...fitStyle,
-          fontSize: 162,
+          fontSize: c.intro.caption,
           lineHeight: 1,
           transform: `translateY(${(1 - pop(frame - 3)) * 70}px)`,
         }}
       >
-        {word}
+        {copy.catalogLabel}
       </div>
+    </AbsoluteFill>
+  );
+}
+
+const { monthlyVisits, period, source } = copy.traffic;
+const chart = c.traffic;
+const total = Object.values(monthlyVisits).reduce(
+  (sum, visits) => sum + visits,
+  0,
+);
+const maximum = Math.max(...Object.values(monthlyVisits));
+
+export function Traffic({ frame, level }: Timing) {
+  return (
+    <AbsoluteFill style={{ background: c.mint }}>
+      <svg {...artSize}>
+        <Edges frame={frame} compact level={level} variant={2} />
+        <Confetti frame={frame} />
+        {Object.entries(monthlyVisits).map(([month, visits], i) => {
+          const entrance = pop(
+            frame - beats.visitBarFrames * i,
+            chart.barEnter,
+          );
+          const height = ((chart.maxHeight * visits) / maximum) * entrance;
+          return (
+            <g
+              key={month}
+              transform={`translate(${chart.chartLeft + i * chart.step} ${chart.baseline})`}
+            >
+              <rect
+                y={-height}
+                x={-chart.radius}
+                width={chart.radius * 2}
+                height={height}
+                rx={chart.radius}
+                fill={colors[i % colors.length]}
+              />
+              <text
+                y={chart.monthOffset}
+                fill={c.soft}
+                fontSize={chart.detail}
+                fontWeight={620}
+                textAnchor="middle"
+              >
+                {month}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <AbsoluteFill style={{ justifyContent: "center", left: chart.left }}>
+        <div style={{ ...label, fontSize: chart.date }}>{period}</div>
+        <div
+          style={{
+            ...fitStyle,
+            color: c.blue,
+            fontSize: chart.number,
+            lineHeight: 1.16,
+            transformOrigin: "left",
+            transform: `scale(${0.86 + 0.14 * pop(frame + 3)})`,
+          }}
+        >
+          <span style={{ marginRight: chart.numberGap }}>≈</span>
+          {(total / 1000).toFixed(1)}K
+        </div>
+        <div style={{ ...fitStyle, fontSize: chart.label }}>
+          {copy.traffic.label} {copy.site}
+        </div>
+        <div
+          style={{
+            ...body,
+            fontSize: chart.detail,
+            marginTop: chart.sourceGap,
+          }}
+        >
+          {source}
+        </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 }

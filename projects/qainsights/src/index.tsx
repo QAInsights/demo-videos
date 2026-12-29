@@ -16,7 +16,15 @@ import {
 import { z } from "zod";
 import { tokens } from "../../../shared/motion/src/tokens";
 import { parade as c } from "../../../shared/motion/src/tokens/parade";
-import { Opening, Title, Rank, Honor, Close } from "./top-plugins-2026/Cards";
+import {
+  Intro,
+  Opening,
+  Traffic,
+  Title,
+  Rank,
+  Honor,
+  Close,
+} from "./top-plugins-2026/Cards";
 import { copy, ramp } from "./top-plugins-2026/scene";
 import { colors } from "./top-plugins-2026/art";
 import beats from "./top-plugins-2026/beats.json";
@@ -65,8 +73,13 @@ function Ribbons({ duration }: { duration: number }) {
 }
 
 const shots = [
-  { beat: 0, name: copy.opener[0], Card: Opening },
-  { beat: beats.weeks, name: copy.opener[1], Card: Opening },
+  { beat: 0, name: copy.question.join(" "), Card: Intro },
+  {
+    beat: beats.plugins,
+    name: `${copy.catalogCount} ${copy.catalogLabel}`,
+    Card: Opening,
+  },
+  { beat: beats.visits, name: copy.traffic.source, Card: Traffic },
   { beat: beats.title, name: copy.subject, Card: Title },
   ...copy.ranking.map((_, i) => ({
     beat: beats.countdown + i * beats.perRank,
@@ -109,8 +122,6 @@ function Film({ tempo, volume }: Props) {
               durationInFrames={duration}
             >
               <Card
-                name={name}
-                elapsed={frame * rate}
                 rank={"rank" in rest ? rest.rank : 0}
                 frame={(frame - start) * rate}
                 level={level}

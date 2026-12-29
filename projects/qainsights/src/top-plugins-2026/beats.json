@@ -1,10 +1,12 @@
 {
   "bpm": 120,
-  "weeks": 2,
-  "title": 4,
-  "countdown": 8,
+  "plugins": 6,
+  "visits": 8,
+  "visitBarFrames": 4,
+  "title": 14,
+  "countdown": 18,
   "perRank": 6,
-  "honor": 70,
-  "close": 78,
-  "end": 86
+  "honor": 80,
+  "close": 88,
+  "end": 96
 }

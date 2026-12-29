@@ -1,21 +1,25 @@
 # QAInsights · Plugin Parade
 
-The 43-second motion mockup counts down the top ten JMeter plugins of 2026. Each character looks toward its plugin name as the score fills in. The last scene directs JMeter users to PerfAtlas.
+The 48-second motion mockup counts down the top ten JMeter plugins of 2026. Each character looks toward its plugin name as the score fills in. The last scene directs JMeter users to PerfAtlas.
 
-PerfAtlas ranked 106 plugins over 49 weeks. Median installation reach contributes 60% of the score, change during 2026 contributes 20% and year-over-year change contributes 20%. QAInsights publishes PerfAtlas and develops Feather Wand, which receives a separate editorial honor. [Rankings and methodology, checked December 29, 2026](https://plugins.jmeter.ai/top-jmeter-plugins-2026/)
+The opening shows the 158 plugins listed in the current PerfAtlas directory. The year-end study ranked 106 plugins with complete 2026 histories. Median installation reach contributes 60% of the score, change during 2026 contributes 20% and year-over-year change contributes 20%. QAInsights publishes PerfAtlas and develops Feather Wand, which receives a separate editorial honor. [Directory](https://plugins.jmeter.ai/) · [Rankings and methodology, checked December 29, 2026](https://plugins.jmeter.ai/top-jmeter-plugins-2026/)
 
 ## Motion mockup at 120 BPM
 
 | Time | Picture | Audio |
 | --- | --- | --- |
-| 0–2 s | 106 plugins, 49 weeks | Two pitched pops and electric keys |
-| 2–4 s | Top 10 JMeter plugins, 2026 | Four-color sweep, horn pickup |
-| 4–31 s | #10 through #2, three seconds per plugin | Six beats per rank with a bounce and ticks |
-| 31–35 s | Custom Thread Groups gets the crown | Drumroll into a rising chime |
-| 35–39 s | Feather Wand, Honorary Plugin of the Year | Feather sweep and sparkle |
-| 39–43 s | Explore the rankings at plugins.jmeter.ai | Chord resolves at 41 s and rings out |
+| 0–3 s | Which JMeter plugins led 2026? | Three rising notes, then a tap on the blink |
+| 3–4 s | 158 plugins on PerfAtlas | Pitched accent on the cut |
+| 4–7 s | Estimated visits to plugins.jmeter.ai, July 1 – December 28 | Six notes as the monthly bars rise |
+| 7–9 s | Top 10 JMeter plugins, 2026 | Four-color sweep, snare build |
+| 9–36 s | #10 through #2, three seconds per plugin | Each cut has a distinct sound, from a stereo signal exchange to the rising motor at 30 s |
+| 36–40 s | Custom Thread Groups gets the crown | Brief pause, bass impact, brass ring and scattered paper |
+| 40–44 s | Feather Wand, Honorary Plugin of the Year | Brush across the frame, four sparkles over a quiet chord |
+| 44–48 s | Explore the rankings at plugins.jmeter.ai | The opening three notes resolve at 46 s |
 
-The paired icons and [animated load profiles](src/top-plugins-2026/PerformanceArt.tsx) illustrate each use case. At 19 s the PerfMon gauge responds to the soundtrack. At 25 s the line ramps up and holds a target rate for Throughput Shaping Timer. The segmented bars show the published PerfAtlas scores.
+The traffic chart sums Cloudflare Web Analytics daily estimates for the plugins.jmeter.ai site and hostname from July 1 through December 28, 2026 UTC. Use `rumPageloadEventsAdaptiveGroups` with `bot: 0` and `sum.visits` for each date. Cloudflare sampled older traffic and returned no rows on five dates. Repeat visits count. The card rounds the six-month sum to 10.8K and shows the partial December period.
+
+The paired icons and [animated load profiles](src/top-plugins-2026/PerformanceArt.tsx) illustrate each use case. At 24 s the PerfMon gauge responds to the soundtrack. At 30 s the line ramps up and holds a target rate for Throughput Shaping Timer. The segmented bars show the published PerfAtlas scores.
 
 ## Preview and edit
 
@@ -30,15 +34,15 @@ npm run dev
 
 Open **PluginParade2026**. The Studio tempo prop retimes the scenes and soundtrack together. The volume prop controls playback level. The 16:9 layout uses a 1920 × 1080 canvas at 60 fps.
 
-Edit [pluginParade](../../shared/motion/content/product.json) in rank order. The composition plays the list in reverse. Use a line break in long names to choose the wrap. The [artwork](src/top-plugins-2026/art.tsx) draws all ten numerals. The [beat grid](src/top-plugins-2026/beats.json) and [arrangement](score.py) share the same downbeats. Rebuild the score after changing either.
+Edit [pluginParade](../../shared/motion/content/product.json) in rank order. The composition plays the list in reverse. Use a line break in long names to choose the wrap. The [artwork](src/top-plugins-2026/art.tsx) draws all ten numerals. The [beat grid](src/top-plugins-2026/beats.json) and [arrangement](score.py) share the same downbeats. When changing the rank order, move the corresponding [sound cues](foley.py) and load profiles together. Regenerate the score and render the picture again after audio edits so the animation responds to the new mix.
 
-## Reproduce the 720p mockup
+## Reproduce the 1080p60 mockup
 
-At the default tempo and volume, render the silent preview and combine it with the lossless source before mastering.
+At the default tempo and volume, render at native resolution using PNG frames to preserve the small type. Combine the encoded picture with the lossless soundtrack before mastering.
 
 ```sh
 mkdir -p out
-npx remotion render PluginParade2026 out/visual.mp4 --scale=0.6666666666666666 --muted --crf=15 --concurrency=5 --image-format=jpeg --jpeg-quality=99 --x264-preset=fast
+npx remotion render PluginParade2026 out/visual.mp4 --muted --crf=12 --concurrency=5 --image-format=png --x264-preset=fast
 ffmpeg -y -i out/visual.mp4 -i public/parade.wav -c copy out/preview.mov
-python3 ../../shared/motion/scripts/master.py out/preview.mov out/QAInsights-Plugin-Parade-Mockup-V2.mp4
+python3 ../../shared/motion/scripts/master.py out/preview.mov out/QAInsights-Plugin-Parade-V7-1080p60.mp4
 ```
