@@ -322,8 +322,8 @@ function End({ t }: { t: number }) {
             marginLeft: 144,
             fontSize: 108,
             lineHeight: 1.15,
-            opacity: logo,
-            translate: (1 - logo) * 97 + "px 0",
+            opacity: progress(t, cue.land - 0.48, 0.43),
+            translate: (1 - logo) * 475 + "px 0",
           }}
         >
           {copy.name}
