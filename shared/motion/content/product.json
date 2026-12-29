@@ -1,4 +1,30 @@
 {
+  "pluginParade": {
+    "source": "https://plugins.jmeter.ai/top-jmeter-plugins-2026/",
+    "site": "plugins.jmeter.ai",
+    "byline": "PerfAtlas by QAInsights",
+    "opener": ["106 plugins", "49 weeks"],
+    "title": "Top",
+    "subject": "JMeter plugins",
+    "year": "2026",
+    "score": "PerfAtlas score",
+    "scale": "/ 100",
+    "honor": "Honorary Plugin of the Year",
+    "agent": "Build and edit JMeter test plans in plain English.",
+    "cta": "Explore the rankings",
+    "ranking": [
+      { "name": "Custom Thread\nGroups", "action": "Ramp up users or simulate a spike.", "score": "96.1" },
+      { "name": "3 Basic Graphs", "action": "See how load affects response time.", "score": "81.2" },
+      { "name": "Throughput\nShaping Timer", "action": "Set a requests-per-second schedule.", "score": "69.2" },
+      { "name": "Dummy Sampler", "action": "Simulate a timeout or an error.", "score": "61.3" },
+      { "name": "PerfMon", "action": "Track server CPU, memory and disk.", "score": "59.3" },
+      { "name": "Parallel Controller\n& Sampler", "action": "Run several requests at once.", "score": "56.6" },
+      { "name": "Custom JMeter\nFunctions", "action": "Read environment variables in a test.", "score": "52.5" },
+      { "name": "5 Additional\nGraphs", "action": "Compare latency and connection time.", "score": "51.0" },
+      { "name": "Flexible File\nWriter", "action": "Choose which results to save.", "score": "50.1" },
+      { "name": "Inter-Thread\nCommunication", "action": "Pass data between thread groups.", "score": "49.7" }
+    ]
+  },
   "name": "Feather Wand",
   "tagline": "Agentic performance tasks for Apache JMeter.",
   "url": "JMeter.AI",
