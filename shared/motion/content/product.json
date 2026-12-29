@@ -1,4 +1,28 @@
 {
+  "robTheBots": {
+    "name": "Rob the Bots",
+    "site": "robots.dosa.dev",
+    "question": "Uh… how do I get down?",
+    "discovery": "I can fly?!",
+    "tagline": ["Pick a bot.", "Make it yours.", "Get away with it for free."],
+    "gallery": ["Bell", "Dome", "Leaf", "Star", "Drop", "Hex", "Shield", "Bloom", "Capsule", "Telly", "Cog", "Cloud"],
+    "hero": "Telly",
+    "controls": {
+      "colour": "Colour",
+      "eyes": "Eyes",
+      "eyeStyles": ["pair", "single", "round", "tall", "dots", "line", "happy", "wink", "sleepy"],
+      "view": "View",
+      "views": ["Original", "Full robot"],
+      "base": "Base",
+      "bases": ["Boots", "Hover"],
+      "formats": "Formats",
+      "fileTypes": ["SVG", "PNG", "WebP", "GIF", "ICO"],
+      "sizes": "Sizes",
+      "pixels": ["32", "64", "128", "256", "512", "1024"],
+      "download": "Download 3 files",
+      "saved": "Downloaded 3 files as telly.zip"
+    }
+  },
   "pluginParade": {
     "source": "https://plugins.jmeter.ai/top-jmeter-plugins-2026/",
     "site": "plugins.jmeter.ai",

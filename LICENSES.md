@@ -2,6 +2,21 @@
 
 ## Catalog sounds
 
+**Rob the Bots.** The [score generator](projects/rob-the-bots/src/premiere/music.py) isolates these repository-owned synthesis cues before mixing the instruments and reverb. Run `python music.py --sfx` in `projects/rob-the-bots/src/premiere` to export the 48 kHz stereo WAVs.
+
+| Id | Source |
+| --- | --- |
+| `robot_step_01` | Telly's heel and toe |
+| `robot_march_01` | Six staggered footfalls |
+| `robot_chirp_01` | Opening LED chirps |
+| `robot_jump_01` | Launch motor and rising air |
+| `robot_landing_01` | Beacon landing |
+| `robot_servo_01` | Head turn |
+| `robot_question_01` | Rooftop question and shrug |
+| `robot_answer_01` | Three-note answer |
+| `robot_hover_01` | Hover drive ignition |
+| `robot_flyby_01` | Descending pass |
+
 **Plugin Parade.** The [foley generator](projects/qainsights/foley.py) uses original synthesis owned by this repository. Three cues also use the CC0 keyboard recordings listed below. Regenerate these stereo files with `python3 score.py --export-cues` in `projects/qainsights`.
 
 | Id | Source |
@@ -87,6 +102,8 @@
 
 ## Sounds and music
 
+The [Rob the Bots score](projects/rob-the-bots/src/premiere/music.py) uses [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2) instrument recordings under [CC0](https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/LICENSE), original robot sounds and the shared `mouse_soft_01` click.
+
 [Plugin Parade](projects/qainsights/score.py) pairs an original electronic instrumental with [synthesized picture cues](projects/qainsights/foley.py), including mallets, brass, paper, brushes and a rising motor. It reuses the shared soft keys 01–05, Enter, reverse whoosh, suction build, thud, hit, sparkle and UI pop listed above. The QAInsights project regenerates the 48 kHz stereo mix from source.
 
 [FeatherDrift](shared/motion/public/drift.flac) uses re-timed synthesized swishes, a soft impact and chimes at 2.85 s. The [production mix](shared/motion/public/drift-production.flac) adds seconds 10–15 from the original v2 `music_calm_loop`. Music falls to 33% level from 2.53–2.80 s, holds through 3.64 s, recovers by 4.14 s and fades out by 4.97 s.
@@ -106,6 +123,8 @@ The older Touch scoring tools reference [VCSL](https://github.com/sgossner/VCSL/
 | [MotionLab](projects/feather-wand/public/motion-lab/soundtrack.flac) | Original synthesized 28-second Touch arrangement with v1 cues 01, 03, S1, S2, S4, S5, F3, P2, R2 and D2. Lossless 48 kHz stereo. |
 
 ## Fonts
+
+Rob the Bots bundles Onest Latin under the [SIL Open Font License](projects/rob-the-bots/src/premiere/public/Onest-OFL.txt).
 
 Plugin Parade bundles [DM Sans](https://github.com/google/fonts/tree/main/ofl/dmsans) with its [SIL Open Font License 1.1](projects/qainsights/public/DMSans-OFL.txt).
 
@@ -129,6 +148,10 @@ The setup script also downloads Commit Mono, which uses the SIL Open Font Licens
 | [IBM Plex Mono](https://github.com/IBM/plex) | IBMPlexMono.ttf and Plex.ttf | [IBM Plex](projects/feather-wand/public/fonts/ibmplexmono-OFL.txt) |
 
 ## Artwork
+
+[Fletch](https://github.com/QAInsights/fletch/tree/3510618ce09e2b7212fe37cef243dca56695665a/community) supplies the CC0 arrow and link drawings and their hotspots. Keep the notices with [Robot](shared/motion/public/fletch/robot/LICENSE.txt), [Dot Matrix](shared/motion/public/fletch/dot-matrix/LICENSE.txt), [Mercury](shared/motion/public/fletch/mercury/LICENSE.txt) and [Neon](shared/motion/public/fletch/neon/LICENSE.txt), which credits Kenney's Cursor Pack.
+
+The five [Telly poses](shared/motion/content/robots) and [customizer artwork](projects/rob-the-bots/src/premiere/public/editor) use [Rob the Bots](https://github.com/QAInsights/robo-mascots/tree/f3db40350127d72c26c4e2cc79650de2263a7b7a) under the [MIT license](shared/motion/content/robots/LICENSE.txt). The original Blender rigs use five New York photographs under the Unsplash License and CC0 Poly Haven asphalt textures and lighting. See [photographers, assets and terms](projects/rob-the-bots/BRIEF.md#sources).
 
 VSCodeCheckout uses Microsoft's [Visual Studio Code icon](https://code.visualstudio.com/assets/branding/code-stable.png) to identify the editor. See the [brand guidelines](https://code.visualstudio.com/brand). The Grafana settings capture renders the [Feather Wand connector component](https://github.com/QAInsights/vscode-feather-wand/blob/main/src/webview/components/settings/ConnectorsSettings.tsx) with sample configuration data.
 

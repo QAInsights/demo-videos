@@ -111,6 +111,40 @@ The impact lands at frame 67. The crown rings at frame 92. Allow 360 frames for 
 
 Regenerate the isolated WAVs with `python3 score.py --export-cues` in `projects/qainsights` using the [film dependencies](../../projects/qainsights/BRIEF.md#preview-and-edit). The regular `python3 score.py` command builds the full mix, which already includes the effects.
 
+## Rob the Bots assets
+
+From the repo root, run `node scripts/find.mjs --tag robots --ready`. Add `--kind sound` for the ten stereo WAVs. In Studio, open `FletchCursor`, `Telly`, `SpeechBubble` or `LightPool` with a `-Wide`, `-Square` or `-Tall` suffix. The [catalog](../../CATALOG.md) shows the props and previews.
+
+Import `FletchCursor` from `src/components/product`, `LightPool` from `src/components/effects`, `Telly` and `SpeechBubble` from `src/components/explain`, and `Sfx` from `src/kit/Sfx`, using the file named after each component. The following shot uses the default question from [product copy](content/product.json). Place the backdrop first.
+
+```tsx
+<Stage>
+  <LightPool />
+  <Telly pose="original" blinks={[58]} />
+  <SpeechBubble />
+  <Sfx id="robot_question_01" />
+</Stage>
+```
+
+Choose `original`, `violet`, `wink`, `full` or `hover` for Telly. The wave and blinks follow the local frame. Use `aside` on the bubble to point toward a subject on the right. For an angled view or moving camera, use the [Blender models and photographic plates](../../projects/rob-the-bots/BRIEF.md#reuse-a-blender-rig).
+
+```tsx
+<FletchCursor pack="robot" to={{ x: 0.62, y: 0.7 }} at={60} release={84} />
+```
+
+The arrow becomes a hand at frame 52, clicks at 60 and returns at 84. The target uses fractions of the frame. Both drawings scale around their own hotspots. Choose `robot`, `neon`, `dot-matrix` or `mercury`. In a separate project, link or copy [the Fletch directory](public/fletch) into `public/fletch` with the pack licenses. Copy `mouse_soft_01.wav` into `public/sfx` for the default press. Set `sound={false}` when a score supplies the click.
+
+| Isolated effect | Start at 60 fps |
+| --- | --- |
+| `robot_step_01`, `robot_chirp_01`, `robot_servo_01` | Boot contact, blink or start of a head turn |
+| `robot_march_01` | 9 frames before the group beat |
+| `robot_jump_01`, `robot_landing_01` | 17 frames before takeoff and 2 before touchdown |
+| `robot_question_01`, `robot_answer_01` | First frame of the matching line |
+| `robot_hover_01` | Ignition, with a 90-frame rise and fade |
+| `robot_flyby_01` | 44 frames before a right-to-left crossing of center |
+
+Use `<Sfx id="robot_jump_01" at={43} />` for takeoff on frame 60. Copy the desired WAVs from [public/sfx](public/sfx) when using a separate public directory. To regenerate the cues, follow the [Python setup](../../projects/rob-the-bots/BRIEF.md#edit-and-render-the-1080p-review-cut) and run `python music.py --sfx` in `projects/rob-the-bots/src/premiere`. This also builds the complete film mix with all cues included.
+
 ## Update real output
 
 The example replays an asciinema v2 recording of a local summary of [360 measured requests](../../projects/feather-wand/src/motion-studies/timings.json). The report paces its three printed lines. The original run had 360 HTTP successes and 120 Add to cart samples over 200 ms. The timings array contains durations only. Recheck labels and success counts against the JTL when changing runs.

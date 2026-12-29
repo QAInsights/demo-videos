@@ -1,0 +1,35 @@
+<svg viewBox="44 68 112 72" width="40" height="40" xmlns="http://www.w3.org/2000/svg" data-robo="crate" data-robo-motion="off" aria-hidden="true" focusable="false">
+
+        <defs>
+            <linearGradient id="m15-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#65686f"></stop><stop offset="0.55" stop-color="#3A3D47"></stop><stop offset="1" stop-color="#2e3139"></stop></linearGradient>
+            <linearGradient id="m15-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"></stop><stop offset="0.5" stop-color="#0B0D12"></stop><stop offset="1" stop-color="#030405"></stop></linearGradient>
+            <radialGradient id="m15-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.45" stop-color="#E4FAFF"></stop><stop offset="0.8" stop-color="#8EE0FF"></stop><stop offset="1" stop-color="#3CB8F5"></stop></radialGradient>
+            <pattern id="m15-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"></circle></pattern>
+            <filter id="m15-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"></feGaussianBlur></filter>
+            <filter id="m15-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+            <filter id="m15-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"></feGaussianBlur></filter>
+            <linearGradient id="m15-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#505157"></stop><stop offset="1" stop-color="#222329"></stop></linearGradient>
+            <clipPath id="m15-clip"><rect x="36" y="50" width="128" height="112" rx="18"></rect><rect x="20" y="86" width="20" height="38" rx="7"></rect><rect x="160" y="86" width="20" height="38" rx="7"></rect></clipPath>
+            <clipPath id="m15-eyeclip"><rect x="80.4" y="87.8" width="14.6" height="32.5" rx="4.7"></rect><rect x="105.0" y="87.8" width="14.6" height="32.5" rx="4.7"></rect></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#m15-shadow)"><rect x="36" y="50" width="128" height="112" rx="18"></rect><rect x="20" y="86" width="20" height="38" rx="7"></rect><rect x="160" y="86" width="20" height="38" rx="7"></rect></g>
+
+            <g fill="url(#m15-body)" stroke="url(#m15-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><rect x="36" y="50" width="128" height="112" rx="18"></rect><rect x="20" y="86" width="20" height="38" rx="7"></rect><rect x="160" y="86" width="20" height="38" rx="7"></rect></g>
+            <g fill="none" stroke="#272930" stroke-width="2.4" opacity="0.55" transform="translate(100 106) scale(0.88) translate(-100 -106)"><rect x="36" y="50" width="128" height="112" rx="18"></rect></g>
+            <g fill="none" stroke="#93949a" stroke-width="1.6" opacity="0.6" transform="translate(100 107.6) scale(0.88) translate(-100 -106)"><rect x="36" y="50" width="128" height="112" rx="18"></rect></g>
+            <g clip-path="url(#m15-clip)"><ellipse cx="70" cy="36" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"></ellipse></g>
+
+            <g class="rb-light"><circle cx="91" cy="150" r="2.6" fill="#202227"></circle><circle cx="100" cy="150" r="2.6" fill="#202227"></circle><circle cx="109" cy="150" r="2.6" fill="#202227"></circle><circle cx="50" cy="148" r="3.2" fill="#23252b"></circle><circle cx="49.2" cy="147.2" r="1.2" fill="#898b91"></circle><circle cx="150" cy="148" r="3.2" fill="#23252b"></circle><circle cx="149.2" cy="147.2" r="1.2" fill="#898b91"></circle><rect x="78" y="60" width="44" height="7" rx="3.5" fill="#FFFFFF" opacity="0.9"></rect></g>
+            <rect x="46" y="70" width="108" height="68" rx="24" fill="#292b32"></rect>
+            <rect x="46" y="70" width="108" height="68" rx="24" fill="none" stroke="#7f8187" stroke-width="1.4" opacity="0.7"></rect>
+            <rect x="52" y="76" width="96" height="56" rx="18" fill="url(#m15-visor)"></rect>
+            <rect x="62.8" y="80" width="43.2" height="5.6000000000000005" rx="3" fill="#FFFFFF" opacity="0.1"></rect>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#m15-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="80.4" y="87.8" width="14.6" height="32.5" rx="4.7"></rect><rect x="105.0" y="87.8" width="14.6" height="32.5" rx="4.7"></rect></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#m15-eye)"><rect x="80.4" y="87.8" width="14.6" height="32.5" rx="4.7"></rect><rect x="105.0" y="87.8" width="14.6" height="32.5" rx="4.7"></rect></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#m15-eyeclip)"><rect x="52" y="76" width="96" height="56" fill="url(#m15-dots)"></rect></g>
+            </g>
+    </svg>

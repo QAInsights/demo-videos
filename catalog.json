@@ -545,6 +545,231 @@
     "status": "ready"
   },
   {
+    "id": "FletchCursor",
+    "kind": "component",
+    "path": "shared/motion/src/components/product/FletchCursor.tsx",
+    "summary": "Fletch arrow and hand with per-pack click coordinates for Robot, Neon, Dot Matrix and Mercury.",
+    "tags": [
+      "robots",
+      "fletch",
+      "robot",
+      "neon",
+      "dot-matrix",
+      "mercury",
+      "pointer",
+      "cursor",
+      "mouse",
+      "click",
+      "ui"
+    ],
+    "use_when": "Point to a product control and press it with an illustrated hand.",
+    "avoid_when": "A paper plane or classic pointer fits the shot. Use Cursor for those.",
+    "props": {
+      "pack": {
+        "type": "robot | neon | dot-matrix | mercury",
+        "default": "robot",
+        "about": "Choose the pair of SVGs and their hotspots."
+      },
+      "from": {
+        "type": "{ x: number; y: number }",
+        "default": {
+          "x": 0.2,
+          "y": 0.8
+        },
+        "about": "Start as fractions of the frame, 0 to 1."
+      },
+      "to": {
+        "type": "{ x: number; y: number }",
+        "default": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "about": "Click point as fractions of the frame, 0 to 1."
+      },
+      "at": {
+        "type": "number",
+        "default": 60,
+        "about": "Frame of the click. Movement begins 45 frames earlier."
+      },
+      "bend": {
+        "type": "number",
+        "default": -0.06,
+        "about": "Sideways curve of the path, in frame widths."
+      },
+      "sound": {
+        "type": "boolean",
+        "default": true,
+        "about": "Play the click."
+      },
+      "volume": {
+        "type": "number",
+        "default": 0.35,
+        "about": "Sound volume from 0 to 1."
+      },
+      "height": {
+        "type": "number",
+        "default": 78,
+        "about": "Drawing height in pixels. Each state scales around its hotspot."
+      },
+      "handLead": {
+        "type": "number",
+        "default": 8,
+        "about": "Frames before the click to show the hand."
+      },
+      "release": {
+        "type": "number",
+        "default": null,
+        "about": "Local frame to restore the arrow. Omit to hold the hand."
+      }
+    },
+    "duration_frames": 90,
+    "pairs_with": ["mouse_soft_01", "Telly"],
+    "preview": "shared/motion/previews/FletchCursor.jpg",
+    "license": "CC0 1.0 (Fletch artwork, Neon credits Kenney) and repo code",
+    "status": "ready"
+  },
+  {
+    "id": "Telly",
+    "kind": "component",
+    "path": "shared/motion/src/components/explain/Telly.tsx",
+    "summary": "Robot mascot with five SVG poses, a wave, timed blinks and horizontal gaze.",
+    "tags": [
+      "robots",
+      "robot",
+      "telly",
+      "svg",
+      "mascot",
+      "character",
+      "wink",
+      "hover",
+      "wave"
+    ],
+    "use_when": "Illustrate a mascot change, wink or flight.",
+    "avoid_when": "A shot needs a rotating 3D character. Use the Blender rig in the film project.",
+    "props": {
+      "pose": {
+        "type": "original | violet | wink | full | hover",
+        "default": "hover",
+        "about": "Orange head, violet head, wink, full robot with boots or hovering robot."
+      },
+      "size": {
+        "type": "number",
+        "default": 560,
+        "about": "Square side in pixels, capped at the safe area."
+      },
+      "waveFrom": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame where the wave cycle crosses neutral."
+      },
+      "blinks": {
+        "type": "number[]",
+        "default": [58],
+        "about": "Local frames when the eyes close. Use [] for a fixed gaze."
+      },
+      "glance": {
+        "type": "number",
+        "default": 0,
+        "about": "Horizontal eye offset from -7.8 to 7.8 in SVG units."
+      }
+    },
+    "duration_frames": 144,
+    "pairs_with": ["SpeechBubble", "robot_chirp_01", "robot_hover_01"],
+    "preview": "shared/motion/previews/Telly.jpg",
+    "license": "MIT (Rob the Bots SVGs) and repo code",
+    "status": "ready"
+  },
+  {
+    "id": "SpeechBubble",
+    "kind": "component",
+    "path": "shared/motion/src/components/explain/SpeechBubble.tsx",
+    "summary": "Mint dialogue bubble that pops in above a character and shrinks away.",
+    "tags": [
+      "robots",
+      "robot",
+      "speech",
+      "dialogue",
+      "bubble",
+      "question",
+      "comment",
+      "caption"
+    ],
+    "use_when": "Give a character a short line or reaction.",
+    "avoid_when": "The text needs more than two lines or runs throughout the scene.",
+    "props": {
+      "text": {
+        "type": "string",
+        "default": "$product.robTheBots.question",
+        "about": "A short line from product copy."
+      },
+      "duration": {
+        "type": "number",
+        "default": 133,
+        "about": "Local frames including the entry and exit, at least 31."
+      },
+      "aside": {
+        "type": "boolean",
+        "default": false,
+        "about": "Place the bubble left of center with its tail pointing right."
+      },
+      "fontFamily": {
+        "type": "string",
+        "default": "CabinetGrotesk-Extrabold",
+        "about": "Use the Stage headline font or a family loaded by the film."
+      }
+    },
+    "duration_frames": 133,
+    "pairs_with": ["Telly", "robot_question_01", "robot_answer_01"],
+    "preview": "shared/motion/previews/SpeechBubble.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
+  },
+  {
+    "id": "LightPool",
+    "kind": "effect",
+    "path": "shared/motion/src/components/effects/LightPool.tsx",
+    "summary": "Dark studio backdrop with a soft pool of light, an overhead beam and drifting specks.",
+    "tags": [
+      "robots",
+      "background",
+      "backdrop",
+      "light",
+      "glow",
+      "spotlight",
+      "dust",
+      "particles"
+    ],
+    "use_when": "Frame a centered character or floating product on a dark stage.",
+    "avoid_when": "The underlying footage needs to show through.",
+    "props": {
+      "pool": {
+        "type": "string",
+        "default": "#362F66",
+        "about": "Color behind the subject."
+      },
+      "beam": {
+        "type": "string",
+        "default": "#BDACFF",
+        "about": "Color of the overhead light."
+      },
+      "intensity": {
+        "type": "number",
+        "default": 0.22,
+        "about": "Beam opacity from 0 to 1."
+      },
+      "offset": {
+        "type": "number",
+        "default": 0,
+        "about": "Frame offset for continuous drift across cuts."
+      }
+    },
+    "duration_frames": 180,
+    "pairs_with": ["Telly", "FletchCursor"],
+    "preview": "shared/motion/previews/LightPool.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
+  },
+  {
     "id": "ClickRipple",
     "kind": "component",
     "path": "shared/motion/src/components/product/ClickRipple.tsx",
@@ -2799,6 +3024,156 @@
     "duration_frames": 180,
     "pairs_with": ["CommentBubble"],
     "preview": "shared/motion/public/sfx/mallet_answer_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "robot_step_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/robot_step_01.wav",
+    "summary": "One steel boot plants heel then toe.",
+    "tags": ["robots", "robot", "footstep", "boot", "metal"],
+    "use_when": "Start with a single foot plant.",
+    "avoid_when": "A whole group steps together.",
+    "props": {},
+    "duration_frames": 24,
+    "pairs_with": ["Telly", "robot_march_01"],
+    "preview": "shared/motion/public/sfx/robot_step_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "robot_march_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/robot_march_01.wav",
+    "summary": "Six boots land across the stereo field.",
+    "tags": ["robots", "robot", "march", "group", "footsteps", "parade"],
+    "use_when": "Start nine frames before the marching beat.",
+    "avoid_when": "A solo character is walking.",
+    "props": {},
+    "duration_frames": 45,
+    "pairs_with": ["robot_step_01"],
+    "preview": "shared/motion/public/sfx/robot_march_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "robot_chirp_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/robot_chirp_01.wav",
+    "summary": "Two quick electronic notes.",
+    "tags": ["robots", "robot", "beep", "chirp", "greeting"],
+    "use_when": "Start on a blink or a short acknowledgment.",
+    "avoid_when": "A full question or answer needs more time.",
+    "props": {},
+    "duration_frames": 16,
+    "pairs_with": ["Telly"],
+    "preview": "shared/motion/public/sfx/robot_chirp_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "robot_jump_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/robot_jump_01.wav",
+    "summary": "A motor winds up into a rising swoop.",
+    "tags": ["robots", "robot", "motor", "spring", "jump", "whoosh"],
+    "use_when": "Start 17 frames before takeoff.",
+    "avoid_when": "The movement is a descent.",
+    "props": {},
+    "duration_frames": 45,
+    "pairs_with": ["Telly", "robot_landing_01"],
+    "preview": "shared/motion/public/sfx/robot_jump_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "robot_landing_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/robot_landing_01.wav",
+    "summary": "A pair of staggered metal boot impacts.",
+    "tags": ["robots", "robot", "landing", "impact", "boots"],
+    "use_when": "Start two frames before touchdown.",
+    "avoid_when": "The subject lands softly.",
+    "props": {},
+    "duration_frames": 27,
+    "pairs_with": ["robot_jump_01"],
+    "preview": "shared/motion/public/sfx/robot_landing_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "robot_servo_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/robot_servo_01.wav",
+    "summary": "Short geared motor turn.",
+    "tags": ["robots", "robot", "motor", "turn", "head", "servo"],
+    "use_when": "Start as a head or mechanical joint turns.",
+    "avoid_when": "The machine runs continuously.",
+    "props": {},
+    "duration_frames": 26,
+    "pairs_with": ["Telly"],
+    "preview": "shared/motion/public/sfx/robot_servo_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "robot_question_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/robot_question_01.wav",
+    "summary": "Rising electronic question with a small motor shrug.",
+    "tags": ["robots", "robot", "voice", "chirp", "question", "dialogue"],
+    "use_when": "Start when the question appears.",
+    "avoid_when": "The character has found a solution.",
+    "props": {},
+    "duration_frames": 40,
+    "pairs_with": ["SpeechBubble", "robot_answer_01"],
+    "preview": "shared/motion/public/sfx/robot_question_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "robot_answer_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/robot_answer_01.wav",
+    "summary": "Three upward chirps answer the question.",
+    "tags": ["robots", "robot", "voice", "chirp", "answer", "success"],
+    "use_when": "Start with a positive reaction.",
+    "avoid_when": "The character is uncertain.",
+    "props": {},
+    "duration_frames": 37,
+    "pairs_with": ["SpeechBubble", "robot_question_01"],
+    "preview": "shared/motion/public/sfx/robot_answer_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "robot_hover_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/robot_hover_01.wav",
+    "summary": "Twin oscillators spin up with a soft exhaust pulse.",
+    "tags": ["robots", "robot", "motor", "engine", "hover", "thruster"],
+    "use_when": "Start at ignition and let the hum fade.",
+    "avoid_when": "A seamless engine loop is required.",
+    "props": {},
+    "duration_frames": 90,
+    "pairs_with": ["Telly", "robot_flyby_01"],
+    "preview": "shared/motion/public/sfx/robot_hover_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "robot_flyby_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/robot_flyby_01.wav",
+    "summary": "A falling whistle and rush of air travel right to left.",
+    "tags": ["robots", "robot", "fly", "flight", "whoosh", "stereo", "descent"],
+    "use_when": "Start 44 frames before the subject crosses the center.",
+    "avoid_when": "The movement travels left to right.",
+    "props": {},
+    "duration_frames": 89,
+    "pairs_with": ["Telly", "robot_hover_01"],
+    "preview": "shared/motion/public/sfx/robot_flyby_01.wav",
     "license": "Original synthesis (repo-owned)",
     "status": "ready"
   }
