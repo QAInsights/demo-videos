@@ -49,5 +49,153 @@
       "label": "Requests over 200 ms"
     },
     "peak": { "value": 232, "unit": "ms", "label": "Add to cart peak" }
+  },
+  "quickLinks": {
+    "name": "Quick Links",
+    "intro": "Introducing",
+    "themeTitle": "Make it |yours.",
+    "roll": "Do more with Quick Links",
+    "url": "dosa.dev/quicklinks/",
+    "cta": "Add to Chrome",
+    "headlines": [
+      "Your bookmarks. |Kanban style.",
+      "Save a|bookmark.",
+      "Save your|{bookmark}|feed.",
+      "Drag it|into News.",
+      "Click the|star|to pin it.",
+      "Search|every|collection.",
+      "Move the|whole|column.",
+      "Put |News| first.",
+      "Your board. |Every new tab.",
+      "Manage bookmarks like |Kanban.",
+      "You |saved| it.",
+      "More|options.",
+      "Open|Settings.",
+      "Hide|website|domains.",
+      "More room for |bookmarks.",
+      "Now |where| is it?"
+    ],
+    "collections": [
+      {
+        "name": "AI Tools",
+        "emoji": "💡",
+        "links": [
+          ["Dosa AI", "ai.dosa.dev", "dosa.png"],
+          ["ChatGPT", "chatgpt.com", "link-0-0.png"],
+          ["Claude", "claude.ai", "link-0-1.png"],
+          ["Gemini", "gemini.google.com", "link-0-2.png"],
+          ["Perplexity", "perplexity.ai", "link-0-3.png"],
+          ["NotebookLM", "notebooklm.google.com", "link-0-4.png"],
+          ["OpenRouter", "openrouter.ai", "link-0-5.png"],
+          ["Hugging Face", "huggingface.co", "link-0-6.png"],
+          ["Ollama", "ollama.com", "link-0-7.png"],
+          ["AI Studio", "aistudio.google.com", "link-0-8.png"]
+        ]
+      },
+      {
+        "name": "Dev Productivity",
+        "emoji": "💻",
+        "links": [
+          ["Stack Overflow", "stackoverflow.com", "link-1-0.png"],
+          ["VS Code", "code.visualstudio.com", "link-1-1.png"],
+          ["MDN", "developer.mozilla.org", "link-1-2.png"],
+          ["Regex101", "regex101.com", "link-1-3.png"],
+          ["JSON Formatter", "jsonformatter.org", "link-1-4.png"],
+          ["Devin", "devin.ai", "link-1-5.png"],
+          ["JMeter.AI", "jmeter.ai", "link-1-6.png"],
+          ["Docker Hub", "hub.docker.com", "link-1-7.png"],
+          ["GitHub", "github.com", "link-1-8.png"]
+        ]
+      },
+      {
+        "name": "General",
+        "emoji": "🔖",
+        "links": [
+          ["Gmail", "mail.google.com", "link-2-0.png"],
+          ["Calendar", "calendar.google.com", "link-2-0.png"],
+          ["Drive", "drive.google.com", "link-2-0.png"],
+          ["Maps", "maps.google.com", "link-2-3.png"],
+          ["YouTube", "youtube.com", "link-2-4.png"],
+          ["Wikipedia", "wikipedia.org", "link-2-5.png"],
+          ["Translate", "translate.google.com", "link-2-6.png"],
+          ["Weather", "weather.com", "link-2-7.png"]
+        ]
+      },
+      {
+        "name": "News",
+        "emoji": "🚀",
+        "links": [
+          ["AI news", "news.google.com", "link-3-0.png"],
+          ["Hacker News", "news.ycombinator.com", "link-3-1.png"],
+          ["The Verge", "theverge.com", "link-3-2.png"],
+          ["The Hindu", "thehindu.com", "link-3-6.png"],
+          ["TechCrunch", "techcrunch.com", "link-3-3.png"],
+          ["Ars Technica", "arstechnica.com", "link-3-4.png"],
+          ["Wired", "wired.com", "link-3-5.png"],
+          ["Reuters", "reuters.com", "link-3-7.png"],
+          ["MIT Technology Review", "technologyreview.com", "link-3-8.png"]
+        ]
+      }
+    ],
+    "features": [
+      { "label": "Smart Search", "icon": "smart-search" },
+      { "label": "Quick Launcher", "icon": "quick-launcher" },
+      { "label": "Child Bookmarks", "icon": "child-bookmarks" },
+      { "label": "Address Bar Search", "icon": "address-bar-search" },
+      { "label": "Search Lens", "icon": "search-lens" },
+      { "label": "Related Links", "icon": "related-links" },
+      { "label": "Worktable", "icon": "worktable" },
+      { "label": "Web Search", "icon": "web-search" },
+      { "label": "Pause Tabs", "icon": "pause-tabs" },
+      { "label": "Tab Cleanup", "icon": "tab-cleanup" },
+      { "label": "Bookmark Notes", "icon": "bookmark-notes" },
+      { "label": "Archive & Restore", "icon": "archive-restore" },
+      { "label": "Smart Paste", "icon": "smart-paste" },
+      { "label": "AI Titles", "icon": "ai-titles" },
+      { "label": "Tidy My Board", "icon": "tidy-my-board" },
+      { "label": "Build My Board", "icon": "build-my-board" },
+      { "label": "Starter Templates", "icon": "starter-templates" },
+      { "label": "Chrome Import", "icon": "chrome-import" },
+      { "label": "Dead Link Check", "icon": "dead-link-check" },
+      { "label": "Speed Dial", "icon": "speed-dial" },
+      { "label": "Now Row", "icon": "now-row" },
+      { "label": "Live Tab Groups", "icon": "live-tab-groups" },
+      { "label": "Smart Links", "icon": "smart-links" },
+      { "label": "Side Panel", "icon": "side-panel" },
+      { "label": "To-dos", "icon": "to-dos" },
+      { "label": "Scratchpad", "icon": "scratchpad" },
+      { "label": "Focus Timer", "icon": "focus-timer" },
+      { "label": "Profiles", "icon": "profiles" },
+      { "label": "Pets", "icon": "pets" },
+      { "label": "Local AI", "icon": "local-ai" },
+      { "label": "Custom Fonts", "icon": "custom-fonts" },
+      { "label": "Appearance", "icon": "appearance" },
+      { "label": "Local-First", "icon": "local-first" },
+      { "label": "Zero Telemetry", "icon": "zero-telemetry" },
+      { "label": "Google Drive Sync", "icon": "google-drive-sync" },
+      { "label": "and more", "icon": "and-more" }
+    ],
+    "add": "Add bookmark",
+    "save": "Save",
+    "cancel": "Cancel",
+    "labels": [
+      "Bookmark name",
+      "Website URL",
+      "Alias (g! shortcut)",
+      "Note (optional)"
+    ],
+    "bookmarkUrl": "https://news.google.com/search?q=AI",
+    "placeholders": [
+      "Alias (optional, e.g. gh)",
+      "Why you saved this (optional)"
+    ],
+    "query": "AI",
+    "searchLabel": "BOOKMARKS",
+    "meaning": "Explore “AI” by meaning",
+    "key": "Ctrl K",
+    "shortcutModifiers": ["Ctrl", "⌘"],
+    "searchKey": "K",
+    "newTab": "T",
+    "return": "Enter"
   }
 }

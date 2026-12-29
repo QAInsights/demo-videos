@@ -15,11 +15,12 @@ Search the catalog before you create anything. You should not need to read sourc
 
 ```sh
 node scripts/find.mjs whoosh              # any words
-node scripts/find.mjs --kind transition   # component, transition, effect, sound
+node scripts/find.mjs --kind transition   # component, transition, effect, sound, icon
+node scripts/find.mjs --tag quicklinks    # motion, SVG icons and isolated sounds
 node scripts/find.mjs --tag terminal --ready
 ```
 
-`CATALOG.md` has the props, defaults and a preview of every ready asset. `catalog.json` also has `use_when`, `avoid_when` and `pairs_with`.
+`CATALOG.md` has the props, defaults and a preview of every ready asset. `catalog.json` also has `use_when`, `avoid_when` and `pairs_with`. The icon index comes from `quickLinks.features` in the product copy. See [Quick Links examples](shared/motion/README.md#quick-links-assets) for the cursor trail, swatches and feature roll.
 
 - `ready` assets follow every rule below. Use them as they are.
 - `placeholder` assets do not. If one fits, upgrade it. Do not build a second one.

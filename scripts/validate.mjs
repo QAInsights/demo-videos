@@ -8,7 +8,13 @@ import {
 import { createRequire } from "node:module";
 import { extname } from "node:path";
 import { pathToFileURL } from "node:url";
-import { kinds, readCatalog, root, toMarkdown } from "./catalog.mjs";
+import {
+  iconFolder,
+  kinds,
+  readCatalog,
+  root,
+  toMarkdown,
+} from "./catalog.mjs";
 
 const kit = "shared/motion/";
 const assetFolders = [kit + "src/components", kit + "public/sfx"];
@@ -43,7 +49,7 @@ const fail = (id, message) => errors.push(`${id}: ${message}`);
 const read = (path) => readFileSync(root + path, "utf8");
 const ids = new Set(catalog.map((entry) => entry.id));
 const licenses = read("LICENSES.md");
-const isVisual = (entry) => entry.kind !== "sound";
+const isVisual = (entry) => !["sound", "icon"].includes(entry.kind);
 
 const seen = new Set();
 for (const entry of catalog) {
@@ -76,7 +82,7 @@ for (const entry of catalog) {
   )
     fail(id, "ready assets need tags, summary, use_when and avoid_when");
   if (!entry.preview) fail(id, "ready assets need a preview");
-  if (!(entry.duration_frames > 0))
+  if (entry.kind !== "icon" && !(entry.duration_frames > 0))
     fail(id, "ready assets need duration_frames");
   if (
     entry.kind === "sound" &&
@@ -86,6 +92,11 @@ for (const entry of catalog) {
 }
 
 const registered = new Set(catalog.map((entry) => entry.path));
+if (!existsSync(root + iconFolder + "/LICENSE.txt"))
+  fail(iconFolder, "missing icon license");
+for (const file of readdirSync(root + iconFolder))
+  if (file.endsWith(".svg") && !registered.has(`${iconFolder}/${file}`))
+    fail(file, "missing from quickLinks.features");
 for (const folder of assetFolders)
   for (const file of readdirSync(root + folder, { recursive: true })) {
     const path = `${folder}/${file.replaceAll("\\", "/")}`;

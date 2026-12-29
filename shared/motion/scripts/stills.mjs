@@ -19,8 +19,11 @@ const frames = {
   AuroraBackdrop: 60,
   BeforeAfter: 68,
   ClickRipple: 5,
+  Cursor: 35,
   DepthPop: 23,
   FadeThroughBlack: 30,
+  FeatureRoll: 24,
+  SoftWipe: 8,
   GradientSweep: 22,
 };
 mkdirSync("out/stills", { recursive: true });

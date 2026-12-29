@@ -46,6 +46,41 @@ Keep your brief, measurements and logo in `projects/<product>/`. Add a scene in 
 
 Build new scenes from [the catalog](../../CATALOG.md), starting with Stage. [AGENTS.md](../../AGENTS.md) has the usage rules. Pick two or three magic effects per finished cut. ParticleAssemble samples the logo shape for you. Pass a narration URL as `voice` to [Music](src/kit/Music.tsx) and set `dips` to the spoken frame ranges, for example `[[60,145]]`. Omitting ranges ducks the full narration cut.
 
+## Quick Links assets
+
+From the repo root, run `node scripts/find.mjs --tag quicklinks --ready` or narrow the search with `node scripts/find.mjs --kind icon search`. The [icon index](../../CATALOG.md#feature-icons) previews each SVG. Other projects can copy the selected files into `public/features` with the [MIT notice](public/features/LICENSE.txt) and the selected WAVs into `public/sfx`.
+
+Use these as separate shots at 60 fps. Import each component from its catalog link and [Sfx](src/kit/Sfx.tsx) for audio.
+
+```tsx
+<Stage>
+  <BookmarkCard title="Release notes" url="example.com/releases" at={60} />
+  <Cursor plane="cobalt" trail at={60} />
+  <Sfx id="bookmark_chime_01" at={60} />
+</Stage>
+
+<Stage>
+  <SwatchTitle text="Choose your |palette." />
+  <Sfx id="theme_swatches_01" />
+</Stage>
+
+<SoftWipe before={lightBoard} after={darkBoard} duration={17} />
+
+<FeatureRoll
+  items={[
+    { label: "Search", icon: "smart-search" },
+    { label: "Launch", icon: "quick-launcher" },
+    { label: "and more", icon: "and-more" },
+  ]}
+  duration={90}
+  extraHold={60}
+/>
+```
+
+The roll above occupies 150 frames. Each card gets 30 frames and the last gets another 60. For an overlay with custom branding, see [Film](../../projects/quicklinks/src/Film.tsx). For camera moves, pass the projected position of the nose in screen pixels to [PlaneTrail](src/kit/PlaneTrail.tsx) as in [Flight](../../projects/quicklinks/src/Flight.tsx).
+
+The [Quick Links brief](../../projects/quicklinks/BRIEF.md) locates the extension captures, pet artwork, full score and timing data. Regenerate the six standalone sounds with `python3 score.py --export-cues` from that project after preparing the kit fonts.
+
 ## Update real output
 
 The example replays an asciinema v2 recording of a local summary of [360 measured requests](../../projects/feather-wand/src/motion-studies/timings.json). The report paces its three printed lines. The original run had 360 HTTP successes and 120 Add to cart samples over 200 ms. The timings array contains durations only. Recheck labels and success counts against the JTL when changing runs.

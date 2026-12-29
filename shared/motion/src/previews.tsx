@@ -24,6 +24,16 @@ import {
 import { FocusLine, FocusLineSchema } from "./components/product/FocusLine";
 import { Cursor, CursorSchema } from "./components/product/Cursor";
 import {
+  BookmarkCard,
+  BookmarkCardSchema,
+} from "./components/product/BookmarkCard";
+import {
+  FeatureRoll,
+  FeatureRollSchema,
+} from "./components/explain/FeatureRoll";
+import { SwatchTitle, SwatchTitleSchema } from "./components/text/SwatchTitle";
+import { SoftWipe, SoftWipeSchema } from "./components/transitions/SoftWipe";
+import {
   ClickRipple,
   ClickRippleSchema,
 } from "./components/product/ClickRipple";
@@ -246,6 +256,41 @@ const previews: Record<
       return start + nodes.length * step + tokens.duration.slow;
     },
   },
+  BookmarkCard: {
+    component: (props) => (
+      <Stage>
+        <BookmarkCard {...props} />
+      </Stage>
+    ),
+    schema: BookmarkCardSchema,
+  },
+  FeatureRoll: {
+    component: FeatureRoll,
+    schema: FeatureRollSchema,
+    minFrames: (props) => {
+      const { start, duration, extraHold } = FeatureRollSchema.parse(props);
+      return start + duration + extraHold;
+    },
+  },
+  SwatchTitle: {
+    component: (props) => (
+      <Stage>
+        <AuroraBackdrop />
+        <SwatchTitle {...props} />
+      </Stage>
+    ),
+    schema: SwatchTitleSchema,
+  },
+  SoftWipe: {
+    component: (props) => (
+      <SoftWipe
+        {...props}
+        before={scenes.before}
+        after={<Stage>{settled}</Stage>}
+      />
+    ),
+    schema: SoftWipeSchema,
+  },
   FeatureGrid: {
     component: (props) => (
       <Stage>
@@ -311,6 +356,7 @@ const previews: Record<
       </Stage>
     ),
     schema: CursorSchema,
+    defaults: { plane: "cobalt", trail: true },
   },
   ClickRipple: {
     component: (props) => (
