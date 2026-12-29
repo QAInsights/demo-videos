@@ -449,27 +449,120 @@ export function Honor({ frame, level }: Timing) {
 }
 
 export function Close({ frame, level }: Timing) {
+  const url = copy.source.replace(/\/$/, "");
+  const { fontSize } = fitText({
+    ...fitStyle,
+    text: url,
+    withinWidth: c.article.width,
+  });
   return (
     <AbsoluteFill style={{ ...center, background: c.paper }}>
       <svg {...artSize}>
-        <Edges frame={frame} level={level} />
+        <Edges frame={frame} level={level} compact />
         <Confetti frame={frame} />
       </svg>
-      <div style={{ ...label, fontSize: 59 }}>{copy.cta}</div>
+      <div style={{ ...fitStyle, fontSize: c.article.heading }}>{copy.cta}</div>
       <div
         style={{
           ...fitStyle,
-          fontSize: 153,
+          fontSize,
+          marginTop: c.article.gap,
+          whiteSpace: "nowrap",
           lineHeight: 1.35,
           color: c.blue,
           transform: `scale(${pop(frame + 1)})`,
         }}
       >
-        {copy.site}
+        {url}
       </div>
       <div style={{ ...label, marginTop: 60, opacity: ramp(frame, 10, 16) }}>
         {copy.byline}
       </div>
+    </AbsoluteFill>
+  );
+}
+
+export function Comments({ frame, level }: Timing) {
+  const layout = c.comments;
+  const wink = 1 - ramp(Math.abs(frame - layout.wink), 2, 7);
+  const enter = pop(frame - layout.delay);
+  const bob = Math.sin(frame * 0.07) * 10 + level * 8;
+  return (
+    <AbsoluteFill style={{ background: c.sky }}>
+      <svg {...artSize}>
+        <Edges frame={frame} compact level={level} />
+        <Confetti frame={frame} />
+        <g
+          transform={`translate(1498 ${496 - bob}) rotate(${7 - 6 * wink}) scale(${pop(frame + 2, c.intro.questionEnter)})`}
+        >
+          <path
+            fill={c.blue}
+            d="M-84 -176 H84 A137 137 0 0 1 221 -39 V30 A137 137 0 0 1 84 167 H-27 L-128 251 Q-148 264 -143 240 L-129 160 Q-221 131 -221 30 V-39 A137 137 0 0 1 -84 -176"
+          />
+          {[-63, 63].map((x) => (
+            <g
+              key={x}
+              transform={`translate(${x} -35) scale(1 ${x > 0 ? 1 - wink : 1})`}
+            >
+              <ellipse rx="56" ry="70" fill={c.white} />
+              <ellipse
+                cx={-22 + 17 * ramp(frame, 74, 20)}
+                cy="8"
+                rx="28"
+                ry="37"
+                fill={c.ink}
+              />
+            </g>
+          ))}
+          <path
+            d="M21 -26 Q63 -62 105 -26"
+            opacity={wink}
+            fill="none"
+            stroke={c.white}
+            strokeWidth="16"
+            strokeLinecap="round"
+          />
+          <path
+            d="M-46 70 Q0 117 46 70"
+            fill="none"
+            stroke={c.white}
+            strokeWidth="16"
+            strokeLinecap="round"
+          />
+          <path
+            d={spark}
+            transform={`translate(216 -180) scale(${(62 + 16 * wink) * enter})`}
+            fill={c.yellow}
+          />
+        </g>
+      </svg>
+      <AbsoluteFill style={{ justifyContent: "center", left: layout.left }}>
+        {copy.favorite.map((line, i) => (
+          <div
+            key={line}
+            style={{
+              ...fitStyle,
+              color: i ? c.blue : c.ink,
+              fontSize: i ? layout.subject : layout.heading,
+              lineHeight: 1.06,
+              transform: `translateY(${(1 - pop(frame + 5 - i * 5)) * 65}px)`,
+            }}
+          >
+            {line}
+          </div>
+        ))}
+        <div
+          style={{
+            ...label,
+            fontSize: layout.prompt,
+            marginTop: layout.gap,
+            opacity: enter,
+            transform: `translateY(${(1 - enter) * 48}px)`,
+          }}
+        >
+          {copy.comments}
+        </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 }

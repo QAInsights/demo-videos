@@ -24,6 +24,7 @@ import {
   Rank,
   Honor,
   Close,
+  Comments,
 } from "./top-plugins-2026/Cards";
 import { copy, ramp } from "./top-plugins-2026/scene";
 import { colors } from "./top-plugins-2026/art";
@@ -89,6 +90,7 @@ const shots = [
   })),
   { beat: beats.honor, name: copy.honor, Card: Honor },
   { beat: beats.close, name: copy.cta, Card: Close },
+  { beat: beats.comments, name: copy.comments, Card: Comments },
 ];
 
 function Film({ tempo, volume }: Props) {

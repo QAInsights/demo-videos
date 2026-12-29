@@ -62,7 +62,7 @@
 
 ## Sounds and music
 
-[Plugin Parade](projects/qainsights/score.py) pairs an original electronic instrumental with [synthesized picture cues](projects/qainsights/foley.py), including mallets, brass, paper, brushes and a rising motor. It reuses the shared soft keys 01–05, Enter, reverse whoosh, suction build, thud, hit and sparkle listed above. The QAInsights project regenerates the 48 kHz stereo mix from source.
+[Plugin Parade](projects/qainsights/score.py) pairs an original electronic instrumental with [synthesized picture cues](projects/qainsights/foley.py), including mallets, brass, paper, brushes and a rising motor. It reuses the shared soft keys 01–05, Enter, reverse whoosh, suction build, thud, hit, sparkle and UI pop listed above. The QAInsights project regenerates the 48 kHz stereo mix from source.
 
 [FeatherDrift](shared/motion/public/drift.flac) uses re-timed synthesized swishes, a soft impact and chimes at 2.85 s. The [production mix](shared/motion/public/drift-production.flac) adds seconds 10–15 from the original v2 `music_calm_loop`. Music falls to 33% level from 2.53–2.80 s, holds through 3.64 s, recovers by 4.14 s and fades out by 4.97 s.
 

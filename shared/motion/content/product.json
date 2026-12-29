@@ -20,6 +20,8 @@
     "honor": "Honorary Plugin of the Year",
     "agent": "Build and edit JMeter test plans in plain English.",
     "cta": "Explore the rankings",
+    "favorite": ["What’s your favorite", "JMeter plugin?"],
+    "comments": "Let us know in the comments!",
     "ranking": [
       { "name": "Custom Thread\nGroups", "action": "Ramp up users or simulate a spike.", "score": "96.1" },
       { "name": "3 Basic Graphs", "action": "See how load affects response time.", "score": "81.2" },

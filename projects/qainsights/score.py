@@ -98,7 +98,7 @@ def bars():
     yield from section(grid["title"], grid["countdown"], [A])
     yield from section(grid["countdown"], winner-4, [G, A, Bm, D, G, A, D, Bm])
     yield winner-4, 4, A
-    yield from section(winner, resolve, [D, G, Bm, A, G])
+    yield from section(winner, resolve, [D, G, Bm, A, G, D, A])
     yield resolve, 4, D
 
 
@@ -187,6 +187,9 @@ for i in range(len(ranking) - 1):
 
 honor = grid["honor"] * beat
 foley.finale(cues, winner * beat, honor, grid["close"] * beat, resolve * beat)
+comments = grid["comments"] * beat
+place(cues, foley.sample("ui_pop_01"), comments + .08, .9, .54)
+place(cues, foley.strike(69), comments + .4, .32, -.24)
 foley.room(cues)
 dip(winner * beat, .84, .57)
 # Clear the brush attack, then restore the beat as the sparkles fade.
