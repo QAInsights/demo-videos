@@ -145,7 +145,7 @@ for i, pitch in enumerate([66, 71, 76, 80]):
 
 for start, end, pan, pitch in [
     ("pickLink", "dropLink", .38, 83),
-    ("reorder", "pin", .16, 85), ("pickColumn", "dropColumn", -.57, 80),
+    ("pickColumn", "dropColumn", -.57, 80),
 ]:
     sample("mouse_press_01", cue[start], .88, -pan)
     chime(cue[start], pitch, -pan)
@@ -157,7 +157,9 @@ for start, end, pan, pitch in [
     sample("impact_thud_01", cue[end], .47, pan)
     keys(pitch - 7, cue[end], .18, pan, .35)
     keys(pitch + 5, cue[end] + .06, .092, -pan, .27)
-for event, pitch in [("add", 81), ("url", 76), ("save", 83),
+swoosh((cue["pin"] + cue["pinned"]) / 2, .83, .059, .23)
+keys(88, cue["pinned"], .19, .23, .42)
+for event, pitch in [("add", 81), ("url", 76), ("save", 83), ("pin", 85),
                      ("menu", 81), ("settings", 76), ("domains", 85)]:
     sample("mouse_crisp_02", cue[event], .8, .09)
     chime(cue[event], pitch, .09)

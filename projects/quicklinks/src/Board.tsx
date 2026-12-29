@@ -20,11 +20,20 @@ function Row({
   link,
   focus = 0,
   hovered = false,
+  pinHover = false,
+  pinned = false,
 }: {
   link: string[];
   focus?: number;
   hovered?: boolean;
+  pinHover?: boolean;
+  pinned?: boolean;
 }) {
+  const actions = pinned
+    ? "pinned-actions"
+    : pinHover
+      ? "pin-hover"
+      : "actions";
   return (
     <div
       style={{
@@ -57,9 +66,15 @@ function Row({
           {link[1]}
         </div>
       </div>
+      {pinned && !hovered && (
+        <Img
+          src={staticFile("workspace/pinned.png")}
+          style={{ width: 24, marginLeft: "auto", marginRight: 7 }}
+        />
+      )}
       {hovered && (
         <Img
-          src={staticFile("workspace/actions.png")}
+          src={staticFile("workspace/" + actions + ".png")}
           style={{
             width: 82,
             height: 30,
@@ -325,11 +340,15 @@ function Column({
   const lift = i === 3 ? Math.sin(Math.PI * progress(t, 38.38, 2.02)) : 0;
   const transfer = progress(t, cue.dropLink - 0.36, 0.35);
   const added = progress(t, cue.save + 0.1, 0.32);
-  const pinned = progress(t, cue.pin - 0.47, 0.42);
+  const pinGap = progress(t, cue.pinned - 0.56, 0.49) * (step + 8);
   const counts = [9, 9, 8 + added - transfer, 8 + transfer];
   const extra =
     i === 2 ? 396 * gate(t, cue.add + 0.07, cue.save + 0.22, 0.22) : 0;
-  const addY = 51 + step * counts[i] + extra;
+  const addY =
+    51 +
+    step * counts[i] +
+    extra +
+    (i === 3 ? 8 * progress(t, cue.pin + 0.08, 0.25) : 0);
   const handle = i === 3 ? gate(t, 35.4, 42.1) : 0;
   const x = columnPosition(t, i);
   const y = columnY - drag * 13 - lift * 19;
@@ -399,7 +418,7 @@ function Column({
             />
           ))}
         </div>
-        <span style={{ fontSize: 16, marginRight: 5 }}>☺</span>
+        <span style={{ fontSize: 16, marginRight: 5 }}>{column.emoji}</span>
         {column.name}
         <div
           style={{
@@ -428,8 +447,8 @@ function Column({
       )}
       {column.links.map((link, index) => {
         if (link === news) return null;
-        const slot = i === 3 ? index - 1 + pinned : index;
-        const top = 51 + slot * step + extra;
+        const top =
+          51 + (i === 3 ? (index - 1) * step + pinGap : index * step) + extra;
         return (
           <div
             key={link[0]}
@@ -443,12 +462,13 @@ function Column({
           </div>
         );
       })}
-      {i === 3 && t >= cue.pin && (
+      {i === 3 && t >= cue.pinned && (
         <div style={{ position: "absolute", left: 9, top: 51 }}>
           <Row
             link={news}
             hovered={overRow(pointer, x + 9, y + 51)}
-            focus={gate(t, cue.pin - 0.2, 28, 0.2)}
+            pinned
+            focus={gate(t, cue.pinned - 0.2, 28, 0.2)}
           />
         </div>
       )}
@@ -478,13 +498,10 @@ function Column({
 function movingLink(t: number) {
   const start = cue.pickLink;
   const finish = cue.dropLink;
-  const travel = progress(t, start + 0.24, finish - start - 0.35);
+  const travel = progress(t, start + 0.24, finish - start - 0.5);
   const lift = Math.sin(Math.PI * travel);
-  const up = progress(t, cue.reorder + 0.17, 1.24);
-  const holding = Math.max(
-    gate(t, start, finish, 0.25),
-    gate(t, cue.reorder, cue.pin, 0.25),
-  );
+  const up = progress(t, cue.pin + 0.17, cue.pinned - cue.pin - 0.26);
+  const holding = gate(t, start, finish, 0.25);
   const x = 935 + 314 * travel;
   const y = 508 - 72 * lift - 352 * up - holding * 4;
   return {
@@ -496,7 +513,10 @@ function movingLink(t: number) {
 }
 function FloatingRow({ t, pointer }: { t: number; pointer: Point | null }) {
   const { x, y, holding, angle } = movingLink(t);
-  const focus = Math.max(gate(t, 17.42, 19.65), gate(t, 20.96, 24.1));
+  const focus = Math.max(
+    gate(t, 17.42, 19.65),
+    gate(t, 20.96, cue.pinned + 0.2, 0.2),
+  );
   return (
     <div
       style={{
@@ -518,7 +538,15 @@ function FloatingRow({ t, pointer }: { t: number; pointer: Point | null }) {
           ")",
       }}
     >
-      <Row link={news} focus={focus} hovered={overRow(pointer, x, y)} />
+      <Row
+        link={news}
+        focus={focus}
+        hovered={overRow(pointer, x, y)}
+        pinHover={
+          pointer !== null && pointer.x >= x + 198 && pointer.x < x + 224
+        }
+        pinned={t >= cue.pin + 0.08}
+      />
     </div>
   );
 }
@@ -527,24 +555,26 @@ function flightPosition(t: number) {
   const link = movingLink(t);
   const column = columnPosition(t, 3);
   const [x, y] = track(t, [
-    [9.98, 664, 288],
-    [11.19, 1138, 530],
-    [12.15, 1138, 530],
-    [12.9, 1067, 209],
-    [14.42, 1067, 209],
-    [14.92, 1154, 283],
-    [15.17, 1154, 283],
-    [15.46, 1167, 317],
-    [16.18, 1167, 317],
-    [16.83, 1004, 528],
+    [9.98, 1400, 706],
+    [11.19, 1140, 532],
+    [12.15, 1140, 532],
+    [12.9, 1162, 209],
+    [14.22, 1162, 209],
+    [14.71, 1136, 302],
+    [16.09, 1136, 302],
+    [16.69, 1004, 528],
     [17.2, 1004, 528],
-    [17.86, 1228, 473],
-    [18.8, 1228, 473],
+    [17.86, 1154, 473],
+    [18.72, 1154, 473],
     [19.35, 935 + grip, 530],
     [cue.pickLink, 935 + grip, 530],
     [cue.dropLink, 1249 + grip, 530],
-    [cue.reorder, 1249 + grip, 530],
-    [cue.pin, 1249 + grip, 178],
+    [21.29, 1249 + grip, 530],
+    [22.13, 1532, 579],
+    [22.64, 1532, 579],
+    [23.49, 1466, 536],
+    [cue.pin + 0.16, 1466, 536],
+    [25.41, 1548, 287],
     [26.35, 1550, 267],
     [27.68, 1550, 267],
     [28.66, 904, 57],
@@ -562,23 +592,22 @@ function flightPosition(t: number) {
     [45.48, 1105, 653],
     [46.54, 456, 178],
     [48.25, 456, 178],
-    [49.04, 577, 171],
-    [49.88, 577, 171],
+    [49.04, 577, 184],
+    [49.88, 577, 184],
     [50.55, 541, 281],
     [cue.dismissMenu, 541, 281],
-    [53.59, 115, 861],
-    [54.08, 115, 861],
+    [53.59, 113, 867],
+    [54.12, 113, 867],
     [54.97, 439, 172],
     [56.05, 439, 172],
-    [57.56, 1313, 748],
-    [58.18, 1313, 748],
+    [57.56, 1332, 762],
+    [58.18, 1332, 762],
     [58.5, 1279, 714],
-    [58.82, 1279, 714],
-    [59.38, 1372, 803],
+    [59.4, 1279, 714],
   ]);
   let px = x,
     py = y;
-  if (t >= cue.pickLink && t <= cue.pin) {
+  if (t >= cue.pickLink && t <= cue.dropLink) {
     px = link.x + grip;
     py = link.y + 22;
   }
@@ -593,13 +622,13 @@ function flightPosition(t: number) {
   const arc = (start: number, length: number) =>
     Math.sin(Math.PI * progress(t, start, length));
   py -= 122 * arc(45.48, 1.06) + 6 * arc(48.25, 0.79) + 82 * arc(56.05, 1.51);
-  px += 52 * arc(12.15, 0.75) - 33 * arc(16.18, 0.65);
-  px += 41 * arc(49.88, 0.67) - 75 * arc(cue.dismissMenu, 1.34);
+  px += 52 * arc(12.15, 0.75) - 33 * arc(16.09, 0.6);
+  px += 41 * arc(49.88, 0.67);
   return { x: px, y: py };
 }
 
 function pointerOpacity(t: number) {
-  return gate(t, 9.98, 33.45, 0.3) + gate(t, 35.26, 59.34, 0.29);
+  return gate(t, 9.98, 33.45, 0.3) + gate(t, 35.45, 58.89, 0.29);
 }
 
 function Pointer({ t, zoom }: { t: number; zoom: number }) {
@@ -608,7 +637,7 @@ function Pointer({ t, zoom }: { t: number; zoom: number }) {
     cue.url,
     cue.save,
     cue.pickLink,
-    cue.reorder,
+    cue.pin,
     cue.pickColumn,
     cue.menu,
     cue.settings,
@@ -634,25 +663,21 @@ function boardView(t: number) {
     [8.91, 920, 371, 1.39],
     [9.63, 840, 374, 1.085],
     [10.18, 840, 374, 1.085],
-    [10.99, 1088, 416, 2.19],
-    [11.8, 1088, 406, 2.08],
-    [12.14, 1088, 406, 2.08],
+    [10.99, 1076, 404, 2.32],
+    [12.14, 1076, 404, 2.32],
     [12.83, 1076, 322, 1.99],
     [16.99, 1076, 322, 1.99],
     [17.69, 1076, 418, 2.32],
-    [18.44, 1076, 418, 2.32],
-    [19.13, 1150, 348, 1.52],
-    [20.9, 1186, 348, 1.52],
-    [21.29, 1186, 348, 1.52],
-    [22.01, 1282, 439, 2.37],
-    [23.4, 1300, 425, 2.3],
-    [24.17, 1300, 425, 2.3],
-    [25.41, 1300, 259, 2.3],
-    [26.2, 1300, 259, 2.3],
-    [26.86, 1167, 349, 1.52],
-    [28.19, 1167, 349, 1.52],
-    [28.64, 692, 181, 2.21],
-    [33.61, 692, 181, 2.21],
+    [18.69, 1233, 352, 1.76],
+    [21.29, 1233, 352, 1.76],
+    [22.13, 1390, 445, 2.78],
+    [24.17, 1390, 445, 2.78],
+    [25.41, 1390, 250, 2.78],
+    [26.2, 1390, 250, 2.78],
+    [27.1, 1390, 348, 1.87],
+    [27.68, 1390, 348, 1.87],
+    [28.64, 692, 218, 2.21],
+    [33.61, 692, 218, 2.21],
     [34.47, 1390, 346, 1.9],
     [37.38, 1390, 346, 1.9],
     [38.13, 920, 360, 1.37],
@@ -664,32 +689,54 @@ function boardView(t: number) {
     [45.47, 840, 374, 1.085],
     [46.37, 623, 227, 1.88],
     [48.16, 623, 227, 1.88],
-    [49.06, 475, 279, 2.16],
-    [49.65, 475, 279, 2.16],
-    [50.38, 485, 281, 2.2],
-    [cue.dismissMenu, 485, 281, 2.2],
-    [53.59, 395, 753, 2.4],
-    [54.09, 395, 753, 2.4],
+    [49.04, 455, 275, 2.58],
+    [49.65, 455, 275, 2.58],
+    [50.38, 480, 281, 2.55],
+    [cue.dismissMenu, 480, 281, 2.55],
+    [53.59, 185, 753, 2.4],
+    [54.12, 185, 753, 2.4],
     [54.83, 840, 470, 1.11],
     [55.53, 840, 470, 1.11],
     [56.11, 675, 294, 1.88],
     [56.3, 675, 294, 1.88],
-    [57.54, 1138, 719, 2.42],
-    [58.89, 1138, 719, 2.42],
+    [57.54, 1149, 719, 2.17],
+    [58.89, 1149, 719, 2.17],
     [59.57, 840, 470, 1.11],
     [60.36, 591, 258, 1.95],
     [60.89, 591, 258, 1.95],
     [61.59, 840, 357, 1.09],
   ]);
-  const side = gate(t, 12.08, 17.78, 0.69) + gate(t, 33.86, 38.12, 0.72);
-  const width = 1820 - 1190 * side;
+  // Reserve the left of the shot for instructions. Widen the crop for
+  // two-column drags, search results and the Workspace switch.
+  const [left] = track(t, [
+    [10.18, 50],
+    [10.99, 1000],
+    [17.69, 1000],
+    [18.69, 660],
+    [21.29, 660],
+    [22.13, 910],
+    [27.68, 910],
+    [28.64, 798],
+    [33.61, 798],
+    [34.47, 1050],
+    [37.38, 1050],
+    [38.13, 50],
+    [48.16, 50],
+    [49.04, 948],
+    [54.12, 948],
+    [54.83, 50],
+    [56.3, 50],
+    [57.14, 818],
+    [59.08, 818],
+    [59.62, 50],
+  ]);
+  const width = 1870 - left;
   // Keep the right edge of News in frame until the entire board is visible.
   const cameraX =
     t >= 37 && t < 38.65 ? Math.max(cx, 1555 - width / (2 * zoom)) : cx;
-  const expanded = gate(t, cue.settings + 0.27, 56.73, 0.4);
-  const height = 812 + 160 * side + 160 * expanded;
-  const left = 50 + 1020 * side;
-  const top = 201 - 145 * side - 145 * expanded;
+  const expanded = gate(t, 10.18, 38.13, 0.78) + gate(t, 48.16, 59.62, 0.7);
+  const height = 812 + 160 * expanded;
+  const top = 201 - 145 * expanded;
   const entrance = t >= 44.99;
   // Keep the camera inside the dark-mode capture during diagonal pans.
   const viewX = entrance ? Math.max(width / (2 * zoom), cameraX) : cameraX;
@@ -709,25 +756,26 @@ function project(t: number) {
   };
 }
 
+const flights = [
+  [9.98, 11.19, 95, -30],
+  [17.2, 18.72, 158, -37],
+  [24.16, 25.41, 4, -31],
+  [27.68, 28.66, -70, 0],
+  [cue.dismissMenu, 53.59, -86, -32],
+  [54.12, 55.1, -45, 58],
+  [55.1, 56.11, -28, 0],
+];
 function screenPosition(t: number) {
-  // Fly directly between targets during the two fast zooms. Otherwise
-  // the pan overtakes the plane and doubles its path back on itself.
-  if (t > 9.98 && t < 11.19) {
-    const p = progress(t, 9.98, 1.21);
-    const a = project(9.98),
-      b = project(11.19);
+  // Fly between projected endpoints so a pan never overtakes the plane.
+  for (const [start, end, bendX, bendY] of flights) {
+    if (t <= start || t >= end) continue;
+    const p = progress(t, start, end - start);
+    const a = project(start),
+      b = project(end);
+    const arc = Math.sin(Math.PI * p);
     return {
-      x: a.x + (b.x - a.x) * p + 86 * Math.sin(Math.PI * p),
-      y: a.y + (b.y - a.y) * p - 68 * Math.sin(Math.PI * p),
-    };
-  }
-  if (t > 27.68 && t < 28.66) {
-    const p = progress(t, 27.68, 0.98);
-    const a = project(27.68),
-      b = project(28.66);
-    return {
-      x: a.x + (b.x - a.x) * p - 140 * Math.sin(Math.PI * p),
-      y: a.y + (b.y - a.y) * p,
+      x: a.x + (b.x - a.x) * p + bendX * arc,
+      y: a.y + (b.y - a.y) * p + bendY * arc,
     };
   }
   return project(t);
@@ -747,6 +795,12 @@ export function Board({ t }: { t: number }) {
     transform: `translate(${width / 2 - zoom * viewX}px,${height / 2 - zoom * viewY}px) scale(${zoom})`,
   } as const;
   const pointer = <Pointer t={t} zoom={zoom} />;
+  // Hover follows the visible tip, including when the camera pans under it.
+  const tip = screenPosition(t);
+  const hover = {
+    x: viewX + (tip.x - left - width / 2) / zoom,
+    y: viewY + (tip.y - top - height / 2) / zoom,
+  };
   return (
     <>
       <div
@@ -777,9 +831,18 @@ export function Board({ t }: { t: number }) {
           }}
         >
           {entrance ? (
-            <Workspace t={t} hovering={overRow(flightPosition(t), 307, 156)} />
+            <Workspace
+              t={t}
+              hovering={overRow(hover, 307, 156)}
+              overMenu={
+                hover.x >= 557 &&
+                hover.x < 583 &&
+                hover.y >= 164 &&
+                hover.y < 192
+              }
+            />
           ) : (
-            <LightBoard t={t} />
+            <LightBoard t={t} hover={hover} />
           )}
         </div>
       </div>
@@ -789,17 +852,16 @@ export function Board({ t }: { t: number }) {
   );
 }
 
-function LightBoard({ t }: { t: number }) {
+function LightBoard({ t, hover }: { t: number; hover: Point }) {
   const dragging =
     (t >= cue.pickLink && t < cue.dropLink) ||
-    (t >= cue.reorder && t < cue.pin) ||
     (t >= cue.pickColumn && t < cue.dropColumn);
   const pointer =
     pointerOpacity(t) &&
     !dragging &&
     (t < 27.68 || t > cue.escape) &&
     (t < 9.98 || t >= 11.19)
-      ? flightPosition(t)
+      ? hover
       : null;
   return (
     <>
@@ -859,7 +921,7 @@ function LightBoard({ t }: { t: number }) {
       {collections.map((c, i) => (
         <Column key={c.name} t={t} i={i} pointer={pointer} />
       ))}
-      {t > 17.13 && t < cue.pin && <FloatingRow t={t} pointer={pointer} />}
+      {t > 17.13 && t < cue.pinned && <FloatingRow t={t} pointer={pointer} />}
       {t >= cue.search && t < 33.8 && (
         <div
           style={{

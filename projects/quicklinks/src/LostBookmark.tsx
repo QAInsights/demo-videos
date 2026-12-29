@@ -6,15 +6,15 @@ const [ai, dev, general, press] = copy.collections;
 
 // The same bookmarks reappear in their collections after the title.
 const pile = [
-  [general.links[1], 459, 531, -10, "#ff7049"],
-  [dev.links[1], 1460, 510, 9, "#3379f8"],
-  [ai.links[4], 964, 498, -3, "#673af2"],
-  [general.links[3], 403, 693, 6, "#13ad92"],
-  [press.links[1], 1495, 674, -5, "#ff8733"],
+  [general.links[3], 415, 630, 6, "#13ad92"],
+  [general.links[1], 1450, 625, -5, "#ff8733"],
+  [ai.links[4], 959, 490, -3, "#673af2"],
   [ai.links[2], 1105, 639, 10, "#5950ea"],
-  [dev.links[5], 582, 823, -8, "#ff6950"],
-  [general.links[2], 1360, 828, 7, "#0eaf9a"],
-  [general.links[5], 928, 750, -5, "#7753f9"],
+  [ai.links[0], 459, 490, -9, "#159b82"],
+  [ai.links[1], 1460, 483, 9, "#f06f46"],
+  [press.links[2], 445, 807, -8, "#7753f9"],
+  [press.links[1], 1450, 809, 7, "#fc672b"],
+  [dev.links[5], 905, 659, -5, "#3379f8"],
 ] as const;
 
 function Card({

@@ -38,21 +38,6 @@ const center = {
   alignItems: "center",
   justifyContent: "center",
 };
-function Wordmark({ size = 92 }: { size?: number }) {
-  return (
-    <div
-      style={{
-        ...center,
-        gap: size * 0.16,
-        fontSize: size * 0.87,
-        lineHeight: 1.15,
-      }}
-    >
-      <Logo size={size} />
-      {copy.name}
-    </div>
-  );
-}
 function Logo({ size = 130 }: { size?: number }) {
   return (
     <Img
@@ -85,16 +70,21 @@ function Headline({ id, stack = false }: { id: number; stack?: boolean }) {
 }
 const captions = [
   [0, 6.92, 10.21, 105],
-  [1, 10.13, 12.38, 92],
-  [3, 17.65, 23, 99],
-  [4, 22.83, 28.13, 92],
-  [5, 27.93, 34.15, 98],
-  [7, 37.9, 44.8, 100],
-  [8, 45, 48.17, 99],
-  [11, 48.1, 52.27, 96],
-  [12, 52.21, 54.35, 100],
-  [13, 56.55, 59.59, 100],
-  [14, 59.55, 62.29, 97],
+  [7, 40.85, 44.35, 119],
+  [8, 45, 48.14, 108],
+  [14, 59.85, 62.29, 110],
+];
+// Let close-up instructions settle beside the control before the click.
+const instructions = [
+  [1, 10.68, 12.46, 135],
+  [2, 12.57, 17.47, 140],
+  [3, 18.05, 21.55, 103],
+  [4, 21.91, 27.39, 141],
+  [5, 28.27, 33.81, 116],
+  [6, 34.34, 37.68, 145],
+  [11, 48.76, 52.25, 152],
+  [12, 52.64, 54.35, 131],
+  [13, 56.93, 59.2, 127],
 ];
 function Titles({ t }: { t: number }) {
   return (
@@ -127,10 +117,7 @@ function Titles({ t }: { t: number }) {
           )
         );
       })}
-      {[
-        [2, 12.57, 17.47],
-        [6, 34.33, 37.68],
-      ].map(([id, start, end]) => {
+      {instructions.map(([id, start, end, size]) => {
         const amount = gate(t, start, end, 0.35);
         return (
           amount > 0 && (
@@ -138,16 +125,13 @@ function Titles({ t }: { t: number }) {
               key={id}
               style={{
                 position: "absolute",
-                left: 127,
-                top: 237,
+                left: id === 3 ? 78 : 106,
+                top: "50%",
                 opacity: amount,
-                translate: (amount - 1) * 84 + "px 0",
+                translate: (amount - 1) * 84 + "px -50%",
               }}
             >
-              <div style={{ display: "flex", marginBottom: 62 }}>
-                <Wordmark size={74} />
-              </div>
-              <div style={{ fontSize: id === 2 ? 140 : 122 }}>
+              <div style={{ fontSize: size }}>
                 <Headline id={id} stack />
               </div>
             </div>
@@ -220,9 +204,9 @@ function Shortcut({
       style={{
         ...center,
         position: "absolute",
-        left: 0,
-        right: 0,
-        top: search ? 380 : 928,
+        left: search ? 112 : 0,
+        right: search ? "auto" : 0,
+        top: search ? 792 : 928,
         opacity: amount,
         translate: "0 " + (1 - amount) * 15 + "px",
         fontFamily: "Inter",
@@ -459,7 +443,7 @@ function End({ t }: { t: number }) {
               >
                 ●
               </span>
-              ⠿ {copy.collections[col].name}
+              ⠿ {copy.collections[col].emoji} {copy.collections[col].name}
               <span
                 style={{ marginLeft: "auto", fontSize: 17, fontWeight: 450 }}
               >
@@ -480,6 +464,12 @@ function End({ t }: { t: number }) {
               >
                 <Img src={staticFile(file)} style={{ width: 43 }} />
                 <div>{name}</div>
+                {name === news[0] && (
+                  <Img
+                    src={staticFile("workspace/pinned.png")}
+                    style={{ width: 34, marginLeft: "auto" }}
+                  />
+                )}
               </div>
             ))}
           </div>

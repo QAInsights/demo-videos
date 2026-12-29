@@ -8,7 +8,8 @@ A 74-second Chrome extension film for people who lose track of saved links. Foll
 | 3–7 | Fill the screen with Introducing, then bring in Quick Links letter by letter. | Reverse swell and a stepped chord. |
 | 7–9.5 | “Your bookmarks. Kanban style.” Reveal the four Compact collections together, hold, then pull back. | One swish and a rolled chord. |
 | 9.5–18 | Click Add bookmark in General, type AI news, paste the URL and click Save. | Chime on each click, muted marimba on each letter. |
-| 18–28 | Drag AI news into News and move it above Hacker News. | Separate press and release cues with directional swishes. |
+| 18–22 | Drag AI news from General to the bottom of News. | Press at 19.5, directional swish and release at 21. |
+| 22–28 | Hover over AI news and click its star. Move the pointer aside as the bookmark rises above Hacker News. | Click and chime at 24, swish and landing note at 25.5. |
 | 28–34 | Search for AI across collections with Ctrl + K or ⌘ + K. | Two taps and a reading pause. |
 | 34–44.5 | Grab the News handle, zoom out and move the entire collection left. | A longer phrase resolves on release. |
 | 44.5–48 | Press Ctrl + T or ⌘ + T. Cut to the same board in dark mode with AI news first. | Keyboard cue and a gentle rise. |
@@ -26,7 +27,7 @@ Edit quickLinks in [product copy](../../shared/motion/content/product.json) for 
 
 Refresh [the dark board, menu and Workspace captures](public/workspace/) to match any bookmark changes. Use the same Compact layout at 1680 × 940 with a 3× pixel ratio and check crop positions in Workspace.tsx. For timing changes, review src/timeline.json in seconds alongside the camera and pointer in Board.tsx and Flight.tsx, titles in Film.tsx and Launch.tsx and score.py.
 
-Capture with desktop pointer input. Check that `matchMedia("(hover: hover) and (pointer: fine)").matches` is true in the extension tab. In Chromium on a VM without a mouse, launch the isolated capture profile with `--blink-settings=primaryPointerType=4,availablePointerTypes=4,primaryHoverType=2,availableHoverTypes=2`. Confirm zero visible row action groups at rest and one on hover or while its menu is open. Capture the light row actions separately from the dark board and menu.
+Capture with desktop pointer input. Check that `matchMedia("(hover: hover) and (pointer: fine)").matches` is true in the extension tab. In Chromium on a VM without a mouse, launch the isolated capture profile with `--blink-settings=primaryPointerType=4,availablePointerTypes=4,primaryHoverType=2,availableHoverTypes=2`. At rest, only pinned rows show a filled star. Check that copy and menu controls appear on one row when hovered or while its menu is open. Capture the light row actions separately from the dark board and menu.
 
 ## Render
 
@@ -40,7 +41,7 @@ npm run lint
 mkdir -p out
 npx remotion render QuickLinks out/refined.mp4 --muted --crf=14 --concurrency=5 --image-format=jpeg --jpeg-quality=99 --x264-preset=fast
 ffmpeg -y -i out/refined.mp4 -i public/score.wav -c copy out/combined.mov
-python3 ../../shared/motion/scripts/master.py out/combined.mov out/Quick-Links-Launch-V5.mp4
+python3 ../../shared/motion/scripts/master.py out/combined.mov out/Quick-Links-Launch-V6.mp4
 ```
 
-Check the illustrated opening at 0.35 and 1.75 seconds. The title should lead directly into the first board reveal. Check the mastered picture and sound at 4, 7, 8, 12, 13.5, 17, 21, 25.5, 37, 40.5 and 44.5 seconds. Watch the plane during zooms and check the fixed column alignment through the reveal and the vertical drag. Play from 48 seconds through the final fade. Check that the menu dots and domain toggle remain visible at contact and that the board order matches on both sides of the tab transition.
+Check the illustrated opening at 0.35 and 1.75 seconds. The title should lead directly into the first board reveal. Check the mastered picture and sound at 4, 7, 8, 12, 13.5, 17, 21, 24, 25.5, 37, 40.5 and 44.5 seconds. Review the side titles at phone size and check the plane’s tip at each click. Watch the column edges during the reveal and the rise after pinning. Play from 48 seconds through the final fade. Check that the menu dots and domain toggle remain visible at contact and that the board order and filled star match on both sides of the tab transition.

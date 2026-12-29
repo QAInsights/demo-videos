@@ -58,25 +58,26 @@
     "cta": "Add to Chrome",
     "headlines": [
       "Your bookmarks. |Kanban style.",
-      "Save a link |right on your board.",
+      "Save a|bookmark.",
       "Save your|{bookmark}|feed.",
-      "Drag it into |News.",
-      "Put your favorites |at the top.",
-      "Search |across collections.",
-      "Take the|whole column|with you.",
-      "Put |News| up front.",
+      "Drag it|into News.",
+      "Click the|star|to pin it.",
+      "Search|every|collection.",
+      "Move the|whole|column.",
+      "Put |News| first.",
       "Your board. |Every new tab.",
       "Manage bookmarks like |Kanban.",
       "You |saved| it.",
-      "More options |for every link.",
-      "Make it |yours.",
-      "Hide |website domains.",
-      "More room |for bookmarks.",
+      "More|options.",
+      "Open|Settings.",
+      "Hide|website|domains.",
+      "More room for |bookmarks.",
       "Now |where| is it?"
     ],
     "collections": [
       {
         "name": "AI Tools",
+        "emoji": "💡",
         "links": [
           ["ChatGPT", "chatgpt.com", "link-0-0.png"],
           ["Claude", "claude.ai", "link-0-1.png"],
@@ -91,13 +92,14 @@
       },
       {
         "name": "Dev Productivity",
+        "emoji": "💻",
         "links": [
           ["Stack Overflow", "stackoverflow.com", "link-1-0.png"],
           ["VS Code", "code.visualstudio.com", "link-1-1.png"],
           ["MDN", "developer.mozilla.org", "link-1-2.png"],
           ["Regex101", "regex101.com", "link-1-3.png"],
           ["JSON Formatter", "jsonformatter.org", "link-1-4.png"],
-          ["Postman", "postman.com", "link-1-5.png"],
+          ["Devin", "devin.ai", "link-1-5.png"],
           ["JMeter.AI", "jmeter.ai", "link-1-6.png"],
           ["Docker Hub", "hub.docker.com", "link-1-7.png"],
           ["GitHub", "github.com", "link-1-8.png"]
@@ -105,6 +107,7 @@
       },
       {
         "name": "General",
+        "emoji": "🔖",
         "links": [
           ["Gmail", "mail.google.com", "link-2-0.png"],
           ["Calendar", "calendar.google.com", "link-2-1.png"],
@@ -118,6 +121,7 @@
       },
       {
         "name": "News",
+        "emoji": "🚀",
         "links": [
           ["AI news", "news.google.com", "link-3-0.png"],
           ["Hacker News", "news.ycombinator.com", "link-3-1.png"],
