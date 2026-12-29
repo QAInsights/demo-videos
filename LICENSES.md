@@ -25,6 +25,12 @@
 
 | Id | Source |
 | --- | --- |
+| `bookmark_chime_01` | [Quick Links save chime](projects/quicklinks/score.py) |
+| `key_marimba_01` | [Quick Links typing pop](projects/quicklinks/score.py) |
+| `whoosh_flight_01` | [Quick Links flight swoosh](projects/quicklinks/score.py) |
+| `theme_swatches_01` | [Quick Links theme phrase](projects/quicklinks/score.py) |
+| `ui_peek_01` | [Quick Links bunny entrance](projects/quicklinks/score.py) |
+| `logo_landing_01` | [Quick Links closing chord](projects/quicklinks/score.py) |
 | `whoosh_soft_01` | [S1-soft-swoosh.wav](shared/audio/v1/S1-soft-swoosh.wav) |
 | `whoosh_wide_01` | [S2-wide-swoosh.wav](shared/audio/v1/S2-wide-swoosh.wav) |
 | `whoosh_hard_01` | [S3-hard-swoosh.wav](shared/audio/v1/S3-hard-swoosh.wav) |
@@ -100,3 +106,7 @@ VSCodeCheckout uses Microsoft's [Visual Studio Code icon](https://code.visualstu
 The Feather Wand example uses the project's [feather](projects/feather-wand/public/feather-wand.png) and a 25 × 25 sample of its alpha mask for particle positions. Replace both for another brand.
 
 The existing icon credits cover [Phosphor](projects/feather-wand/public/icons/LICENSE.txt), [Lucide and Feather](projects/feather-wand/public/demo/Lucide-LICENSE.txt) and [provider and connector marks](projects/feather-wand/public/demo/marks/NOTICE.md). The older ChatLaunch and FullDemo provider lists include the Apple on-device mark from Lobe Icons. Exclude Apple artwork, system sounds and SF fonts from new kit assets. Use product-owned marks or licensed alternatives.
+
+## Feature icons
+
+The [feature SVGs](shared/motion/public/features) use Hugeicons under the [MIT license](shared/motion/public/features/LICENSE.txt). Include the notice when copying icons.

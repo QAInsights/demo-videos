@@ -19,7 +19,7 @@ Search it with `node scripts/find.mjs <words>`. A placeholder does not meet the 
 | [TerminalWindow](shared/motion/src/components/product/TerminalWindow.tsx) | Floating dark terminal window with a slight 3D tilt. Children go inside and size themselves to it. | 90 | ready |
 | [OutputStream](shared/motion/src/components/product/OutputStream.tsx) | Output lines cascade in and a spinner becomes a checkmark. | 90 | ready |
 | [FocusLine](shared/motion/src/components/product/FocusLine.tsx) | Enlarges one line and blurs the rest. | 75 | ready |
-| [Cursor](shared/motion/src/components/product/Cursor.tsx) | Curved click with a classic pointer or a gradient paper plane in Blue Dark, Blue Light, Cobalt, Lagoon, Indigo or Iris. | 90 | ready |
+| [Cursor](shared/motion/src/components/product/Cursor.tsx) | Curved click with a classic pointer or a gradient paper plane in Blue Dark, Blue Light, Cobalt, Lagoon, Indigo or Iris, with an optional light trail. | 90 | ready |
 | [ClickRipple](shared/motion/src/components/product/ClickRipple.tsx) | Ring expands from a click point. | 24 | ready |
 | [Keycap](shared/motion/src/components/product/Keycap.tsx) | Oversized 3D key that presses down on a set frame. | 75 | ready |
 | [BeforeAfter](shared/motion/src/components/explain/BeforeAfter.tsx) | A glowing line wipes the old way away to show the new way. Scenes go in before and after, normally a Stage each. | 120 | ready |
@@ -29,6 +29,9 @@ Search it with `node scripts/find.mjs <words>`. A placeholder does not meet the 
 | [ChapterCard](shared/motion/src/components/explain/ChapterCard.tsx) | Section label with a large title. | 120 | ready |
 | [Caption](shared/motion/src/components/explain/Caption.tsx) | Burned-in subtitles with word-level highlighting. | 150 | ready |
 | [BrowserWindow](shared/motion/src/components/product/BrowserWindow.tsx) | Floating light browser window with an address bar. Takes a screenshot, children or both. | 90 | ready |
+| [BookmarkCard](shared/motion/src/components/product/BookmarkCard.tsx) | Saved link with a title, URL and a checkmark that pops into place. | 90 | ready |
+| [SwatchTitle](shared/motion/src/components/text/SwatchTitle.tsx) | Gradient headline with staggered color swatches. | 120 | ready |
+| [FeatureRoll](shared/motion/src/components/explain/FeatureRoll.tsx) | Fast icon and gradient feature cards with an independent final hold. | 660 | ready |
 
 ### Stage
 
@@ -197,6 +200,7 @@ Use when: A click causes the next change. Avoid when: The action happens on the 
 | `bend` | `number` | `-0.06` | Sideways curve of the path, in frame widths. |
 | `sound` | `boolean` | `true` | Play the click. |
 | `volume` | `number` | `0.35` | Sound volume from 0 to 1. |
+| `trail` | `boolean` | `false` | Turn the paper plane along its path and trace the tail in screen space. Ignored for classic or custom pointers. |
 
 ### ClickRipple
 
@@ -308,6 +312,44 @@ Use when: Showing a web page or web app. Avoid when: Showing a terminal. Use Ter
 | `tilt` | `number` | `3` | 3D tilt in degrees. 0 is flat. |
 | `start` | `number` | `0` | Local frame when it begins. |
 
+### BookmarkCard
+
+![BookmarkCard](shared/motion/previews/BookmarkCard.jpg)
+
+Use when: A save needs a visible confirmation. Stack multiple cards to bury a link. Avoid when: The actual browser UI is the focus.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `title` | `string` | `$product.quickLinks.collections.3.links.0.0` | Link name. |
+| `url` | `string` | `$product.quickLinks.collections.3.links.0.1` | Domain or URL. |
+| `color` | `string` | `#5143f4` | Six-digit hex bookmark color. |
+| `at` | `number` | `24` | Frame when the checkmark lands. |
+
+### SwatchTitle
+
+![SwatchTitle](shared/motion/previews/SwatchTitle.jpg)
+
+Use when: Introduce a theme sequence above a dark background. Avoid when: The next scene needs to be visible immediately.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `text` | `string` | `$product.quickLinks.themeTitle` | Insert \| before the gradient phrase. |
+| `colors` | `string[]` | `#FFF2A1,#DBCBF6,#AFE2CF` | Two to eight CSS colors in reveal order. |
+| `start` | `number` | `0` | Local frame to begin. |
+
+### FeatureRoll
+
+![FeatureRoll](shared/motion/previews/FeatureRoll.jpg)
+
+Use when: Show breadth after the walkthrough. Search icons with node scripts/find.mjs --kind icon. Avoid when: Viewers need time to study each feature. Use FeatureGrid.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `items` | `{label: string, icon: string}[]` | `$product.quickLinks.features` | One card per entry. Use an SVG filename stem in public/features. |
+| `start` | `number` | `0` | Local frame to begin. |
+| `duration` | `number` | `600` | Frames divided equally among all entries. |
+| `extraHold` | `number` | `60` | Additional frames for the last card before it exits. |
+
 ## Transitions
 
 | Id | Summary | Frames | Status |
@@ -320,6 +362,7 @@ Use when: Showing a web page or web app. Avoid when: Showing a terminal. Use Ter
 | [Morph](shared/motion/src/components/transitions/Morph.tsx) | One card changes size and content into another. Card contents go in before and after. | 24 | ready |
 | [CircleWipe](shared/motion/src/components/transitions/CircleWipe.tsx) | The next scene expands in a circle from a point. Scenes go in before and after, normally a Stage each. | 24 | ready |
 | [FadeThroughBlack](shared/motion/src/components/transitions/FadeThroughBlack.tsx) | The scene fades to black, then the next fades up. Scenes go in before and after, normally a Stage each. | 41 | ready |
+| [SoftWipe](shared/motion/src/components/transitions/SoftWipe.tsx) | Soft diagonal wipe across two aligned scenes. | 18 | ready |
 
 ### RiseIn
 
@@ -416,6 +459,17 @@ Use when: Separating acts or changing mood. Avoid when: Energy should stay high.
 | --- | --- | --- | --- |
 | `start` | `number` | `0` | Local frame when it begins. |
 | `duration` | `number` | `41` | Frames for both halves. The fade out takes 17 of 41. |
+
+### SoftWipe
+
+![SoftWipe](shared/motion/previews/SoftWipe.jpg)
+
+Use when: The same product view changes theme or state. Supply full-frame before and after scenes. Avoid when: The layouts are unrelated.
+
+| Prop | Type | Default | About |
+| --- | --- | --- | --- |
+| `start` | `number` | `0` | Local frame to begin. |
+| `duration` | `number` | `17` | Frames from first reveal to full coverage. |
 
 ## Effects
 
@@ -531,3 +585,52 @@ Use when: A text-only shot looks too empty. Avoid when: A window or screenshot i
 | [magic_sparkle_01](shared/motion/public/sfx/magic_sparkle_01.wav) | Three high sparkling notes. | 80 | ready |
 | [ui_slide_01](shared/motion/public/sfx/ui_slide_01.wav) | Soft panel slide. | 18 | ready |
 | [ui_toggle_01](shared/motion/public/sfx/ui_toggle_01.wav) | Small switch. | 5 | ready |
+| [bookmark_chime_01](shared/motion/public/sfx/bookmark_chime_01.wav) | Glass bell with a soft answering note. | 120 | ready |
+| [key_marimba_01](shared/motion/public/sfx/key_marimba_01.wav) | Muted pitched marimba key tap. | 15 | ready |
+| [whoosh_flight_01](shared/motion/public/sfx/whoosh_flight_01.wav) | Panning air sweep with a bright tail. | 51 | ready |
+| [theme_swatches_01](shared/motion/public/sfx/theme_swatches_01.wav) | Soft lead-in and three ascending swatch notes. | 210 | ready |
+| [ui_peek_01](shared/motion/public/sfx/ui_peek_01.wav) | Two rising pops and a bright ringing note. | 120 | ready |
+| [logo_landing_01](shared/motion/public/sfx/logo_landing_01.wav) | Five ascending notes over a warm resolving chord. | 300 | ready |
+
+## Feature icons
+
+Pass the ID as `icon` in FeatureRoll. Copy the [MIT notice](shared/motion/public/features/LICENSE.txt) with the SVGs.
+
+| Preview | ID | Description |
+| --- | --- | --- |
+| <img src="shared/motion/public/features/smart-search.svg" width="36" alt=""> | [smart-search](shared/motion/public/features/smart-search.svg) | Smart Search feature icon (SVG). |
+| <img src="shared/motion/public/features/quick-launcher.svg" width="36" alt=""> | [quick-launcher](shared/motion/public/features/quick-launcher.svg) | Quick Launcher feature icon (SVG). |
+| <img src="shared/motion/public/features/child-bookmarks.svg" width="36" alt=""> | [child-bookmarks](shared/motion/public/features/child-bookmarks.svg) | Child Bookmarks feature icon (SVG). |
+| <img src="shared/motion/public/features/address-bar-search.svg" width="36" alt=""> | [address-bar-search](shared/motion/public/features/address-bar-search.svg) | Address Bar Search feature icon (SVG). |
+| <img src="shared/motion/public/features/search-lens.svg" width="36" alt=""> | [search-lens](shared/motion/public/features/search-lens.svg) | Search Lens feature icon (SVG). |
+| <img src="shared/motion/public/features/related-links.svg" width="36" alt=""> | [related-links](shared/motion/public/features/related-links.svg) | Related Links feature icon (SVG). |
+| <img src="shared/motion/public/features/worktable.svg" width="36" alt=""> | [worktable](shared/motion/public/features/worktable.svg) | Worktable feature icon (SVG). |
+| <img src="shared/motion/public/features/web-search.svg" width="36" alt=""> | [web-search](shared/motion/public/features/web-search.svg) | Web Search feature icon (SVG). |
+| <img src="shared/motion/public/features/pause-tabs.svg" width="36" alt=""> | [pause-tabs](shared/motion/public/features/pause-tabs.svg) | Pause Tabs feature icon (SVG). |
+| <img src="shared/motion/public/features/tab-cleanup.svg" width="36" alt=""> | [tab-cleanup](shared/motion/public/features/tab-cleanup.svg) | Tab Cleanup feature icon (SVG). |
+| <img src="shared/motion/public/features/bookmark-notes.svg" width="36" alt=""> | [bookmark-notes](shared/motion/public/features/bookmark-notes.svg) | Bookmark Notes feature icon (SVG). |
+| <img src="shared/motion/public/features/archive-restore.svg" width="36" alt=""> | [archive-restore](shared/motion/public/features/archive-restore.svg) | Archive & Restore feature icon (SVG). |
+| <img src="shared/motion/public/features/smart-paste.svg" width="36" alt=""> | [smart-paste](shared/motion/public/features/smart-paste.svg) | Smart Paste feature icon (SVG). |
+| <img src="shared/motion/public/features/ai-titles.svg" width="36" alt=""> | [ai-titles](shared/motion/public/features/ai-titles.svg) | AI Titles feature icon (SVG). |
+| <img src="shared/motion/public/features/tidy-my-board.svg" width="36" alt=""> | [tidy-my-board](shared/motion/public/features/tidy-my-board.svg) | Tidy My Board feature icon (SVG). |
+| <img src="shared/motion/public/features/build-my-board.svg" width="36" alt=""> | [build-my-board](shared/motion/public/features/build-my-board.svg) | Build My Board feature icon (SVG). |
+| <img src="shared/motion/public/features/starter-templates.svg" width="36" alt=""> | [starter-templates](shared/motion/public/features/starter-templates.svg) | Starter Templates feature icon (SVG). |
+| <img src="shared/motion/public/features/chrome-import.svg" width="36" alt=""> | [chrome-import](shared/motion/public/features/chrome-import.svg) | Chrome Import feature icon (SVG). |
+| <img src="shared/motion/public/features/dead-link-check.svg" width="36" alt=""> | [dead-link-check](shared/motion/public/features/dead-link-check.svg) | Dead Link Check feature icon (SVG). |
+| <img src="shared/motion/public/features/speed-dial.svg" width="36" alt=""> | [speed-dial](shared/motion/public/features/speed-dial.svg) | Speed Dial feature icon (SVG). |
+| <img src="shared/motion/public/features/now-row.svg" width="36" alt=""> | [now-row](shared/motion/public/features/now-row.svg) | Now Row feature icon (SVG). |
+| <img src="shared/motion/public/features/live-tab-groups.svg" width="36" alt=""> | [live-tab-groups](shared/motion/public/features/live-tab-groups.svg) | Live Tab Groups feature icon (SVG). |
+| <img src="shared/motion/public/features/smart-links.svg" width="36" alt=""> | [smart-links](shared/motion/public/features/smart-links.svg) | Smart Links feature icon (SVG). |
+| <img src="shared/motion/public/features/side-panel.svg" width="36" alt=""> | [side-panel](shared/motion/public/features/side-panel.svg) | Side Panel feature icon (SVG). |
+| <img src="shared/motion/public/features/to-dos.svg" width="36" alt=""> | [to-dos](shared/motion/public/features/to-dos.svg) | To-dos feature icon (SVG). |
+| <img src="shared/motion/public/features/scratchpad.svg" width="36" alt=""> | [scratchpad](shared/motion/public/features/scratchpad.svg) | Scratchpad feature icon (SVG). |
+| <img src="shared/motion/public/features/focus-timer.svg" width="36" alt=""> | [focus-timer](shared/motion/public/features/focus-timer.svg) | Focus Timer feature icon (SVG). |
+| <img src="shared/motion/public/features/profiles.svg" width="36" alt=""> | [profiles](shared/motion/public/features/profiles.svg) | Profiles feature icon (SVG). |
+| <img src="shared/motion/public/features/pets.svg" width="36" alt=""> | [pets](shared/motion/public/features/pets.svg) | Pets feature icon (SVG). |
+| <img src="shared/motion/public/features/local-ai.svg" width="36" alt=""> | [local-ai](shared/motion/public/features/local-ai.svg) | Local AI feature icon (SVG). |
+| <img src="shared/motion/public/features/custom-fonts.svg" width="36" alt=""> | [custom-fonts](shared/motion/public/features/custom-fonts.svg) | Custom Fonts feature icon (SVG). |
+| <img src="shared/motion/public/features/appearance.svg" width="36" alt=""> | [appearance](shared/motion/public/features/appearance.svg) | Appearance feature icon (SVG). |
+| <img src="shared/motion/public/features/local-first.svg" width="36" alt=""> | [local-first](shared/motion/public/features/local-first.svg) | Local-First feature icon (SVG). |
+| <img src="shared/motion/public/features/zero-telemetry.svg" width="36" alt=""> | [zero-telemetry](shared/motion/public/features/zero-telemetry.svg) | Zero Telemetry feature icon (SVG). |
+| <img src="shared/motion/public/features/google-drive-sync.svg" width="36" alt=""> | [google-drive-sync](shared/motion/public/features/google-drive-sync.svg) | Google Drive Sync feature icon (SVG). |
+| <img src="shared/motion/public/features/and-more.svg" width="36" alt=""> | [and-more](shared/motion/public/features/and-more.svg) | and more feature icon (SVG). |

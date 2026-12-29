@@ -1,22 +1,6 @@
 import { AbsoluteFill } from "remotion";
 import { copy, progress, gate } from "./motion";
 
-export const spectrum = [
-  ["#ffcb53", "#ff6860", "#ff58b9"],
-  ["#fff790", "#78f7c7", "#7dcfff"],
-  ["#80d4ff", "#b798ff", "#ff99d8"],
-  ["#4ef6d4", "#24ccff", "#8998ff"],
-  ["#ff87dc", "#c79aff", "#8edaff"],
-  ["#ffda63", "#ff9676", "#ff60a7"],
-  ["#c7ff70", "#48efb8", "#48d6f3"],
-  ["#67d7ff", "#afa6ff", "#ff7ccd"],
-  ["#ffce6c", "#ff8971", "#ff81cf"],
-  ["#9af7ef", "#76afff", "#d28bff"],
-  ["#b3eaff", "#55dafe", "#828cff"],
-  ["#ff91da", "#ee95ff", "#ffa461"],
-  ["#ffec85", "#ff9764", "#ff5b96"],
-];
-
 export function Launch({ t }: { t: number }) {
   const amount = gate(t, 2.94, 7.32, 0.4);
   const introduce = progress(t, 3.13, 0.42);

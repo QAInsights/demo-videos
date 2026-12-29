@@ -1,5 +1,10 @@
 import { Appearance } from "./Appearance";
-import { Launch, spectrum } from "./Launch";
+import {
+  FeatureStrip,
+  featureIconStyle,
+  featureSize,
+} from "../../../shared/motion/src/kit/FeatureStrip";
+import { Launch } from "./Launch";
 import { loadFont } from "@remotion/fonts";
 import {
   AbsoluteFill,
@@ -241,20 +246,12 @@ function Shortcut({
 
 function Roll({ t }: { t: number }) {
   const intro = gate(t, cue.roll - 0.54, cue.end + 0.24, 0.38);
-  const beat = (cue.rollEnd - cue.roll) / copy.features.length;
-  const transition = beat * 0.3;
-  const active = Math.min(
-    copy.features.length - 1,
-    Math.max(0, Math.floor((t - cue.roll + transition / 2) / beat)),
-  );
-  const colors = spectrum[active % spectrum.length];
   return (
     <AbsoluteFill
       style={{
         alignItems: "center",
         opacity: intro,
-        background:
-          "radial-gradient(ellipse at 50% 115%,#291b51,transparent 58%),#070711",
+        background: tokens.roll.background,
         color: "white",
       }}
     >
@@ -268,65 +265,21 @@ function Roll({ t }: { t: number }) {
         <Logo size={134} />
       </div>
       <div style={{ fontSize: 84 }}>{copy.roll}</div>
-      {copy.features.map(({ label, icon }, i) => {
-        const at = cue.roll + i * beat;
-        const entry = progress(t, at - transition, transition);
-        const until = i === copy.features.length - 1 ? cue.end : at + beat;
-        const exit = progress(t, until - transition, transition);
-        const palette = spectrum[i % spectrum.length];
-        return (
-          entry > 0 &&
-          exit < 1 && (
-            <div
-              key={icon}
-              style={{
-                ...center,
-                position: "absolute",
-                top: 494,
-                height: 241,
-                gap: 29,
-                fontSize: label.length > 15 ? 145 : 167,
-                whiteSpace: "nowrap",
-                opacity: entry * (1 - exit),
-                transform:
-                  "translateY(" +
-                  120 * (1 - entry - exit) +
-                  "px) scale(" +
-                  (0.92 + 0.08 * (entry - exit)) +
-                  ")",
-              }}
-            >
-              <Img
-                src={staticFile("features/" + icon + ".svg")}
-                style={{
-                  width: 154,
-                  height: 154,
-                  filter: "brightness(0) invert(1)",
-                }}
-              />
-              <span
-                style={{
-                  ...gradient,
-                  backgroundImage:
-                    "linear-gradient(102deg," + palette.join(",") + ")",
-                }}
-              >
-                {label}
-              </span>
-            </div>
-          )
-        );
-      })}
-      <div
-        style={{
-          position: "absolute",
-          borderRadius: 20,
-          top: 838,
-          height: 14,
-          width: 900 * progress(t, cue.roll - 0.32, 0.5),
-          background: "linear-gradient(90deg," + colors.join(",") + ")",
-        }}
-      />
+      <div style={{ ...center, position: "absolute", top: 494, height: 241 }}>
+        <FeatureStrip
+          items={copy.features}
+          frame={(t - cue.roll) * tokens.fps}
+          duration={(cue.rollEnd - cue.roll) * tokens.fps}
+          extraHold={(cue.end - cue.rollEnd) * tokens.fps}
+          fontSize={featureSize}
+          renderIcon={(icon) => (
+            <Img
+              src={staticFile("features/" + icon + ".svg")}
+              style={featureIconStyle}
+            />
+          )}
+        />
+      </div>
     </AbsoluteFill>
   );
 }
@@ -456,28 +409,30 @@ function End({ t }: { t: number }) {
                 {copy.collections[col].links.length}
               </span>
             </div>
-            {copy.collections[col].links.slice(0, 6).map(([name, , file]) => (
-              <div
-                key={file}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 15,
-                  height: 65,
-                  fontWeight: 510,
-                  fontSize: 21.5,
-                }}
-              >
-                <Img src={staticFile(file)} style={{ width: 43 }} />
-                <div>{name}</div>
-                {name === news[0] && (
-                  <Img
-                    src={staticFile("workspace/pinned.png")}
-                    style={{ width: 34, marginLeft: "auto" }}
-                  />
-                )}
-              </div>
-            ))}
+            {copy.collections[col].links
+              .slice(0, 6)
+              .map(([name, url, file]) => (
+                <div
+                  key={url}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 15,
+                    height: 65,
+                    fontWeight: 510,
+                    fontSize: 21.5,
+                  }}
+                >
+                  <Img src={staticFile(file)} style={{ width: 43 }} />
+                  <div>{name}</div>
+                  {name === news[0] && (
+                    <Img
+                      src={staticFile("workspace/pinned.png")}
+                      style={{ width: 34, marginLeft: "auto" }}
+                    />
+                  )}
+                </div>
+              ))}
           </div>
         );
       })}

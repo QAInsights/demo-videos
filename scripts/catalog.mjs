@@ -2,15 +2,39 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 export const root = fileURLToPath(new URL("..", import.meta.url));
-export const kinds = ["component", "transition", "effect", "sound"];
-export const readCatalog = () =>
-  JSON.parse(readFileSync(root + "catalog.json", "utf8"));
+export const kinds = ["component", "transition", "effect", "sound", "icon"];
+export const iconFolder = "shared/motion/public/features";
+
+export function readCatalog() {
+  const catalog = JSON.parse(readFileSync(root + "catalog.json", "utf8"));
+  // Keep filenames and labels in sync with the default FeatureRoll.
+  const { quickLinks } = JSON.parse(
+    readFileSync(root + "shared/motion/content/product.json", "utf8"),
+  );
+  const icons = quickLinks.features.map(({ label, icon }) => ({
+    id: icon,
+    kind: "icon",
+    path: `${iconFolder}/${icon}.svg`,
+    summary: `${label} feature icon (SVG).`,
+    tags: ["quicklinks", "feature", "icon", "svg"],
+    use_when: "Use in FeatureRoll or a standalone feature card.",
+    avoid_when: "A product logo is required.",
+    props: {},
+    duration_frames: null,
+    pairs_with: ["FeatureRoll"],
+    preview: `${iconFolder}/${icon}.svg`,
+    license: "MIT (Hugeicons)",
+    status: "ready",
+  }));
+  return [...catalog, ...icons];
+}
 
 const titles = {
   component: "Components",
   transition: "Transitions",
   effect: "Effects",
   sound: "Sounds",
+  icon: "Feature icons",
 };
 const cell = (text) => String(text).replaceAll("|", "\\|");
 
@@ -49,6 +73,20 @@ export function toMarkdown(catalog) {
     const entries = catalog.filter((entry) => entry.kind === kind);
     if (!entries.length) continue;
     out.push(`## ${titles[kind]}`, "");
+    if (kind === "icon") {
+      out.push(
+        `Pass the ID as \`icon\` in FeatureRoll. Copy the [MIT notice](${iconFolder}/LICENSE.txt) with the SVGs.`,
+        "",
+        "| Preview | ID | Description |",
+        "| --- | --- | --- |",
+      );
+      for (const e of entries)
+        out.push(
+          `| <img src="${e.preview}" width="36" alt=""> | [${e.id}](${e.path}) | ${cell(e.summary)} |`,
+        );
+      out.push("");
+      continue;
+    }
     out.push("| Id | Summary | Frames | Status |", "| --- | --- | --- | --- |");
     for (const e of entries)
       out.push(

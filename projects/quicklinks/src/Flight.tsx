@@ -1,3 +1,4 @@
+import { PlaneTrail } from "../../../shared/motion/src/kit/PlaneTrail";
 import { useId } from "react";
 import { PlanePointer } from "../../../shared/motion/src/kit/PlanePointer";
 import { gate, progress, track } from "./motion";
@@ -122,89 +123,6 @@ function heading(t: number) {
   ])[0];
 }
 
-function Trail({
-  t,
-  position,
-  angle,
-  size,
-}: Pick<FlightProps, "t" | "position"> & { angle: number; size: number }) {
-  const id = useId();
-  const nose = position(t);
-  const radians = (angle * Math.PI) / 180;
-  const dx = Math.cos(radians);
-  const dy = Math.sin(radians);
-  // The notch of the 36-unit plane is at x=26. Start just inside it,
-  // skip the path hidden under the wings and stop at a reversal.
-  const tip = { x: nose.x + 25 * size * dx, y: nose.y + 25 * size * dy };
-  const points = [tip];
-  let span = 0;
-  for (let i = 1; i <= 36; i++) {
-    const p = position(t - i / 200);
-    const behind = (p.x - tip.x) * dx + (p.y - tip.y) * dy;
-    if (behind < 0 && !span) continue;
-    if (behind < span) break;
-    points.push(p);
-    span = behind;
-    if (span >= 210) break;
-  }
-  if (span < 4) return null;
-  points.reverse();
-  const count = points.length - 1;
-  const start = points[0];
-  const side = (sign: number) =>
-    points.map(({ x, y }, i) => {
-      const a = points[Math.max(0, i - 1)];
-      const b = points[Math.min(i + 1, count)];
-      const angle = Math.atan2(b.y - a.y, b.x - a.x);
-      const radius = (sign * 2.3 * i) / count;
-      return [x - radius * Math.sin(angle), y + radius * Math.cos(angle)].join(
-        ",",
-      );
-    });
-  const ribbon = side(1).concat(side(-1).reverse()).join(" ");
-  return (
-    <svg
-      width={1920}
-      height={1080}
-      style={{
-        position: "absolute",
-        overflow: "visible",
-        opacity: progress(span, 4, 70),
-      }}
-    >
-      <defs>
-        <linearGradient
-          id={id}
-          gradientUnits="userSpaceOnUse"
-          x1={start.x}
-          y1={start.y}
-          x2={tip.x}
-          y2={tip.y}
-        >
-          <stop stopColor="#0ad2ee" stopOpacity=".04" />
-          <stop offset=".27" stopColor="#47d4f5" stopOpacity=".76" />
-          <stop offset=".52" stopColor="#659DCD" />
-          <stop offset=".77" stopColor="#b38aff" />
-          <stop offset="1" stopColor="#A1D2F6" />
-        </linearGradient>
-      </defs>
-      <polygon
-        points={ribbon}
-        fill={"url(#" + id + ")"}
-        style={{ filter: "blur(1.6px)" }}
-      />
-      <polygon points={ribbon} fill={"url(#" + id + ")"} />
-      <polyline
-        points={points.map((p) => p.x + "," + p.y).join(" ")}
-        stroke="white"
-        opacity=".5"
-        strokeWidth=".6"
-        fill="none"
-      />
-    </svg>
-  );
-}
-
 export function Flight({
   position,
   t,
@@ -222,7 +140,13 @@ export function Flight({
   const ring = progress(since, 0, 0.46);
   return (
     <div style={{ position: "absolute", inset: 0, zIndex: 20, opacity }}>
-      <Trail t={t} position={position} angle={angle} size={size} />
+      <PlaneTrail
+        id={gradientId + "-trail"}
+        t={t}
+        position={position}
+        angle={angle}
+        width={36 * size}
+      />
       <div style={{ position: "absolute", left: x, top: y }}>
         {since < 0.46 && (
           <div

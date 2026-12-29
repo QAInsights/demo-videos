@@ -12,11 +12,12 @@ HERE = Path(__file__).resolve().parent
 SHARED = HERE.parents[1] / "shared"
 sys.path.insert(0, str(SHARED / "audio/v2"))
 sys.dont_write_bytecode = True
-from compose import OUT, RATE, air, effects, note, place, time
+from compose import OUT, RATE, air, effects, note, place, save, time
 
 cue = json.loads((HERE / "src/timeline.json").read_text())
 font = "CabinetGrotesk-Extrabold.woff2"
 shutil.copyfile(SHARED / "motion/public/fonts" / font, HERE / "public" / font)
+shutil.copytree(SHARED / "motion/public/features", HERE / "public/features", dirs_exist_ok=True)
 effects()
 
 music = np.zeros((round(cue["duration"] * RATE), 2))
@@ -179,12 +180,29 @@ for at in [12.14, 17.25, 29.98, 44.83]:
 for at, pitch in [(17.31, 76), (30, 81), (45.5, 81), (60.1, 78)]:
     keys(pitch, at, .142, .05, .47)
 
+def swatches(at):
+    keys(69, at + .15, .14, 0, .58)
+    for i, pitch in enumerate([74, 78, 81]):
+        keys(pitch, at + .38 + .15 * i, .125, -.34 + .34 * i, .39)
+
+
+def peek(at):
+    type_pop(at, 78)
+    type_pop(at + .09, 85)
+    keys(90, at + .11, .11, .14, .31)
+
+
+def landing(at):
+    for i, pitch in enumerate([69, 76, 80, 83, 88]):
+        keys(pitch, at + .104 * i, .165 - .017*i, -.33 + .16*i, .82)
+    for i, pitch in enumerate([45, 52, 59, 61]):
+        keys(pitch, at + .15, .068, -.54 + .36*i, 1.33, .29)
+
+
 # Lead into the theme changes with three notes as the swatches appear.
 title = cue["themeTitle"]
 swoosh(title, .58, .054, .25)
-keys(69, title + .15, .14, 0, .58)
-for i, pitch in enumerate([74, 78, 81]):
-    keys(pitch, title + .38 + .15 * i, .125, -.34 + .34 * i, .39)
+swatches(title)
 
 # Each wipe crosses the center on its note. The bunny peeks out on two taps.
 theme_notes = [76, 80, 83, 85, 80, 76, 78, 81, 85, 88]
@@ -194,9 +212,7 @@ for theme, pitch in zip(cue["themes"], theme_notes, strict=True):
     keys(pitch, at, .157, -.15, .38)
 bunny = cue["bunny"]
 swoosh(bunny - .60, .83, .053, .22)
-type_pop(bunny, 78)
-type_pop(bunny + .09, 85)
-keys(90, bunny + .11, .11, .14, .31)
+peek(bunny)
 type_pop(bunny + 1.19, 81)
 
 # Fit one note per card into the roll, resolving to E before the logo.
@@ -223,10 +239,7 @@ for i, pitch in enumerate(melody):
     bass = 440 * 2 ** ((root + 12 - 69) / 12)
     place(music, note(bass, roll_beat, .009, .105), at, .19)
 sample("impact_thud_01", cue["land"], .31)
-for i, pitch in enumerate([69, 76, 80, 83, 88]):
-    keys(pitch, cue["land"] + .104 * i, .165 - .017*i, -.33 + .16*i, .82)
-for i, pitch in enumerate([45, 52, 59, 61]):
-    keys(pitch, cue["land"] + .15, .068, -.54 + .36*i, 1.33, .29)
+landing(cue["land"])
 # A short stereo room keeps the attack of each key clear. Keep clicks dry.
 for channel in range(2):
     t = time(1.65)
@@ -238,3 +251,19 @@ for channel in range(2):
 mix = np.tanh((music + foley) * 1.32)
 mix[-RATE:] *= np.linspace(1, 0, RATE)[:, None]
 wavfile.write(HERE / "public/score.wav", RATE, np.rint(mix * 32767).astype("<i2"))
+
+# Render the original instruments on fresh buses, without the bed or samples.
+if "--export-cues" in sys.argv:
+    for name, seconds, play, args in [
+        ("bookmark_chime_01", 2, chime, (0, 83, 0)),
+        ("key_marimba_01", .25, type_pop, (0, 69)),
+        ("whoosh_flight_01", .84, swoosh, (.42, .84, .069, .38)),
+        ("theme_swatches_01", 3.5, swatches, (0,)),
+        ("ui_peek_01", 2, peek, (0,)),
+        ("logo_landing_01", 5, landing, (0,)),
+    ]:
+        music = np.zeros((round(seconds * RATE), 2))
+        foley = np.zeros_like(music)
+        play(*args)
+        save(name, music + foley)
+        shutil.copyfile(OUT / (name + ".wav"), SHARED / "motion/public/sfx" / (name + ".wav"))

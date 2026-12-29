@@ -1,9 +1,11 @@
+import { Swatches } from "../../../shared/motion/src/kit/Swatches";
+import { softWipeMask } from "../../../shared/motion/src/kit/softWipe";
 import { AbsoluteFill, Easing, Img, staticFile } from "remotion";
 import { tokens } from "../../../shared/motion/src/tokens";
 import { Flight } from "./Flight";
 import { copy, cue, gate, progress } from "./motion";
 
-const wipe = 0.28;
+const wipe = tokens.wipe.frames / tokens.fps;
 const fullScale = 1080 / 940;
 const boardScale = 1920 / (1680 - 248);
 const closeScale = 4.1;
@@ -76,10 +78,12 @@ function Bunny({ time }: { time: number }) {
 
 function ThemeTitle({ t }: { t: number }) {
   const time = t - cue.themeTitle;
-  const enter = progress(time, -0.06, 0.42);
-  const leave = progress(t, cue.themes[0].at - 0.44, 0.36);
-  const [lead, emphasis] = copy.themeTitle.split("|");
-  const accents = tokens.quickLinksAccents;
+  const enter = progress(time, -0.06, tokens.swatches.enter / tokens.fps);
+  const leave = progress(
+    t,
+    cue.themes[0].at - 0.44,
+    tokens.swatches.exit / tokens.fps,
+  );
   return (
     <AbsoluteFill
       style={{
@@ -90,32 +94,12 @@ function ThemeTitle({ t }: { t: number }) {
         translate: `0 ${48 * (1 - enter) - 32 * leave}px`,
       }}
     >
-      <div style={{ fontSize: 194, letterSpacing: "-0.035em" }}>
-        {lead}
-        <span
-          style={{
-            backgroundImage: `linear-gradient(105deg,${accents.join(",")})`,
-            backgroundClip: "text",
-            color: "transparent",
-          }}
-        >
-          {emphasis}
-        </span>
-      </div>
-      <div style={{ display: "flex", gap: 24, marginTop: 24 }}>
-        {accents.map((color, i) => (
-          <div
-            key={color}
-            style={{
-              background: color,
-              width: 54,
-              height: 54,
-              borderRadius: "50%",
-              scale: progress(time, 0.26 + i * 0.15, 0.24),
-            }}
-          />
-        ))}
-      </div>
+      <Swatches
+        text={copy.themeTitle}
+        colors={tokens.quickLinksAccents}
+        frame={time * tokens.fps}
+        fontSize={tokens.swatches.titleSize}
+      />
     </AbsoluteFill>
   );
 }
@@ -136,7 +120,7 @@ export function Appearance({ t }: { t: number }) {
     <AbsoluteFill
       style={{
         opacity: progress(t, cue.themeTitle - 0.18, 0.32),
-        background: "#131726",
+        background: tokens.swatches.backdrop,
       }}
     >
       <div
@@ -153,11 +137,7 @@ export function Appearance({ t }: { t: number }) {
           if ((i > 0 && t < at - 0.2) || (next && t > next.at + 0.2))
             return null;
           const mix = progress(t, at - wipe / 2, wipe);
-          const edge = 130 * mix - 30;
-          const maskImage =
-            i > 0 && mix < 1
-              ? `linear-gradient(103deg,black ${edge}%,transparent ${edge + 30}%)`
-              : undefined;
+          const maskImage = i > 0 && mix < 1 ? softWipeMask(mix) : undefined;
           return (
             <Img
               key={image}

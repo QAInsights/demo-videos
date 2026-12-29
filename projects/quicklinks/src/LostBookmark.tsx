@@ -1,3 +1,4 @@
+import { BookmarkFace } from "../../../shared/motion/src/kit/BookmarkFace";
 import type { ReactNode } from "react";
 import { AbsoluteFill } from "remotion";
 import { copy, cue, news, progress } from "./motion";
@@ -16,84 +17,6 @@ const pile = [
   [press.links[1], 1450, 809, 7, "#fc672b"],
   [dev.links[5], 905, 659, -5, "#3379f8"],
 ] as const;
-
-function Card({
-  link,
-  color,
-  saved = 1,
-}: {
-  link: string[];
-  color: string;
-  saved?: number;
-}) {
-  const pop = Math.sin(Math.PI * saved);
-  return (
-    <div
-      style={{
-        width: 680,
-        height: 176,
-        borderRadius: 40,
-        background: "linear-gradient(#fff,#f9faff)",
-        boxShadow:
-          "inset 0 0 0 2px white, 0 22px 48px #26206328, 0 5px 12px #29245916",
-        display: "flex",
-        alignItems: "center",
-        gap: 34,
-        paddingLeft: 50,
-        fontFamily: "Inter",
-      }}
-    >
-      <div
-        style={{
-          width: 76,
-          height: 94,
-          scale: 1 + pop * 0.21,
-          filter: "drop-shadow(0 6px 7px " + color + "42)",
-        }}
-      >
-        <div
-          style={{
-            width: "100%",
-            height: "100%",
-            borderRadius: 14,
-            background:
-              "linear-gradient(140deg,#ffffff55,transparent 60%)," + color,
-            clipPath: "polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)",
-            opacity: 0.18 + 0.82 * saved,
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            left: 22,
-            top: 24,
-            width: 32,
-            height: 18,
-            borderLeft: "7px solid white",
-            borderBottom: "7px solid white",
-            rotate: "-45deg",
-            opacity: saved,
-          }}
-        />
-      </div>
-      <div>
-        <div style={{ fontWeight: 680, fontSize: 49, letterSpacing: -1.8 }}>
-          {link[0]}
-        </div>
-        <div
-          style={{
-            fontWeight: 450,
-            fontSize: 30,
-            color: "#686d86",
-            marginTop: 5,
-          }}
-        >
-          {link[1]}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export function LostBookmark({
   t,
@@ -143,7 +66,13 @@ export function LostBookmark({
             scale: 1.28 + 0.05 * Math.sin(Math.PI * save) - 0.29 * gather,
           }}
         >
-          <Card link={news} color="#5143f4" saved={save} />
+          <BookmarkFace
+            title={news[0]}
+            url={news[1]}
+            fontFamily="Inter"
+            color="#5143f4"
+            saved={save}
+          />
         </div>
         {pile.map(([link, x, y, angle, color], i) => {
           const start = cue.pile[i];
@@ -167,7 +96,12 @@ export function LostBookmark({
                 scale: 1 + 0.45 * (1 - arrival) - 0.025 * settle,
               }}
             >
-              <Card link={link} color={color} />
+              <BookmarkFace
+                title={link[0]}
+                url={link[1]}
+                fontFamily="Inter"
+                color={color}
+              />
             </div>
           );
         })}

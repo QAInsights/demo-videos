@@ -475,8 +475,19 @@
     "id": "Cursor",
     "kind": "component",
     "path": "shared/motion/src/components/product/Cursor.tsx",
-    "summary": "Curved click with a classic pointer or a gradient paper plane in Blue Dark, Blue Light, Cobalt, Lagoon, Indigo or Iris.",
-    "tags": ["product", "mouse", "pointer", "click", "ui", "gradient", "plane"],
+    "summary": "Curved click with a classic pointer or a gradient paper plane in Blue Dark, Blue Light, Cobalt, Lagoon, Indigo or Iris, with an optional light trail.",
+    "tags": [
+      "product",
+      "mouse",
+      "pointer",
+      "click",
+      "ui",
+      "gradient",
+      "plane",
+      "trail",
+      "flight",
+      "quicklinks"
+    ],
     "use_when": "A click causes the next change.",
     "avoid_when": "The action happens on the keyboard.",
     "props": {
@@ -520,6 +531,11 @@
         "type": "number",
         "default": 0.35,
         "about": "Sound volume from 0 to 1."
+      },
+      "trail": {
+        "type": "boolean",
+        "default": false,
+        "about": "Turn the paper plane along its path and trace the tail in screen space. Ignored for classic or custom pointers."
       }
     },
     "duration_frames": 90,
@@ -1857,6 +1873,250 @@
     "duration_frames": 5,
     "pairs_with": [],
     "preview": "shared/motion/public/sfx/ui_toggle_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "BookmarkCard",
+    "kind": "component",
+    "path": "shared/motion/src/components/product/BookmarkCard.tsx",
+    "summary": "Saved link with a title, URL and a checkmark that pops into place.",
+    "tags": ["bookmark", "link", "save", "card", "hook", "quicklinks"],
+    "use_when": "A save needs a visible confirmation. Stack multiple cards to bury a link.",
+    "avoid_when": "The actual browser UI is the focus.",
+    "props": {
+      "title": {
+        "type": "string",
+        "default": "$product.quickLinks.collections.3.links.0.0",
+        "about": "Link name."
+      },
+      "url": {
+        "type": "string",
+        "default": "$product.quickLinks.collections.3.links.0.1",
+        "about": "Domain or URL."
+      },
+      "color": {
+        "type": "string",
+        "default": "#5143f4",
+        "about": "Six-digit hex bookmark color."
+      },
+      "at": {
+        "type": "number",
+        "default": 24,
+        "about": "Frame when the checkmark lands."
+      }
+    },
+    "duration_frames": 90,
+    "pairs_with": ["Stage", "bookmark_chime_01"],
+    "preview": "shared/motion/previews/BookmarkCard.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
+  },
+  {
+    "id": "SwatchTitle",
+    "kind": "component",
+    "path": "shared/motion/src/components/text/SwatchTitle.tsx",
+    "summary": "Gradient headline with staggered color swatches.",
+    "tags": [
+      "theme",
+      "accent",
+      "title",
+      "palette",
+      "swatches",
+      "appearance",
+      "quicklinks"
+    ],
+    "use_when": "Introduce a theme sequence above a dark background.",
+    "avoid_when": "The next scene needs to be visible immediately.",
+    "props": {
+      "text": {
+        "type": "string",
+        "default": "$product.quickLinks.themeTitle",
+        "about": "Insert | before the gradient phrase."
+      },
+      "colors": {
+        "type": "string[]",
+        "default": ["#FFF2A1", "#DBCBF6", "#AFE2CF"],
+        "about": "Two to eight CSS colors in reveal order."
+      },
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame to begin."
+      }
+    },
+    "duration_frames": 120,
+    "pairs_with": ["Stage", "SoftWipe", "theme_swatches_01"],
+    "preview": "shared/motion/previews/SwatchTitle.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
+  },
+  {
+    "id": "SoftWipe",
+    "kind": "transition",
+    "path": "shared/motion/src/components/transitions/SoftWipe.tsx",
+    "summary": "Soft diagonal wipe across two aligned scenes.",
+    "tags": [
+      "wipe",
+      "themes",
+      "accent",
+      "appearance",
+      "gradient",
+      "mask",
+      "transition",
+      "quicklinks"
+    ],
+    "use_when": "The same product view changes theme or state. Supply full-frame before and after scenes.",
+    "avoid_when": "The layouts are unrelated.",
+    "props": {
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame to begin."
+      },
+      "duration": {
+        "type": "number",
+        "default": 17,
+        "about": "Frames from first reveal to full coverage."
+      }
+    },
+    "duration_frames": 18,
+    "pairs_with": ["SwatchTitle", "whoosh_soft_01"],
+    "preview": "shared/motion/previews/SoftWipe.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
+  },
+  {
+    "id": "FeatureRoll",
+    "kind": "component",
+    "path": "shared/motion/src/components/explain/FeatureRoll.tsx",
+    "summary": "Fast icon and gradient feature cards with an independent final hold.",
+    "tags": [
+      "roll",
+      "features",
+      "icon",
+      "list",
+      "montage",
+      "and-more",
+      "quicklinks"
+    ],
+    "use_when": "Show breadth after the walkthrough. Search icons with node scripts/find.mjs --kind icon.",
+    "avoid_when": "Viewers need time to study each feature. Use FeatureGrid.",
+    "props": {
+      "items": {
+        "type": "{label: string, icon: string}[]",
+        "default": "$product.quickLinks.features",
+        "about": "One card per entry. Use an SVG filename stem in public/features."
+      },
+      "start": {
+        "type": "number",
+        "default": 0,
+        "about": "Local frame to begin."
+      },
+      "duration": {
+        "type": "number",
+        "default": 600,
+        "about": "Frames divided equally among all entries."
+      },
+      "extraHold": {
+        "type": "number",
+        "default": 60,
+        "about": "Additional frames for the last card before it exits."
+      }
+    },
+    "duration_frames": 660,
+    "pairs_with": ["EndCard", "whoosh_short_01"],
+    "preview": "shared/motion/previews/FeatureRoll.jpg",
+    "license": "UNLICENSED (repo code)",
+    "status": "ready"
+  },
+  {
+    "id": "bookmark_chime_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/bookmark_chime_01.wav",
+    "summary": "Glass bell with a soft answering note.",
+    "tags": ["bookmark", "save", "success", "confirm", "chime", "quicklinks"],
+    "use_when": "A saved item or pin lands.",
+    "avoid_when": "A rapid series of clicks.",
+    "props": {},
+    "duration_frames": 120,
+    "pairs_with": ["BookmarkCard"],
+    "preview": "shared/motion/public/sfx/bookmark_chime_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "key_marimba_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/key_marimba_01.wav",
+    "summary": "Muted pitched marimba key tap.",
+    "tags": ["key", "typing", "pop", "keyboard", "quicklinks"],
+    "use_when": "Light rhythmic typing.",
+    "avoid_when": "A mechanical keyboard is visible.",
+    "props": {},
+    "duration_frames": 15,
+    "pairs_with": ["TypedCommand"],
+    "preview": "shared/motion/public/sfx/key_marimba_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "whoosh_flight_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/whoosh_flight_01.wav",
+    "summary": "Panning air sweep with a bright tail.",
+    "tags": ["flight", "plane", "trail", "whoosh", "drag", "quicklinks"],
+    "use_when": "Time the peak 25 frames after the start to the middle of a drag.",
+    "avoid_when": "Stationary pointer clicks.",
+    "props": {},
+    "duration_frames": 51,
+    "pairs_with": ["Cursor"],
+    "preview": "shared/motion/public/sfx/whoosh_flight_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "theme_swatches_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/theme_swatches_01.wav",
+    "summary": "Soft lead-in and three ascending swatch notes.",
+    "tags": ["theme", "swatch", "palette", "notes", "title", "quicklinks"],
+    "use_when": "Start with the title for notes at frames 23, 32 and 41.",
+    "avoid_when": "Very short cuts.",
+    "props": {},
+    "duration_frames": 210,
+    "pairs_with": ["SwatchTitle"],
+    "preview": "shared/motion/public/sfx/theme_swatches_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "ui_peek_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/ui_peek_01.wav",
+    "summary": "Two rising pops and a bright ringing note.",
+    "tags": ["ui", "pet", "bunny", "peek", "hover", "pop", "quicklinks"],
+    "use_when": "A mascot peeks out or a playful hint opens.",
+    "avoid_when": "A serious alert.",
+    "props": {},
+    "duration_frames": 120,
+    "pairs_with": ["Callout"],
+    "preview": "shared/motion/public/sfx/ui_peek_01.wav",
+    "license": "Original synthesis (repo-owned)",
+    "status": "ready"
+  },
+  {
+    "id": "logo_landing_01",
+    "kind": "sound",
+    "path": "shared/motion/public/sfx/logo_landing_01.wav",
+    "summary": "Five ascending notes over a warm resolving chord.",
+    "tags": ["logo", "end", "landing", "chord", "outro", "quicklinks"],
+    "use_when": "Land a logo and leave room for the chord to ring.",
+    "avoid_when": "A short transition.",
+    "props": {},
+    "duration_frames": 300,
+    "pairs_with": ["LogoReveal"],
+    "preview": "shared/motion/public/sfx/logo_landing_01.wav",
     "license": "Original synthesis (repo-owned)",
     "status": "ready"
   }

@@ -112,8 +112,8 @@
         "emoji": "🔖",
         "links": [
           ["Gmail", "mail.google.com", "link-2-0.png"],
-          ["Calendar", "calendar.google.com", "link-2-1.png"],
-          ["Drive", "drive.google.com", "link-2-2.png"],
+          ["Calendar", "calendar.google.com", "link-2-0.png"],
+          ["Drive", "drive.google.com", "link-2-0.png"],
           ["Maps", "maps.google.com", "link-2-3.png"],
           ["YouTube", "youtube.com", "link-2-4.png"],
           ["Wikipedia", "wikipedia.org", "link-2-5.png"],

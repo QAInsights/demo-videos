@@ -1,14 +1,13 @@
+import { smoothProgress as progress } from "../../../shared/motion/src/kit/smooth";
+export {
+  ease,
+  smoothProgress as progress,
+} from "../../../shared/motion/src/kit/smooth";
 import content from "../../../shared/motion/content/product.json";
 export const copy = content.quickLinks;
 export const news = copy.collections[3].links[0];
 export { default as cue } from "./timeline.json";
 
-export function ease(value: number) {
-  const p = Math.max(0, Math.min(1, value));
-  return p * p * p * (10 + p * (6 * p - 15));
-}
-export const progress = (time: number, start: number, length: number) =>
-  ease((time - start) / length);
 export const gate = (time: number, start: number, end: number, fade = 0.4) =>
   progress(time, start, fade) * (1 - progress(time, end - fade, fade));
 
