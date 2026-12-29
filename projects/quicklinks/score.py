@@ -54,57 +54,122 @@ for bar in range(28):
         keys(pitch, at + i * .018, .065, -.63 + .42 * i, 1.36, .18)
     if at >= 50:
         continue
-    sparse = bar in (0, 1, 6, 7, 14, 16, 22)
+    sparse = bar in (1, 6, 7, 14, 16, 22)
     sequence = [2, 1, 3, 2, 1] if bar % 2 else [0, 2, 1, 3, 2]
     for i, delay in enumerate([0, .375, .75, 1.25, 1.75]):
         if sparse and i % 2:
             continue
         keys(chord[sequence[i]] + 12, at + delay, .108 if not i else .067,
              .28 * (-1) ** i, .25 if sparse else .14)
-    if at < 4:
+    if at == 2:
         continue
     for beat in ([0] if sparse else [0, .75, 1, 1.5]):
         bass = 440 * 2 ** ((root - 69) / 12)
-        place(music, note(bass, .54, .023, .19, .56), at + beat, .28)
+        place(music, note(bass, .54, .023, .19, .56), at + beat, .31)
     for beat in ([0] if sparse else [0, 1]):
         t = time(.36)
         kick = np.sin(2 * np.pi * (53 * t + 2.65 * (1 - np.exp(-35*t))))
-        place(music, kick * np.exp(-14*t), at + beat, .37)
+        place(music, kick * np.exp(-14*t), at + beat, .39)
         if not sparse:
             place(music, air(.16, [560, 5500]) * np.exp(-36*time(.16)),
-                  at + beat + .5, .048, -.14)
+                  at + beat + .5, .061, -.14)
             for offbeat in [.25, .75]:
                 place(music, air(.11, [6100, 11200]) * np.exp(-55*time(.11)),
-                      at + beat + offbeat, .019, .33)
+                      at + beat + offbeat, .026, .33)
 
-# Soft movement cues lead the camera. Each press stays separate from the drop.
-for at in [.34, 4.53, 10.23, 12.55, 17.83, 23.28, 28.43, 34.3, 37.87, 45.21, 46.57, 49.99, 54.45]:
-    sample("whoosh_soft_01", at - .21, .235 if at < 40 else .29)
-for start, end, pan in [
-    ("pickGit", "dropGit", -.26), ("pickLink", "dropLink", .27),
-    ("reorder", "pin", .13), ("pickColumn", "dropColumn", -.33),
+    if not sparse:
+        # Syncopated octave bass and short chord stabs answer the downbeats.
+        for beat in [.375, 1.625]:
+            place(music, note(2 * bass, .33, .007, .09, .52), at + beat, .146)
+        for beat in [.25, 1.125]:
+            for i, pitch in enumerate(chord):
+                keys(pitch, at + beat + .006*i, .078, -.36 + .24*i, .087, .008)
+
+
+def swoosh(peak, length, level, pan=0):
+    """Pan a low rush and a brighter delayed air layer along each flight."""
+    t = time(length)
+    phase = t / length
+    swell = np.sin(np.pi * phase) ** 3
+    wind = air(length, [185, 940]) + .52 * air(length, [1400, 7400]) * phase
+    stereo = np.column_stack((wind, np.roll(wind, 15)))
+    balance = pan * (2 * phase - 1)
+    stereo *= np.sqrt(np.column_stack((1 - balance, 1 + balance)))
+    place(foley, stereo * swell[:, None], peak - length/2, level)
+
+
+def chime(at, pitch, pan):
+    """A glassy bell blooms just behind the contact transient."""
+    hz = 440 * 2 ** ((pitch - 69) / 12)
+    for ratio, level, decay in [(1, .148, .18), (2.003, .049, .1), (3.02, .016, .065)]:
+        place(foley, note(hz * ratio, 1.12, .003, decay, .04), at + .009, level, pan)
+    keys(pitch + 7, at + .082, .066, -pan, .2)
+
+
+def type_pop(at, pitch):
+    # Muted marimba taps replace the mechanical keyboard samples.
+    hz = 440 * 2 ** ((pitch - 69) / 12)
+    t = time(.22)
+    tone = np.sin(2 * np.pi * hz * (t + .002 * (1 - np.exp(-130*t))))
+    place(foley, tone * np.exp(-39*t) * (1 - np.exp(-1100*t)), at, .165, .12)
+    place(foley, note(hz * 2.9, .15, .001, .014, .04), at, .038, -.09)
+
+
+for at in [.44, 3.14, 6.94, 9.27, 10.61, 12.44, 17.38, 18.79,
+           21.64, 26.54, 28.55, 34.07, 37.76, 41.26, 44.88, 45.94,
+           48.32, 50.11, 54.29]:
+    swoosh(at, .57, .055 if at in (3.14, 6.94, 50.11) else .038)
+    sample("whoosh_soft_01", at - .16, .56)
+
+# Break for the title, rush into the name and pluck each column into place.
+sample("whoosh_reverse_01", 3.54, 1.2)
+swoosh(3.96, .77, .068, .8)
+sample("impact_thud_01", 4.02, .78)
+for i, pitch in enumerate([64, 71, 76, 78, 80, 83]):
+    keys(pitch, 4 + i * .085, .16, -.58 + .22*i, .46)
+for i, pitch in enumerate([66, 71, 76, 80]):
+    at = 7.26 + i * .16
+    sample("whoosh_short_01", at - .17, .65, -.5 + i*.32)
+    keys(pitch, at, .146, -.5 + i*.32, .19)
+
+for start, end, pan, pitch in [
+    ("pickGit", "dropGit", -.38, 81), ("pickLink", "dropLink", .38, 83),
+    ("reorder", "pin", .16, 85), ("pickColumn", "dropColumn", -.57, 80),
 ]:
-    sample("mouse_press_01", cue[start], .9, -pan)
-    sample("whoosh_medium_01", (cue[start] + cue[end]) / 2 - .21, .32, pan)
-    sample("mouse_release_02", cue[end], .8, pan)
-    sample("impact_thud_01", cue[end], .24, pan)
-    sample("ui_pop_01", cue[end] - .06, .32, pan)
-for event in ["add", "url", "save"]:
-    sample("mouse_crisp_02", cue[event], .92, .09)
-for i in range(7):
-    sample(f"key_soft_0{i+1}", cue["name"] + i/9, .38)
-for at in [cue["url"] + .18, cue["search"], 29.75, 29.93, cue["escape"], cue["newTab"]]:
-    sample("key_enter_01", at, .5)
+    sample("mouse_press_01", cue[start], .88, -pan)
+    chime(cue[start], pitch, -pan)
+    column = start == "pickColumn"
+    peak = 39.39 if column else (cue[start] + cue[end]) / 2 + .05
+    swoosh(peak, 1.38 if column else .84, .069, pan)
+    sample("whoosh_medium_01", peak - .24, .94, pan)
+    sample("mouse_release_02", cue[end], .83, pan)
+    sample("impact_thud_01", cue[end], .47, pan)
+    keys(pitch - 7, cue[end], .18, pan, .35)
+    keys(pitch + 5, cue[end] + .06, .092, -pan, .27)
+for event, pitch in [("add", 81), ("url", 76), ("save", 83)]:
+    sample("mouse_crisp_02", cue[event], .8, .09)
+    chime(cue[event], pitch, .09)
+
+content = json.loads((SHARED / "motion/content/product.json").read_text())["quickLinks"]
+name = content["collections"][3]["links"][0][0]
+typing_rate = max(9, len(name) / (cue["url"] - cue["name"]))
+pattern = [62, 66, 69, 66, 69, 73, 76]
+for i in range(len(name)):
+    type_pop(cue["name"] + i / typing_rate, pattern[i % len(pattern)])
+for at, pitch in [(cue["url"] + .18, 69), (cue["search"], 74), (29.75, 66),
+                  (29.93, 69), (cue["escape"], 64), (cue["newTab"], 74)]:
+    type_pop(at, pitch)
 for at in [12.14, 17.25, 29.98, 44.83]:
-    sample("whoosh_short_01", at - .074, .26)
-for at, pitch in [(5, 76), (17.31, 76), (22, 80), (26.5, 81), (41.5, 80), (45.5, 81)]:
-    keys(pitch, at, .124, .05, .47)
+    sample("whoosh_short_01", at - .074, .72)
+for at, pitch in [(17.31, 76), (30, 81), (45.5, 81)]:
+    keys(pitch, at, .142, .05, .47)
 
 # The seven cards resolve on E, with a shared harmonic tail under the logo.
 for i, pitch in enumerate([76, 80, 83, 85, 83, 78, 76]):
     at = cue["roll"] + i * cue["beat"]
     pan = .27 * (-1)**i
-    sample("whoosh_short_01", at - .165, .18 + (i % 3) * .024, -pan)
+    swoosh(at - .096, .34, .037, -pan)
+    sample("whoosh_short_01", at - .165, .64 + (i % 3) * .065, -pan)
     keys(pitch, at, .19, pan, .34)
     keys(pitch - 12, at, .115, -pan, .29)
     place(music, note(110 if i < 3 else 82.41, .51, .009, .15), at, .21)

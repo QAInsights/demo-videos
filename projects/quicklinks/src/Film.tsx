@@ -1,3 +1,4 @@
+import { Launch, spectrum } from "./Launch";
 import { loadFont } from "@remotion/fonts";
 import {
   AbsoluteFill,
@@ -82,21 +83,21 @@ function Headline({ id, stack = false }: { id: number; stack?: boolean }) {
   );
 }
 const captions = [
-  [0, 0, 4.85, 81],
-  [1, 9.2, 12.55, 94],
+  [0, 0, 3.33, 105],
+  [10, 6.92, 10.21, 100],
+  [1, 10.13, 12.38, 92],
   [3, 17.65, 23, 99],
   [4, 22.83, 28.13, 92],
   [5, 27.93, 34.15, 98],
-  [7, 38.07, 44.8, 100],
+  [7, 37.9, 44.8, 100],
   [8, 45, 50.49, 99],
 ];
 function Titles({ t }: { t: number }) {
-  const intro = gate(t, 4.55, 9.5, 0.62);
   return (
     <>
       {captions.map(([id, start, end, size]) => {
-        const amount = gate(t, start, end, 0.5);
-        const enter = progress(t, start, 0.58);
+        const amount = gate(t, start, end, 0.32);
+        const enter = progress(t, start, 0.34);
         return (
           amount > 0 && (
             <div
@@ -122,44 +123,11 @@ function Titles({ t }: { t: number }) {
           )
         );
       })}
-      {intro > 0 && (
-        <div
-          style={{
-            position: "absolute",
-            width: "100%",
-            textAlign: "center",
-            top: 17,
-            opacity: intro,
-            transform:
-              "translateY(" +
-              (1 - intro) * 24 +
-              "px) scale(" +
-              (0.94 + 0.06 * intro) +
-              ")",
-          }}
-        >
-          <div
-            style={{
-              fontFamily: "Inter",
-              fontWeight: 500,
-              fontSize: 37,
-              marginBottom: 2,
-              color: "#5d567b",
-            }}
-          >
-            {copy.intro}
-          </div>
-          <div style={{ ...center, fontSize: 97, gap: 17 }}>
-            <Logo size={89} />
-            <span style={gradient}>{copy.name}</span>
-          </div>
-        </div>
-      )}
       {[
-        [2, 12.75, 17.68],
-        [6, 34.63, 37.78],
+        [2, 12.57, 17.47],
+        [6, 34.33, 37.68],
       ].map(([id, start, end]) => {
-        const amount = gate(t, start, end, 0.53);
+        const amount = gate(t, start, end, 0.35);
         return (
           amount > 0 && (
             <div
@@ -233,16 +201,29 @@ function Titles({ t }: { t: number }) {
 }
 
 function Roll({ t }: { t: number }) {
-  const intro = gate(t, 49.98, 54.24, 0.46);
+  const intro = gate(t, 49.96, 54.24, 0.38);
+  const active = Math.min(
+    spectrum.length - 1,
+    Math.max(0, Math.floor((t - cue.roll + 0.12) / cue.beat)),
+  );
+  const colors = spectrum[active];
   return (
     <AbsoluteFill
       style={{
         alignItems: "center",
         opacity: intro,
-        transform: "translateY(" + (1 - intro) * (t < 52 ? 85 : -95) + "px)",
+        background:
+          "radial-gradient(ellipse at 50% 115%,#291b51,transparent 58%),#070711",
+        color: "white",
       }}
     >
-      <div style={{ marginTop: 108, marginBottom: 50 }}>
+      <div
+        style={{
+          marginTop: 108,
+          marginBottom: 50,
+          visibility: t >= cue.end ? "hidden" : "visible",
+        }}
+      >
         <Logo size={134} />
       </div>
       <div style={{ fontSize: 84 }}>{copy.roll}</div>
@@ -273,9 +254,21 @@ function Roll({ t }: { t: number }) {
             >
               <Img
                 src={staticFile("feature-" + i + ".svg")}
-                style={{ width: 154, height: 154 }}
+                style={{
+                  width: 154,
+                  height: 154,
+                  filter: "brightness(0) invert(1)",
+                }}
               />
-              <span style={gradient}>{word}</span>
+              <span
+                style={{
+                  ...gradient,
+                  backgroundImage:
+                    "linear-gradient(102deg," + spectrum[i].join(",") + ")",
+                }}
+              >
+                {word}
+              </span>
             </div>
           )
         );
@@ -287,7 +280,7 @@ function Roll({ t }: { t: number }) {
           top: 838,
           height: 14,
           width: 900 * progress(t, 50.18, 0.5),
-          background: "linear-gradient(90deg,#0cbce2,#7049f9,#df32be)",
+          background: "linear-gradient(90deg," + colors.join(",") + ")",
         }}
       />
     </AbsoluteFill>
@@ -295,7 +288,8 @@ function Roll({ t }: { t: number }) {
 }
 
 function End({ t }: { t: number }) {
-  const logo = progress(t, cue.end, cue.land - cue.end);
+  const logo = progress(t, cue.end + 0.18, cue.land - cue.end - 0.18);
+  const bounce = Math.sin(Math.PI * progress(t, cue.end, 0.88));
   const headline = progress(t, 54.63, 0.69);
   const action = progress(t, 55.02, 0.61);
   return (
@@ -303,17 +297,37 @@ function End({ t }: { t: number }) {
       <div
         style={{
           marginTop: 81,
-          opacity: logo,
-          transform:
-            "translateY(" +
-            (-205 * (1 - logo) +
-              Math.sin(Math.PI * progress(t, 54.92, 0.29)) * 6) +
-            "px) scale(" +
-            (0.81 + 0.19 * logo) +
-            ")",
+          height: 124,
+          display: "flex",
+          alignItems: "center",
+          gap: 20,
+          position: "relative",
         }}
       >
-        <Wordmark size={124} />
+        <div
+          style={{
+            position: "absolute",
+            left: (1 - logo) * 50 + "%",
+            translate:
+              -67 * (1 - logo) + "px " + (32 * (1 - logo) + bounce * 87) + "px",
+            scale: (134 / 124) * (1 - logo) + logo + bounce * 0.65,
+            rotate: -bounce * 13 + "deg",
+            visibility: t < cue.end ? "hidden" : "visible",
+          }}
+        >
+          <Logo size={124} />
+        </div>
+        <div
+          style={{
+            marginLeft: 144,
+            fontSize: 108,
+            lineHeight: 1.15,
+            opacity: logo,
+            translate: (1 - logo) * 97 + "px 0",
+          }}
+        >
+          {copy.name}
+        </div>
       </div>
       <div
         style={{
@@ -462,6 +476,7 @@ export function Film() {
           <Titles t={t} />
         </>
       )}
+      {t > 2.94 && t < 7.32 && <Launch t={t} />}
       {t > 49.95 && t < 54.25 && <Roll t={t} />}
       {t >= 53.88 && <End t={t} />}
     </AbsoluteFill>

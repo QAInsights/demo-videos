@@ -57,7 +57,7 @@
     "url": "dosa.dev/quicklinks/",
     "cta": "Add to Chrome",
     "headlines": [
-      "What if your bookmarks worked like |Kanban?",
+      "Your bookmarks. |Kanban style.",
       "Save a link |right on your board.",
       "Save your|{bookmark}|feed.",
       "Drag it into |News.",
@@ -66,7 +66,8 @@
       "Take the|whole column|with you.",
       "Put |News| up front.",
       "Your board. |Every new tab.",
-      "Manage bookmarks like |Kanban."
+      "Manage bookmarks like |Kanban.",
+      "Four collections. |One new tab."
     ],
     "collections": [
       {

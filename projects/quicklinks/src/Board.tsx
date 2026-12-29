@@ -1,3 +1,4 @@
+import { Flight } from "./Flight";
 import { Img, staticFile } from "remotion";
 import { copy, cue, gate, news, progress, track } from "./motion";
 
@@ -259,20 +260,20 @@ function Search({ t }: { t: number }) {
 
 // Coordinates are in the measured 1680px Compact workspace, before the camera transform.
 function columnPosition(t: number, i: number) {
-  const travel = progress(t, 37.9, 3.55);
+  const travel = progress(t, 38.38, 2.02);
   if (i === 3) return columnX[i] - 942 * travel;
-  return columnX[i] + 314 * progress(t, 40.15 - i * 1.06, 0.66);
+  return columnX[i] + 314 * progress(t, 39.56 - i * 0.38, 0.47);
 }
 
 function Column({ t, i }: { t: number; i: number }) {
   const column = collections[i];
   const drag =
     i === 3 ? gate(t, cue.pickColumn, cue.dropColumn + 0.33, 0.37) : 0;
-  const lift = i === 3 ? Math.sin(Math.PI * progress(t, 37.9, 3.55)) : 0;
-  const firstMove = progress(t, 3.02, 0.45);
-  const transfer = progress(t, 21.52, 0.45);
+  const lift = i === 3 ? Math.sin(Math.PI * progress(t, 38.38, 2.02)) : 0;
+  const firstMove = progress(t, cue.dropGit - 0.36, 0.35);
+  const transfer = progress(t, cue.dropLink - 0.36, 0.35);
   const added = progress(t, cue.save + 0.1, 0.32);
-  const pinned = progress(t, 25.83, 0.6);
+  const pinned = progress(t, cue.pin - 0.47, 0.42);
   const counts = [
     9,
     8 + firstMove,
@@ -283,19 +284,26 @@ function Column({ t, i }: { t: number; i: number }) {
     i === 2 ? 396 * gate(t, cue.add + 0.07, cue.save + 0.22, 0.22) : 0;
   const addY = 51 + step * counts[i] + extra;
   const handle = i === 3 ? gate(t, 35.4, 42.1) : 0;
+  const launch = gate(t, 6.1, 7.31 + i * 0.16, 0.43);
+  const pop = Math.sin(Math.PI * progress(t, 7.21 + i * 0.16, 0.29));
+  const wave = Math.sin(
+    Math.PI * progress(t, 40.44 + ((i + 1) % 4) * 0.1, 0.39),
+  );
   const addFocus = i === 2 ? gate(t, 11.2, 12.27, 0.25) : 0;
   return (
     <div
       style={{
         position: "absolute",
         left: columnPosition(t, i),
-        top: columnY - drag * 13 - lift * 19,
+        top:
+          columnY - drag * 13 - lift * 19 + launch * 560 - pop * 8 - wave * 9,
         width: 300,
         height: addY + 45,
         background: "white",
         borderRadius: 16,
         boxShadow: "0 0 0 1px #25255512, 0 4px 14px #29345108",
         zIndex: drag ? 4 : 1,
+        opacity: 1 - launch,
         transformOrigin: "35px 27px",
         transform:
           "rotate(" + -lift * 2.3 + "deg) scale(" + (1 + drag * 0.038) + ")",
@@ -377,7 +385,7 @@ function Column({ t, i }: { t: number; i: number }) {
         </div>
       )}
       {column.links.map((link, index) => {
-        if (link === github || link === news) return null;
+        if ((link === github && t < 6) || link === news) return null;
         const slot = i === 3 ? index - 1 + pinned : index;
         return (
           <div
@@ -396,7 +404,7 @@ function Column({ t, i }: { t: number; i: number }) {
         <div style={{ position: "absolute", left: 9, top: 51 }}>
           <Row
             link={news}
-            focus={Math.max(gate(t, 26.5, 28), gate(t, 45.85, 50))}
+            focus={Math.max(gate(t, cue.pin, 28), gate(t, 45.85, 50))}
           />
         </div>
       )}
@@ -428,7 +436,7 @@ function movingLink(t: number, git: boolean) {
   const finish = git ? cue.dropGit : cue.dropLink;
   const travel = progress(t, start + 0.24, finish - start - 0.35);
   const lift = Math.sin(Math.PI * travel);
-  const up = git ? 0 : progress(t, 24.26, 2.13);
+  const up = git ? 0 : progress(t, cue.reorder + 0.17, 1.24);
   const holding = Math.max(
     gate(t, start, finish, 0.25),
     git ? 0 : gate(t, cue.reorder, cue.pin, 0.25),
@@ -445,8 +453,8 @@ function movingLink(t: number, git: boolean) {
 function FloatingRow({ t, git = false }: { t: number; git?: boolean }) {
   const { x, y, holding, angle } = movingLink(t, git);
   const focus = git
-    ? gate(t, 3.42, 4.8)
-    : Math.max(gate(t, 17.42, 19.65), gate(t, 21.97, 24.1));
+    ? gate(t, 2.44, 3.2)
+    : Math.max(gate(t, 17.42, 19.65), gate(t, 20.96, 24.1));
   return (
     <div
       style={{
@@ -473,45 +481,54 @@ function FloatingRow({ t, git = false }: { t: number; git?: boolean }) {
   );
 }
 
-function Pointer({ t }: { t: number }) {
+function flightPosition(t: number) {
   const git = movingLink(t, true);
   const link = movingLink(t, false);
   const column = columnPosition(t, 3);
   const [x, y] = track(t, [
-    [0, 1245, 648],
-    [1.22, 1136, 530],
-    [1.5, 1136, 530],
-    [3.5, 822, 530],
-    [4.85, 781, 607],
-    [9.8, 827, 580],
-    [11.77, 1121, 530],
-    [12.11, 1121, 530],
-    [13.25, 1067, 209],
-    [14.33, 1067, 209],
-    [14.87, 1158, 283],
-    [15.28, 1158, 283],
-    [15.8, 1181, 319],
-    [16.78, 981, 516],
-    [17.18, 981, 516],
-    [19.15, 1136, 530],
-    [19.5, 1136, 530],
-    [22, 1450, 530],
-    [24, 1450, 530],
-    [26.5, 1450, 178],
-    [27.94, 1527, 253],
-    [29, 814, 267],
-    [30.3, 814, 267],
-    [31.34, 726, 173],
-    [33.35, 726, 173],
-    [34.4, 1126, 195],
-    [36.63, 1275, 131],
-    [37, 1275, 131],
-    [41.5, 333, 131],
-    [43.2, 571, 225],
-    [45.15, 642, 238],
-    [47.42, 466, 178],
-    [48.72, 466, 178],
-    [50.35, 580, 405],
+    [0, 1535, 618],
+    [0.87, 1136, 530],
+    [cue.pickGit, 1136, 530],
+    [cue.dropGit, 822, 530],
+    [3.29, 572, 354],
+    [9.98, 664, 288],
+    [10.55, 1021, 435],
+    [11.19, 1121, 530],
+    [12.15, 1121, 530],
+    [12.9, 1067, 209],
+    [14.42, 1067, 209],
+    [14.92, 1154, 283],
+    [15.17, 1154, 283],
+    [15.46, 1167, 317],
+    [16.18, 1167, 317],
+    [16.83, 981, 516],
+    [17.2, 981, 516],
+    [17.86, 1190, 473],
+    [18.8, 1190, 473],
+    [19.35, 1136, 530],
+    [cue.pickLink, 1136, 530],
+    [cue.dropLink, 1450, 530],
+    [cue.reorder, 1450, 530],
+    [cue.pin, 1450, 178],
+    [26.35, 1510, 267],
+    [27.68, 1510, 267],
+    [28.4, 834, 283],
+    [30.24, 867, 270],
+    [30.9, 730, 172],
+    [33.35, 730, 172],
+    [34.4, 1150, 264],
+    [35.45, 1420, 314],
+    [36.38, 1275, 131],
+    [cue.pickColumn, 1275, 131],
+    [cue.dropColumn + 0.33, 333, 131],
+    [41.62, 583, 261],
+    [42.6, 583, 261],
+    [43.61, 1070, 376],
+    [45.64, 938, 307],
+    [46.54, 466, 178],
+    [48.66, 466, 178],
+    [49.5, 982, 244],
+    [50.21, 1503, 98],
   ]);
   let px = x,
     py = y;
@@ -527,9 +544,22 @@ function Pointer({ t }: { t: number }) {
     px = column + 35;
     py =
       131 -
-      13 * gate(t, 37, 41.83, 0.37) -
-      19 * Math.sin(Math.PI * progress(t, 37.9, 3.55));
+      13 * gate(t, 37, 40.83, 0.37) -
+      19 * Math.sin(Math.PI * progress(t, 38.38, 2.02));
   }
+  // The SendStudy flight path bends between the pointer stops, outside of drags.
+  const arc = (start: number, length: number) =>
+    Math.sin(Math.PI * progress(t, start, length));
+  py -=
+    157 * arc(0, 0.87) +
+    92 * arc(9.98, 1.21) +
+    67 * arc(45.64, 0.9) +
+    94 * arc(48.66, 1.55);
+  px += 52 * arc(12.15, 0.75) - 33 * arc(16.18, 0.65);
+  return { x: px, y: py };
+}
+
+function Pointer({ t }: { t: number }) {
   const clicks = [
     cue.pickGit,
     cue.add,
@@ -540,95 +570,65 @@ function Pointer({ t }: { t: number }) {
     cue.pickColumn,
   ];
   const since = t - Math.max(...clicks.filter((click) => click <= t));
-  const pulse = progress(since, 0, 0.44);
-  const press = gate(since, -0.05, 0.21, 0.1);
   const opacity =
-    gate(t, 0.18, 5, 0.55) +
-    gate(t, 9.84, 28.36, 0.45) +
-    gate(t, 30.42, 33.62, 0.27) +
-    gate(t, 34.73, 44.2, 0.36) +
-    gate(t, 46.1, 50, 0.5);
+    gate(t, 0, 3.28, 0.26) +
+    gate(t, 9.98, 28.32, 0.32) +
+    gate(t, 30.23, 33.45, 0.21) +
+    gate(t, 35.26, 43.59, 0.29) +
+    gate(t, 45.65, 50.08, 0.31);
+  if (!opacity) return null;
   return (
-    <div
-      style={{
-        position: "absolute",
-        left: px,
-        top: py,
-        zIndex: 20,
-        opacity,
-        transformOrigin: "0 0",
-        scale: 1 - 0.2 * press,
-      }}
-    >
-      {since < 0.44 && (
-        <div
-          style={{
-            position: "absolute",
-            width: 64,
-            height: 64,
-            borderRadius: 40,
-            top: -32,
-            left: -32,
-            border: "2px solid " + accent,
-            opacity: 1 - pulse,
-            scale: 0.23 + pulse,
-          }}
-        />
-      )}
-      <svg
-        width="32"
-        viewBox="0 0 37 46"
-        style={{
-          position: "absolute",
-          top: -3,
-          left: -3,
-          filter: "drop-shadow(0 3px 3px #201b4d55)",
-        }}
-      >
-        <path
-          d="M3 3L4 37L13 29L20 43L27 39L20 26L33 25Z"
-          stroke="white"
-          strokeWidth="3"
-          strokeLinejoin="round"
-          fill="#121327"
-        />
-      </svg>
-    </div>
+    <Flight t={t} since={since} position={flightPosition} opacity={opacity} />
   );
 }
 
 export function Board({ t }: { t: number }) {
   const [cx, cy, zoom] = track(t, [
-    [0, 918, 351, 1.4],
-    [1.8, 973, 348, 1.52],
-    [3.64, 892, 348, 1.52],
-    [5.35, 840, 336, 1.085],
-    [8.9, 840, 336, 1.085],
-    [11.45, 1088, 374, 1.85],
-    [12.08, 1088, 374, 1.85],
-    [13.2, 1076, 318, 2.04],
-    [16.95, 1076, 318, 2.04],
-    [18.68, 1106, 348, 1.52],
-    [19.6, 1106, 348, 1.52],
-    [22.15, 1159, 348, 1.52],
-    [22.65, 1159, 348, 1.52],
-    [24, 1247, 416, 2.15],
-    [26.51, 1300, 265, 2.05],
-    [27.65, 1300, 265, 2.05],
-    [29.09, 692, 181, 2.21],
-    [33.56, 692, 181, 2.21],
-    [34.94, 1390, 346, 1.9],
+    [0, 920, 345, 1.39],
+    [0.86, 994, 393, 1.98],
+    [1.34, 994, 393, 1.98],
+    [2.25, 875, 416, 2.02],
+    [2.69, 875, 416, 2.02],
+    [3.38, 918, 340, 1.37],
+    [6.85, 920, 350, 1.4],
+    [8.91, 920, 350, 1.39],
+    [9.63, 840, 374, 1.085],
+    [10.18, 840, 374, 1.085],
+    [10.99, 1088, 416, 2.19],
+    [11.8, 1088, 406, 2.08],
+    [12.14, 1088, 406, 2.08],
+    [12.83, 1076, 322, 1.99],
+    [16.99, 1076, 322, 1.99],
+    [17.69, 1076, 418, 2.32],
+    [18.44, 1076, 418, 2.32],
+    [19.13, 1150, 348, 1.52],
+    [20.9, 1186, 348, 1.52],
+    [21.29, 1186, 348, 1.52],
+    [22.01, 1282, 439, 2.37],
+    [23.99, 1273, 425, 2.2],
+    [25.51, 1300, 259, 2.3],
+    [26.2, 1300, 259, 2.3],
+    [26.86, 1167, 349, 1.52],
+    [28.19, 1167, 349, 1.52],
+    [28.93, 692, 181, 2.21],
+    [33.61, 692, 181, 2.21],
+    [34.47, 1390, 346, 1.9],
     [37.38, 1390, 346, 1.9],
-    [38.45, 920, 359, 1.32],
-    [41.87, 920, 359, 1.32],
-    [43.77, 840, 336, 1.085],
-    [45.47, 840, 336, 1.085],
-    [47.72, 716, 265, 1.52],
-    [48.35, 716, 265, 1.52],
-    [50.3, 840, 336, 1.085],
+    [38.13, 920, 360, 1.37],
+    [40.87, 920, 359, 1.37],
+    [41.64, 840, 374, 1.085],
+    [42.84, 840, 374, 1.085],
+    [43.48, 855, 365, 1.1],
+    [44.61, 855, 365, 1.1],
+    [45.47, 840, 374, 1.085],
+    [46.37, 623, 227, 1.88],
+    [47.96, 623, 227, 1.88],
+    [48.65, 920, 341, 1.4],
+    [49.53, 920, 341, 1.4],
+    [50.32, 840, 374, 1.085],
   ]);
-  const side = gate(t, 12, 18.35, 1.08) + gate(t, 33.95, 38.45, 1.07);
-  const opening = progress(t, 0, 0.75);
+  const side = gate(t, 12.08, 17.78, 0.69) + gate(t, 33.86, 38.12, 0.72);
+  const opening = progress(t, 0, 0.39);
   const exit = progress(t, 49.65, 0.87);
   const tab = gate(t, 44.48, 45.49, 0.47);
   const width = 1820 - 1190 * side;
@@ -697,11 +697,14 @@ export function Board({ t }: { t: number }) {
           style={{ position: "absolute", left: 0, top: 70, width: 248 }}
         />
         {[
-          34 + Number(t >= 17.22),
+          34 + Number(t >= cue.save + 0.22),
           9,
-          8 + Number(t >= 3.5),
-          9 - Number(t >= 3.5) + Number(t >= 17.22) - Number(t >= 22),
-          8 + Number(t >= 22),
+          8 + Number(t >= cue.dropGit),
+          9 -
+            Number(t >= cue.dropGit) +
+            Number(t >= cue.save + 0.22) -
+            Number(t >= cue.dropLink),
+          8 + Number(t >= cue.dropLink),
         ].map((n, i) => (
           <div
             key={i}
@@ -728,19 +731,7 @@ export function Board({ t }: { t: number }) {
         {collections.map((c, i) => (
           <Column key={c.name} t={t} i={i} />
         ))}
-        {t < 34 && <FloatingRow t={t} git />}
-        {t >= 34 && (
-          <div
-            style={{
-              position: "absolute",
-              top: 508,
-              left: columnPosition(t, 1) + 9,
-              zIndex: 2,
-            }}
-          >
-            <Row link={github} />
-          </div>
-        )}
+        {t < 6 && <FloatingRow t={t} git />}
         {t > 17.13 && t < cue.pin && <FloatingRow t={t} />}
         {t >= cue.search && t < 33.8 && (
           <div
