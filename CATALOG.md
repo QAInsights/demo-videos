@@ -19,7 +19,7 @@ Search it with `node scripts/find.mjs <words>`. A placeholder does not meet the 
 | [TerminalWindow](shared/motion/src/components/product/TerminalWindow.tsx) | Floating dark terminal window with a slight 3D tilt. Children go inside and size themselves to it. | 90 | ready |
 | [OutputStream](shared/motion/src/components/product/OutputStream.tsx) | Output lines cascade in and a spinner becomes a checkmark. | 90 | ready |
 | [FocusLine](shared/motion/src/components/product/FocusLine.tsx) | Enlarges one line and blurs the rest. | 75 | ready |
-| [Cursor](shared/motion/src/components/product/Cursor.tsx) | Pointer follows a curved path, then squashes and clicks. | 90 | ready |
+| [Cursor](shared/motion/src/components/product/Cursor.tsx) | Curved click with a classic pointer or a gradient paper plane in Blue Dark, Blue Light, Cobalt, Lagoon, Indigo or Iris. | 90 | ready |
 | [ClickRipple](shared/motion/src/components/product/ClickRipple.tsx) | Ring expands from a click point. | 24 | ready |
 | [Keycap](shared/motion/src/components/product/Keycap.tsx) | Oversized 3D key that presses down on a set frame. | 75 | ready |
 | [BeforeAfter](shared/motion/src/components/explain/BeforeAfter.tsx) | A glowing line wipes the old way away to show the new way. Scenes go in before and after, normally a Stage each. | 120 | ready |
@@ -190,6 +190,7 @@ Use when: A click causes the next change. Avoid when: The action happens on the 
 
 | Prop | Type | Default | About |
 | --- | --- | --- | --- |
+| `plane` | `blueDark \| blueLight \| cobalt \| lagoon \| indigo \| iris` | none | Choose a paper plane gradient, e.g. `<Cursor plane="cobalt" />`. Omit for the classic pointer. Custom children take precedence. |
 | `from` | `{ x: number; y: number }` | `[object Object]` | Start as fractions of the frame, 0 to 1. |
 | `to` | `{ x: number; y: number }` | `[object Object]` | Click point as fractions of the frame, 0 to 1. |
 | `at` | `number` | `60` | Frame of the click. Movement begins 45 frames earlier. |

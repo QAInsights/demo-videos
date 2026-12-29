@@ -96,7 +96,19 @@ export const tokens = {
   },
   focus: { scale: 1.48, dim: 0.68, blur: 5 },
   spinner: { size: 0.85, speed: 8 },
-  cursor: { width: 84, arc: 64, squash: 0.19 },
+  cursor: {
+    width: 84,
+    arc: 64,
+    squash: 0.19,
+    planes: {
+      blueDark: ["#A1D2F6", "#659DCD"],
+      blueLight: ["#96CDF5", "#4387C2"],
+      cobalt: ["#73BFFF", "#1652D2"],
+      lagoon: ["#7AEBE6", "#087CBE"],
+      indigo: ["#B9BEFF", "#797ED6"],
+      iris: ["#96CDF5", "#7845D6"],
+    },
+  },
   ripple: { stroke: 6 },
   keycap: {
     size: { wide: 170, square: 140, tall: 160 },

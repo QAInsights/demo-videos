@@ -475,11 +475,16 @@
     "id": "Cursor",
     "kind": "component",
     "path": "shared/motion/src/components/product/Cursor.tsx",
-    "summary": "Pointer follows a curved path, then squashes and clicks.",
-    "tags": ["product", "mouse", "pointer", "click", "ui"],
+    "summary": "Curved click with a classic pointer or a gradient paper plane in Blue Dark, Blue Light, Cobalt, Lagoon, Indigo or Iris.",
+    "tags": ["product", "mouse", "pointer", "click", "ui", "gradient", "plane"],
     "use_when": "A click causes the next change.",
     "avoid_when": "The action happens on the keyboard.",
     "props": {
+      "plane": {
+        "type": "blueDark | blueLight | cobalt | lagoon | indigo | iris",
+        "default": null,
+        "about": "Choose a paper plane gradient, e.g. `<Cursor plane=\"cobalt\" />`. Omit for the classic pointer. Custom children take precedence."
+      },
       "from": {
         "type": "{ x: number; y: number }",
         "default": {

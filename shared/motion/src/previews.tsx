@@ -311,6 +311,7 @@ const previews: Record<
       </Stage>
     ),
     schema: CursorSchema,
+    defaults: { plane: "cobalt" },
   },
   ClickRipple: {
     component: (props) => (
