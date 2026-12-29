@@ -1,5 +1,14 @@
 # Working with the video kit
 
+## Direct a product video
+
+For new films and revisions, read [Creative direction](README.md#creative-direction) and the product's own brief or render guide first. Follow the current request and approved cut over these defaults.
+
+1. Check the source product, supplied references and existing scenes. Find the actual asset when the user points to a shot or sound. Use the [approved Feather Wand edit](README.md#feather-wand-reference-cut) to judge pacing.
+2. For a new story, use the [brief](BRIEF.md) to propose a timed sequence and show representative stills. If the user asks to plan first, wait for their go-ahead. For revisions, start from the last approved version and keep decisions already made.
+3. Follow one task from a concrete problem through a visible result. Let viewers see the pointer land, the click, then the changed state. Give workflows time to read. Save fast feature cards and integrations for after the payoff.
+4. Check the exported picture and sound together, especially after timing changes. Follow [Review and delivery](README.md#review-and-delivery). Give short numbered updates with timestamps for the moments that changed.
+
 ## Find an asset first
 
 Search the catalog before you create anything. You should not need to read source files.
