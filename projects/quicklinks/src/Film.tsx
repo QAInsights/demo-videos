@@ -241,7 +241,7 @@ function Shortcut({
 
 function Roll({ t }: { t: number }) {
   const intro = gate(t, cue.roll - 0.54, cue.end + 0.24, 0.38);
-  const beat = (cue.end - cue.roll) / copy.features.length;
+  const beat = (cue.rollEnd - cue.roll) / copy.features.length;
   const transition = beat * 0.3;
   const active = Math.min(
     copy.features.length - 1,
@@ -271,7 +271,8 @@ function Roll({ t }: { t: number }) {
       {copy.features.map(({ label, icon }, i) => {
         const at = cue.roll + i * beat;
         const entry = progress(t, at - transition, transition);
-        const exit = progress(t, at + beat - transition, transition);
+        const until = i === copy.features.length - 1 ? cue.end : at + beat;
+        const exit = progress(t, until - transition, transition);
         const palette = spectrum[i % spectrum.length];
         return (
           entry > 0 &&

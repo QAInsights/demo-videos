@@ -35,7 +35,8 @@
   ],
   "bunny": 74,
   "roll": 76,
-  "end": 86,
-  "land": 87,
-  "duration": 92
+  "rollEnd": 86,
+  "end": 87,
+  "land": 88,
+  "duration": 93
 }

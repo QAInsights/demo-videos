@@ -47,7 +47,7 @@ harmony = [
     (33, 52, 59, 61, 68), (28, 52, 56, 63, 66),
     (30, 49, 57, 64, 68), (26, 50, 57, 61, 64)
 ]
-for bar in range(int(cue["land"] // 2) + 1):
+for bar in range(int(np.ceil(cue["land"] / 2))):
     at = 2 * bar
     root, *chord = harmony[(bar // 2) % 4]
     for i, pitch in enumerate(chord):
@@ -209,14 +209,16 @@ melody = [
     83, 80, 83, 88, 83, 76,
 ]
 assert len(melody) == len(content["features"])
-roll_beat = (cue["end"] - cue["roll"]) / len(melody)
+roll_beat = (cue["rollEnd"] - cue["roll"]) / len(melody)
 for i, pitch in enumerate(melody):
     at = cue["roll"] + i * roll_beat
     pan = .27 * (-1)**i
     swoosh(at - .07, .18, .029, -pan)
     sample("whoosh_short_01", at - .14, .39 + (i % 3) * .05, -pan)
-    keys(pitch, at, .175, pan, .19)
-    keys(pitch - 12, at, .10, -pan, .16)
+    # Let the final E ring through the extra reading time on “and more”.
+    hold = cue["end"] - cue["rollEnd"] if i == len(melody) - 1 else 0
+    keys(pitch, at, .175, pan, .19 + .42 * hold)
+    keys(pitch - 12, at, .10, -pan, .16 + .32 * hold)
     root = harmony[int(at // 4) % len(harmony)][0]
     bass = 440 * 2 ** ((root + 12 - 69) / 12)
     place(music, note(bass, roll_beat, .009, .105), at, .19)
