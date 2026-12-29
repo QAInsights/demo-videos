@@ -189,7 +189,8 @@ honor = grid["honor"] * beat
 foley.finale(cues, winner * beat, honor, grid["close"] * beat, resolve * beat)
 foley.room(cues)
 dip(winner * beat, .84, .57)
-dip(honor - .14, 1.39, .09, attack=.4, release=.75)
+# Clear the brush attack, then restore the beat as the sparkles fade.
+dip(honor - .06, .46, .62, attack=.14, release=.42)
 dip(resolve * beat, .34, .68)
 
 # Sidechain the bass and synth to each kick, leaving the graphic cues upfront.

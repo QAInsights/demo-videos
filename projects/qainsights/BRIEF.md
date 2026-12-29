@@ -14,7 +14,7 @@ The opening shows the 158 plugins listed in the current PerfAtlas directory. The
 | 7–9 s | Top 10 JMeter plugins, 2026 | Four-color sweep, snare build |
 | 9–36 s | #10 through #2, three seconds per plugin | Each cut has a distinct sound, from a stereo signal exchange to the rising motor at 30 s |
 | 36–40 s | Custom Thread Groups gets the crown | Brief pause, bass impact, brass ring and scattered paper |
-| 40–44 s | Feather Wand, Honorary Plugin of the Year | Brush across the frame, four sparkles over a quiet chord |
+| 40–44 s | Feather Wand, Honorary Plugin of the Year | The beat returns to full level by 40.82 s as the brush and chimes fade |
 | 44–48 s | Explore the rankings at plugins.jmeter.ai | The opening three notes resolve at 46 s |
 
 The traffic chart sums Cloudflare Web Analytics daily estimates for the plugins.jmeter.ai site and hostname from July 1 through December 28, 2026 UTC. Use `rumPageloadEventsAdaptiveGroups` with `bot: 0` and `sum.visits` for each date. Cloudflare sampled older traffic and returned no rows on five dates. Repeat visits count. The card rounds the six-month sum to 10.8K and shows the partial December period.
@@ -44,5 +44,5 @@ At the default tempo and volume, render at native resolution using PNG frames to
 mkdir -p out
 npx remotion render PluginParade2026 out/visual.mp4 --muted --crf=12 --concurrency=5 --image-format=png --x264-preset=fast
 ffmpeg -y -i out/visual.mp4 -i public/parade.wav -c copy out/preview.mov
-python3 ../../shared/motion/scripts/master.py out/preview.mov out/QAInsights-Plugin-Parade-V7-1080p60.mp4
+python3 ../../shared/motion/scripts/master.py out/preview.mov out/QAInsights-Plugin-Parade-V8-1080p60.mp4
 ```
