@@ -197,5 +197,207 @@
     "searchKey": "K",
     "newTab": "T",
     "return": "Enter"
+  },
+  "prompticon": {
+    "name": "Prompticon",
+    "intro": "Introducing",
+    "tagline": "Never type ➡️ Continue again.",
+    "url": "dosa.dev/prompticon",
+    "cta": "Add to Chrome — Free",
+    "ctaChrome": "Add to Chrome",
+    "ctaFirefox": "Add to Firefox",
+    "browsers": "Also on Edge & Chromium · Free & Open Source (MIT)",
+    "rollTitle": "Do more with Prompticon",
+    "headlines": [
+      "Typing the same reply.|Again?",
+      "Your best replies.|One click away.",
+      "Hold any chip|to go deeper.",
+      "Reusable templates.|Fill in the blanks.",
+      "Hands never|leave the keys.",
+      "Spots questions.|Surfaces answers.",
+      "Every AI chat|you use.",
+      "Never type |Continue| again."
+    ],
+    "coldOpenBubbles": [
+      "Continue",
+      "Yes, explain why",
+      "Can you make that shorter?",
+      "More detail please",
+      "Continue"
+    ],
+    "punchCards": [
+      "One click.",
+      "Hold to go deeper.",
+      "12 reply profiles.",
+      "Fill the blanks.",
+      "Alt + P.",
+      "Smart answers."
+    ],
+    "chat": {
+      "url": "chatgpt.com/c/tokyo-5-day-trip",
+      "composerPlaceholder": "Message ChatGPT",
+      "assistantName": "ChatGPT",
+      "userName": "You",
+      "part1Assistant": "Days 1–2 in Tokyo: Shibuya, Meiji Shrine & Shinjuku ramen. Ready for Days 3–5 in Kyoto and Osaka?",
+      "continueReply": "Continue",
+      "part2Assistant": "Days 3–5: Arashiyama bamboo grove, Fushimi Inari & Dotonbori street food. Want to add a scenic stop in Hakone?",
+      "longPressLabel": "Yes",
+      "longPressExpanded": "Yes, but explain why.",
+      "longPressHint": "Hold → \"Yes, but explain why.\"",
+      "longPressAnswer": [
+        "Unbeatable Mount Fuji views along Lake Ashi",
+        "Relaxing open-air hot springs between city days",
+        "Right on the bullet train route — zero detour"
+      ],
+      "templateChip": {
+        "emoji": "📖",
+        "label": "Explain {{topic}}",
+        "template": "Explain {{topic}} for {{audience}} with practical tips."
+      },
+      "templateModalTitle": "Complete template",
+      "templateModalCta": "Insert & Send",
+      "templateValues": {
+        "topic": "Japan Rail Pass",
+        "audience": "first-time travelers"
+      },
+      "templateRendered": "Explain Japan Rail Pass for first-time travelers with practical tips.",
+      "paletteTitle": "Search replies",
+      "paletteShortcut": "Alt+P",
+      "paletteAltHint": "Alt + 1..9 quick insert",
+      "paletteQuery": "quiz",
+      "paletteItems": [
+        {
+          "emoji": "❓",
+          "label": "Quiz me",
+          "text": "Quiz me on this topic one question at a time."
+        },
+        {
+          "emoji": "🗂️",
+          "label": "Flashcards",
+          "text": "Create concise flashcards with Q&A pairs."
+        },
+        {
+          "emoji": "🧠",
+          "label": "Teach me",
+          "text": "Teach me step-by-step from fundamentals."
+        }
+      ],
+      "quizQuestion": "Quick Japan trivia: Which Tokyo district is famous for the world's busiest pedestrian scramble crossing?",
+      "quizOptions": [
+        "A) Ginza",
+        "B) Shibuya",
+        "C) Akihabara",
+        "D) Asakusa"
+      ],
+      "smartLabel": "Smart Detection",
+      "smartChips": ["A", "B", "C", "D"],
+      "quizConfirm": "Spot on! Shibuya Crossing sees up to 3,000 people per green light."
+    },
+    "profilePacks": [
+      {
+        "id": "general",
+        "emoji": "🌐",
+        "name": "General",
+        "chips": [
+          { "emoji": "👍", "label": "Yes" },
+          { "emoji": "👎", "label": "No" },
+          { "emoji": "➡️", "label": "Continue" },
+          { "emoji": "📝", "label": "More detail" },
+          { "emoji": "✂️", "label": "Shorter" }
+        ]
+      },
+      {
+        "id": "writer",
+        "emoji": "✍️",
+        "name": "Writer",
+        "chips": [
+          { "emoji": "✨", "label": "Polish" },
+          { "emoji": "👔", "label": "Professional" },
+          { "emoji": "✂️", "label": "Concise" },
+          { "emoji": "💡", "label": "Expand" },
+          { "emoji": "🔤", "label": "ELI5" }
+        ]
+      },
+      {
+        "id": "student",
+        "emoji": "🎓",
+        "name": "Student",
+        "chips": [
+          { "emoji": "🧠", "label": "Teach me" },
+          { "emoji": "❓", "label": "Quiz me" },
+          { "emoji": "🗂️", "label": "Flashcards" },
+          { "emoji": "📖", "label": "Explain {{topic}}" },
+          { "emoji": "📚", "label": "Sources" }
+        ]
+      },
+      {
+        "id": "developer",
+        "emoji": "💻",
+        "name": "Developer",
+        "chips": [
+          { "emoji": "🐛", "label": "Debug" },
+          { "emoji": "⚡", "label": "Optimize" },
+          { "emoji": "🧪", "label": "Add Tests" },
+          { "emoji": "♻️", "label": "Refactor" },
+          { "emoji": "📝", "label": "Docs" }
+        ]
+      }
+    ],
+    "extraProfiles": [
+      "🎧 Support",
+      "🤝 Recruiter",
+      "📈 Sales",
+      "🔍 Code Review",
+      "🎤 Interview Prep",
+      "🌍 Language",
+      "📧 Email",
+      "📝 Quiz"
+    ],
+    "generalPack": [
+      { "emoji": "👍", "label": "Yes" },
+      { "emoji": "👎", "label": "No" },
+      { "emoji": "➡️", "label": "Continue" },
+      { "emoji": "📝", "label": "More detail" },
+      { "emoji": "✂️", "label": "Shorter" },
+      { "emoji": "🙏", "label": "Thanks" }
+    ],
+    "developerPack": [
+      { "emoji": "🐛", "label": "Debug" },
+      { "emoji": "⚡", "label": "Optimize" },
+      { "emoji": "🧪", "label": "Add Tests" },
+      { "emoji": "📖", "label": "Explain {{topic}}" },
+      { "emoji": "♻️", "label": "Refactor" }
+    ],
+    "features": [
+      { "label": "12 Curated Packs", "icon": "profiles" },
+      { "label": "Draggable & Idle Fade", "icon": "appearance" },
+      { "label": "Alt + 1–9 Shortcuts", "icon": "quick-launcher" },
+      { "label": "Command Palette", "icon": "smart-search" },
+      { "label": "Template Variables", "icon": "starter-templates" },
+      { "label": "100% Local-First", "icon": "local-first" },
+      { "label": "Zero Tracking", "icon": "zero-telemetry" },
+      { "label": "and more", "icon": "and-more" }
+    ],
+    "platforms": [
+      { "name": "ChatGPT", "host": "chatgpt.com", "mark": "openai" },
+      { "name": "Claude", "host": "claude.ai", "mark": "anthropic" },
+      { "name": "Gemini", "host": "gemini.google.com", "mark": "gemini" },
+      { "name": "Grok", "host": "grok.com", "mark": "grok" },
+      { "name": "DeepSeek", "host": "chat.deepseek.com", "mark": "deepseek" },
+      { "name": "Perplexity", "host": "perplexity.ai", "mark": "perplexity" },
+      { "name": "Meta AI", "host": "meta.ai", "mark": "meta" },
+      { "name": "GitHub Copilot", "host": "github.com/copilot", "mark": "github" },
+      { "name": "OpenRouter", "host": "openrouter.ai", "mark": "openrouter" },
+      { "name": "Mistral", "host": "chat.mistral.ai", "mark": "mistral" },
+      { "name": "Cursor", "host": "cursor.com", "mark": "cursor" },
+      { "name": "NotebookLM", "host": "notebooklm.google.com", "mark": "notebooklm" }
+    ],
+    "platformsMore": "+ 16 more AI chats including v0, Bolt, Lovable, Antigravity, Poe & Qwen",
+    "privacyBadges": [
+      "Zero Tracking",
+      "Zero Network Calls",
+      "Single Permission: storage",
+      "MIT Open Source"
+    ]
   }
 }

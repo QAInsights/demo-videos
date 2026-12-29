@@ -252,6 +252,42 @@ export const tokens = {
   stagger: 4,
   exitRatio: 0.7,
   safeArea: 0.08,
+  prompticon: {
+    ink: "#0d1310",
+    panel: "#131a15",
+    panel2: "#1a231c",
+    hair: "#2a352c",
+    hair2: "#3a473c",
+    textLight: "#eef2e7",
+    dimLight: "#9aab9b",
+    lime: "#b8ff7d",
+    limeDeep: "#95f54e",
+    emerald: "#35c065",
+    green: "#16a34a",
+    greenDark: "#15803d",
+    stageLight: "#f6f8f6",
+    inkDark: "#0f172a",
+    mutedDark: "#526056",
+    surfaceWhite: "#ffffff",
+    glassBg: "rgba(255, 255, 255, 0.88)",
+    glassBorder: "rgba(15, 23, 42, 0.10)",
+    accentGradient: "linear-gradient(108deg, #16a34a, #35c065 55%, #84e84c)",
+    limeGradient: "linear-gradient(120deg, #b8ff7d, #7bf54e 50%, #35c065)",
+    darkGlow:
+      "radial-gradient(ellipse at 25% 110%, rgba(184, 255, 125, 0.28), transparent 55%), radial-gradient(ellipse at 85% 0%, rgba(53, 192, 101, 0.24), transparent 55%)",
+    lightGlow:
+      "radial-gradient(ellipse at 78% 112%, rgba(184, 255, 125, 0.42), transparent 54%), radial-gradient(ellipse at 12% 8%, rgba(53, 192, 101, 0.16), transparent 48%), #f7faf7",
+    obsidian: "#070a0d",
+    cyan: "#22d3ee",
+    coral: "#ff6b6b",
+    violet: "#a78bfa",
+    amber: "#fbbf24",
+    vividGradient: "linear-gradient(115deg, #b8ff7d 0%, #34f5a8 52%, #22d3ee 100%)",
+    vividGlow:
+      "radial-gradient(ellipse at 18% 15%, rgba(184, 255, 125, 0.34), transparent 48%), radial-gradient(ellipse at 85% 88%, rgba(34, 211, 238, 0.26), transparent 52%), radial-gradient(ellipse at 50% 50%, rgba(53, 192, 101, 0.16), transparent 60%), #070a0d",
+    vividLightGlow:
+      "radial-gradient(ellipse at 82% 10%, rgba(184, 255, 125, 0.55), transparent 46%), radial-gradient(ellipse at 12% 92%, rgba(34, 211, 238, 0.28), transparent 48%), #f6faf6",
+  },
 } as const;
 
 export type Tone = keyof typeof tokens.tone;
