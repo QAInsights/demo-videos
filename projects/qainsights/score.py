@@ -186,8 +186,8 @@ for i in range(len(ranking)):
     for tick in range(4):
         place(cues, note(1190+tick*128,.074,.0006,.011), at+.19+tick*.082, .088, tick*.11)
 
-for section in ["title","countdown","honor","close"]:
-    fly(grid[section]*beat,.88)
+for cue in ["title","countdown","honor","close"]:
+    fly(grid[cue]*beat,.88)
 boing(.02,74)
 boing(grid["weeks"]*beat,81)
 bell(winner*beat+.36,[74,78,81,86,90],.065,.24)

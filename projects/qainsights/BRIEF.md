@@ -1,6 +1,6 @@
 # QAInsights · Plugin Parade
 
-The 34-second motion mockup counts down the top ten JMeter plugins of 2026. Each character looks toward its plugin name as the score fills in. The last scene directs JMeter users to PerfAtlas.
+The 43-second motion mockup counts down the top ten JMeter plugins of 2026. Each character looks toward its plugin name as the score fills in. The last scene directs JMeter users to PerfAtlas.
 
 PerfAtlas ranked 106 plugins over 49 weeks. Median installation reach contributes 60% of the score, change during 2026 contributes 20% and year-over-year change contributes 20%. QAInsights publishes PerfAtlas and develops Feather Wand, which receives a separate editorial honor. [Rankings and methodology, checked December 29, 2026](https://plugins.jmeter.ai/top-jmeter-plugins-2026/)
 
@@ -10,10 +10,12 @@ PerfAtlas ranked 106 plugins over 49 weeks. Median installation reach contribute
 | --- | --- | --- |
 | 0–2 s | 106 plugins, 49 weeks | Two pitched pops and electric keys |
 | 2–4 s | Top 10 JMeter plugins, 2026 | Four-color sweep, horn pickup |
-| 4–22 s | #10 through #2, one use and score per plugin | One bar per rank with a bounce and ticks |
-| 22–26 s | Custom Thread Groups gets the crown | Drumroll into a rising chime |
-| 26–30 s | Feather Wand, Honorary Plugin of the Year | Feather sweep and sparkle |
-| 30–34 s | Explore the rankings at plugins.jmeter.ai | Chord resolves at 32 s and rings out |
+| 4–31 s | #10 through #2, three seconds per plugin | Six beats per rank with a bounce and ticks |
+| 31–35 s | Custom Thread Groups gets the crown | Drumroll into a rising chime |
+| 35–39 s | Feather Wand, Honorary Plugin of the Year | Feather sweep and sparkle |
+| 39–43 s | Explore the rankings at plugins.jmeter.ai | Chord resolves at 41 s and rings out |
+
+The paired icons and [animated load profiles](src/top-plugins-2026/PerformanceArt.tsx) illustrate each use case. At 19 s the PerfMon gauge responds to the soundtrack. At 25 s the line ramps up and holds a target rate for Throughput Shaping Timer. The segmented bars show the published PerfAtlas scores.
 
 ## Preview and edit
 
@@ -38,5 +40,5 @@ At the default tempo and volume, render the silent preview and combine it with t
 mkdir -p out
 npx remotion render PluginParade2026 out/visual.mp4 --scale=0.6666666666666666 --muted --crf=15 --concurrency=5 --image-format=jpeg --jpeg-quality=99 --x264-preset=fast
 ffmpeg -y -i out/visual.mp4 -i public/parade.wav -c copy out/preview.mov
-python3 ../../shared/motion/scripts/master.py out/preview.mov out/QAInsights-Plugin-Parade-Mockup.mp4
+python3 ../../shared/motion/scripts/master.py out/preview.mov out/QAInsights-Plugin-Parade-Mockup-V2.mp4
 ```

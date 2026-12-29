@@ -2,6 +2,7 @@ import { AbsoluteFill, Img, staticFile } from "remotion";
 import { fitText } from "@remotion/layout-utils";
 import { parade as c } from "../../../../shared/motion/src/tokens/parade";
 import { Confetti, Crown, Edges, Numeral, spark } from "./art";
+import { PerformanceArt } from "./PerformanceArt";
 import { copy, fitStyle, pop, ramp } from "./scene";
 import product from "../../../../shared/motion/content/product.json";
 type Timing = { frame: number; level: number };
@@ -52,7 +53,8 @@ export function Rank({ rank, frame, level }: Timing & { rank: number }) {
     <AbsoluteFill style={{ background }}>
       <svg {...artSize}>
         <Edges frame={frame} compact variant={rank} level={level} />
-        <Confetti frame={frame} dense={win} />
+        <Confetti frame={frame} dense={win} ranking />
+        <PerformanceArt rank={rank} frame={frame} level={level} color={color} />
         <ellipse
           cx={cx}
           cy={win ? 880 : 848}

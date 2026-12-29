@@ -21,4 +21,9 @@ export const parade = {
   heading: 137,
   enter: 19,
   wipe: 14,
+  plotStart: 290,
+  plotStep: 90,
+  plotFloor: 1030,
+  plotDraw: 77,
+  iconY: 132,
 };

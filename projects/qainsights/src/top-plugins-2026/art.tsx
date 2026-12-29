@@ -99,9 +99,11 @@ export function Edges({
 export function Confetti({
   frame,
   dense = false,
+  ranking = false,
 }: {
   frame: number;
   dense?: boolean;
+  ranking?: boolean;
 }) {
   return (
     <g>
@@ -110,13 +112,17 @@ export function Confetti({
         const x = seed("x") * 2000 - 40;
         const fall = seed("speed") * 2.5 + 1.1;
         const y = ((seed("y") * 1240 + frame * fall) % 1240) - 80;
+        // Reserve the upper icon pair and lower load profile on rank cards.
+        if (ranking && x > 820 && x < 1580) return null;
+        const abovePlot =
+          ranking && x > 240 && x < 1700 ? 1 - ramp(y, 783, 60) : 1;
         const nearText = x > (dense ? 766 : 155) && x < 1832;
         const fade = nearText ? ramp(Math.abs(y - 540), 365, 92) : 1;
         const size = seed("size") * 0.7 + 0.56;
         return (
           <g
             key={i}
-            opacity={fade}
+            opacity={fade * abovePlot}
             transform={`translate(${x + 24 * Math.sin(frame * 0.042 + i)} ${y}) rotate(${seed("turn") * 360 + frame * fall}) scale(${size})`}
             fill={colors[i % 4]}
           >
