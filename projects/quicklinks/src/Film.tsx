@@ -1,3 +1,4 @@
+import { Appearance } from "./Appearance";
 import { Launch, spectrum } from "./Launch";
 import { loadFont } from "@remotion/fonts";
 import {
@@ -240,11 +241,13 @@ function Shortcut({
 
 function Roll({ t }: { t: number }) {
   const intro = gate(t, cue.roll - 0.54, cue.end + 0.24, 0.38);
+  const beat = (cue.end - cue.roll) / copy.features.length;
+  const transition = beat * 0.3;
   const active = Math.min(
-    spectrum.length - 1,
-    Math.max(0, Math.floor((t - cue.roll + 0.12) / cue.beat)),
+    copy.features.length - 1,
+    Math.max(0, Math.floor((t - cue.roll + transition / 2) / beat)),
   );
-  const colors = spectrum[active];
+  const colors = spectrum[active % spectrum.length];
   return (
     <AbsoluteFill
       style={{
@@ -265,33 +268,35 @@ function Roll({ t }: { t: number }) {
         <Logo size={134} />
       </div>
       <div style={{ fontSize: 84 }}>{copy.roll}</div>
-      {copy.features.map((word, i) => {
-        const at = cue.roll + i * cue.beat;
-        const entry = progress(t, at - 0.21, 0.21);
-        const exit = progress(t, at + 0.29, 0.205);
+      {copy.features.map(({ label, icon }, i) => {
+        const at = cue.roll + i * beat;
+        const entry = progress(t, at - transition, transition);
+        const exit = progress(t, at + beat - transition, transition);
+        const palette = spectrum[i % spectrum.length];
         return (
           entry > 0 &&
           exit < 1 && (
             <div
-              key={word}
+              key={icon}
               style={{
                 ...center,
                 position: "absolute",
                 top: 494,
                 height: 241,
                 gap: 29,
-                fontSize: 167,
+                fontSize: label.length > 15 ? 145 : 167,
+                whiteSpace: "nowrap",
                 opacity: entry * (1 - exit),
                 transform:
                   "translateY(" +
-                  178 * (1 - entry - exit) +
+                  120 * (1 - entry - exit) +
                   "px) scale(" +
                   (0.92 + 0.08 * (entry - exit)) +
                   ")",
               }}
             >
               <Img
-                src={staticFile("feature-" + i + ".svg")}
+                src={staticFile("features/" + icon + ".svg")}
                 style={{
                   width: 154,
                   height: 154,
@@ -302,10 +307,10 @@ function Roll({ t }: { t: number }) {
                 style={{
                   ...gradient,
                   backgroundImage:
-                    "linear-gradient(102deg," + spectrum[i].join(",") + ")",
+                    "linear-gradient(102deg," + palette.join(",") + ")",
                 }}
               >
-                {word}
+                {label}
               </span>
             </div>
           )
@@ -424,7 +429,7 @@ function End({ t }: { t: number }) {
               transformOrigin: "50% 0%",
               rotate: angle * rise + "deg",
               fontFamily: "Inter",
-              fontSize: 22,
+              fontSize: 24,
             }}
           >
             <div
@@ -459,7 +464,7 @@ function End({ t }: { t: number }) {
                   gap: 15,
                   height: 65,
                   fontWeight: 510,
-                  fontSize: 19,
+                  fontSize: 21.5,
                 }}
               >
                 <Img src={staticFile(file)} style={{ width: 43 }} />
@@ -508,13 +513,14 @@ export function Film() {
           question={<Headline id={15} />}
         />
       )}
-      {t >= 6.9 && t < cue.roll + 0.03 && (
+      {t >= 6.9 && t < cue.themes[0].at + 0.2 && (
         <>
           <Board t={t} />
           <Titles t={t} />
         </>
       )}
       {t > 2.94 && t < 7.32 && <Launch t={t} />}
+      {t > cue.themes[0].at - 0.2 && t < cue.roll && <Appearance t={t} />}
       {t > cue.roll - 0.55 && t < cue.end + 0.25 && <Roll t={t} />}
       {t >= cue.end - 0.12 && <End t={t} />}
     </AbsoluteFill>

@@ -20,9 +20,21 @@
   "settings": 54,
   "domains": 58,
   "closeSettings": 59.5,
-  "roll": 62.5,
-  "beat": 0.5,
-  "end": 68,
-  "land": 69,
-  "duration": 74
+  "themes": [
+    { "image": "shimmer", "at": 62.5 },
+    { "image": "violet", "at": 63 },
+    { "image": "emerald", "at": 63.5 },
+    { "image": "tokyo", "at": 64 },
+    { "image": "graphite", "at": 65 },
+    { "image": "paper", "at": 66 },
+    { "image": "news", "at": 67 },
+    { "image": "dusk", "at": 68 },
+    { "image": "obsidian", "at": 69 },
+    { "image": "aurora", "at": 70 }
+  ],
+  "bunny": 72,
+  "roll": 74,
+  "end": 86,
+  "land": 87,
+  "duration": 92
 }

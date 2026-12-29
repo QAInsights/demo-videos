@@ -3,6 +3,8 @@ import { copy, progress, gate } from "./motion";
 
 export const spectrum = [
   ["#ffcb53", "#ff6860", "#ff58b9"],
+  ["#fff790", "#78f7c7", "#7dcfff"],
+  ["#80d4ff", "#b798ff", "#ff99d8"],
   ["#4ef6d4", "#24ccff", "#8998ff"],
   ["#ff87dc", "#c79aff", "#8edaff"],
   ["#ffda63", "#ff9676", "#ff60a7"],

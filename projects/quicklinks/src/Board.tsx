@@ -7,7 +7,14 @@ const collections = copy.collections;
 const columnX = [298, 612, 926, 1240];
 const dots = ["#6587fd", "#ae7ace", "#52a68c", "#cf9958"];
 const columnY = 105;
-const step = 44;
+// Compact density at the extension's Large text setting.
+const step = 47.25;
+const firstRow = columnY + 51;
+const savedRow = firstRow + collections[2].links.length * step;
+const bookmarkCount = collections.reduce(
+  (sum, column) => sum + column.links.length,
+  0,
+);
 // Pick up the body of the row, clear of the hover actions on its right.
 const grip = 162;
 const accent = "#6442ef";
@@ -54,7 +61,7 @@ function Row({
       <div
         style={{
           lineHeight: "18px",
-          fontSize: 12.5,
+          fontSize: 14,
           fontWeight: 520,
           overflow: "hidden",
           whiteSpace: "nowrap",
@@ -62,7 +69,7 @@ function Row({
         }}
       >
         {link[0]}
-        <div style={{ fontSize: 10.5, color: "#626b7c", fontWeight: 400 }}>
+        <div style={{ fontSize: 11.6, color: "#626b7c", fontWeight: 400 }}>
           {link[1]}
         </div>
       </div>
@@ -109,7 +116,7 @@ function Form({ t }: { t: number }) {
         padding: 14,
         background: "#f6f8fc",
         border: outline,
-        fontSize: 11,
+        fontSize: 12.5,
       }}
     >
       {copy.labels.map((label, i) => (
@@ -125,15 +132,24 @@ function Form({ t }: { t: number }) {
               boxShadow: active === i ? "0 0 0 2px #2381cd" : "none",
               lineHeight: "39px",
               paddingLeft: 10,
+              paddingRight: 10,
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              display: "flex",
+              alignItems: "center",
               fontWeight: 400,
-              fontSize: 12,
+              fontSize: i === 1 ? 12 : 13.5,
               color: i > 1 ? "#8a93a6" : "inherit",
             }}
           >
-            {fields[i]}
-            {i === active && (
-              <span style={{ borderRight: "1px solid #183162" }} />
-            )}
+            <span
+              style={{
+                lineHeight: "18px",
+                borderRight: i === active ? "1px solid #183162" : undefined,
+              }}
+            >
+              {fields[i]}
+            </span>
           </div>
         </div>
       ))}
@@ -142,7 +158,7 @@ function Form({ t }: { t: number }) {
           display: "flex",
           gap: 10,
           fontWeight: 550,
-          fontSize: 13,
+          fontSize: 14.7,
           textAlign: "center",
           lineHeight: "40px",
         }}
@@ -175,7 +191,7 @@ function Search({ t }: { t: number }) {
   const show = gate(t, cue.search, cue.escape + 0.25, 0.2);
   const list = gate(t, 29.93, cue.escape + 0.2, 0.2);
   const results = [
-    collections[0].links[8],
+    collections[0].links[0],
     news,
     collections[1].links[6],
     collections[2].links[0],
@@ -193,7 +209,7 @@ function Search({ t }: { t: number }) {
         border: "1.5px solid #4086cc",
         boxShadow: "0 0 0 3px #2f7bbc22",
         borderRadius: 9,
-        fontSize: 13,
+        fontSize: 14.7,
         padding: "12px 39px",
       }}
     >
@@ -228,7 +244,7 @@ function Search({ t }: { t: number }) {
           right: 10,
           top: 9,
           color: "#636776",
-          fontSize: 11,
+          fontSize: 12.5,
         }}
       >
         {copy.key}
@@ -251,7 +267,7 @@ function Search({ t }: { t: number }) {
           style={{
             letterSpacing: 1.3,
             fontWeight: 650,
-            fontSize: 10,
+            fontSize: 11.3,
             padding: "8px 10px",
             color: "#647086",
           }}
@@ -280,7 +296,7 @@ function Search({ t }: { t: number }) {
             {icon(image, 26)}
             {name}
             <span
-              style={{ marginLeft: "auto", fontSize: 11, color: "#636776" }}
+              style={{ marginLeft: "auto", fontSize: 12.5, color: "#636776" }}
             >
               {collections[[0, 3, 1, 2][i]].name}
             </span>
@@ -295,7 +311,7 @@ function Search({ t }: { t: number }) {
             padding: 12,
           }}
         >
-          {icon("feature-0.svg", 18)}
+          {icon("features/smart-search.svg", 18)}
           {copy.meaning}
           <span style={{ marginLeft: "auto", fontSize: 11 }}>
             {copy.return}
@@ -341,7 +357,12 @@ function Column({
   const transfer = progress(t, cue.dropLink - 0.36, 0.35);
   const added = progress(t, cue.save + 0.1, 0.32);
   const pinGap = progress(t, cue.pinned - 0.56, 0.49) * (step + 8);
-  const counts = [9, 9, 8 + added - transfer, 8 + transfer];
+  const counts = [
+    collections[0].links.length,
+    collections[1].links.length,
+    collections[2].links.length + added - transfer,
+    collections[3].links.length - 1 + transfer,
+  ];
   const extra =
     i === 2 ? 396 * gate(t, cue.add + 0.07, cue.save + 0.22, 0.22) : 0;
   const addY =
@@ -388,7 +409,7 @@ function Column({
           height: 52,
           gap: 9,
           padding: "0 12px 0 14px",
-          fontSize: 13.5,
+          fontSize: 15.3,
           fontWeight: 610,
         }}
       >
@@ -424,7 +445,7 @@ function Column({
           style={{
             marginLeft: "auto",
             fontWeight: 450,
-            fontSize: 11,
+            fontSize: 12.5,
             background: "#f2f3f6",
             borderRadius: 6,
             padding: "3px 6px",
@@ -480,7 +501,7 @@ function Column({
           width: 282,
           height: 36,
           borderTop: outline,
-          fontSize: 12,
+          fontSize: 13.5,
           color: "#687086",
           textAlign: "center",
           lineHeight: "36px",
@@ -503,7 +524,7 @@ function movingLink(t: number) {
   const up = progress(t, cue.pin + 0.17, cue.pinned - cue.pin - 0.26);
   const holding = gate(t, start, finish, 0.25);
   const x = 935 + 314 * travel;
-  const y = 508 - 72 * lift - 352 * up - holding * 4;
+  const y = savedRow - 72 * lift - (savedRow - firstRow) * up - holding * 4;
   return {
     x,
     y,
@@ -556,8 +577,8 @@ function flightPosition(t: number) {
   const column = columnPosition(t, 3);
   const [x, y] = track(t, [
     [9.98, 1400, 706],
-    [11.19, 1140, 532],
-    [12.15, 1140, 532],
+    [11.19, 1140, savedRow + 24],
+    [12.15, 1140, savedRow + 24],
     [12.9, 1162, 209],
     [14.22, 1162, 209],
     [14.71, 1136, 302],
@@ -566,14 +587,14 @@ function flightPosition(t: number) {
     [17.2, 1004, 528],
     [17.86, 1154, 473],
     [18.72, 1154, 473],
-    [19.35, 935 + grip, 530],
-    [cue.pickLink, 935 + grip, 530],
-    [cue.dropLink, 1249 + grip, 530],
-    [21.29, 1249 + grip, 530],
-    [22.13, 1532, 579],
-    [22.64, 1532, 579],
-    [23.49, 1466, 536],
-    [cue.pin + 0.16, 1466, 536],
+    [19.35, 935 + grip, savedRow + step / 2],
+    [cue.pickLink, 935 + grip, savedRow + step / 2],
+    [cue.dropLink, 1249 + grip, savedRow + step / 2],
+    [21.29, 1249 + grip, savedRow + step / 2],
+    [22.13, 1532, savedRow + 71],
+    [22.64, 1532, savedRow + 71],
+    [23.49, 1466, savedRow + 29],
+    [cue.pin + 0.16, 1466, savedRow + 29],
     [25.41, 1548, 287],
     [26.35, 1550, 267],
     [27.68, 1550, 267],
@@ -600,16 +621,16 @@ function flightPosition(t: number) {
     [54.12, 113, 867],
     [54.97, 439, 172],
     [56.05, 439, 172],
-    [57.56, 1332, 762],
-    [58.18, 1332, 762],
-    [58.5, 1279, 714],
-    [59.4, 1279, 714],
+    [57.56, 1332, 844],
+    [58.18, 1332, 844],
+    [58.5, 1279, 796],
+    [59.4, 1279, 796],
   ]);
   let px = x,
     py = y;
   if (t >= cue.pickLink && t <= cue.dropLink) {
     px = link.x + grip;
-    py = link.y + 22;
+    py = link.y + step / 2;
   }
   if (t >= cue.pickColumn && t <= cue.dropColumn + 0.33) {
     px = column + 35;
@@ -659,8 +680,8 @@ function Pointer({ t, zoom }: { t: number; zoom: number }) {
 
 function boardView(t: number) {
   const [cx, cy, zoom] = track(t, [
-    [6.85, 920, 371, 1.39],
-    [8.91, 920, 371, 1.39],
+    [6.85, 920, 384, 1.34],
+    [8.91, 920, 384, 1.34],
     [9.63, 840, 374, 1.085],
     [10.18, 840, 374, 1.085],
     [10.99, 1076, 404, 2.32],
@@ -670,8 +691,8 @@ function boardView(t: number) {
     [17.69, 1076, 418, 2.32],
     [18.69, 1233, 352, 1.76],
     [21.29, 1233, 352, 1.76],
-    [22.13, 1390, 445, 2.78],
-    [24.17, 1390, 445, 2.78],
+    [22.13, 1390, 471, 2.78],
+    [24.17, 1390, 471, 2.78],
     [25.41, 1390, 250, 2.78],
     [26.2, 1390, 250, 2.78],
     [27.1, 1390, 348, 1.87],
@@ -680,8 +701,8 @@ function boardView(t: number) {
     [33.61, 692, 218, 2.21],
     [34.47, 1390, 346, 1.9],
     [37.38, 1390, 346, 1.9],
-    [38.13, 920, 360, 1.37],
-    [40.87, 920, 359, 1.37],
+    [38.13, 920, 381, 1.34],
+    [40.87, 920, 381, 1.34],
     [41.64, 840, 374, 1.085],
     [42.84, 840, 374, 1.085],
     [43.48, 840, 370, 1.085],
@@ -699,8 +720,8 @@ function boardView(t: number) {
     [55.53, 840, 470, 1.11],
     [56.11, 675, 294, 1.88],
     [56.3, 675, 294, 1.88],
-    [57.54, 1149, 719, 2.17],
-    [58.89, 1149, 719, 2.17],
+    [57.54, 1149, 802, 2.17],
+    [58.89, 1149, 802, 2.17],
     [59.57, 840, 470, 1.11],
     [60.36, 591, 258, 1.95],
     [60.89, 591, 258, 1.95],
@@ -784,7 +805,7 @@ function screenPosition(t: number) {
 export function Board({ t }: { t: number }) {
   const { left, top, width, height, zoom, entrance, viewX, viewY } =
     boardView(t);
-  const exit = progress(t, cue.roll - 0.85, 0.87);
+  const exit = progress(t, cue.themes[0].at - 0.38, 0.58);
   const tab = gate(t, 44.48, 45.49, 0.47);
   const distance = progress(t, 44.5, 0.49) - progress(t, 44.99, 0.57);
   const camera = {
@@ -887,11 +908,13 @@ function LightBoard({ t, hover }: { t: number; hover: Point }) {
         />
       )}
       {[
-        34 + Number(t >= cue.save + 0.22),
-        9,
-        9,
-        8 + Number(t >= cue.save + 0.22) - Number(t >= cue.dropLink),
-        8 + Number(t >= cue.dropLink),
+        bookmarkCount - Number(t < cue.save + 0.22),
+        collections[0].links.length,
+        collections[1].links.length,
+        collections[2].links.length +
+          Number(t >= cue.save + 0.22) -
+          Number(t >= cue.dropLink),
+        collections[3].links.length - Number(t < cue.dropLink),
       ].map((n, i) => (
         <div
           key={i}
@@ -906,7 +929,7 @@ function LightBoard({ t, hover }: { t: number; hover: Point }) {
             color: i ? "#40495a" : "#155893",
             width: 35,
             lineHeight: "22px",
-            fontSize: 12,
+            fontSize: 13.5,
             textAlign: "right",
             paddingRight: 5,
           }}

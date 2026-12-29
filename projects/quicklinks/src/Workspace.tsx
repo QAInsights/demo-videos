@@ -37,9 +37,9 @@ export function Workspace({
         295,
       )}
       {capture("open", menu, 378, 194, 240)}
-      {capture("move", gate(t, 50.47, cue.dismissMenu, 0.12), 406, 263, 168)}
+      {capture("move", gate(t, 50.47, cue.dismissMenu, 0.12), 406, 265, 174)}
       {capture("settings", settings)}
-      {capture("toggled", settings * toggle, 1300, 738, 52)}
+      {capture("toggled", settings * toggle, 1300, 820, 52)}
     </>
   );
 }

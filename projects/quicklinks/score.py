@@ -19,7 +19,7 @@ font = "CabinetGrotesk-Extrabold.woff2"
 shutil.copyfile(SHARED / "motion/public/fonts" / font, HERE / "public" / font)
 effects()
 
-music = np.zeros((cue["duration"] * RATE, 2))
+music = np.zeros((round(cue["duration"] * RATE), 2))
 foley = np.zeros_like(music)
 
 
@@ -179,16 +179,40 @@ for at in [12.14, 17.25, 29.98, 44.83]:
 for at, pitch in [(17.31, 76), (30, 81), (45.5, 81), (60.1, 78)]:
     keys(pitch, at, .142, .05, .47)
 
-# Two ascending phrases resolve on E, with a shared harmonic tail under the logo.
-melody = [76, 80, 83, 85, 83, 78, 81, 85, 88, 83, 76]
+# Each wipe crosses the center on its note. The bunny peeks out on two taps.
+theme_notes = [76, 80, 83, 85, 80, 76, 78, 81, 85, 88]
+for theme, pitch in zip(cue["themes"], theme_notes, strict=True):
+    at = theme["at"]
+    swoosh(at, .32, .042, .51)
+    keys(pitch, at, .157, -.15, .38)
+bunny = cue["bunny"]
+swoosh(bunny - .60, .83, .053, .22)
+type_pop(bunny, 78)
+type_pop(bunny + .09, 85)
+keys(90, bunny + .11, .11, .14, .31)
+type_pop(bunny + 1.19, 81)
+
+# Six notes per bar during the feature roll, resolving to E before the logo.
+melody = [
+    76, 78, 81, 85, 83, 81,
+    78, 81, 85, 88, 86, 81,
+    78, 81, 86, 90, 88, 81,
+    76, 80, 83, 85, 88, 85,
+    81, 85, 88, 92, 88, 85,
+    83, 80, 83, 88, 83, 76,
+]
+assert len(melody) == len(content["features"])
+roll_beat = (cue["end"] - cue["roll"]) / len(melody)
 for i, pitch in enumerate(melody):
-    at = cue["roll"] + i * cue["beat"]
+    at = cue["roll"] + i * roll_beat
     pan = .27 * (-1)**i
-    swoosh(at - .096, .34, .037, -pan)
-    sample("whoosh_short_01", at - .165, .64 + (i % 3) * .065, -pan)
-    keys(pitch, at, .19, pan, .34)
-    keys(pitch - 12, at, .115, -pan, .29)
-    place(music, note(110 if i < 3 or 6 <= i < 9 else 82.41, .51, .009, .15), at, .21)
+    swoosh(at - .083, .21, .032, -pan)
+    sample("whoosh_short_01", at - .15, .43 + (i % 3) * .05, -pan)
+    keys(pitch, at, .175, pan, .235)
+    keys(pitch - 12, at, .10, -pan, .19)
+    root = harmony[int(at // 4) % len(harmony)][0]
+    bass = 440 * 2 ** ((root + 12 - 69) / 12)
+    place(music, note(bass, roll_beat, .009, .105), at, .19)
 sample("impact_thud_01", cue["land"], .31)
 for i, pitch in enumerate([69, 76, 80, 83, 88]):
     keys(pitch, cue["land"] + .104 * i, .165 - .017*i, -.33 + .16*i, .82)
