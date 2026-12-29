@@ -59,7 +59,7 @@
     "headlines": [
       "What if your bookmarks worked like |Kanban?",
       "Save a link |right on your board.",
-      "Save your|AI news|feed.",
+      "Save your|{bookmark}|feed.",
       "Drag it into |News.",
       "Put your favorites |at the top.",
       "Search |across collections.",
@@ -143,9 +143,8 @@
       "Alias (g! shortcut)",
       "Note (optional)"
     ],
-    "values": [
-      "AI news",
-      "https://news.google.com/search?q=AI",
+    "bookmarkUrl": "https://news.google.com/search?q=AI",
+    "placeholders": [
       "Alias (optional, e.g. gh)",
       "Why you saved this (optional)"
     ],

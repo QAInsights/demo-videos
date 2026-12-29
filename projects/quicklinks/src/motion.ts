@@ -1,5 +1,6 @@
 import content from "../../../shared/motion/content/product.json";
 export const copy = content.quickLinks;
+export const news = copy.collections[3].links[0];
 export { default as cue } from "./timeline.json";
 
 export function ease(value: number) {

@@ -12,7 +12,7 @@ import {
 } from "remotion";
 import { tokens } from "../../../shared/motion/src/tokens";
 import { Board } from "./Board";
-import { copy, cue, gate, progress } from "./motion";
+import { copy, cue, gate, news, progress } from "./motion";
 
 const ready = delayRender("Load display and board fonts");
 Promise.all([
@@ -75,7 +75,7 @@ function Headline({ id, stack = false }: { id: number; stack?: boolean }) {
             ...(i === 1 ? gradient : {}),
           }}
         >
-          {part}
+          {part === "{bookmark}" ? news[0] : part}
         </span>
       ))}
     </div>

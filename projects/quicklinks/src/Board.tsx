@@ -1,9 +1,8 @@
 import { Img, staticFile } from "remotion";
-import { copy, cue, gate, progress, track } from "./motion";
+import { copy, cue, gate, news, progress, track } from "./motion";
 
 const collections = copy.collections;
 const github = collections[1].links[8];
-const news = collections[3].links[0];
 const columnX = [298, 612, 926, 1240];
 const dots = ["#6587fd", "#ae7ace", "#52a68c", "#cf9958"];
 const columnY = 105;
@@ -42,7 +41,13 @@ function Row({ link, focus = 0 }: { link: string[]; focus?: number }) {
 
 function Form({ t }: { t: number }) {
   const active = t >= cue.url ? 1 : 0;
-  const chars = Math.max(0, Math.floor((t - cue.name) * 9) + 1);
+  const rate = Math.max(9, news[0].length / (cue.url - cue.name));
+  const chars = Math.max(0, Math.floor((t - cue.name) * rate) + 1);
+  const fields = [
+    news[0].slice(0, chars),
+    t < cue.url + 0.18 ? "" : copy.bookmarkUrl,
+    ...copy.placeholders,
+  ];
   return (
     <div
       style={{
@@ -76,11 +81,7 @@ function Form({ t }: { t: number }) {
               color: i > 1 ? "#8a93a6" : "inherit",
             }}
           >
-            {i === 0
-              ? copy.values[0].slice(0, chars)
-              : i === 1 && t < cue.url + 0.18
-                ? ""
-                : copy.values[i]}
+            {fields[i]}
             {i === active && (
               <span style={{ borderRight: "1px solid #183162" }} />
             )}
