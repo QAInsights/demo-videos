@@ -11,7 +11,7 @@ import {
 import { AudioScore } from "./AudioScore";
 import { ColdOpen } from "./ColdOpen";
 import { Launch } from "./Launch";
-import { cue, fonts, pt } from "./motion";
+import { cue, fonts } from "./motion";
 import { EndCardScene, PlatformsPrivacyScene } from "./Showcase";
 import { WorkspaceStage } from "./WorkspaceStage";
 
@@ -38,8 +38,7 @@ Promise.all([
   .catch(cancelRender);
 
 /**
- * V3 Unified single-timeline 50.0s (3000 frames @ 60 fps) film.
- * Smooth cross-dissolves replace jarring flips, wipes, and PunchCard cuts.
+ * V4 Unified bright Apple-light 50.0s (3000 frames @ 60 fps) film.
  */
 export function Film() {
   const frame = useCurrentFrame();
@@ -50,7 +49,7 @@ export function Film() {
     <AbsoluteFill
       style={{
         fontFamily: fonts.text,
-        background: pt.studioLight,
+        background: "#ffffff",
         overflow: "hidden",
       }}
     >

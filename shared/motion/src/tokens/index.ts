@@ -304,6 +304,15 @@ export const tokens = {
       "0 36px 90px rgba(15, 23, 42, 0.18), 0 8px 24px rgba(15, 23, 42, 0.08)",
     shadowModal:
       "0 32px 72px rgba(0, 0, 0, 0.45), 0 6px 18px rgba(0, 0, 0, 0.22)",
+    chatLightBg: "#ffffff",
+    chatLightChrome: "#f8fafc",
+    chatLightUser: "#f1f5f9",
+    chatLightBorder: "rgba(15, 23, 42, 0.09)",
+    chatLightInk: "#0f172a",
+    chatLightMuted: "#64748b",
+    chipLightBg: "rgba(255, 255, 255, 0.90)",
+    chipLightShadow:
+      "0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
   },
 } as const;
 

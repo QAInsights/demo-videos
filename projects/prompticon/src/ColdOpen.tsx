@@ -1,10 +1,10 @@
 import { AbsoluteFill, interpolate } from "remotion";
 import { copy, cue, fonts, progress, pt } from "./motion";
+import { PaperBackdrop } from "./PaperBackdrop";
 
 /**
- * Clean, luminous Apple-studio Cold Open (0.0s -> 3.65s).
- * Shows the universal friction of manually retyping common AI follow-ups
- * before seamlessly pushing into the obsidian Title Drop.
+ * Luminous Apple-light Cold Open (0.0s -> 3.65s) over silky pastel paper.
+ * Crisp white composer pill replaces the dark composer for a cohesive light film.
  */
 export function ColdOpen({ t }: { t: number }) {
   const headlineIn = progress(t, 0.08, 0.62);
@@ -20,7 +20,6 @@ export function ColdOpen({ t }: { t: number }) {
   );
   const caretOn = Math.floor(t * 2.4) % 2 === 0;
 
-  // Balanced, subtle arc of prior repeated prompt pills (zero overlap)
   const ghostPills = [
     { label: copy.coldOpenBubbles[0], at: 0.45, x: -490, y: 8, count: "×12" },
     { label: copy.coldOpenBubbles[1], at: 0.72, x: -195, y: -44, count: "×8" },
@@ -31,13 +30,13 @@ export function ColdOpen({ t }: { t: number }) {
   return (
     <AbsoluteFill
       style={{
-        background: pt.studioLight,
         overflow: "hidden",
         opacity: 1 - exitP,
-        transform: `scale(${1 + exitP * 0.08})`,
+        transform: `scale(${1 + exitP * 0.06})`,
       }}
     >
-      {/* Headline */}
+      <PaperBackdrop opacity={0.78} scale={1.01 + t * 0.008} />
+
       <div
         style={{
           position: "absolute",
@@ -74,7 +73,7 @@ export function ColdOpen({ t }: { t: number }) {
         </div>
       </div>
 
-      {/* Subtle floating frosted pills representing repeated replies */}
+      {/* Spaced frosted glass pills */}
       <div
         style={{
           position: "absolute",
@@ -95,17 +94,17 @@ export function ColdOpen({ t }: { t: number }) {
                 position: "absolute",
                 left: "50%",
                 top: pill.y + drift,
-                opacity: p * 0.92,
+                opacity: p * 0.96,
                 transform: `translate(calc(-50% + ${pill.x}px), ${(1 - p) * 26}px) scale(${0.92 + 0.08 * p})`,
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 10,
                 padding: "13px 24px",
                 borderRadius: 999,
-                background: "rgba(255, 255, 255, 0.78)",
+                background: "rgba(255, 255, 255, 0.88)",
                 border: "1px solid rgba(15, 23, 42, 0.08)",
                 boxShadow:
-                  "0 12px 30px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04)",
+                  "0 14px 32px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04), inset 0 1px 0 #ffffff",
                 fontFamily: fonts.textMedium,
                 fontSize: 22,
                 color: "#334155",
@@ -130,7 +129,7 @@ export function ColdOpen({ t }: { t: number }) {
         })}
       </div>
 
-      {/* Authentic dark ChatGPT composer pill */}
+      {/* Crisp Apple light-mode white composer pill */}
       <div
         style={{
           position: "absolute",
@@ -140,10 +139,11 @@ export function ColdOpen({ t }: { t: number }) {
           opacity: composerIn,
           transform: `translate(-50%, ${(1 - composerIn) * 34}px)`,
           borderRadius: 999,
-          background: pt.chatPill,
-          border: "1px solid rgba(255, 255, 255, 0.10)",
-          boxShadow: pt.shadowWindow,
-          padding: "22px 24px 22px 34px",
+          background: "rgba(255, 255, 255, 0.96)",
+          border: "1px solid rgba(15, 23, 42, 0.09)",
+          boxShadow:
+            "0 30px 72px rgba(37, 36, 80, 0.14), 0 6px 18px rgba(15, 23, 42, 0.05), inset 0 1px 0 #ffffff",
+          padding: "20px 22px 20px 32px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
@@ -166,10 +166,10 @@ export function ColdOpen({ t }: { t: number }) {
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              color: pt.chatMuted,
+              color: "#64748b",
               fontSize: 28,
               fontWeight: 300,
-              border: "1px solid rgba(255,255,255,0.14)",
+              border: "1px solid rgba(15, 23, 42, 0.12)",
             }}
           >
             +
@@ -178,7 +178,7 @@ export function ColdOpen({ t }: { t: number }) {
             style={{
               fontFamily: fonts.text,
               fontSize: 32,
-              color: typedCount > 0 ? pt.chatText : pt.chatMuted,
+              color: typedCount > 0 ? "#0f172a" : "#94a3b8",
               display: "flex",
               alignItems: "center",
             }}
@@ -191,7 +191,7 @@ export function ColdOpen({ t }: { t: number }) {
                 height: 36,
                 marginLeft: 3,
                 borderRadius: 2,
-                background: "#34d399",
+                background: "#10b981",
                 opacity: caretOn ? 1 : 0.12,
               }}
             />
@@ -202,8 +202,8 @@ export function ColdOpen({ t }: { t: number }) {
             width: 52,
             height: 52,
             borderRadius: "50%",
-            background: typedCount > 0 ? "#ffffff" : "rgba(255,255,255,0.14)",
-            color: typedCount > 0 ? "#090b0f" : "rgba(255,255,255,0.5)",
+            background: typedCount > 0 ? "#0f172a" : "#e2e8f0",
+            color: typedCount > 0 ? "#ffffff" : "#64748b",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",

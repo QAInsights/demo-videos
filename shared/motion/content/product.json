@@ -420,6 +420,16 @@
       "Zero Network Calls",
       "Single Permission: storage",
       "MIT Open Source"
+    ],
+    "endStripChips": [
+      { "emoji": "👍", "label": "Yes" },
+      { "emoji": "👎", "label": "No" },
+      { "emoji": "➡️", "label": "Continue" },
+      { "emoji": "✨", "label": "Customize" },
+      { "emoji": "📝", "label": "More detail" },
+      { "emoji": "✂️", "label": "Shorter" },
+      { "emoji": "🙏", "label": "Thanks" },
+      { "emoji": "❓", "label": "Quiz me" }
     ]
   }
 }

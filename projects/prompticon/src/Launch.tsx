@@ -1,9 +1,10 @@
 import { AbsoluteFill, Img, interpolate, staticFile } from "remotion";
-import { copy, cue, fonts, progress, pt } from "./motion";
+import { copy, cue, fonts, progress } from "./motion";
+import { PaperBackdrop } from "./PaperBackdrop";
 
 /**
- * Refined obsidian Title Drop (3.35s -> 6.45s) landing on the 3.60s beat drop.
- * Zero grid lines, single specular light sweep across pure white Cabinet Grotesk.
+ * Luminous Apple-keynote Title Reveal (3.35s -> 6.45s) over silk-wave paper.
+ * Harmonized bright light aesthetic matching the entire V4 film.
  */
 export function Launch({ t }: { t: number }) {
   const localT = t - cue.launchStart;
@@ -16,19 +17,17 @@ export function Launch({ t }: { t: number }) {
   const wordIn = progress(t, cue.launchStart + 0.42, 0.65);
   const pillIn = progress(t, cue.launchStart + 0.88, 0.58);
 
-  // Radial emerald bloom right on the 3.60s drop
-  const bloomP = interpolate(t, [3.55, 3.72, 4.8], [0, 1, 0.36], {
+  const bloomP = interpolate(t, [3.55, 3.74, 4.9], [0, 0.9, 0.35], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  // Smooth specular sheen sweep across wordmark
   const sheenX = interpolate(t, [4.2, 5.7], [-40, 140], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  const gentleScale = interpolate(localT, [0, 3.1], [0.985, 1.03], {
+  const gentleScale = interpolate(localT, [0, 3.1], [0.985, 1.028], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -36,17 +35,17 @@ export function Launch({ t }: { t: number }) {
   return (
     <AbsoluteFill
       style={{
-        background: pt.studioDark,
-        color: "#f8fafc",
         overflow: "hidden",
         opacity,
       }}
     >
-      {/* Soft luminous emerald-cyan radial bloom */}
+      <PaperBackdrop opacity={0.86} scale={1.03} />
+
+      {/* Soft mint-emerald airy light halo on the 3.60s drop */}
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(ellipse 68% 54% at 50% 48%, rgba(16, 185, 129, 0.36), rgba(14, 165, 233, 0.12) 44%, transparent 72%)",
+            "radial-gradient(ellipse 62% 52% at 50% 44%, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.10) 46%, transparent 72%)",
           opacity: bloomP,
         }}
       />
@@ -58,14 +57,13 @@ export function Launch({ t }: { t: number }) {
           transform: `scale(${gentleScale})`,
         }}
       >
-        {/* App icon */}
         <div
           style={{
             position: "absolute",
             top: 158,
             opacity: iconIn,
             transform: `translateY(${(1 - iconIn) * 28}px) scale(${0.84 + 0.16 * iconIn})`,
-            filter: "drop-shadow(0 28px 64px rgba(16, 185, 129, 0.38))",
+            filter: "drop-shadow(0 28px 58px rgba(16, 185, 129, 0.30))",
           }}
         >
           <Img
@@ -74,7 +72,6 @@ export function Launch({ t }: { t: number }) {
           />
         </div>
 
-        {/* Eyebrow */}
         <div
           style={{
             position: "absolute",
@@ -82,7 +79,7 @@ export function Launch({ t }: { t: number }) {
             fontFamily: fonts.textMedium,
             fontSize: 40,
             letterSpacing: "0.01em",
-            color: "rgba(241, 245, 249, 0.68)",
+            color: "#475569",
             opacity: introIn,
             transform: `translateY(${(1 - introIn) * 22}px)`,
           }}
@@ -90,7 +87,7 @@ export function Launch({ t }: { t: number }) {
           {copy.intro}
         </div>
 
-        {/* Pure white wordmark with a single silky diagonal light sheen */}
+        {/* Crisp obsidian wordmark with silky emerald-sky sheen */}
         <div
           style={{
             position: "absolute",
@@ -102,7 +99,7 @@ export function Launch({ t }: { t: number }) {
             whiteSpace: "nowrap",
             opacity: wordIn,
             transform: `translateY(${(1 - wordIn) * 34}px)`,
-            backgroundImage: `linear-gradient(110deg, #f8fafc ${sheenX - 24}%, #ffffff ${sheenX}%, #6ee7b7 ${sheenX + 8}%, #f8fafc ${sheenX + 28}%)`,
+            backgroundImage: `linear-gradient(110deg, #0f172a ${sheenX - 24}%, #059669 ${sheenX}%, #0284c7 ${sheenX + 8}%, #0f172a ${sheenX + 28}%)`,
             backgroundClip: "text",
             WebkitBackgroundClip: "text",
             color: "transparent",
@@ -111,7 +108,7 @@ export function Launch({ t }: { t: number }) {
           {copy.name}
         </div>
 
-        {/* Refined glass tagline pill matching real dark Prompticon chip */}
+        {/* Frosted white glass tagline pill */}
         <div
           style={{
             position: "absolute",
@@ -123,12 +120,13 @@ export function Launch({ t }: { t: number }) {
             gap: 16,
             padding: "16px 32px",
             borderRadius: 999,
-            background: "rgba(255, 255, 255, 0.05)",
-            border: "1px solid rgba(255, 255, 255, 0.12)",
-            boxShadow: "0 20px 50px rgba(0, 0, 0, 0.36)",
+            background: "rgba(255, 255, 255, 0.86)",
+            border: "1px solid rgba(15, 23, 42, 0.08)",
+            boxShadow:
+              "0 24px 56px rgba(37, 36, 80, 0.12), inset 0 1px 0 #ffffff",
             fontFamily: fonts.textMedium,
             fontSize: 34,
-            color: "rgba(248, 250, 252, 0.92)",
+            color: "#1e293b",
           }}
         >
           <span>Never type</span>
@@ -139,11 +137,11 @@ export function Launch({ t }: { t: number }) {
               gap: 9,
               padding: "7px 20px",
               borderRadius: 999,
-              background: pt.chatPill,
-              border: "1px solid rgba(52, 211, 153, 0.45)",
-              color: "#ffffff",
+              background: "#ffffff",
+              border: "1px solid rgba(16, 185, 129, 0.42)",
+              color: "#0f172a",
               fontSize: 28,
-              boxShadow: "0 0 22px rgba(16, 185, 129, 0.22)",
+              boxShadow: "0 6px 18px rgba(16, 185, 129, 0.18)",
             }}
           >
             <span>➡️</span>
@@ -152,16 +150,15 @@ export function Launch({ t }: { t: number }) {
           <span>again.</span>
         </div>
 
-        {/* Quiet bottom spec line */}
         <div
           style={{
             position: "absolute",
             bottom: 84,
-            opacity: pillIn * 0.7,
+            opacity: pillIn * 0.82,
             fontFamily: fonts.text,
             fontSize: 22,
             letterSpacing: "0.02em",
-            color: "rgba(226, 232, 240, 0.65)",
+            color: "#475569",
           }}
         >
           Chrome · Firefox · Edge · 100% Client-Side · MIT
