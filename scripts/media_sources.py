@@ -7,6 +7,7 @@ import re
 import sys
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 API = "https://api.openverse.org/v1/audio/"
@@ -28,6 +29,7 @@ def search(query, count, source):
     params = {
         "q": query,
         "page_size": str(count),
+        "license": "cc0",
     }
     if source:
         params["source"] = source
@@ -56,6 +58,7 @@ def license_note(item, downloaded_name):
         f"- License: {item.get('license') or 'unknown'} {item.get('license_version') or ''}".rstrip(),
         f"- License URL: {item.get('license_url') or 'unknown'}",
         f"- Openverse ID: {item.get('id') or 'unknown'}",
+        f"- Download date (UTC): {datetime.now(timezone.utc).date().isoformat()}",
         "",
         "Verify the license again before publishing a video that uses this file.",
     ]
@@ -69,8 +72,11 @@ def download(results, output_dir):
         file_url = item.get("url")
         if not file_url:
             continue
+        if item.get("license") != "cc0":
+            raise ValueError(f"Refusing non-CC0 audio: {item.get('title') or 'Untitled'}")
         ext = Path(urllib.parse.urlparse(file_url).path).suffix or ".mp3"
-        name = f"{index:02d}-{slugify(item.get('title') or 'untitled')}{ext}"
+        item_id = (item.get("id") or "unknown")[:8]
+        name = f"{index:02d}-{slugify(item.get('title') or 'untitled')}-{item_id}{ext}"
         target = output_dir / name
         req = urllib.request.Request(file_url, headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(req, timeout=60) as response:
