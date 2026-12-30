@@ -532,5 +532,146 @@
       { "title": "NotebookLM", "subtitle": "notebooklm.google.com" },
       { "title": "HuggingChat", "subtitle": "huggingface.co/chat" }
     ]
+  },
+  "agenticCalendar": {
+    "name": "Agentic Calendar 2027",
+    "brand": "ai.dosa.dev",
+    "url": "ai.dosa.dev/calendar/2027",
+    "subtitle": "57 dated events in 2027, 147 days of AI history and 9 predictions.",
+    "updated": "Updated December 25, 2026",
+    "stats": {
+      "entries": 258,
+      "history": 190,
+      "confirmed": 53,
+      "announced": 4,
+      "expected": 2,
+      "predictions": 9,
+      "cities": 57,
+      "mapped": 244
+    },
+    "coldOpenHeadline": "AI moves fast.|Your calendar doesn’t.",
+    "coldOpenChips": [
+      "Jan 14 · GPT-4o API sunset",
+      "Jan 22 · Claude Opus 4.5 sunset",
+      "Mar 1 · MWC Barcelona 2027",
+      "Aug 2 · EU AI Act milestone",
+      "9 named 2027 forecasts"
+    ],
+    "headlines": {
+      "title": "Agentic Calendar 2027",
+      "search": "Find any lab, model, or deadline.",
+      "months": "12 months. 12 distinct themes.",
+      "explorePill": "03 / 05 · Explore 2027 — Lab timeline & topic breakdown",
+      "predictions": "9 forecasts. Vote & check the source.",
+      "tabletopPill": "05 / 05 · Table top — flip pages & jot notes on your desk",
+      "darkExport": "Take 2027 everywhere.",
+      "endCard": "Every AI date that matters in 2027."
+    },
+    "months": [
+      { "key": "jan", "short": "Jan", "name": "January", "theme": "Chips & Compute", "color": "#97B8EA", "count": 15 },
+      { "key": "feb", "short": "Feb", "name": "February", "theme": "Open Weights", "color": "#E99CB5", "count": 20 },
+      { "key": "mar", "short": "Mar", "name": "March", "theme": "Agents", "color": "#93CC6E", "count": 20, "colorway": "Fiddlehead Fern" },
+      { "key": "apr", "short": "Apr", "name": "April", "theme": "Evals & Benchmarks", "color": "#F7907D", "count": 21 },
+      { "key": "may", "short": "May", "name": "May", "theme": "Developer Tools", "color": "#B49DE6", "count": 17 },
+      { "key": "jun", "short": "Jun", "name": "June", "theme": "Multimodal & Devices", "color": "#66CCD1", "count": 23 },
+      { "key": "jul", "short": "Jul", "name": "July", "theme": "Safety & Policy", "color": "#FF9D73", "count": 24 },
+      { "key": "aug", "short": "Aug", "name": "August", "theme": "Reasoning", "color": "#EDBE47", "count": 24 },
+      { "key": "sep", "short": "Sep", "name": "September", "theme": "Asia", "color": "#A3C78C", "count": 18 },
+      { "key": "oct", "short": "Oct", "name": "October", "theme": "Robotics & Embodied AI", "color": "#F08868", "count": 21 },
+      { "key": "nov", "short": "Nov", "name": "November", "theme": "Research & Papers", "color": "#96BCAD", "count": 17 },
+      { "key": "dec", "short": "Dec", "name": "December", "theme": "Year in Review & Predictions", "color": "#CBACF3", "count": 32, "colorway": "Aurora Snow" }
+    ],
+    "searchQuery": "Anthropic",
+    "searchCount": "13 matches · Showing first 8",
+    "searchFilters": ["All of 2027", "This month", "Open weights", "Conferences", "History"],
+    "searchResults": [
+      { "month": "MAR", "date": "Mar 14", "title": "Anthropic introduces Claude", "region": "North America", "tag": "History · 2023" },
+      { "month": "APR", "date": "Apr 27", "title": "Anthropic opens a Sydney office", "region": "Oceania", "tag": "Confirmed" },
+      { "month": "MAY", "date": "May 22", "title": "Anthropic introduces Claude 4", "region": "North America", "tag": "History · 2025" },
+      { "month": "SEP", "date": "Sep 22", "title": "Claude Opus 5.5 milestone", "region": "North America", "tag": "Expected" },
+      { "month": "JAN", "date": "Jan 22", "title": "Claude Opus 4.5 leaves the Claude API", "region": "Global", "tag": "Sunset · In 24d" }
+    ],
+    "searchFooter": "↑ ↓ move · Enter open · Esc close",
+    "countdowns": [
+      { "title": "WACV 2027 in Orlando", "meta": "IEEE/CVF · Jan 4–8", "badge": "In 6 days", "timer": "5d 06h 27m 43s" },
+      { "title": "CES 2027 opens in Las Vegas", "meta": "Jan 6–9", "badge": "In 8 days", "timer": "7d 14h 12m 08s" },
+      { "title": "GPT-4o & GPT-4.1 leave OpenAI API", "meta": "OpenAI · Jan 14", "badge": "In 16 days", "timer": "15d 18h 00m 00s" },
+      { "title": "Claude Opus 4.5 leaves Claude API", "meta": "Anthropic · Jan 22", "badge": "In 24 days", "timer": "23d 18h 00m 00s" }
+    ],
+    "march": {
+      "blurb": "March is for agents: AI that does not just answer, but clicks, types, plans and finishes a job for you.",
+      "banners": [
+        { "title": "MWC Barcelona 2027", "dates": "Mar 1–4", "place": "Spain" },
+        { "title": "EACL 2027 in Athens", "dates": "Mar 9–13", "place": "Greece" }
+      ],
+      "cards": [
+        { "day": "Mar 6", "year": "2025", "title": "India opens its AI compute portal", "org": "Gov of India" },
+        { "day": "Mar 7", "year": "2024", "title": "India approves the IndiaAI Mission", "org": "Gov of India" },
+        { "day": "Mar 11", "year": "2024", "title": "Abu Dhabi launches MGX", "org": "UAE" },
+        { "day": "Mar 12", "year": "2025", "title": "Gemini Robotics is introduced", "org": "Google DeepMind" },
+        { "day": "Mar 13", "year": "2024", "title": "European Parliament adopts the AI Act", "org": "523 votes to 46" }
+      ],
+      "regions": [
+        { "name": "North America", "count": 10 },
+        { "name": "Europe", "count": 3 },
+        { "name": "India & South Asia", "count": 2 },
+        { "name": "Middle East", "count": 1 }
+      ]
+    },
+    "explore": {
+      "tabs": ["Every day", "Timeline", "Topics"],
+      "timelineTitle": "AI history, lab by lab",
+      "topicsTitle": "What fills each month",
+      "topicPills": [
+        "Conferences",
+        "Model releases",
+        "Safety & policy",
+        "Research",
+        "Chips & compute",
+        "Agents",
+        "Multimodal",
+        "Robotics",
+        "Reasoning",
+        "Dev tools",
+        "Evals"
+      ],
+      "timelineHighlight": {
+        "year": "2025",
+        "title": "Claude 4 & Gemini Robotics",
+        "sub": "Major frontier & embodied milestones"
+      },
+      "timelineLabs": ["OpenAI", "Google", "Google DeepMind", "Anthropic", "NVIDIA", "Meta"],
+      "busiestDay": "Busiest day: June 22 · 6 entries"
+    },
+    "predictions": {
+      "question": "Will it happen in 2027?",
+      "attribution": "Forecast by State of AI Report 2026 (Nathan Benaich, Air Street Capital) · stateof.ai",
+      "cards": [
+        { "title": "A US state law for consumer agents", "yesPct": 74, "votes": "1,482 votes", "voted": "Yes", "sourceOpen": false, "sourceNote": "" },
+        { "title": "An agent learns on the job", "yesPct": 68, "votes": "1,294 votes", "voted": null, "sourceOpen": true, "sourceNote": "Autonomous enterprise workflow agents adapting from live feedback without retraining." },
+        { "title": "A card network writes rules for agents", "yesPct": 81, "votes": "1,105 votes", "voted": null, "sourceOpen": false, "sourceNote": "" }
+      ]
+    },
+    "tabletop": {
+      "dateBig": "1",
+      "dayName": "Friday",
+      "monthYear": "January 2027",
+      "noteTitle": "Notes & to-dos · Jan 1, 2027",
+      "noteBody": "Ship v2 before Jan 14 API sunset",
+      "hint": "Lift the corner to flip · Drag the stand to rotate",
+      "topControls": ["Classic ▾", "Cover", "Today"],
+      "bottomControls": ["Jan 1, 2027 ▾", "Rotate", "⟲", "Sound off"]
+    },
+    "exports": [
+      { "title": "Year PDF", "detail": "Letter & A4 · 3.3 MB", "badge": "Print-ready" },
+      { "title": "Live Subscribe", "detail": "Apple · Google · Outlook", "badge": "webcal://" },
+      { "title": "Add to Calendar", "detail": "All 57 dated 2027 events", "badge": ".ics" },
+      { "title": "On This Day", "detail": "147 days of AI history", "badge": ".ics" },
+      { "title": "CSV & JSON", "detail": "Open structured dataset", "badge": "258 entries" },
+      { "title": "Dark & Light Paper", "detail": "Midnight ink + warm cream", "badge": "Tactile UI" }
+    ],
+    "trustBar": "100% Free · Zero Login · Every Entry Source-Linked · Updated Dec 25, 2026",
+    "ctaPrimary": "Explore 2027 →",
+    "ctaSecondary": "Table top view"
   }
 }
