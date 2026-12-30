@@ -70,7 +70,8 @@ def download(results, output_dir):
         if not file_url:
             continue
         ext = Path(urllib.parse.urlparse(file_url).path).suffix or ".mp3"
-        name = f"{index:02d}-{slugify(item.get('title') or 'untitled')}{ext}"
+        item_id = (item.get("id") or "unknown")[:8]
+        name = f"{index:02d}-{slugify(item.get('title') or 'untitled')}-{item_id}{ext}"
         target = output_dir / name
         req = urllib.request.Request(file_url, headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(req, timeout=60) as response:
