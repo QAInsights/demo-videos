@@ -28,6 +28,7 @@ def search(query, count, source):
     params = {
         "q": query,
         "page_size": str(count),
+        "license": "cc0",
     }
     if source:
         params["source"] = source
@@ -69,6 +70,8 @@ def download(results, output_dir):
         file_url = item.get("url")
         if not file_url:
             continue
+        if item.get("license") != "cc0":
+            raise ValueError(f"Refusing non-CC0 audio: {item.get('title') or 'Untitled'}")
         ext = Path(urllib.parse.urlparse(file_url).path).suffix or ".mp3"
         item_id = (item.get("id") or "unknown")[:8]
         name = f"{index:02d}-{slugify(item.get('title') or 'untitled')}-{item_id}{ext}"
