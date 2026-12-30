@@ -561,7 +561,7 @@
       "title": "Agentic Calendar 2027",
       "search": "Find any lab, model, or deadline.",
       "months": "12 months. 12 distinct themes.",
-      "explorePill": "03 / 05 · Explore 2027 — 244 entries across 57 cities",
+      "explorePill": "03 / 05 · Explore 2027 — Lab timeline & topic breakdown",
       "predictions": "9 forecasts. Vote & check the source.",
       "tabletopPill": "05 / 05 · Table top — flip pages & jot notes on your desk",
       "darkExport": "Take 2027 everywhere.",
@@ -619,10 +619,28 @@
       ]
     },
     "explore": {
-      "tabs": ["Every day", "Map", "Timeline", "Topics"],
-      "mapSubtitle": "Showing 244 entries in 57 cities",
-      "regions": ["All 244", "North America", "Europe", "East Asia", "India & South Asia", "Middle East", "Oceania"],
-      "timelineLabs": ["OpenAI", "Google DeepMind", "Anthropic", "NVIDIA", "Meta", "Mistral AI", "DeepSeek"],
+      "tabs": ["Every day", "Timeline", "Topics"],
+      "timelineTitle": "AI history, lab by lab",
+      "topicsTitle": "What fills each month",
+      "topicPills": [
+        "Conferences",
+        "Model releases",
+        "Safety & policy",
+        "Research",
+        "Chips & compute",
+        "Agents",
+        "Multimodal",
+        "Robotics",
+        "Reasoning",
+        "Dev tools",
+        "Evals"
+      ],
+      "timelineHighlight": {
+        "year": "2025",
+        "title": "Claude 4 & Gemini Robotics",
+        "sub": "Major frontier & embodied milestones"
+      },
+      "timelineLabs": ["OpenAI", "Google", "Google DeepMind", "Anthropic", "NVIDIA", "Meta"],
       "busiestDay": "Busiest day: June 22 · 6 entries"
     },
     "predictions": {
