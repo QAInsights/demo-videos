@@ -6,6 +6,8 @@ Track the [reusable video kit](TODO.md) and check [asset sources and licenses](L
 
 **Looking for an asset?** Run `node scripts/find.mjs whoosh` or browse [CATALOG.md](CATALOG.md). Agents start at [AGENTS.md](AGENTS.md).
 
+The Ubuntu VM workspace also has staging folders for `raw-videos/`, `references/`, `inspirations/`, `brand-kit/`, shared `assets/`, repeatable `skills/` and `exports/`; each folder has its own README. Lemo-Opuscar usage is documented in [skills/lemo-opuscar.md](skills/lemo-opuscar.md). Search openly licensed audio with `python3 scripts/media_sources.py "whoosh" --download assets/sfx`; Freesound is the default free SFX provider indexed by Openverse, and every download gets a license note.
+
 For the [shared motion gallery](shared/motion/README.md), run `npm ci`, `python3 scripts/fonts.py` and `npm run dev` in `shared/motion` with Node 24. Open **TypeCard** for the approved typography, **Gallery-Wide** for the ten examples or **Teaser-Tall** for a captioned portrait cut. [Audio v2](shared/audio/v2/README.md) includes the generator for effects and full-length music.
 
 ## Start a project

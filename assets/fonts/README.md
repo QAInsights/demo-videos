@@ -1,8 +1,8 @@
-# Font Assets
+# Fonts
 
-Openly licensed fonts (SIL OFL, Apache 2.0, etc.) for Remotion, HyperFrames, and Lemo-Opuscar renders.
+Openly licensed reusable font files (SIL OFL, Apache 2.0, etc.) or download notes for Remotion, HyperFrames, and Lemo-Opuscar renders.
 
 ## Conventions
-- Keep license text (`OFL.txt` / `LICENSE.txt`) alongside any added font files.
-- Do not add Apple system fonts or unlicensed commercial fonts.
-- The shared Remotion motion kit installs its bundled web fonts automatically via `python3 scripts/fonts.py` inside `shared/motion/`.
+- Include the license text (`OFL.txt` / `LICENSE.txt`) for every font.
+- Prefer fonts already configured in `shared/motion/` (installed via `python3 scripts/fonts.py`) unless a project brief requires another face.
+- Do not add Apple system fonts or proprietary font files unless their license permits redistribution.

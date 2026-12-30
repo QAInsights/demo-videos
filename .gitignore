@@ -7,6 +7,9 @@ out/
 !.env.example
 .DS_Store
 *.log
+__pycache__/
+
+# Large local workspace media; keep folder guides tracked
 raw-videos/*
 !raw-videos/README.md
 exports/*

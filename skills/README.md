@@ -1,9 +1,15 @@
 # Skills
 
-Reusable AI agent skills installed for video direction, styling, and production.
+Reusable editing workflows, prompts, and style instructions for AI agents.
 
 ## Installed Skills
 - [`lemo-opuscar/`](lemo-opuscar/SKILL.md) — Lemo-Opuscar film-style toolbox (99 code-rendered film styles, including `stick-explainer` / Stick-figure Explainer). The shared style library clone lives on the VM at `~/lemo-opuscar` (not committed to this repo).
+- [`lemo-opuscar.md`](lemo-opuscar.md) — Ubuntu VM workflow notes, WebGL software-rendering hints (`LEMO_ANGLE=swiftshader`), and stick-figure explainer prompt pattern.
+
+## Conventions
+- Keep each workflow in its own Markdown file or folder.
+- State the inputs needed, expected outputs, and verification checks.
+- General repository rules stay in `AGENTS.md`; this folder is for optional repeatable techniques such as explainer styles.
 
 ## Installing & Updating Lemo-Opuscar on This VM
 ```sh

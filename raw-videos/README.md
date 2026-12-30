@@ -1,8 +1,8 @@
-# Raw Videos
+# Raw videos
 
-Drop unprocessed source recordings, screen captures, camera clips, and downloaded reference footage here before editing.
+Untouched source recordings: screen captures, camera footage, product walkthroughs, downloaded reference footage, and voiceover originals.
 
 ## Conventions
-- Name files descriptively with date or project slug: `<project>-<scene>-YYYYMMDD.<ext>`.
-- Keep original recordings untouched; create edits and renders inside `projects/<name>/`.
-- Media files in this folder are gitignored so the repository stays lightweight (only this `README.md` is tracked).
+- Keep filenames dated and searchable, for example `2026-01-15-feather-wand-install.mp4` or `<project>-<scene>-YYYYMMDD.<ext>`.
+- Do not edit files in place. Copy or transcode material into `projects/<name>/` when cutting.
+- Large recordings in this folder are gitignored local working files, not repository assets (only this `README.md` is tracked).
