@@ -7,6 +7,7 @@ import re
 import sys
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 API = "https://api.openverse.org/v1/audio/"
@@ -57,6 +58,7 @@ def license_note(item, downloaded_name):
         f"- License: {item.get('license') or 'unknown'} {item.get('license_version') or ''}".rstrip(),
         f"- License URL: {item.get('license_url') or 'unknown'}",
         f"- Openverse ID: {item.get('id') or 'unknown'}",
+        f"- Download date (UTC): {datetime.now(timezone.utc).date().isoformat()}",
         "",
         "Verify the license again before publishing a video that uses this file.",
     ]
